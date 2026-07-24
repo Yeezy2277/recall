@@ -1,0 +1,33 @@
+{
+  "name": "recall",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Recall — a private, Contentful-driven interview-prep knowledge base: repo deep-dives, behavioral STAR stories, and technical banks with a spaced-repetition review mode.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "migrate": "contentful space migration --space-id \"$CONTENTFUL_SPACE_ID\" --environment-id \"${CONTENTFUL_ENVIRONMENT:-master}\" --management-token \"$CONTENTFUL_MANAGEMENT_TOKEN\" --yes content-model/migrations/000-create-prep.cjs",
+    "seed": "node scripts/seed.mjs"
+  },
+  "dependencies": {
+    "contentful": "^11.0.0",
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^9.0.1",
+    "remark-gfm": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "contentful-cli": "^4.0.0",
+    "contentful-management": "^11.0.0",
+    "eslint": "^9.17.0",
+    "eslint-config-next": "^15.1.0",
+    "typescript": "^5.7.2"
+  }
+}
