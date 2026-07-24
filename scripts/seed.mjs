@@ -9,6 +9,9 @@
  * references other questions by slug).
  */
 import contentfulManagement from "contentful-management";
+import { javascript } from "./data/javascript.mjs";
+import { typescript } from "./data/typescript.mjs";
+import { react } from "./data/react.mjs";
 
 const SPACE_ID = process.env.CONTENTFUL_SPACE_ID;
 const TOKEN = process.env.CONTENTFUL_MANAGEMENT_TOKEN;
@@ -33,7 +36,7 @@ const topics = [
   { slug: "system-design", title: "System Design", emoji: "🏗️", order: 7, description: "APIs, caching, trade-offs." },
 ];
 
-const questions = [
+const coreQuestions = [
   // ---------------- My Repos ----------------
   {
     slug: "depot-two-auth", topic: "my-repos", kind: "repo", difficulty: "medium",
@@ -419,6 +422,8 @@ That's exactly Lumen's setup (ISR + webhook). The general principle: time-based 
     related: ["lumen-isr-webhook", "sd-rate-limit"],
   },
 ];
+
+const questions = [...coreQuestions, ...javascript, ...typescript, ...react];
 
 async function run() {
   const client = contentfulManagement.createClient({ accessToken: TOKEN });
