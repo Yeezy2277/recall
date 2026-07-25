@@ -139,4 +139,80 @@ The value: **delivery never blocks on someone else**. I know where my depth ends
 > ⚠️ Say it **matter-of-factly and move on**. Contractors rolling off at term + a budget cut is completely normal — over-explaining or getting defensive is what signals insecurity, not the layoff itself. One or two sentences, then stop.`,
     related: ["exp-media-client", "exp-why-us"],
   },
+  {
+    slug: "exp-sberbank", topic: "my-experience", kind: "behavioral", difficulty: "easy",
+    prompt: "Tell me about your time at Sberbank.",
+    tags: ["sberbank"],
+    shortAnswer: "A short engagement on internal tooling: I introduced feature-toggling so features could ship and roll back without redeploys, and contributed to a shared React component library. Keep it brief — it was a focused, short stint.",
+    answer: `Keep it **short and factual** (it was a brief engagement):
+- "Internal tooling work. I introduced **feature-toggling** so features could ship and be rolled back **without redeploys** — safer releases — and contributed to a **shared React component library**."
+
+> Don't over-invest airtime here. If asked why short: "a focused engagement" — matter-of-fact, then move to the meatier roles.`,
+    related: ["cicd-feature-flags", "exp-pitch"],
+  },
+  {
+    slug: "exp-biggest-challenge", topic: "my-experience", kind: "behavioral", difficulty: "medium",
+    prompt: "What's the biggest technical challenge you've faced?",
+    tags: ["challenge"],
+    shortAnswer: "Two strong options: (1) building a testable clash-detection engine for BIM (correctness in 3D geometry) — solved by separating pure logic from rendering; (2) owning a real-time game UI framework 23 screens rendered through, keeping it performant under constant updates. Pick one and go deep.",
+    answer: `Have **one** ready to go deep on. Two strong candidates:
+
+1. **BIM clash detection (Internetica → Girder):** getting 3D **geometry correctness** right and *testable*. Solved by separating the **pure clash engine** from the three.js renderer so it's unit-tested headlessly — the test suite caught a real routing mistake.
+2. **Real-time game UI (EvionRP):** a **core UI framework** ~23 screens rendered through, kept performant under constant real-time updates — decoupling rendering from state (the idea Pulse demonstrates).
+
+> Pick the one that fits the role. Structure: why it was hard → your approach → the key insight (isolate/decouple) → outcome.`,
+    related: ["girder-pure-engine", "pulse-decoupled", "exp-evionrp"],
+  },
+  {
+    slug: "exp-proudest", topic: "my-experience", kind: "behavioral", difficulty: "easy",
+    prompt: "What work are you most proud of?",
+    tags: ["proud"],
+    shortAnswer: "Owning a Contentful platform end-to-end solo — frontend, custom CMS apps, and the whole CI/CD + GCP pipeline — and reproducing the entire shape publicly (Lumen, Toolkit, RTE, plus Depot, Pulse, Girder) so it's inspectable, not just claimed. I turned NDA work into something a techlead can read.",
+    answer: `Frame around **ownership + tangibility**:
+- "Owning a **Contentful platform end-to-end** — the frontend, the custom in-CMS editor apps, and the entire **CI/CD + GCP pipeline** solo. And then reproducing the whole *shape* publicly so it's **inspectable**: Lumen (the platform), Editorial Toolkit, RTE — plus I built the backend side (Depot) and breadth pieces (Pulse, Girder)."
+- "I'm proud that I turned NDA work into something a techlead can **read the code and click the demos** — the résumé's claims are all verifiable."
+
+> Optionally add a specific: the round-trip-tested RTE transform, or the per-token CORS in Depot.`,
+    related: ["exp-specialty", "exp-media-client", "depot-cors"],
+  },
+  {
+    slug: "exp-strengths", topic: "my-experience", kind: "behavioral", difficulty: "easy",
+    prompt: "What are your strengths?",
+    tags: ["strengths"],
+    shortAnswer: "1) End-to-end ownership — I take a product surface from architecture through the pipeline that ships it. 2) Calm, evidence-based judgment on trade-offs. 3) I bring structure to messy areas (process, design systems, testability). Back each with one concrete example.",
+    answer: `Pick 2–3, each with a **proof**:
+- **End-to-end ownership** — "I own a product surface from architecture to the CI/CD that ships it — at the media platform I ran the GCP pipeline solo."
+- **Calm, evidence-based judgment** — "I make trade-offs explicit and decide on data, not ego — e.g. rolling back a feature to avoid breaking 5 projects."
+- **I bring structure to chaos** — "I create process/design-systems/testability where they're missing — testing days and the UI-kit at EvionRP."
+
+> Match the strengths you lead with to the **role's needs**. Always attach a one-line example.`,
+    related: ["beh-weakness", "beh-quality", "exp-devops"],
+  },
+  {
+    slug: "exp-career-goal", topic: "my-experience", kind: "behavioral", difficulty: "easy",
+    prompt: "What are you looking for in your next role / where do you see yourself?",
+    tags: ["goals", "motivation"],
+    shortAnswer: "A US remote team where I own a meaningful frontend surface end-to-end, with strong engineering practices (real reviews, CI, tests). Growth toward tech-lead — deeper architecture and mentoring — while staying hands-on. Grounded, not grandiose.",
+    answer: `Keep it **grounded and mutual-fit**:
+- **Now:** "A **US remote** team where I own a meaningful frontend surface end-to-end, with strong engineering practices — real code review, CI, testing."
+- **Growth:** "I want to grow toward **tech-lead** — more architecture and mentoring — while staying **hands-on**. I already mentor and drive initiatives; I want to do more of that."
+
+> Avoid "I want to be a manager in 2 years" unless true. Tie your goal to **what the role offers**.`,
+    related: ["exp-why-us", "exp-strengths"],
+  },
+  {
+    slug: "exp-resume-metrics", topic: "my-experience", kind: "behavioral", difficulty: "medium",
+    prompt: "How do you back up your résumé bullets with numbers (defensibly)?",
+    tags: ["metrics", "resume"],
+    shortAnswer: "Use real counts where you have them (solo pipeline = 0 DevOps; ~23 screens; 5 projects; 4 months); label improvements as estimates ('didn't benchmark, but roughly…'); prefer relative for the rest. Never state an invented precise number as fact.",
+    answer: `Defensible framing per bullet:
+- **"cut launch time / UI latency" (RN rewrite):** hybrid→native removes the webview layer — lead **qualitative** ("noticeably faster cold start, smoother interactions"). If pushed: "we didn't benchmark, but **order of ~30–40% faster startup** is typical for that migration" — always flagged as an estimate.
+- **"custom in-CMS editor apps":** count them — "**~7 editor tools** across multiple field/page locations" (the Toolkit repro has seven).
+- **"ran GCP deploys solo":** the number is **solo / 0 dedicated DevOps** — say it plainly.
+- **"core UI framework"** every screen rendered through: **~23 interfaces**, ~6-person team.
+- **UI-kit impact:** reasoning-based estimate — new-screen dev "a few days → under a day" (~**3–5×**), derived from the workflow change (hand-rolling+debugging → composing kit parts).
+
+> Rule: real counts = stated as fact; improvements = labeled estimates; everything else = relative ("far fewer duplicate bugs"). Be ready to explain how you'd derive any number.`,
+    related: ["beh-quantify-impact", "exp-internetica", "beh-initiative"],
+  },
 ];

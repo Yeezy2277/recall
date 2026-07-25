@@ -121,4 +121,121 @@ I take those concrete gaps to whoever owns requirements (PM / business) and get 
 > ⚠️ Never present a fabricated precise metric as measured fact. A good interviewer asks "how did you measure that?" — a number you can't back collapses the whole answer. Real counts + honest estimates win.`,
     related: ["exp-internetica", "beh-initiative"],
   },
+  {
+    slug: "beh-above-beyond", topic: "behavioral", kind: "behavioral", difficulty: "medium",
+    prompt: "Tell me about a time you went above and beyond your role.",
+    tags: ["ownership", "initiative"],
+    shortAnswer: "At the media platform I was hired as a frontend engineer, but there was no DevOps. Rather than let deploys block delivery, I took over the whole GCP + GitHub Actions pipeline solo — CI, deploys, secrets — so the team could ship without waiting on anyone.",
+    answer: `**Situation:** On the media platform I was the frontend engineer, and there was **no dedicated DevOps**.
+
+**Task:** Keep delivery unblocked, even though "the pipeline" wasn't my job title.
+
+**Action:** I **took over the CI/CD end-to-end** — GitHub Actions (lint/typecheck/test/build), **GCP deployments** (Cloud Run/Build/Scheduler), and secrets in Secret Manager — solo. I treated "can we ship?" as my problem, not someone else's.
+
+**Result:** Releases never stalled on a missing DevOps person; I could take a feature from ticket to production myself.
+
+> "Above and beyond" = you expanded your ownership to remove a team bottleneck. Tie it to the value: **delivery didn't block on hand-offs**.`,
+    related: ["exp-devops", "beh-initiative"],
+  },
+  {
+    slug: "beh-learn-quickly", topic: "behavioral", kind: "behavioral", difficulty: "medium",
+    prompt: "Tell me about a time you had to learn something new quickly.",
+    tags: ["learning", "adaptability"],
+    shortAnswer: "At Internetica I had to build BIM viewer tooling on three.js — a new domain (3D, computational geometry, clash detection) I hadn't worked in. I ramped by learning the core three.js/geometry model, prototyping the clash logic in isolation, and validating with tests. I reproduced it clean-room later as Girder.",
+    answer: `**Situation:** At Internetica I was asked to build **BIM viewer extensions on three.js** — clash-review and element-grouping — a domain I hadn't worked in (3D rendering + **computational geometry**).
+
+**Task:** Get productive fast on unfamiliar tech without shipping fragile code.
+
+**Action:** I learned the core three.js scene/geometry model, **prototyped the clash logic in isolation** (separate from rendering), and validated correctness with focused tests before wiring it into the viewer. Isolating the hard, unfamiliar part was how I de-risked it.
+
+**Result:** Delivered the tooling; I understood the domain well enough to later **reproduce it clean-room as Girder** (pure, unit-tested clash engine).
+
+> Shows: you ramp on hard/new domains by isolating and validating the risky core, not by flailing.`,
+    related: ["girder-pure-engine", "exp-internetica"],
+  },
+  {
+    slug: "beh-influence-up", topic: "behavioral", kind: "behavioral", difficulty: "medium",
+    prompt: "Tell me about a time you influenced a decision without authority (convinced leadership).",
+    tags: ["influence", "leadership"],
+    shortAnswer: "I lobbied EvionRP's management to unify ~23 fragmented interfaces into a design system + UI kit. I made the cost of the status quo concrete (same bug recurring everywhere, slow new screens), and when they green-lit a redesign I pushed the pragmatic build-vs-adopt call: base the kit on Ant Design, not build from scratch.",
+    answer: `**Situation:** EvionRP's ~23 interfaces were fragmented and duplicated; I had no authority to mandate a rewrite.
+
+**Task:** Convince management to invest in a **design system + UI kit**.
+
+**Action:** I made the **cost of the status quo concrete** — the same bug recurring across screens, slow new-screen development, inconsistent behavior — rather than arguing on aesthetics. When they green-lit a unified redesign, I pushed a second, pragmatic call: **base the kit on Ant Design and customize** instead of building from scratch, to save time and avoid early bugs.
+
+**Result:** The redesign happened with my approach; I led the implementation.
+
+> Influence = framing the decision in **their terms** (cost, speed, risk), not yours. Note both wins: the initiative *and* the build-vs-adopt judgment.`,
+    related: ["beh-initiative", "beh-tech-conflict"],
+  },
+  {
+    slug: "beh-competing-priorities", topic: "behavioral", kind: "behavioral", difficulty: "medium",
+    prompt: "How do you handle competing priorities?",
+    tags: ["prioritization"],
+    shortAnswer: "I prioritize by impact and blast radius, and make trade-offs explicit. Concrete example: a prod bug where fixing the data format on the backend would've broken 5 projects vs. rolling back one feature — I chose the option with the smallest blast radius to protect the imminent release.",
+    answer: `My rule: rank by **impact and risk (blast radius)**, and make the trade-off **explicit** rather than trying to do everything.
+
+Concrete example (the NaN incident): with a release imminent, the choice was **fix the data format on the backend** — which would've broken **5 downstream projects** — versus **rolling back one feature**. I prioritized protecting the release and the wider system, chose the smaller blast radius (rollback), and tracked the proper fix as tech debt.
+
+> Prioritization is about **what you consciously don't do** and why. Show the reasoning, not just "I'm organized".`,
+    related: ["beh-incident", "beh-pressure"],
+  },
+  {
+    slug: "beh-stuck", topic: "behavioral", kind: "technical", difficulty: "easy",
+    prompt: "How do you approach a problem when you're stuck?",
+    tags: ["debugging", "problem-solving"],
+    shortAnswer: "Reproduce reliably → isolate (binary-search the change/inputs, minimal repro) → form a hypothesis and test it → check assumptions (logs, types, data at the boundary) → timebox, then ask for a second pair of eyes with a clear summary. I don't thrash; I narrow.",
+    answer: `A systematic loop, not thrashing:
+1. **Reproduce reliably** — if I can't trigger it on demand, that's the first job.
+2. **Isolate** — binary-search the change/inputs, build a **minimal repro**, remove variables.
+3. **Hypothesis → test** — one change at a time; verify assumptions with logs/types/**data at the boundary**.
+4. **Timebox** — after a set time I **ask for a second pair of eyes**, arriving with a crisp summary of what I've ruled out.
+
+The NaN incident is a good example: reproduce → trace to the Back Office layer → find the format change → decide the fix.`,
+    related: ["beh-incident", "sd-idempotency"],
+  },
+  {
+    slug: "beh-quality", topic: "behavioral", kind: "behavioral", difficulty: "medium",
+    prompt: "How do you ensure quality / uphold high standards?",
+    tags: ["quality", "testing"],
+    shortAnswer: "Push logic into pure, unit-tested modules; gate merges with CI (typecheck strict, lint, tests, Lighthouse, CodeQL); round-trip-test anything that serializes; and build process where it's missing (I started scheduled 'testing days' at EvionRP). Standards you enforce automatically, not by willpower.",
+    answer: `I make quality **automatic**, not heroic:
+- **Testable architecture** — pure logic in framework-free modules (clash engine, hashing, transforms) with fast unit tests.
+- **CI gates** — strict \`tsc\`, ESLint, unit + E2E tests, Lighthouse CI, CodeQL — merges are blocked on green.
+- **Round-trip tests** for anything that serializes (Contentful ⇄ Plate) so stored data stays valid.
+- **Build process where it's missing** — I introduced scheduled **testing days** at EvionRP to systematically drive the bug rate down before release.
+
+> Theme: standards enforced by **tooling and process**, so they hold under deadline pressure — not by remembering to be careful.`,
+    related: ["cicd-what-in-pipeline", "cicd-testing-pyramid", "rte-round-trip"],
+  },
+  {
+    slug: "beh-user-focus", topic: "behavioral", kind: "behavioral", difficulty: "medium",
+    prompt: "Tell me about a time you focused on the end user.",
+    tags: ["user-focus", "product"],
+    shortAnswer: "The Editorial Toolkit was built FOR the editors as users: instead of a generic CMS, I shipped tailored in-CMS tools (slug, reading-time, sponsored validation, related posts, media importer) that removed their day-to-day friction — validating cross-field rules the content model couldn't express.",
+    answer: `**Situation:** Editors were the real users of the CMS I built on the media platform.
+
+**Task:** Make their editing experience faster and less error-prone — not just render content.
+
+**Action:** I built **tailored in-CMS editor tools** (reproduced publicly as the **Editorial Toolkit**): slug generation, reading-time, **sponsored-content validation**, related-posts suggestions, a URL→asset media importer, an author sidebar — plus a validation hub. These enforced **cross-field rules the content model couldn't express**, catching mistakes at authoring time.
+
+**Result:** Editors got tooling shaped around their real workflow, inside the CMS they already used.
+
+> Even in B2B/internal work, "who is the user and what's their friction?" is a strong lens — here it's the editors, not end readers.`,
+    related: ["exp-media-client", "depot-two-auth"],
+  },
+  {
+    slug: "beh-missed-deadline", topic: "behavioral", kind: "behavioral", difficulty: "hard",
+    prompt: "Tell me about a time work slipped / you missed a deadline.",
+    tags: ["deadline", "learning"],
+    shortAnswer: "Early on, in a low-process environment (no QA, unclear ownership), tasks bounced between stages and slipped. My honest takeaway: I now flag risk and dependencies EARLIER, add checks/QA into my own flow, and communicate status proactively — so 'it's blocked' surfaces on day 1, not at the deadline.",
+    answer: `Own it honestly and make it about **what you changed**:
+- **Situation:** In an early-stage, low-process environment (no QA, ownership spread thin), work I depended on bounced between stages and timelines slipped.
+- **My part / lesson:** I learned I'd been **flagging risk too late**. Now I surface dependencies and unknowns **on day one**, build checks/QA into my own flow instead of assuming they exist, and give **proactive status** — so "this is blocked" is visible early, not at the deadline.
+- **Result:** In later work I own the pipeline and process precisely so this can't repeat.
+
+> ⚠️ Never "it slipped because the team had no process". Own the part you control — **you now create the structure and communicate risk early**. Ties directly to your weakness answer.`,
+    related: ["beh-weakness", "beh-pressure", "exp-leaving-evion"],
+  },
 ];

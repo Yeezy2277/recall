@@ -16,6 +16,8 @@ import { cicd } from "./data/cicd.mjs";
 import { systemDesign } from "./data/system-design.mjs";
 import { experience } from "./data/experience.mjs";
 import { behavioral } from "./data/behavioral.mjs";
+import { meta } from "./data/meta.mjs";
+import { reposExtra } from "./data/repos-extra.mjs";
 
 const SPACE_ID = process.env.CONTENTFUL_SPACE_ID;
 const TOKEN = process.env.CONTENTFUL_MANAGEMENT_TOKEN;
@@ -38,6 +40,7 @@ const topics = [
   { slug: "react", title: "React", emoji: "⚛️", order: 5, description: "Rendering, hooks, performance." },
   { slug: "cicd", title: "CI/CD & DevOps", emoji: "🚀", order: 6, description: "Pipelines, deploys, quality gates." },
   { slug: "system-design", title: "System Design", emoji: "🏗️", order: 7, description: "APIs, caching, trade-offs." },
+  { slug: "interview-meta", title: "Interview Meta", emoji: "🧭", order: 8, description: "Why-us, questions to ask, comp, remote, closing." },
 ];
 
 const coreQuestions = [
@@ -404,6 +407,8 @@ const questions = [
   ...systemDesign,
   ...experience,
   ...behavioral,
+  ...meta,
+  ...reposExtra,
 ];
 
 async function run() {
