@@ -15,6 +15,7 @@ import { react } from "./data/react.mjs";
 import { cicd } from "./data/cicd.mjs";
 import { systemDesign } from "./data/system-design.mjs";
 import { experience } from "./data/experience.mjs";
+import { behavioral } from "./data/behavioral.mjs";
 
 const SPACE_ID = process.env.CONTENTFUL_SPACE_ID;
 const TOKEN = process.env.CONTENTFUL_MANAGEMENT_TOKEN;
@@ -434,6 +435,7 @@ const questions = [
   ...cicd,
   ...systemDesign,
   ...experience,
+  ...behavioral,
 ];
 
 async function run() {
