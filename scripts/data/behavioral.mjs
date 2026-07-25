@@ -59,4 +59,66 @@ I take those concrete gaps to whoever owns requirements (PM / business) and get 
 > Growth edge worth naming: on US teams engineers often drive that clarification **directly** with the business, not just raise the flag. Frame it as: "I surface the gaps precisely, and I'm comfortable owning more of that conversation directly."`,
     related: ["beh-weakness", "cicd-feature-flags"],
   },
+  {
+    slug: "beh-incident", topic: "behavioral", kind: "behavioral", difficulty: "hard",
+    prompt: "Tell me about a production incident you handled.",
+    tags: ["incident", "debugging", "ownership"],
+    shortAnswer: "A feature I shipped changed a data format; a linked project started showing NaN for a money value — undetected for ~4 months, surfacing one day before that project's release. I traced it to the Back Office layer I owned. Fixing it on the backend would've broken 5 projects, so I rolled my feature back as tech debt and we added a data contract to prevent recurrence.",
+    answer: `**Situation:** A money field started rendering **NaN** on a linked project. It had gone unnoticed for ~**4 months** and surfaced **one day before** that project's release.
+
+**Task:** Find the root cause fast and unblock the release **without cascading breakage**.
+
+**Action:** I traced it to the **Back Office** layer, which I owned — an earlier feature of mine had **changed a data format**, and a downstream consumer was never updated, so it computed \`NaN\`. The obvious fix (change the format on the backend) would have **broken 5 other projects** consuming the same data. I weighed the **blast radius** and chose to **roll my feature back** — accept it as tracked tech debt — to stop the bleeding safely.
+
+**Result:** Release unblocked, no cascade. We then designed prevention: a **data contract / validation** so a format change can't silently break consumers again.
+
+> Lands *because* you own the mistake AND made the mature call (roll back vs. cascade). Emphasize the **blast-radius reasoning** — that's senior judgment. Real specifics (4 months, 5 projects, day before release) make it vivid.`,
+    related: ["beh-pressure", "sd-idempotency", "sd-api-design"],
+  },
+  {
+    slug: "beh-initiative", topic: "behavioral", kind: "behavioral", difficulty: "medium",
+    prompt: "Tell me about a technical initiative you drove / a time you improved the codebase.",
+    tags: ["initiative", "influence", "design-system"],
+    shortAnswer: "At EvionRP the UIs were fragmented — heavy legacy/duplication, no reuse, so the same bug recurred in many places and identical screens behaved differently. I lobbied to unify everything into a design system + UI kit. Management approved a full redesign; I led it. Key call: base the kit on Ant Design and customize rather than build from scratch — faster, fewer early bugs.",
+    answer: `**Situation:** The game's interfaces had been built over time by different devs and designers — heavy **legacy and duplication**, **no reuse**. Fixing a UI bug in one place left the same bug elsewhere; identical screens behaved differently.
+
+**Task:** Cut the recurring UI-bug surface and speed up building new screens.
+
+**Action:** I **proposed and lobbied** for consolidating the UIs into a **single design system + shared UI kit**. When management decided to redesign under a unified concept, I championed it and drove the implementation. A key judgment call: the initial plan was to build the kit **from scratch** — I argued for **basing it on an open-source kit (Ant Design)** and customizing, to cut build time and avoid the wave of bugs a from-scratch kit introduces early.
+
+**Result:** A reusable UI foundation — **fix once instead of everywhere**, faster new screens, consistent behavior.
+
+> Strong senior/lead signal: **initiative + influence (lobbying) + architecture + a pragmatic build-vs-adopt decision**. Add a rough count if you can — "~N distinct interfaces", team size — for scale.`,
+    related: ["beh-tech-conflict", "beh-pressure", "react-logic-out"],
+  },
+  {
+    slug: "beh-pressure", topic: "behavioral", kind: "behavioral", difficulty: "medium",
+    prompt: "Tell me about delivering under a tight deadline or high pressure.",
+    tags: ["deadline", "initiative", "process"],
+    shortAnswer: "Approaching EvionRP's first release (early startup, thin process), several systems I'd built were still raw. Instead of crunching blindly, I proposed structured 'testing days' — the manager and a couple of devs sitting together to aggressively hunt and log bugs. It became a weekly ritual; the bug rate steadily dropped and the product went from raw to release-ready.",
+    answer: `**Situation:** Approaching EvionRP's **first release**; thin process (early startup), and several systems I'd built were still **raw**.
+
+**Task:** Get the product **release-ready** fast, with no QA function.
+
+**Action:** Rather than crunch blindly, I **proposed structured testing sessions** — the manager and a couple of devs "roasting" features together to surface and **log bugs aggressively**. It became a **recurring weekly ritual** (dedicated testing days).
+
+**Result:** The bug rate **steadily dropped**; the product matured from raw toward release-ready.
+
+> Bonus: this is also **proof for your weakness answer** — faced with no process, you *built* it. Frame the **initiative**, not "I worked long hours."`,
+    related: ["beh-weakness", "beh-initiative", "cicd-testing-pyramid"],
+  },
+  {
+    slug: "beh-quantify-impact", topic: "behavioral", kind: "behavioral", difficulty: "medium",
+    prompt: "How do you quantify your impact when you didn't formally measure it?",
+    tags: ["metrics", "impact"],
+    shortAnswer: "Use what you can honestly count (durations, # of projects/screens, team size), frame improvements as clearly-labeled estimates ('we didn't instrument it, but roughly…'), and prefer relative/qualitative gains ('new screens went from days to hours'). Never state an invented precise number as measured fact.",
+    answer: `When you don't have instrumented numbers:
+1. **Use the counts you DO have** — they're real and land: "undetected for 4 months", "would've broken 5 projects", "fixed a day before release", team size, number of screens/interfaces.
+2. **Label estimates as estimates** — "we didn't formally measure it, but a new screen went from a few days to under a day once we had the kit." Honest and defensible.
+3. **Relative beats fake-precise** — "noticeably fewer duplicate bug reports", "bug rate steadily dropped" is stronger than a made-up "37%".
+4. **Be ready to justify** any number you give.
+
+> ⚠️ Never present a fabricated precise metric as measured fact. A good interviewer asks "how did you measure that?" — a number you can't back collapses the whole answer. Real counts + honest estimates win.`,
+    related: ["exp-internetica", "beh-initiative"],
+  },
 ];

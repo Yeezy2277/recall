@@ -193,38 +193,6 @@ Global default = work; any repo whose remote is \`github.com\` auto-switches to 
 **Result** — CI went green and deploys became reproducible. The lesson I'd give: when the "official" path fights the constraint (here: no OAuth in CI), find the path that preserves the *artifact* and the *user-facing behavior* while fitting the constraint.`,
     related: ["beh-ownership", "quality-codeql-vs-sonar"],
   },
-  {
-    slug: "beh-conflict", topic: "behavioral", kind: "behavioral", difficulty: "medium",
-    prompt: "Tell me about a disagreement with a teammate.",
-    tags: ["conflict", "star"],
-    shortAnswer: "STAR skeleton — fill with a real episode (e.g. a review disagreement on approach). Focus on: shared goal, data over opinion, disagree-and-commit.",
-    answer: `*(Skeleton — drop in a real episode: EvionRP UI framework direction, or a review disagreement.)*
-
-**Situation** — Briefly: the context and who disagreed on what.
-
-**Task** — The shared goal you both actually wanted.
-
-**Action** — How you handled it: heard them out, reframed around the shared goal, brought **data/a prototype** instead of opinion, and where you didn't win — **disagreed and committed**.
-
-**Result** — The outcome + what you'd keep doing. Interviewers score *how you disagree*, not that you were right.
-
-> Keep it a genuine disagreement (not a fake "we agreed instantly"), and never bad-mouth the other person.`,
-    related: ["beh-failure"],
-  },
-  {
-    slug: "beh-failure", topic: "behavioral", kind: "behavioral", difficulty: "medium",
-    prompt: "Tell me about a time you failed or made a mistake.",
-    tags: ["failure", "star"],
-    shortAnswer: "STAR skeleton — a real, owned mistake + the concrete process change it produced. The point is the learning, not the failure.",
-    answer: `*(Skeleton — pick a real, contained mistake you owned.)*
-
-**Situation / Task** — What you were doing.
-
-**Action** — The mistake, how you *caught and contained* it, and — critically — the **process change** you made so it can't recur (a test, a check, a migration guard).
-
-**Result** — What improved. Choose a failure that's real but not catastrophic, that you clearly *owned*, and that led to a concrete improvement. Avoid disguised brags ("I work too hard").`,
-    related: ["beh-conflict"],
-  },
 
   // ---------------- JavaScript ----------------
   {
