@@ -12,6 +12,8 @@ import contentfulManagement from "contentful-management";
 import { javascript } from "./data/javascript.mjs";
 import { typescript } from "./data/typescript.mjs";
 import { react } from "./data/react.mjs";
+import { cicd } from "./data/cicd.mjs";
+import { systemDesign } from "./data/system-design.mjs";
 
 const SPACE_ID = process.env.CONTENTFUL_SPACE_ID;
 const TOKEN = process.env.CONTENTFUL_MANAGEMENT_TOKEN;
@@ -423,7 +425,14 @@ That's exactly Lumen's setup (ISR + webhook). The general principle: time-based 
   },
 ];
 
-const questions = [...coreQuestions, ...javascript, ...typescript, ...react];
+const questions = [
+  ...coreQuestions,
+  ...javascript,
+  ...typescript,
+  ...react,
+  ...cicd,
+  ...systemDesign,
+];
 
 async function run() {
   const client = contentfulManagement.createClient({ accessToken: TOKEN });
