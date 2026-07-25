@@ -79,8 +79,8 @@ I take those concrete gaps to whoever owns requirements (PM / business) and get 
     slug: "beh-initiative", topic: "behavioral", kind: "behavioral", difficulty: "medium",
     prompt: "Tell me about a technical initiative you drove / a time you improved the codebase.",
     tags: ["initiative", "influence", "design-system"],
-    shortAnswer: "At EvionRP the UIs were fragmented — heavy legacy/duplication, no reuse, so the same bug recurred in many places and identical screens behaved differently. I lobbied to unify everything into a design system + UI kit. Management approved a full redesign; I led it. Key call: base the kit on Ant Design and customize rather than build from scratch — faster, fewer early bugs.",
-    answer: `**Situation:** The game's interfaces had been built over time by different devs and designers — heavy **legacy and duplication**, **no reuse**. Fixing a UI bug in one place left the same bug elsewhere; identical screens behaved differently.
+    shortAnswer: "At EvionRP (~6-person team) ~23 interfaces were fragmented — heavy legacy/duplication, no reuse, so the same bug recurred across screens and identical screens behaved differently. I lobbied to unify everything into a design system + UI kit. Management approved a full redesign; I led it. Key call: base the kit on Ant Design and customize rather than build from scratch — faster, fewer early bugs.",
+    answer: `**Situation:** The game had **~23 distinct interfaces**, built over time by different devs and designers on a **small (~6-person) team** — heavy **legacy and duplication**, **no reuse**. Fixing a UI bug in one place left the same bug elsewhere; identical screens behaved differently.
 
 **Task:** Cut the recurring UI-bug surface and speed up building new screens.
 
@@ -88,15 +88,15 @@ I take those concrete gaps to whoever owns requirements (PM / business) and get 
 
 **Result:** A reusable UI foundation — **fix once instead of everywhere**, faster new screens, consistent behavior.
 
-> Strong senior/lead signal: **initiative + influence (lobbying) + architecture + a pragmatic build-vs-adopt decision**. Add a rough count if you can — "~N distinct interfaces", team size — for scale.`,
+> Strong senior/lead signal: **initiative + influence (lobbying) + architecture + a pragmatic build-vs-adopt decision**. The scale — **~23 interfaces on a ~6-person team** — is why the duplication hurt so much; lead with it.`,
     related: ["beh-tech-conflict", "beh-pressure", "react-logic-out"],
   },
   {
     slug: "beh-pressure", topic: "behavioral", kind: "behavioral", difficulty: "medium",
     prompt: "Tell me about delivering under a tight deadline or high pressure.",
     tags: ["deadline", "initiative", "process"],
-    shortAnswer: "Approaching EvionRP's first release (early startup, thin process), several systems I'd built were still raw. Instead of crunching blindly, I proposed structured 'testing days' — the manager and a couple of devs sitting together to aggressively hunt and log bugs. It became a weekly ritual; the bug rate steadily dropped and the product went from raw to release-ready.",
-    answer: `**Situation:** Approaching EvionRP's **first release**; thin process (early startup), and several systems I'd built were still **raw**.
+    shortAnswer: "Approaching EvionRP's first release (early ~6-person startup, thin process), several systems I'd built were still raw. Instead of crunching blindly, I proposed structured 'testing days' — the manager and a couple of devs sitting together to aggressively hunt and log bugs. It became a weekly ritual; the bug rate steadily dropped and the product went from raw to release-ready.",
+    answer: `**Situation:** Approaching EvionRP's **first release** on a small (~6-person) team; thin process (early startup), and several systems I'd built were still **raw**.
 
 **Task:** Get the product **release-ready** fast, with no QA function.
 
