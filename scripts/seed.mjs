@@ -14,6 +14,7 @@ import { typescript } from "./data/typescript.mjs";
 import { react } from "./data/react.mjs";
 import { cicd } from "./data/cicd.mjs";
 import { systemDesign } from "./data/system-design.mjs";
+import { experience } from "./data/experience.mjs";
 
 const SPACE_ID = process.env.CONTENTFUL_SPACE_ID;
 const TOKEN = process.env.CONTENTFUL_MANAGEMENT_TOKEN;
@@ -432,6 +433,7 @@ const questions = [
   ...react,
   ...cicd,
   ...systemDesign,
+  ...experience,
 ];
 
 async function run() {
