@@ -45,15 +45,15 @@ export const meta = [
     slug: "meta-remote", topic: "interview-meta", kind: "behavioral", difficulty: "easy",
     prompt: "How do you work effectively as a remote engineer?",
     tags: ["remote", "communication"],
-    shortAnswer: "I'm on UTC-5 with full US-East overlap, so I'm reachable in real time. I over-communicate in writing (clear PRs, status, decisions), work async-friendly (docs over meetings), flag blockers early, and keep a predictable schedule. Remote works when communication is proactive, not on-demand.",
+    shortAnswer: "I'm on UTC-3 with full US-East overlap, so I'm reachable in real time. I over-communicate in writing (clear PRs, status, decisions), work async-friendly (docs over meetings), flag blockers early, and keep a predictable schedule. Remote works when communication is proactive, not on-demand.",
     answer: `Concrete habits (and lead with the timezone):
-- **Overlap:** "I'm on **UTC-5** — a full working day with US East, so I'm reachable in real time, not offset."
+- **Overlap:** "I'm on **UTC-3** — 1–2h ahead of US Eastern with a full working day of overlap with US East, so I'm reachable in real time, not offset."
 - **Written-first:** clear **PR descriptions**, decisions written down, proactive **status updates** — reduce the need for meetings.
 - **Async-friendly:** default to docs/threads so people in other timezones aren't blocked on me.
 - **Flag blockers early**, keep a predictable schedule.
 
 > Remote success = **proactive communication**. Frame it as a strength you've deliberately built your setup around.`,
-    related: ["exp-why-us", "exp-medellin"],
+    related: ["exp-why-us", "exp-sao-paulo"],
   },
   {
     slug: "meta-closing", topic: "interview-meta", kind: "behavioral", difficulty: "easy",
@@ -72,11 +72,11 @@ export const meta = [
     slug: "meta-availability", topic: "interview-meta", kind: "behavioral", difficulty: "easy",
     prompt: "When could you start? / logistics (notice, contract vs full-time).",
     tags: ["logistics", "contract"],
-    shortAnswer: "Know your answer cold: availability/start date, full-time vs B2B contract preference (you're open to both), that you work US Eastern hours from Medellín, and your setup for invoicing/contracting if relevant. Keep it simple and confident.",
+    shortAnswer: "Know your answer cold: availability/start date, full-time vs B2B contract preference (you're open to both), that you work US East Coast hours from São Paulo (UTC-3), and your setup for invoicing/contracting if relevant. Keep it simple and confident.",
     answer: `Have the practical answers ready so you're not caught off guard:
 - **Start date / availability** — a clear answer.
 - **Full-time vs B2B contract** — "open to both" (you are), and you can invoice as a contractor if that suits them.
-- **Hours/location** — "I work **US Eastern hours from Medellín (UTC-5)**."
+- **Hours/location** — "I work **US East Coast hours from São Paulo (UTC-3)** — 1–2h ahead of US Eastern, full overlap."
 - Anything about equipment, tax/contracting logistics — handle briefly; don't over-share.
 
 > These are easy points to lose by fumbling. Rehearse a clean, confident 1-liner for each.`,

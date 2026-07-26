@@ -95,23 +95,23 @@ The value: **delivery never blocks on someone else**. I know where my depth ends
     slug: "exp-why-us", topic: "my-experience", kind: "behavioral", difficulty: "easy",
     prompt: "Why are you looking for US remote roles specifically?",
     tags: ["positioning", "remote"],
-    shortAnswer: "I'm in Medellín on UTC-5 — a full working-day overlap with US East Coast, so I operate like a co-located teammate. I want a strong remote-first product/frontend culture, which is concentrated in the US, and I've built my whole setup (hours, portfolio) around US teams.",
+    shortAnswer: "I'm in São Paulo on UTC-3 — 1–2 hours ahead of US Eastern, a full working-day overlap with US East Coast, so I operate like a co-located teammate. I want a strong remote-first product/frontend culture, which is concentrated in the US, and I've built my whole setup (hours, portfolio) around US teams.",
     answer: `Keep it about **fit and professionalism**:
-- **Timezone:** "I'm in Medellín on **UTC-5** — a full working-day overlap with US East Coast, so I work like a co-located teammate, not an offset contractor."
+- **Timezone:** "I'm in São Paulo on **UTC-3** — 1–2 hours ahead of US Eastern, a full working-day overlap with US East Coast, so I work like a co-located teammate, not an offset contractor."
 - **Culture/market:** "I want a **remote-first** team doing serious product and frontend work — that's concentrated in the US."
 - **Intent:** "I've built everything around it: my working hours, and a public portfolio aimed squarely at US teams."
 
 > Lead with timezone + fit. Don't bring up visas or money unprompted.`,
-    related: ["exp-medellin", "exp-pitch"],
+    related: ["exp-sao-paulo", "exp-pitch"],
   },
   {
-    slug: "exp-medellin", topic: "my-experience", kind: "behavioral", difficulty: "easy",
-    prompt: "Why are you based in Medellín / Colombia?",
+    slug: "exp-sao-paulo", topic: "my-experience", kind: "behavioral", difficulty: "easy",
+    prompt: "Why are you based in São Paulo / Brazil?",
     tags: ["positioning", "location"],
-    shortAnswer: "Great base — climate, cost of living, growing tech scene — and the professional win: UTC-5, a full overlap with US Eastern hours. A sustainable place to live AND the same working day as US teams.",
+    shortAnswer: "Great base — big tech scene, cost of living — and the professional win: UTC-3, 1–2h ahead of US Eastern with a full overlap with US East Coast hours. A sustainable place to live AND the same working day as US teams.",
     answer: `Professional and upbeat:
-- "It's a great base — climate, cost of living, and a growing tech community."
-- "The professional win is the **timezone**: UTC-5, full overlap with US East Coast — I work the same hours as the team."
+- "It's a great base — a large tech community, cost of living, and quality of life."
+- "The professional win is the **timezone**: UTC-3, 1–2h ahead of US Eastern with a full overlap with US East Coast — I work the same working day as the team."
 
 > ⚠️ Lead with the **timezone/professional** angle. Skip anything about prejudices/nationality/politics — true or not, it adds baggage the interviewer can't use and shifts the tone. Keep it "great base + perfect hours for your team."`,
     related: ["exp-why-us"],
