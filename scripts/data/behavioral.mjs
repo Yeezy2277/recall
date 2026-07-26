@@ -238,4 +238,72 @@ The NaN incident is a good example: reproduce → trace to the Back Office layer
 > ⚠️ Never "it slipped because the team had no process". Own the part you control — **you now create the structure and communicate risk early**. Ties directly to your weakness answer.`,
     related: ["beh-weakness", "beh-pressure", "exp-leaving-evion"],
   },
+  {
+    slug: "beh-incomplete-info", topic: "behavioral", kind: "behavioral", difficulty: "medium",
+    prompt: "Tell me about a decision you made with incomplete information.",
+    tags: ["decision-making", "judgment"],
+    shortAnswer: "The NaN incident: a release was imminent and I didn't have full root-cause certainty yet, but I could see the blast radius. Rather than risk a backend fix that would touch 5 projects, I made the reversible, low-risk call — roll my feature back — bought time, and did the proper fix as tracked tech debt.",
+    answer: `**Situation:** During the NaN incident, a release was **one day out** and I didn't yet have complete certainty on every downstream effect.
+
+**Task:** Decide fast without breaking things.
+
+**Action:** I anchored on what I *did* know — the **blast radius**: a backend format fix would ripple into **5 projects**, while a **rollback** was reversible and contained. I chose the **low-risk, reversible** option, unblocked the release, and scheduled the proper fix + a data contract as tracked tech debt.
+
+**Result:** No cascade, release shipped, root cause fixed deliberately afterward.
+
+> Principle: with incomplete info, prefer the **reversible, low-blast-radius** move and buy time to learn more — don't gamble on the irreversible one.`,
+    related: ["beh-incident", "beh-competing-priorities"],
+  },
+  {
+    slug: "beh-changed-mind", topic: "behavioral", kind: "behavioral", difficulty: "medium",
+    prompt: "Tell me about a time you changed your mind / were wrong.",
+    tags: ["humility", "judgment"],
+    shortAnswer: "On the EvionRP UI kit, the initial plan (and my early instinct) was to build it from scratch for full control. Thinking it through, I changed course and argued to base it on Ant Design and customize — pragmatically faster and fewer early bugs. Being right mattered less than the right outcome.",
+    answer: `**Situation:** For the EvionRP design system, the initial idea — and my early leaning — was to build the UI kit **from scratch** for full control.
+
+**Action:** As I thought through the timeline and bug risk, I **changed my position** and argued to **base it on Ant Design and customize** — far faster, and it avoided the wave of bugs a from-scratch kit introduces early. I put the pragmatic outcome above "my original idea".
+
+**Result:** We adopted the open-source-based approach; the kit shipped faster and more stably.
+
+> Shows humility + judgment: you update on evidence and optimize for the **outcome**, not ego. Interviewers value "changed my mind" answers highly.`,
+    related: ["beh-initiative", "beh-tech-conflict"],
+  },
+  {
+    slug: "beh-tech-debt", topic: "behavioral", kind: "behavioral", difficulty: "medium",
+    prompt: "Tell me about a time you advocated for non-feature work (tech debt / refactoring).",
+    tags: ["tech-debt", "influence"],
+    shortAnswer: "I pushed EvionRP's leadership to invest in a design system/UI kit instead of more features — by making the cost of the fragmented status quo concrete (recurring bugs, slow new screens). I also normalize tracking tech debt explicitly, like logging the data-format rollback as a debt item with a planned proper fix.",
+    answer: `Two angles:
+- **The big one:** I advocated for a **design system + UI kit** over shipping more features, by quantifying the **cost of the status quo** — the same bug recurring across ~23 screens, slow new-screen dev. Framed as *velocity and quality*, not "clean code for its own sake", leadership bought in.
+- **The habit:** I track tech debt **explicitly** — e.g. the data-format fix from the NaN incident was logged as a debt item with a planned proper solution, not silently ignored.
+
+> Advocate for non-feature work in **business terms** (speed, risk, cost), and make the debt **visible and tracked**.`,
+    related: ["beh-initiative", "beh-influence-up", "beh-incident"],
+  },
+  {
+    slug: "beh-cross-functional", topic: "behavioral", kind: "behavioral", difficulty: "medium",
+    prompt: "Tell me about working cross-functionally (with design / backend / PM).",
+    tags: ["collaboration", "cross-functional"],
+    shortAnswer: "Two examples: worked closely with a designer to spec and build the EvionRP UI kit (aligning components to a shared system); and coordinated across teams on the NaN incident — the bug spanned my Back Office layer and a downstream team's project, so I drove the diagnosis and the fix decision together.",
+    answer: `- **With design:** on the EvionRP UI kit, I worked with the **designer** to define the shared component system and get the kit built to a consistent spec — bridging design intent and implementation.
+- **With another team (backend/adjacent):** the NaN incident **spanned teams** — my Back Office layer and a downstream project. I drove the **diagnosis across the boundary**, then aligned on the fix (rollback vs. backend change) considering *their* blast radius, not just mine.
+- **With PM/management:** I surface unknowns precisely so requirement-owners can resolve them, and I lobby for initiatives in their terms.
+
+> Theme: I make the **hand-off explicit** and reason about the *other* team's constraints, not just my own.`,
+    related: ["beh-initiative", "beh-incident", "beh-ambiguity"],
+  },
+  {
+    slug: "beh-take-risk", topic: "behavioral", kind: "behavioral", difficulty: "medium",
+    prompt: "Tell me about a time you took a calculated risk.",
+    tags: ["risk", "initiative"],
+    shortAnswer: "Proposing a full UI redesign/kit at EvionRP was a bet — significant effort with no immediate feature output, and I had no authority to mandate it. I de-risked it (base on Ant Design vs from-scratch; frame the ROI in bug/velocity terms) and it paid off. Calculated, not reckless.",
+    answer: `**Situation:** Pushing for a **design-system/UI-kit redesign** at EvionRP was a real bet — meaningful effort, no immediate feature output, and I had no authority to force it.
+
+**Task/Action:** I made it a **calculated** risk: framed the ROI in **bug-reduction and velocity** terms, and de-risked execution by **basing the kit on Ant Design** rather than building from scratch (less time, fewer early bugs).
+
+**Result:** It was approved and paid off — a reusable foundation that cut recurring bugs and sped up new screens.
+
+> "Calculated" is the key word: show how you **reduced the downside** before taking the bet.`,
+    related: ["beh-initiative", "beh-changed-mind"],
+  },
 ];

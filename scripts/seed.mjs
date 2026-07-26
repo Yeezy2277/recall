@@ -18,6 +18,9 @@ import { experience } from "./data/experience.mjs";
 import { behavioral } from "./data/behavioral.mjs";
 import { meta } from "./data/meta.mjs";
 import { reposExtra } from "./data/repos-extra.mjs";
+import { performance } from "./data/performance.mjs";
+import { accessibility } from "./data/accessibility.mjs";
+import { security } from "./data/security.mjs";
 
 const SPACE_ID = process.env.CONTENTFUL_SPACE_ID;
 const TOKEN = process.env.CONTENTFUL_MANAGEMENT_TOKEN;
@@ -41,6 +44,9 @@ const topics = [
   { slug: "cicd", title: "CI/CD & DevOps", emoji: "🚀", order: 6, description: "Pipelines, deploys, quality gates." },
   { slug: "system-design", title: "System Design", emoji: "🏗️", order: 7, description: "APIs, caching, trade-offs." },
   { slug: "interview-meta", title: "Interview Meta", emoji: "🧭", order: 8, description: "Why-us, questions to ask, comp, remote, closing." },
+  { slug: "web-performance", title: "Web Performance", emoji: "⚡", order: 9, description: "Core Web Vitals, loading, rendering." },
+  { slug: "accessibility", title: "Accessibility", emoji: "♿", order: 10, description: "Semantic HTML, ARIA, keyboard, WCAG." },
+  { slug: "security", title: "Security", emoji: "🔒", order: 11, description: "XSS, CSRF, CSP, auth, OWASP." },
 ];
 
 const coreQuestions = [
@@ -409,6 +415,9 @@ const questions = [
   ...behavioral,
   ...meta,
   ...reposExtra,
+  ...performance,
+  ...accessibility,
+  ...security,
 ];
 
 async function run() {
