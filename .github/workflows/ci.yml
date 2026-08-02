@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      # Content-integrity check: no broken `related`/`topic` links, no dup slugs.
+      # Runs without Contentful credentials.
+      - run: npm run validate
+      # `next build` is intentionally omitted here: Recall renders from Contentful
+      # at request time and this repo has no build-time content fallback, so a
+      # build needs live credentials that CI shouldn't hold. lint + typecheck +
+      # validate cover what CI can prove without secrets.

@@ -2,13 +2,24 @@
  * Seed Recall with a starter knowledge base — real deep-dives on the portfolio
  * repos, behavioral STAR skeletons, and technical banks. Idempotent by slug.
  *
- *   set -a; source .env.local; set +a
- *   npm run seed
+ *   npm run seed              # create/update, skipping anything unchanged
+ *   npm run seed -- --prune   # also delete entries whose slug was removed
+ *   npm run seed -- --dry-run # report what would change, write nothing
  *
- * Two passes: create/update topics + questions, then link `related` (which
- * references other questions by slug).
+ * Change-detected: entries that already match are left untouched (no republish),
+ * which keeps re-runs fast and well under the CMA rate limit. `--prune` removes
+ * orphans left behind by a rename/removal (see the exp-medellin → exp-sao-paulo
+ * rename, which this now handles automatically).
  */
-import contentfulManagement from "contentful-management";
+import {
+  getConfig,
+  parseFlags,
+  getEnvironment,
+  loadBySlug,
+  upsertBySlug,
+  prune,
+  reportStats,
+} from "./lib/cma.mjs";
 import { javascript } from "./data/javascript.mjs";
 import { typescript } from "./data/typescript.mjs";
 import { react } from "./data/react.mjs";
@@ -21,18 +32,6 @@ import { reposExtra } from "./data/repos-extra.mjs";
 import { performance } from "./data/performance.mjs";
 import { accessibility } from "./data/accessibility.mjs";
 import { security } from "./data/security.mjs";
-
-const SPACE_ID = process.env.CONTENTFUL_SPACE_ID;
-const TOKEN = process.env.CONTENTFUL_MANAGEMENT_TOKEN;
-const ENVIRONMENT = process.env.CONTENTFUL_ENVIRONMENT ?? "master";
-const LOCALE = process.env.CONTENTFUL_LOCALE ?? "en-US";
-
-if (!SPACE_ID || !TOKEN) {
-  console.error("Set CONTENTFUL_SPACE_ID and CONTENTFUL_MANAGEMENT_TOKEN.");
-  process.exit(1);
-}
-const f = (v) => ({ [LOCALE]: v });
-const link = (id) => ({ sys: { type: "Link", linkType: "Entry", id } });
 
 const topics = [
   { slug: "my-repos", title: "My Repos", emoji: "🗂️", order: 0, description: "Deep-dives on the portfolio projects — be fluent when they open your code." },
@@ -421,73 +420,100 @@ const questions = [
 ];
 
 async function run() {
-  const client = contentfulManagement.createClient({ accessToken: TOKEN });
-  const space = await client.getSpace(SPACE_ID);
-  const env = await space.getEnvironment(ENVIRONMENT);
+  const cfg = getConfig();
+  const flags = parseFlags();
+  const { LOCALE } = cfg;
+  const f = (v) => ({ [LOCALE]: v });
+  const link = (id) => ({ sys: { type: "Link", linkType: "Entry", id } });
 
-  // Preload existing entries by slug (CMA field-queries are unreliable).
-  async function loadBySlug(contentType) {
-    const map = new Map();
-    const res = await env.getEntries({ content_type: contentType, limit: 1000 });
-    for (const e of res.items) map.set(e.fields.slug?.[LOCALE], e);
-    return map;
-  }
+  // Fail fast on bad data (broken `related`/`topic` refs, duplicate slugs)
+  // before touching Contentful — the same check CI runs. Dynamic import keeps
+  // the seed ⇄ validator module graph acyclic.
+  const { validateContent } = await import("./validate-content.mjs");
+  validateContent({ topics, questions });
 
-  async function upsert(cache, contentType, key, fields) {
-    let entry = cache.get(key);
-    if (entry) {
-      Object.assign(entry.fields, fields);
-      entry = await entry.update();
-    } else {
-      entry = await env.createEntry(contentType, { fields });
-    }
-    entry = await entry.publish();
-    cache.set(key, entry);
-    return entry;
-  }
+  const env = await getEnvironment(cfg);
+  const topicCache = await loadBySlug(env, "prepTopic", LOCALE);
+  const questionCache = await loadBySlug(env, "prepQuestion", LOCALE);
 
-  const topicCache = await loadBySlug("prepTopic");
-  const questionCache = await loadBySlug("prepQuestion");
+  const stats = { created: 0, updated: 0, unchanged: 0, deleted: 0 };
+  let linked = 0;
 
-  // Pass 1: topics
+  // Pass 1: topics.
   const topicId = {};
   for (const t of topics) {
-    const e = await upsert(topicCache, "prepTopic", t.slug, {
+    const e = await upsertBySlug(env, topicCache, "prepTopic", t.slug, {
       title: f(t.title), slug: f(t.slug), emoji: f(t.emoji ?? ""),
       description: f(t.description ?? ""), order: f(t.order ?? 100),
-    });
-    topicId[t.slug] = e.sys.id;
-    console.log("topic:", t.slug);
+    }, { locale: LOCALE, stats, dryRun: flags.dryRun });
+    topicId[t.slug] = (e ?? topicCache.get(t.slug))?.sys.id;
   }
 
-  // Pass 2: questions (without related yet)
+  // Pass 2: questions without relations. Creates any new entries so their ids
+  // exist before Pass 3 wires `related` (which points at other questions).
   const qId = {};
   for (const q of questions) {
-    const e = await upsert(questionCache, "prepQuestion", q.slug, {
+    const e = await upsertBySlug(env, questionCache, "prepQuestion", q.slug, {
       prompt: f(q.prompt), slug: f(q.slug),
       topic: f(link(topicId[q.topic])),
       kind: f(q.kind), difficulty: f(q.difficulty ?? "medium"),
       shortAnswer: f(q.shortAnswer ?? ""), answer: f(q.answer ?? ""),
       tags: f(q.tags ?? []),
-    });
-    qId[q.slug] = e.sys.id;
-    console.log("question:", q.slug);
+    }, { locale: LOCALE, stats, dryRun: flags.dryRun });
+    qId[q.slug] = (e ?? questionCache.get(q.slug))?.sys.id;
   }
 
-  // Pass 3: link `related`
+  // Pass 3: link `related` — writes only when the resolved link set changed.
   for (const q of questions) {
-    if (!q.related?.length) continue;
-    const entry = await env.getEntry(qId[q.slug]);
-    entry.fields.related = f(q.related.filter((s) => qId[s]).map((s) => link(qId[s])));
-    const updated = await entry.update();
-    await updated.publish();
-    console.log("linked:", q.slug, "→", q.related.join(", "));
+    const entry = questionCache.get(q.slug);
+    if (!entry) continue; // dry-run: entry not created yet
+    const desired = (q.related ?? []).filter((s) => qId[s]).map((s) => link(qId[s]));
+    const current = entry.fields.related?.[LOCALE] ?? [];
+    const same =
+      JSON.stringify(current.map((l) => l.sys?.id)) ===
+      JSON.stringify(desired.map((l) => l.sys.id));
+    if (same && entry.isPublished() && !entry.isUpdated()) continue;
+    linked++;
+    if (flags.dryRun) continue;
+    entry.fields.related = f(desired);
+    const updated = await (await entry.update()).publish();
+    questionCache.set(q.slug, updated);
   }
 
-  console.log(`\nDone. ${topics.length} topics, ${questions.length} questions seeded.`);
+  // Pass 4: prune orphans left by renamed/removed slugs.
+  if (flags.prune) {
+    stats.deleted += await prune(topicCache, topics.map((t) => t.slug), {
+      dryRun: flags.dryRun, label: "topic",
+    });
+    stats.deleted += await prune(questionCache, questions.map((q) => q.slug), {
+      dryRun: flags.dryRun, label: "question",
+    });
+  } else {
+    const orphans = questions.length && [...questionCache.keys()].filter(
+      (s) => !questions.some((q) => q.slug === s),
+    );
+    if (orphans && orphans.length) {
+      console.log(
+        `note: ${orphans.length} orphan question(s) in Contentful not in the ` +
+          `dataset — run \`npm run seed -- --prune\` to remove them.`,
+      );
+    }
+  }
+
+  console.log(
+    `${flags.dryRun ? "[dry-run] " : ""}topics ${topics.length}, ` +
+      `questions ${questions.length}, relation writes ${linked}`,
+  );
+  reportStats(stats, { dryRun: flags.dryRun });
 }
 
-run().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+// Export the assembled dataset so `validate-content.mjs` can check it without
+// Contentful credentials (used by CI). Only run the seed when executed directly.
+export { topics, questions };
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  run().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

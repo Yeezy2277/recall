@@ -191,7 +191,7 @@ const debounce = (fn, ms) => {
 - **Rest** *collects*: \`function f(...args)\`, \`const [first, ...others] = arr\`, \`const { a, ...rest } = obj\`.
 
 Both do shallow copies for objects/arrays.`,
-    related: ["js-destructuring", "js-shallow-deep-copy"],
+    related: ["js-shallow-deep-copy"],
   },
   {
     slug: "js-null-undefined", topic: "javascript", kind: "technical", difficulty: "easy",
