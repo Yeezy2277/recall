@@ -32,6 +32,7 @@ import { reposExtra } from "./data/repos-extra.mjs";
 import { performance } from "./data/performance.mjs";
 import { accessibility } from "./data/accessibility.mjs";
 import { security } from "./data/security.mjs";
+import { vetting } from "./data/vetting.mjs";
 
 const topics = [
   { slug: "my-repos", title: "My Repos", emoji: "🗂️", order: 0, description: "Deep-dives on the portfolio projects — be fluent when they open your code." },
@@ -417,6 +418,7 @@ const questions = [
   ...performance,
   ...accessibility,
   ...security,
+  ...vetting,
 ];
 
 async function run() {
