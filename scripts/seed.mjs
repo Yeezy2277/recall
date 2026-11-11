@@ -176,17 +176,17 @@ Global default = work; any repo whose remote is \`github.com\` auto-switches to 
     slug: "beh-ownership", topic: "behavioral", kind: "behavioral", difficulty: "medium",
     prompt: "Tell me about a time you owned something end-to-end.",
     tags: ["ownership", "star"],
-    shortAnswer: "Media platform: I owned the whole frontend AND the CI/CD + cloud deploys solo — nobody else to hand DevOps to.",
-    answer: `**Situation** — On the Contentful-based media platform I was the frontend owner, and there was no dedicated DevOps person.
+    shortAnswer: "Paris Match feeds platform: I built most of it from webhook to CDN (Cloud Run receiver, Pub/Sub, Node worker, RSS + Google News sitemaps + MSN/Yahoo/Flipboard partner feeds), containerized it, and owned its correctness, including breaking a self-triggering webhook loop.",
+    answer: `**Situation:** Paris Match needed automated feeds (RSS, Google News sitemaps, partner feeds) generated from Contentful as content changes.
 
-**Task** — Ship features *and* keep delivery unblocked: builds, deploys, environments.
+**Task:** Build and own the pipeline, not just a script.
 
-**Action** — I owned the frontend end-to-end (React/Next/TS, custom in-CMS editor apps, an RSS syndication system) *and* picked up the deployment pipeline — GitHub Actions CI/CD and the cloud deploys — so releases never waited on someone else.
+**Action:** I built most of it: a **Cloud Run receiver** validating Contentful webhook signatures, **Pub/Sub** for decoupling, a **Node.js worker** generating feeds into **GCS** behind the CDN; partner feeds for **MSN, Yahoo, Flipboard**; dynamic taxonomy and homepage feeds; parallel generation and a concurrency-controlled queue; environment-aware URLs and env filtering. I containerized the services; our platform engineer owned the GKE deploy workflows.
 
-**Result** — Delivery stopped blocking on hand-offs; I could take a feature from ticket to production myself. That's exactly why I reproduced the whole shape publicly (Lumen + the editor apps + the pipeline) — so the ownership claim is inspectable, not just asserted.
+**Result:** Feeds regenerate automatically on publish across dev/pre-prod/prod, and when the Post Feed sync started triggering itself I fixed it at the root (\`exp-paris-feedback-loop\`).
 
-> Tailor the metrics live; keep S/T short, spend time on Action + Result.`,
-    related: ["beh-hard-decision", "cicd-what-in-pipeline"],
+> Keep S/T short, spend time on Action + Result. Be explicit about the infra split: precision is credibility.`,
+    related: ["exp-paris-feedback-loop", "beh-hard-decision", "cicd-what-in-pipeline"],
   },
   {
     slug: "beh-hard-decision", topic: "behavioral", kind: "behavioral", difficulty: "medium",

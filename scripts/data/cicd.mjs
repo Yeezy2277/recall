@@ -104,7 +104,7 @@ The hard part is **DB migrations**: make them **backward-compatible** (expand â†
 - Inject as **env vars** at build/runtime; keep \`.env\` gitignored with a committed \`.env.example\`.
 - **Least privilege** (scoped tokens), **rotate** regularly, and prefer short-lived/OIDC credentials over long-lived keys.
 
-At the media client I ran GCP deploys with secrets in Secret Manager, injected via the pipeline.`,
+At Paris Match my Cloud Run services read their Contentful tokens and webhook secret from GCP Secret Manager; CI authenticated to GCP via Workload Identity Federation (no long-lived keys).`,
     related: ["cicd-what-in-pipeline"],
   },
   {

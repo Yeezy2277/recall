@@ -9,15 +9,15 @@ export const vetting = [
     slug: "vet-arch-decision", topic: "my-experience", kind: "behavioral", difficulty: "hard",
     prompt: "What's a recent architectural decision you're proud of, and what trade-off did you make?",
     tags: ["architecture", "trade-offs", "senior", "vetting"],
-    shortAnswer: "Serving content via ISR (static + CDN) with an on-demand revalidation webhook instead of SSR-per-request. Trade-off: SSR is simpler (one data path, always fresh) but pays latency on every request; ISR gives static speed but adds two consistency paths (time-based + event-based) to keep correct. Hourly revalidate is the safety net — worst case is 'stale by an hour', not 'broken'.",
-    answer: `**Have a concrete decision ready — never answer this with "it depends" or "I don't know".** This one is bulletproof because you can name the choice, the alternative, and the trade-off.
+    shortAnswer: "Putting Pub/Sub between Contentful webhooks and feed generation at Paris Match: the receiver only validates and enqueues, and a worker generates feeds. Trade-off: more moving parts and at-least-once delivery (so consumers must be idempotent) in exchange for fast webhook acks, retries and isolation from slow generation. Second option: ISR + webhook revalidation in Lumen.",
+    answer: `**Have a concrete decision ready; never answer this with "it depends".**
 
-- **The decision:** "On the Contentful media platform — and I reproduced it in my public Lumen blog — I had to choose how to serve content. The options were SSR on every request vs. **ISR: static generation + on-demand revalidation via a publish webhook**. I chose ISR: pages are served as static from the CDN, and a Contentful publish webhook revalidates just the affected paths."
-- **The trade-off:** "SSR is simpler — one data path, always fresh — but you pay latency and load on every request. ISR gives you static-CDN speed, but now there are **two independent consistency paths** — time-based revalidation and the event-based webhook — and both have to stay correct."
-- **How I de-risked it:** "I kept an hourly revalidation as a safety net, so if the webhook ever misses, content is at most an hour stale. The failure mode is 'slow to update', never 'broken'."
+- **The decision:** "At Paris Match, Contentful webhooks had to trigger feed regeneration: RSS, Google News sitemaps, partner feeds. Generation can be slow, and Contentful expects a quick webhook response. So the **receiver on Cloud Run only validates the signature and publishes to Pub/Sub**, and a separate **worker** generates feeds and writes them to GCS behind the CDN."
+- **The trade-off:** "It's more moving parts than one endpoint that does everything, and Pub/Sub is **at-least-once**, so every consumer has to be **idempotent**. In return: fast acks, automatic retries, and slow generation never blocks or times out the webhook."
+- **How it paid off / bit back:** "The idempotency requirement was real: the Post Feed sync wrote back to Contentful and triggered itself. Edge filtering, a dedup window and field-level change checks fixed it."
 
-> If they push for a second one, use the **typed view-model data layer**: components never see a raw CMS entry, only mapped view models — so a CMS response-shape change is one mapper edit, not twenty component edits. Trade-off: mapping boilerplate vs. isolating the whole app from the CMS.`,
-    related: ["vet-portfolio-walkthrough", "vet-mistake"],
+> Second one if pushed (public code): **Lumen's ISR + on-demand revalidation webhook** with hourly revalidation as a safety net: static speed vs. two consistency paths.`,
+    related: ["exp-paris-feedback-loop", "vet-portfolio-walkthrough", "vet-mistake"],
   },
   {
     slug: "vet-portfolio-walkthrough", topic: "my-experience", kind: "behavioral", difficulty: "medium",

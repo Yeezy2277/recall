@@ -29,27 +29,44 @@ export const meta = [
     related: ["meta-why-company", "meta-remote"],
   },
   {
-    slug: "meta-salary", topic: "interview-meta", kind: "behavioral", difficulty: "medium",
-    prompt: "What are your compensation expectations?",
-    tags: ["salary", "negotiation"],
-    shortAnswer: "Anchor with a researched range for the role/market, stay flexible, and try to get THEIR range first. For US-remote/B2B contract, know your target (monthly/annual) and frame it as 'looking for X range, open to discussing the whole package'. Don't lowball or blurt a single number early.",
-    answer: `Approach:
-- **Deflect early if you can:** "I'd love to understand the **range you have budgeted** — I'm confident we can align if the role's a fit."
-- **If pushed, give a researched range** for the role/seniority/market (US-remote rates differ from local). Anchor at a number you'd be happy with, and stay **flexible on the package** (base, contract rate, equity, etc.).
-- Know your **walk-away** and your **target** before the call.
+    slug: "meta-salary", topic: "interview-meta", kind: "behavioral", difficulty: "hard",
+    prompt: "What are your compensation expectations? / What are you making now?",
+    tags: ["salary", "negotiation", "contract"],
+    shortAnswer: "Get their range first. If pushed, give a range whose bottom you'd be happy with: ~$6,000–7,500/month (≈$37–45/h) for senior fullstack contract work from LatAm, scaled to the employer type. Never anchor on your current rate (it's below market); answer 'current' questions with expectations. Contract ≠ salary: you cover taxes, vacation and equipment, so price that in.",
+    answer: `**Your numbers (estimates from 2026 LatAm-remote postings; re-check every few weeks):**
 
-> ⚠️ Don't name a single low number early — it caps you. Research US-remote / nearshore contract rates for senior FE so your range is credible. Keep it collaborative, not adversarial.`,
+| Employer type | Typical range | Your ask |
+|---|---|---|
+| LatAm agency / nearshore (BairesDev-style) | ~$3,600–5,800/mo | **$5,000–6,000** |
+| US startup hiring in LatAm directly / via EOR | ~$4,500–7,000+/mo | **$6,000–7,500** |
+| Hourly contract | ~$30–50/h | **$38–45/h** |
+| EU / Russian-speaking companies abroad | ~€3,500–5,500/mo | **€4,500–5,500** |
+
+- **Walk-away:** decide it before the call (e.g. **$4,500/mo**). Below it, say no politely.
+- **Contract math:** as a contractor you pay your own taxes, vacation, sick days, hardware. A contract rate should be ~20–30% above an equivalent salary.
+
+**Scripts:**
+- *Early ("What are your expectations?"):* "I'd like to learn more about the scope first. Could you share the budgeted range for this role? If it's in a reasonable market range for a senior fullstack contractor, I'm confident we'll align."
+- *Pushed for a number:* "For a senior fullstack contract role on US hours, I'm targeting **$6,000 to $7,500 a month**, depending on scope and the overall package." Then **stop talking**.
+- *Hourly:* "Around **$40–45 an hour**, depending on scope and hours."
+- *"What are you making now?":* "My current contract is with a European vendor and isn't a useful benchmark for a US-market role. Based on the market for this level, I'm targeting $X–Y." Never say the number.
+- *"That's above our budget":* "What range do you have? I'm flexible on structure: rate, hours, a review after 3 months." Don't drop more than ~10% on the spot; ask for time to think.
+- *Offer received:* "Thank you, I'm excited about it. Can I get back to you by {day}?" Always take a day. Counter once, politely, with a reason (scope, the three-tier experience, competing process if true).
+
+> ⚠️ The first number said out loud becomes the ceiling. Range bottom = a number you'd be happy with, not your minimum.
+> ⚠️ Your current rate is well below the US-remote market: treat it as irrelevant, never as a reference point.
+> Ask agencies what the **client** pays vs. what you get; a 40–60% markup is common, and knowing it helps you negotiate.`,
     related: ["meta-availability", "exp-why-us"],
   },
   {
     slug: "meta-remote", topic: "interview-meta", kind: "behavioral", difficulty: "easy",
     prompt: "How do you work effectively as a remote engineer?",
     tags: ["remote", "communication"],
-    shortAnswer: "I'm on UTC-3 with full US-East overlap, so I'm reachable in real time. I over-communicate in writing (clear PRs, status, decisions), work async-friendly (docs over meetings), flag blockers early, and keep a predictable schedule. Remote works when communication is proactive, not on-demand.",
+    shortAnswer: "I'm in São Paulo on UTC-3, 1–2 hours ahead of US Eastern, so I'm reachable in real time. I over-communicate in writing (clear PRs, status, decisions), work async-friendly, flag blockers early, and keep a predictable schedule. I already work remotely with a team spread across Europe.",
     answer: `Concrete habits (and lead with the timezone):
-- **Overlap:** "I'm on **UTC-3** — 1–2h ahead of US Eastern with a full working day of overlap with US East, so I'm reachable in real time, not offset."
-- **Written-first:** clear **PR descriptions**, decisions written down, proactive **status updates** — reduce the need for meetings.
-- **Async-friendly:** default to docs/threads so people in other timezones aren't blocked on me.
+- **Overlap:** "I'm in **São Paulo, UTC-3**: 1–2 hours ahead of US Eastern, so my full working day overlaps with US teams."
+- **Written-first:** clear **PR descriptions**, decisions written down, proactive **status updates**.
+- **Async-friendly:** default to docs/threads so people in other timezones aren't blocked on me. I do this today with a team in Europe.
 - **Flag blockers early**, keep a predictable schedule.
 
 > Remote success = **proactive communication**. Frame it as a strength you've deliberately built your setup around.`,
@@ -59,9 +76,9 @@ export const meta = [
     slug: "meta-closing", topic: "interview-meta", kind: "behavioral", difficulty: "easy",
     prompt: "Anything else you'd like to add? / Why should we hire you?",
     tags: ["closing", "pitch"],
-    shortAnswer: "A 2-sentence close: reaffirm the fit (I own frontend end-to-end incl. the pipeline, and everything I claim is inspectable in my portfolio), express genuine interest, and — for anything you flubbed — briefly correct it. End confident, not desperate.",
+    shortAnswer: "A 2-sentence close: reaffirm the fit (I own features end-to-end, UI to API to release, and the patterns are inspectable in my public projects), express genuine interest, and — for anything you flubbed — briefly correct it. End confident, not desperate.",
     answer: `Use the opening they give you:
-- **Reaffirm fit (2 sentences):** "To close — I own a frontend surface end-to-end, including the pipeline that ships it, and unusually, **everything on my résumé is inspectable** in my public portfolio. I'd be excited to bring that ownership here."
+- **Reaffirm fit (2 sentences):** "To close: I own features end-to-end, from the React UI through the Node or Java service to the release, and I've rebuilt the patterns from my NDA work in **public, inspectable** projects. I'd be excited to bring that ownership here."
 - **Repair:** if you fumbled an answer earlier, this is your chance to add the point you missed — briefly.
 - **Interest:** a genuine one-liner on why this role/team.
 
@@ -72,12 +89,13 @@ export const meta = [
     slug: "meta-availability", topic: "interview-meta", kind: "behavioral", difficulty: "easy",
     prompt: "When could you start? / logistics (notice, contract vs full-time).",
     tags: ["logistics", "contract"],
-    shortAnswer: "Know your answer cold: availability/start date, full-time vs B2B contract preference (you're open to both), that you work US East Coast hours from São Paulo (UTC-3), and your setup for invoicing/contracting if relevant. Keep it simple and confident.",
+    shortAnswer: "Know your answer cold: ~1 month notice, a start date, a registered sole proprietorship for B2B invoicing, full-time vs B2B contract (open to both), US working hours from São Paulo (UTC-3). Keep it simple and confident.",
     answer: `Have the practical answers ready so you're not caught off guard:
-- **Start date / availability** — a clear answer.
-- **Full-time vs B2B contract** — "open to both" (you are), and you can invoice as a contractor if that suits them.
-- **Hours/location** — "I work **US East Coast hours from São Paulo (UTC-3)** — 1–2h ahead of US Eastern, full overlap."
-- Anything about equipment, tax/contracting logistics — handle briefly; don't over-share.
+- **Start date / notice:** "About a month: my current contract has a one-month notice period."
+- **Contracting setup:** "I already invoice as a registered sole proprietor, so a B2B contract is straightforward; I'm also open to full-time through an EOR."
+- **Full-time vs B2B contract:** "open to both", and you can invoice as a contractor if that suits them.
+- **Hours/location:** "I'm in **São Paulo, Brazil, UTC-3**, 1–2 hours ahead of US Eastern: full overlap with US working hours."
+- Anything about equipment, tax/contracting logistics: handle briefly; don't over-share.
 
 > These are easy points to lose by fumbling. Rehearse a clean, confident 1-liner for each.`,
     related: ["exp-why-us", "meta-salary"],

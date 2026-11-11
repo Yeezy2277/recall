@@ -19,17 +19,17 @@ export const behavioral = [
     slug: "beh-mentoring", topic: "behavioral", kind: "behavioral", difficulty: "medium",
     prompt: "Tell me about a time you mentored or helped someone grow.",
     tags: ["mentoring", "leadership"],
-    shortAnswer: "At EvionRP a backend dev moved to frontend. I onboarded and mentored them — paired on the hard parts, reviewed every PR with the *why*, set conventions. Within a few months they were shipping core frontend tasks autonomously.",
-    answer: `**Situation:** A backend engineer transitioned onto the frontend team at EvionRP, new to the stack.
+    shortAnswer: "At EvionRP a backend developer moved to frontend. I onboarded and mentored them: paired on the hard parts, reviewed their PRs explaining the why, and taught the structure rules I'd written. When I left, they took over the frontend, and we're still in touch.",
+    answer: `**Situation:** A backend engineer moved onto the frontend at EvionRP, new to React and to our (still messy) codebase.
 
 **Task:** Get them productive and **independent** on frontend work.
 
-**Action:** I onboarded them to the codebase and conventions, **reviewed all their PRs with the reasoning** (not just "change this" — *why*), paired on the tricky parts, and pointed them at the patterns our UI framework relied on.
+**Action:** I onboarded them through the **coding rules and docs** I'd written for the codebase, **reviewed their PRs with the reasoning** (not just "change this", but *why*), paired on the tricky parts, and pointed them at the patterns our UI framework relied on.
 
-**Result:** Within a few months they were handling **core frontend tasks autonomously**, no hand-holding.
+**Result:** Within a few months they handled **core frontend tasks autonomously**. When I left, **they took over the frontend**, and they're doing well there; we still keep in touch.
 
-> Great signal for senior/lead: you raise others. If you can, add one concrete review comment or concept that "clicked" for them — specifics make it land.`,
-    related: ["beh-tech-conflict"],
+> Strong signal for senior/lead: you leave someone behind who can own your area. If you can, add one concrete concept that "clicked" for them.`,
+    related: ["beh-tech-conflict", "exp-evionrp-structure"],
   },
   {
     slug: "beh-tech-conflict", topic: "behavioral", kind: "behavioral", difficulty: "medium",
@@ -125,17 +125,17 @@ I take those concrete gaps to whoever owns requirements (PM / business) and get 
     slug: "beh-above-beyond", topic: "behavioral", kind: "behavioral", difficulty: "medium",
     prompt: "Tell me about a time you went above and beyond your role.",
     tags: ["ownership", "initiative"],
-    shortAnswer: "At the media platform I was hired as a frontend engineer, but there was no DevOps. Rather than let deploys block delivery, I took over the whole GCP + GitHub Actions pipeline solo — CI, deploys, secrets — so the team could ship without waiting on anyone.",
-    answer: `**Situation:** On the media platform I was the frontend engineer, and there was **no dedicated DevOps**.
+    shortAnswer: "At Anakatech I'm hired for the back office, but when a feature needs a backend change and the Java team is at capacity, I make it myself in Spring Boot, through their review, instead of waiting. I also stepped in to run a 6-months-overdue production release when the usual owner was out.",
+    answer: `**Situation:** At Anakatech my area is the back office (React + NestJS). Many features also need changes in the **Java/Spring** core services, and the backend team is often at capacity.
 
-**Task:** Keep delivery unblocked, even though "the pipeline" wasn't my job title.
+**Task:** Keep features moving without waiting in the backend queue, and without lowering quality in a stack that isn't my main one.
 
-**Action:** I **took over the CI/CD end-to-end** — GitHub Actions (lint/typecheck/test/build), **GCP deployments** (Cloud Run/Build/Scheduler), and secrets in Secret Manager — solo. I treated "can we ship?" as my problem, not someone else's.
+**Action:** I picked up the Java codebase and now ship the backend parts of my features myself (e.g. Game Providers end-to-end, the tournament-prize migration), **through backend-team review** so mistakes get caught. When the engineer who runs releases was out, I also ran the overdue back-office **production release** (\`beh-release-stand-in\`).
 
-**Result:** Releases never stalled on a missing DevOps person; I could take a feature from ticket to production myself.
+**Result:** Features land as one slice instead of waiting on hand-offs; ~190 tickets across all three tiers since January.
 
-> "Above and beyond" = you expanded your ownership to remove a team bottleneck. Tie it to the value: **delivery didn't block on hand-offs**.`,
-    related: ["exp-devops", "beh-initiative"],
+> "Above and beyond" = you expanded your ownership to remove a team bottleneck, **while respecting the safeguards** (review). That second part is what makes it senior, not reckless.`,
+    related: ["exp-anakatech-game-providers", "beh-release-stand-in", "beh-initiative"],
   },
   {
     slug: "beh-learn-quickly", topic: "behavioral", kind: "behavioral", difficulty: "medium",
@@ -157,17 +157,17 @@ I take those concrete gaps to whoever owns requirements (PM / business) and get 
     slug: "beh-influence-up", topic: "behavioral", kind: "behavioral", difficulty: "medium",
     prompt: "Tell me about a time you influenced a decision without authority (convinced leadership).",
     tags: ["influence", "leadership"],
-    shortAnswer: "I lobbied EvionRP's management to unify ~23 fragmented interfaces into a design system + UI kit. I made the cost of the status quo concrete (same bug recurring everywhere, slow new screens), and when they green-lit a redesign I pushed the pragmatic build-vs-adopt call: base the kit on Ant Design, not build from scratch.",
-    answer: `**Situation:** EvionRP's ~23 interfaces were fragmented and duplicated; I had no authority to mandate a rewrite.
+    shortAnswer: "At EvionRP ~23 interfaces looked like different products: designed by different people in Figma, Photoshop and Adobe XD, with styles overridden so many times that changing a dropdown in one place didn't change it elsewhere. When a full redesign came up, I convinced management to invest in a proper UI kit first (built on Ant Design, not from scratch) and then assemble screens from it. That's how it played out.",
+    answer: `**Situation:** At EvionRP the ~23 interfaces looked like **different products**. Nobody owned design: parts were in **Figma**, parts in **Photoshop**, some in **Adobe XD**. In code, styles were **overridden over and over**, so fixing a dropdown in one place didn't fix it anywhere else; some foundational screens took a long time just to understand before you could safely change them. Bugs surfaced daily.
 
-**Task:** Convince management to invest in a **design system + UI kit**.
+**Task:** When a full redesign came up, convince management to spend time on a **UI kit** first instead of redrawing screens one by one. I had no authority to mandate it.
 
-**Action:** I made the **cost of the status quo concrete** — the same bug recurring across screens, slow new-screen development, inconsistent behavior — rather than arguing on aesthetics. When they green-lit a unified redesign, I pushed a second, pragmatic call: **base the kit on Ant Design and customize** instead of building from scratch, to save time and avoid early bugs.
+**Action:** I made the **cost of the status quo concrete**: the same bug recurring across screens, slow new-screen development, and every fix needing to be repeated. I argued in their terms (speed, bug count, release risk), not aesthetics. Then I pushed a pragmatic build-vs-adopt call: **base the kit on Ant Design and customize**, rather than build every component from scratch.
 
-**Result:** The redesign happened with my approach; I led the implementation.
+**Result:** They invested in the kit; I led the implementation, and over time new interfaces were **assembled from shared components** instead of hand-styled. A component fixed once was fixed everywhere.
 
-> Influence = framing the decision in **their terms** (cost, speed, risk), not yours. Note both wins: the initiative *and* the build-vs-adopt judgment.`,
-    related: ["beh-initiative", "beh-tech-conflict"],
+> Influence = framing the decision in **their terms** (cost, speed, risk). Note both wins: the initiative *and* the build-vs-adopt judgment.`,
+    related: ["beh-initiative", "beh-tech-conflict", "exp-evionrp-structure"],
   },
   {
     slug: "beh-competing-priorities", topic: "behavioral", kind: "behavioral", difficulty: "medium",
@@ -213,17 +213,21 @@ The NaN incident is a good example: reproduce → trace to the Back Office layer
     slug: "beh-user-focus", topic: "behavioral", kind: "behavioral", difficulty: "medium",
     prompt: "Tell me about a time you focused on the end user.",
     tags: ["user-focus", "product"],
-    shortAnswer: "The Editorial Toolkit was built FOR the editors as users: instead of a generic CMS, I shipped tailored in-CMS tools (slug, reading-time, sponsored validation, related posts, media importer) that removed their day-to-day friction — validating cross-field rules the content model couldn't express.",
-    answer: `**Situation:** Editors were the real users of the CMS I built on the media platform.
+    shortAnswer: "Paris Match's custom rich-text editor: the users were French newsroom editors. I shaped it around their workflow: French labels, heading badges, one-click pickers for paywalls, articles and media (including creating a new entry without leaving the editor), reusable templates, and a size counter that catches over-long content before publish.",
+    answer: `**Situation:** At Paris Match the default Contentful rich-text field slowed editors down: inserting a paywall, an internal article link or an image meant leaving the editor and hunting through entries.
 
-**Task:** Make their editing experience faster and less error-prone — not just render content.
+**Task:** Build a custom editor (PlateJS, Contentful App Framework) around **how the newsroom actually works**.
 
-**Action:** I built **tailored in-CMS editor tools** (reproduced publicly as the **Editorial Toolkit**): slug generation, reading-time, **sponsored-content validation**, related-posts suggestions, a URL→asset media importer, an author sidebar — plus a validation hub. These enforced **cross-field rules the content model couldn't express**, catching mistakes at authoring time.
+**Action:**
+- **Pickers in place:** paywall, article and media pickers with filters, plus **create-new-entry without leaving the editor**.
+- **Templates** editors configure per field (citation, code block…), a **slash menu**, tables and lists that behave reliably.
+- **Guardrails:** a character counter and content-size validation before publish.
+- **Their language:** French UI labels, heading badges (H2–H6) so structure is visible at a glance, a sticky toolbar.
 
-**Result:** Editors got tooling shaped around their real workflow, inside the CMS they already used.
+**Result:** Common insertions became one or two clicks inside the editor instead of a context switch [add any feedback you got].
 
-> Even in B2B/internal work, "who is the user and what's their friction?" is a strong lens — here it's the editors, not end readers.`,
-    related: ["exp-media-client", "depot-two-auth"],
+> Even in internal tools, "who is the user and what's their friction?" is the lens; here it's journalists, not readers.`,
+    related: ["exp-media-client", "rte-round-trip"],
   },
   {
     slug: "beh-missed-deadline", topic: "behavioral", kind: "behavioral", difficulty: "hard",
@@ -305,5 +309,51 @@ The NaN incident is a good example: reproduce → trace to the Back Office layer
 
 > "Calculated" is the key word: show how you **reduced the downside** before taking the bet.`,
     related: ["beh-initiative", "beh-changed-mind"],
+  },
+  {
+    slug: "beh-release-stand-in", topic: "behavioral", kind: "behavioral", difficulty: "medium",
+    prompt: "Tell me about a time you stepped outside your role / handled a production release under pressure.",
+    tags: ["ownership", "release", "incident", "anakatech", "star"],
+    shortAnswer: "The person who runs back-office releases was out, and the release hadn't been done in ~6 months (frontend MR alone ~290 commits / ~200 files, 3 prod environments). I took it on: froze and prepared staging beforehand, ran the frontend + API release with QA verifying live. The API deploy failed (dev/staging branches had diverged so fast-forward failed, and the pipeline couldn't clone from GitLab); I pulled in DevOps, we found and fixed it together, and shipped.",
+    answer: `**Situation:** At Anakatech the engineer who normally runs back-office releases wasn't available, and this release (**frontend + API**) hadn't been done in about **six months**: a big batch of changes and nobody fresh on the procedure. The frontend MR alone was **~290 commits / ~200 changed files**, covering dozens of tickets, going to **three production environments** (B2B, regulated-markets, and a third prod target).
+
+**Task:** Ship it safely anyway, on a Friday.
+
+**Action:**
+- **Before:** I prepared **staging** and **froze it**: no extra commits, so what QA had verified was exactly what went out.
+- **During:** merged to \`prod\` and drove the gated pipeline one environment at a time (manual deploy step per prod target), **live on a call with the team**, with **QA verifying** each environment before I triggered the next.
+- **When it broke:** the API deploy failed. I didn't force it. I pulled in **DevOps** and we diagnosed two causes: **dev and staging branches had diverged**, so the fast-forward merge failed, and the deploy job was **failing to clone from GitLab**. We reconciled the branches, fixed the clone step, re-ran, and released.
+
+**Result:** The release went out the same day, no customer impact [confirm], QA signed off.
+
+> Strengthen before using: (1) say what the **rollback plan** was if it had gone wrong; (2) if you wrote down the steps afterwards (a **release runbook / checklist**), say so. If not, do it now: it turns "I clicked buttons" into "I made releases repeatable". Don't oversell it as an outage; it's an *ownership + calm escalation* story.
+> Likely follow-up: "Why release on a Friday?" → it was the team's call; we mitigated with a frozen staging, QA on standby and DevOps reachable.`,
+    related: ["beh-pressure", "beh-incident", "cicd-rollback", "cicd-branching", "exp-anakatech"],
+  },
+  {
+    slug: "beh-idea-rejected", topic: "behavioral", kind: "behavioral", difficulty: "medium",
+    prompt: "Tell me about an idea you proposed that wasn't adopted. / A time you disagreed with a decision.",
+    tags: ["influence", "disagree-and-commit", "evionrp"],
+    shortAnswer: "EvionRP measured work mainly by tracked hours; finishing ahead of estimate didn't count for much. I proposed outcome-based measures (delivery vs. estimates, quality) and it wasn't adopted. I disagreed and committed. The lesson: I argued about my problem (incentives), not theirs (visibility into a remote team). Today I'd lead with an alternative that solves their concern and pilot it.",
+    answer: `**The point of this story is the lesson, not the injustice.** The interviewer is asking themselves "what is this person like to work with remotely?"
+
+**Script (~1.5 min):**
+- **S:** "At EvionRP, a small game studio, performance was tracked mainly through a time tracker: hours of logged activity per day."
+- **T:** "I saw it working against delivery. Finishing a task ahead of estimate didn't count for much, but fewer logged hours did. It rewarded looking busy, not finishing early."
+- **A:** "I proposed outcome-based measures: tasks delivered against estimates, quality like bugs and reopened tickets, with hours as a secondary signal. I raised it a few times with concrete examples from our sprints."
+- **R:** "It wasn't adopted. Leadership wanted the visibility hours gave them, and that was their call. I disagreed and committed: followed the policy and kept delivering."
+- **Lesson (spend the most time here):** "I argued about *my* problem, incentives, not *theirs*: visibility into a remote team. I proposed removing their tool without replacing what it gave them. Today I'd start from the decision-maker's need: offer a short weekly written update plus delivery metrics, and suggest piloting it with one team for a month."
+
+**Follow-ups:**
+- *"So did you work fewer hours?"* → "No, I worked the expected hours. My point was what we measured: finishing faster should count as a good thing, not a gap in the log."
+- *"How did you handle the rejection?"* → "Followed the policy fully. I'd made my case; it's their company."
+- *"Would you push again?"* → "Differently: a small time-boxed experiment with clear success criteria, solving their visibility need first."
+- *"How do you show you're productive remotely?"* (the hidden question) → "Through output: clear PRs, written status updates, blockers flagged early. At Anakatech I've closed ~190 tickets across three repos since January."
+
+> ⚠️ Never say: "butt-in-seat hours", "they controlled us", "micromanagement", "pointless system", "I got scolded". Say "the system didn't reflect early delivery".
+> ✅ Use for: idea not adopted / disagreed with a decision / failed to convince someone.
+> ❌ Don't volunteer it, and **never** use it as the reason you left EvionRP.
+> ⚠️ If the company itself uses time tracking (agencies, some vetting platforms), pick another story (e.g. \`beh-tech-conflict\`).`,
+    related: ["beh-influence-up", "beh-tech-conflict", "meta-remote"],
   },
 ];

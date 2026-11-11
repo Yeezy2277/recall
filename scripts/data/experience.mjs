@@ -6,48 +6,96 @@ export const experience = [
     slug: "exp-pitch", topic: "my-experience", kind: "behavioral", difficulty: "medium",
     prompt: "Tell me about yourself / walk me through your background.",
     tags: ["pitch", "intro"],
-    shortAnswer: "60-sec structure: Now (Senior FE, 5+ yrs, React/Next/TS, own frontend + CI/CD end-to-end) → Proof (built a Contentful media platform solo incl. GCP deploys; real-time game client at EvionRP) → Why here (want a US remote team where I own the frontend and its delivery). Keep it 45–60s.",
+    shortAnswer: "60-sec Present → Past → Future: Now (fullstack, 6 yrs, React + Node/TS; own the back office of a B2B iGaming platform, plus Java services under review) → Proof (Paris Match: event-driven feeds platform + the newsroom's rich-text editor; EvionRP real-time game UI) → Why here (remote team, US hours, own features end-to-end).",
     answer: `A clean **Present → Past → Future** structure (~45–60s):
 
-- **Present:** "I'm a Senior Frontend Engineer — 5+ years in React, Next.js and TypeScript. I own the frontend **end-to-end**: architecture, performance, and the **CI/CD pipeline** that ships it — I pick up the DevOps slack so delivery never blocks."
-- **Past (proof):** "Most recently I owned the frontend of a **Contentful-based media platform** — custom in-CMS editor apps, an RSS syndication system, and I ran the **GCP deploys with GitHub Actions solo**. Before that, at EvionRP, I was the frontend owner of a **real-time multiplayer game client**."
-- **Future (why you):** "I'm looking for a **US remote team** where I can own the frontend and its delivery. I even rebuilt the shape of my NDA work in public so it's inspectable — happy to walk through any of it."
+- **Present:** "I'm a fullstack engineer, 6 years, mostly **React and Node.js in TypeScript**. Right now I'm at **Anakatech**, a B2B platform for regulated gaming operators, where I own the **back office**, the React app and its NestJS layer, and ship changes into the **Java/Spring** services when a feature needs it."
+- **Past (proof):** "Before that, at **Paris Match**, I built most of their **event-driven feeds platform**, Contentful webhooks through Pub/Sub to a Node worker publishing RSS and Google News sitemaps for MSN, Yahoo and Flipboard, and the newsroom's **custom rich-text editor**. Earlier, at EvionRP, I owned the UI framework of a **real-time multiplayer game client**."
+- **Future (why you):** "I'm looking for a **remote team on US hours** where I can own features end-to-end, UI to API. I've rebuilt patterns from my NDA work publicly, happy to walk through any of it."
 
 > Practice out loud until it's 45–60s and natural. End by inviting them in ("happy to go deeper on any of it").`,
-    related: ["exp-media-client", "exp-why-us"],
+    related: ["exp-anakatech", "exp-media-client", "exp-why-us"],
   },
   {
     slug: "exp-media-client", topic: "my-experience", kind: "behavioral", difficulty: "medium",
-    prompt: "Walk me through your most recent role (the media platform).",
-    tags: ["media-client", "contentful"],
-    shortAnswer: "Frontend owner of a Contentful media platform (React/Next/TS): custom in-CMS editor apps, an RSS syndication system, and I ran GCP deploys with GitHub Actions CI/CD solo — no dedicated DevOps. Public reproduction: Lumen + Editorial Toolkit + RTE.",
-    answer: `**Role:** Senior Frontend Developer, owner of the frontend on a **Contentful-based media platform** (React, Next.js, TypeScript).
+    prompt: "Walk me through your Paris Match role.",
+    tags: ["paris-match", "contentful", "node", "media-client"],
+    shortAnswer: "Part-time contract, Nov 2025 – Jun 2026, on Paris Match's Contentful platform. Built most of the event-driven feeds platform (webhook receiver on Cloud Run → Pub/Sub → Node worker → GCS/CDN: RSS, Google News sitemaps, MSN/Yahoo/Flipboard partner feeds, Article→Post Feed sync), the newsroom's custom PlateJS rich-text editor app, and the reading-time webhook. Deploy infra (GKE, reusable workflows) was owned by a platform engineer.",
+    answer: `**Role:** Fullstack engineer on Paris Match's **Contentful** platform, a **part-time contract**, Nov 2025 – Jun 2026.
 
-**What I built/owned:**
-- **Custom in-CMS editor apps** (App Framework) so editors got tailored tooling inside Contentful.
-- An **RSS syndication** system.
-- The **CI/CD + GCP deployments** solo (GitHub Actions → Cloud Run/Build/Scheduler), because there was no dedicated DevOps.
+**What I built:**
+- **Feeds platform (~80% of its commits):** \`Contentful webhook → Cloud Run receiver (signature validation) → Pub/Sub → Node.js worker → GCS → CDN\`. RSS feeds and **Google News sitemaps**, partner feeds for **MSN, Yahoo, Flipboard**, dynamic taxonomy and homepage ("À la Une") feeds; parallelized generation and concurrency-controlled queueing.
+- **Article → Post Feed auto-sync**, including breaking a **webhook feedback loop** (see \`exp-paris-feedback-loop\`).
+- **Custom rich-text editor** (PlateJS, Contentful App Framework) for the newsroom: tables, lists, templates, embeds, paywall/article/media pickers, link editing, size validation, French UI.
+- **Reading-time** webhook service (Node, Docker, Cloud Run) and its display app; fixed word-count inflation on French text.
 
-**Proof (NDA-safe):** I reproduced the *shape* publicly — **Lumen** (the platform), **Editorial Toolkit** (the CMS apps), **RTE** (a custom rich-text editor). "Read the code, click the demos."
+**Who did what (be precise):** deploy pipelines and the move to **GKE** were done by our platform/DevOps engineer; I containerized my services and worked inside that setup. Other custom apps (slug, related articles, authors…) were teammates' work.
 
-> Have one concrete deep-dive ready (e.g. the reading-time webhook, or the migration pipeline) for the follow-up.`,
-    related: ["exp-pitch", "lumen-isr-webhook", "depot-cors"],
+**Proof (NDA-safe):** the **RTE** and **Lumen** repos rebuild the patterns publicly.
+
+> Lead with the feeds platform: it's real backend work (event-driven, idempotency, partner integrations), and it backs the "React + Node" positioning.`,
+    related: ["exp-paris-feedback-loop", "exp-pitch", "rte-round-trip", "sd-message-queue"],
+  },
+  {
+    slug: "exp-paris-feedback-loop", topic: "my-experience", kind: "behavioral", difficulty: "hard",
+    prompt: "Tell me about a tricky bug in an event-driven system you fixed.",
+    tags: ["paris-match", "webhooks", "idempotency", "pubsub", "star"],
+    shortAnswer: "Article → Post Feed sync: publishing an article updated its linked Post Feed entry, which fired another Contentful webhook, which re-ran the sync → infinite loop. I dropped Post Feed events before they reached Pub/Sub, added a 5-minute dedup window for article syncs, and an idempotency check that skips the write when the fields are unchanged (excluding the body, which Contentful re-serializes).",
+    answer: `**Situation:** At Paris Match every article needed a linked **Post Feed** entry kept in sync. I built the sync on our pipeline: Contentful webhook → Cloud Run receiver → Pub/Sub → Node worker.
+
+**Problem:** The sync *writes to Contentful*, and that write **fires another webhook**, which triggers the sync again: a **feedback loop** that kept re-processing the same entries.
+
+**Action, defense in depth:**
+1. **Filter at the edge:** drop Post Feed events in the receiver **before they reach Pub/Sub**, so the loop's trigger never enters the queue.
+2. **Dedup window:** dedupe article syncs for **5 minutes**, sized for slow Contentful operations, so bursts collapse into one run.
+3. **Idempotency check:** compare the target fields and **skip the write if nothing changed**. The rich-text \`body\` had to be excluded from the comparison because it serializes differently on round-trip, which otherwise looked like a change every time. I logged differing fields to diagnose this.
+4. Ran the sync as its own fast track, independent of the full feed-regeneration queue.
+
+**Result:** The loop stopped, Post Feed entries stayed in sync on publish, and the regular feed pipeline no longer got flooded.
+
+> Vocabulary to use: **at-least-once delivery, idempotent consumers, dedup keys, self-triggering writes**. Great answer for any webhook/queue/system-design follow-up.`,
+    related: ["exp-media-client", "sd-idempotency", "sd-message-queue"],
   },
   {
     slug: "exp-evionrp", topic: "my-experience", kind: "behavioral", difficulty: "medium",
     prompt: "What did you do at EvionRP?",
-    tags: ["evionrp", "realtime"],
-    shortAnswer: "Frontend owner of a real-time multiplayer game client: built the core UI framework every in-game screen rendered through (web UI over the game via CEF) and the real-time systems on top — player economy, messaging, interactive maps. Pulse demos the rendering-performance register.",
-    answer: `**Role:** Senior Frontend Developer, frontend owner of a **real-time multiplayer game client**.
+    tags: ["evionrp", "realtime", "structure"],
+    shortAnswer: "Small game studio, 2 years, frontend owner of a real-time multiplayer game client (web UI over the game via CEF): the core UI framework every screen rendered through, plus economy/banking, messaging and maps. Just as important: I turned a 4-year-old codebase nobody owned into a structured one (incremental Feature-Sliced Design migration, written rules and docs, a UI kit) and grew a backend dev into the person who took over the frontend after me.",
+    answer: `**Context:** After Sberbank I joined a **small, early-stage game studio** with almost no process. Two years, frontend owner.
 
 **What I built:**
-- The **core UI framework** every in-game screen rendered through — a web UI layered over the game via **CEF** (Chromium Embedded Framework).
-- The **real-time systems** on top: **player economy**, **messaging**, **interactive maps**.
+- The **core UI framework** every in-game screen rendered through: a web UI layered over the game via **CEF** (Chromium Embedded Framework).
+- **Real-time systems** on top: player economy/banking, messaging, interactive maps.
 
-This is where my real-time/performance instincts come from — high-frequency updates, rendering decoupled from state. **Pulse** demonstrates that register publicly (canvas + rAF at 60fps, decoupled from React).
+**What I fixed (the bigger story):**
+- A **4-year-old frontend repo** that had passed through many developers, each with their own style. I introduced **Feature-Sliced Design** incrementally, wrote **coding rules and docs**, and refactored **alongside feature work**, not in a big-bang rewrite (\`exp-evionrp-structure\`).
+- ~23 screens designed in **Figma, Photoshop and Adobe XD** by different people, with styles overridden over and over. I pushed for and built a **UI kit** for the redesign (\`beh-influence-up\`).
+- **Testing days** to drive the bug rate down before release, and **mentoring** a backend dev who then took over the frontend when I left.
 
-> Good follow-ups to prep: how you kept the UI performant under constant updates; how you structured a framework other screens depend on.`,
-    related: ["pulse-decoupled", "sd-realtime"],
+Real-time instincts from here are shown publicly in **Pulse** (canvas + rAF at 60fps, decoupled from React).
+
+> Frame it as "where I learned to **build structure**, not just work inside it". Use it for behavioral answers; use Anakatech/Paris Match for technical depth.`,
+    related: ["exp-evionrp-structure", "beh-influence-up", "pulse-decoupled", "sd-realtime"],
+  },
+  {
+    slug: "exp-evionrp-structure", topic: "my-experience", kind: "behavioral", difficulty: "medium",
+    prompt: "Tell me about bringing structure to a messy codebase / improving engineering practices.",
+    tags: ["evionrp", "refactoring", "architecture", "fsd", "star"],
+    shortAnswer: "EvionRP's frontend repo was 4 years old and had passed through many developers, each with their own style: no shared structure, the same thing solved five ways. Without stopping feature work, I introduced Feature-Sliced Design step by step, wrote coding rules and docs, and refactored each area as we touched it. Over time new features landed in a predictable structure and onboarding got much easier.",
+    answer: `**Situation:** At EvionRP the frontend repository was **~4 years old** and had gone through many developers, each with their own style. No shared architecture, the same problem solved different ways, and every change started with archaeology.
+
+**Task:** Make the codebase predictable **without stopping feature delivery**: a rewrite wasn't an option for a small studio heading to release.
+
+**Action:**
+- Chose **Feature-Sliced Design (FSD)** as the target structure (layers: app / pages / widgets / features / entities / shared), so "where does this go?" had one answer.
+- Migrated **incrementally**: new code went straight into FSD, and I refactored existing modules **when a feature touched them** (boy-scout rule), not in a separate big-bang project.
+- Wrote **coding rules and documentation** (structure, naming, how to add a screen) and enforced them in **code review**.
+- Paired it with the **UI kit** so screens were assembled from shared components instead of per-screen overrides.
+
+**Result:** New features landed in a consistent structure, reviews got faster because there was a shared standard, and onboarding got easier: the backend developer I mentored learned the codebase through those rules and **took over the frontend after I left**.
+
+> Key phrases: **incremental migration, refactor-as-you-touch, written standards enforced in review**. If asked "how did you get buy-in?": it didn't cost feature time, it rode along with it.`,
+    related: ["exp-evionrp", "beh-tech-debt", "beh-mentoring", "beh-quality"],
   },
   {
     slug: "exp-internetica", topic: "my-experience", kind: "behavioral", difficulty: "medium",
@@ -80,26 +128,27 @@ So: a frontend specialist who understands the platform above and below the UI.`,
   },
   {
     slug: "exp-devops", topic: "my-experience", kind: "behavioral", difficulty: "medium",
-    prompt: "You mention owning CI/CD — how much DevOps do you actually do?",
+    prompt: "How much DevOps / CI/CD do you actually do?",
     tags: ["devops", "ownership"],
-    shortAnswer: "Enough to keep delivery unblocked: GitHub Actions pipelines (lint/typecheck/test/build, E2E, Lighthouse, CodeQL), GCP deploys (Cloud Run/Build/Scheduler, Secret Manager) solo at the media client, and quality gates. Not a platform/SRE specialist — a frontend owner who removes the delivery bottleneck.",
-    answer: `Honest scoping — I'm a **frontend owner who does the DevOps needed to ship**, not a platform/SRE specialist:
-- **Pipelines:** GitHub Actions — lint/typecheck/unit tests, **Playwright** E2E, **Lighthouse CI**, **CodeQL**, branch/PR gates.
-- **Deploys:** ran **GCP** (Cloud Run, Cloud Build, Cloud Scheduler, Secret Manager) solo at the media client; Vercel git-integration deploys across the portfolio.
-- **Practices:** feature flags for safe releases, backward-compatible migrations, secrets in a manager.
+    shortAnswer: "Application-level DevOps, not platform: I write GitHub Actions/GitLab pipelines and quality gates, containerize my services (Docker → Cloud Run), and run releases (I drove a 3-environment back-office prod release at Anakatech). Cluster/infra work (GKE, Terraform) was owned by platform engineers, and I'm clear about that line.",
+    answer: `Honest scoping: I'm an **engineer who ships his own services**, not a platform/SRE specialist.
+- **Pipelines & gates:** GitHub Actions (lint, typecheck, unit tests, Playwright, Lighthouse CI, CodeQL) on my projects; GitLab CI + Jenkins at Anakatech, SonarCloud quality gates.
+- **Containers & deploys:** Dockerized my Paris Match services (reading-time webhook, feeds) and deployed them to **Cloud Run**; Vercel for the portfolio.
+- **Releases:** drove a back-office **production release across three environments** at Anakatech, including debugging a failed deploy with DevOps (\`beh-release-stand-in\`).
+- **Where my depth ends:** at Paris Match the **GKE migration and reusable deploy workflows** were done by our platform engineer; Terraform was theirs too. I work comfortably *inside* that setup.
 
-The value: **delivery never blocks on someone else**. I know where my depth ends and would lean on a platform team for deep infra.`,
-    related: ["cicd-what-in-pipeline", "cicd-secrets", "exp-specialty"],
+> Never say "no DevOps / solo pipeline" for Paris Match: the repo history shows a platform engineer. Precise scoping reads as senior.`,
+    related: ["cicd-what-in-pipeline", "cicd-secrets", "beh-release-stand-in"],
   },
   {
     slug: "exp-why-us", topic: "my-experience", kind: "behavioral", difficulty: "easy",
     prompt: "Why are you looking for US remote roles specifically?",
     tags: ["positioning", "remote"],
-    shortAnswer: "I'm in São Paulo on UTC-3 — 1–2 hours ahead of US Eastern, a full working-day overlap with US East Coast, so I operate like a co-located teammate. I want a strong remote-first product/frontend culture, which is concentrated in the US, and I've built my whole setup (hours, portfolio) around US teams.",
+    shortAnswer: "I'm in São Paulo, UTC-3: 1–2 hours ahead of US Eastern, so my whole working day overlaps with US teams. I want a remote-first team doing serious product work, which is concentrated in the US.",
     answer: `Keep it about **fit and professionalism**:
-- **Timezone:** "I'm in São Paulo on **UTC-3** — 1–2 hours ahead of US Eastern, a full working-day overlap with US East Coast, so I work like a co-located teammate, not an offset contractor."
-- **Culture/market:** "I want a **remote-first** team doing serious product and frontend work — that's concentrated in the US."
-- **Intent:** "I've built everything around it: my working hours, and a public portfolio aimed squarely at US teams."
+- **Timezone:** "I'm in **São Paulo, UTC-3**: 1–2 hours ahead of US Eastern (2 in winter, 1 in summer), so I work the team's day, not an offset one."
+- **Culture/market:** "I want a **remote-first** team doing serious product engineering, and that's concentrated in the US."
+- **Intent:** "I've set up my hours and my portfolio around working with US teams."
 
 > Lead with timezone + fit. Don't bring up visas or money unprompted.`,
     related: ["exp-sao-paulo", "exp-pitch"],
@@ -108,36 +157,39 @@ The value: **delivery never blocks on someone else**. I know where my depth ends
     slug: "exp-sao-paulo", topic: "my-experience", kind: "behavioral", difficulty: "easy",
     prompt: "Why are you based in São Paulo / Brazil?",
     tags: ["positioning", "location"],
-    shortAnswer: "Great base — big tech scene, cost of living — and the professional win: UTC-3, 1–2h ahead of US Eastern with a full overlap with US East Coast hours. A sustainable place to live AND the same working day as US teams.",
+    shortAnswer: "A great base: a big tech scene and good quality of life. And the professional win: UTC-3, 1–2 hours ahead of US Eastern, with no daylight saving on my side, so my working day fully overlaps with US teams.",
     answer: `Professional and upbeat:
-- "It's a great base — a large tech community, cost of living, and quality of life."
-- "The professional win is the **timezone**: UTC-3, 1–2h ahead of US Eastern with a full overlap with US East Coast — I work the same working day as the team."
+- "It's a great base: one of the largest tech communities in Latin America, and quality of life."
+- "The professional win is the **timezone**: UTC-3, 1–2 hours ahead of US Eastern (Brazil has no daylight saving), so I'm on the team's working day."
 
-> ⚠️ Lead with the **timezone/professional** angle. Skip anything about prejudices/nationality/politics — true or not, it adds baggage the interviewer can't use and shifts the tone. Keep it "great base + perfect hours for your team."`,
+> ⚠️ Lead with the **timezone/professional** angle. Skip anything about prejudices/nationality/politics: it adds baggage the interviewer can't use. If asked about travel: you spent time in Colombia in late 2026, Brazil is your base.`,
     related: ["exp-why-us"],
   },
   {
     slug: "exp-leaving-evion", topic: "my-experience", kind: "behavioral", difficulty: "hard",
     prompt: "Why did you leave EvionRP?",
     tags: ["transitions", "framing"],
-    shortAnswer: "It was a pre-release crunch in a light-on-process environment (no QA function, ownership spread thin). I delivered my parts, but learned I'm at my best owning delivery end-to-end with structure in place — so I moved toward roles that let me do exactly that. Kept it professional, forward-looking.",
+    shortAnswer: "A small studio heading into release, light on process (no QA function, ownership spread thin). I delivered my parts, but learned I do my best work owning delivery end-to-end with structure in place, so I moved on in mid-2025. The studio has since shut down, as far as I can tell: a fact at the end, never the reason.",
     answer: `Frame it **forward**, never bitter:
-- "It was a real-time game heading into release — intense, and **light on process** (no QA function, ownership spread thin). I delivered my parts, but I realized I'm at my best when I can **own delivery end-to-end** and put structure in place."
-- "So I moved toward roles where I own the frontend **and** the pipeline that ships it — which is exactly what I did next at the media platform."
+- "It was a small studio heading into release: intense, and **light on process** (no QA function, ownership spread thin). I delivered my parts and built a lot of the structure myself, but I realized I do my best work when I can **own delivery end-to-end** with structure in place."
+- "So I moved on in mid-2025, toward roles where I own features through to production: the feeds platform at Paris Match, and now the back office at Anakatech."
+- Optional closing fact: "The studio has since **shut down**, as far as I can tell."
 
-> ⚠️ No criticism of individuals or "the management". "Light on process" is the **strongest** you go — and immediately pivot to what you *wanted* and *did* next. Ties cleanly to your weakness answer (you now build the structure yourself).`,
-    related: ["beh-weakness", "exp-media-client"],
+> ⚠️ The shutdown is **context, not the reason**: you left in July 2025, before it closed. Never say "I left because it went under"; one follow-up ("when did it close?") breaks that. Keep "as far as I can tell", you don't know the details.
+> ⚠️ No criticism of individuals or "the management". "Light on process" is the strongest you go.
+> Verification prep (company is gone, nothing to google): keep the contract/offer, payment records for 2023–2025, and the backend dev you mentored already left a **LinkedIn recommendation**; point to it, and ask if they'd also take a reference call.`,
+    related: ["beh-weakness", "exp-evionrp", "exp-media-client"],
   },
   {
     slug: "exp-leaving-media", topic: "my-experience", kind: "behavioral", difficulty: "medium",
-    prompt: "Why did the media-platform role end?",
-    tags: ["transitions", "framing"],
-    shortAnswer: "It was a defined-term contract. As it wrapped, the company was consolidating budget and didn't renew several external teams, mine included — a company-wide cost decision, not performance. I'd shipped what I was brought in to do.",
+    prompt: "Why did the Paris Match engagement end? / Why did it overlap with your current job?",
+    tags: ["transitions", "framing", "paris-match"],
+    shortAnswer: "It was a part-time contract (Nov 2025 – Jun 2026). It overlapped with my start at Anakatech in January, which is my full-time role; in June the client ended the engagement as they wound down external contractors. Not performance-related: the feeds platform and editor were shipped.",
     answer: `Clean and **non-defensive**:
-- "It was a **defined-term engagement**. As it wrapped, they were going through a **budget review** and didn't renew several external teams — mine included. It was a company-wide cost decision, not performance-related; I'd shipped what I was brought in to do."
+- "Paris Match was a **part-time contract**. It overlapped with my start at Anakatech in January, my main, full-time contract. In June the client **ended the engagement**, part of winding down external contractors [confirm wording]. Not performance-related: the feeds platform and the editor were shipped and running."
 
-> ⚠️ Say it **matter-of-factly and move on**. Contractors rolling off at term + a budget cut is completely normal — over-explaining or getting defensive is what signals insecurity, not the layoff itself. One or two sentences, then stop.`,
-    related: ["exp-media-client", "exp-why-us"],
+> ⚠️ Say it **matter-of-factly and move on**. The "part-time" label pre-empts overemployment concerns, so say it up front. One or two sentences, then stop.`,
+    related: ["exp-media-client", "exp-anakatech"],
   },
   {
     slug: "exp-sberbank", topic: "my-experience", kind: "behavioral", difficulty: "easy",
@@ -167,23 +219,23 @@ The value: **delivery never blocks on someone else**. I know where my depth ends
     slug: "exp-proudest", topic: "my-experience", kind: "behavioral", difficulty: "easy",
     prompt: "What work are you most proud of?",
     tags: ["proud"],
-    shortAnswer: "Owning a Contentful platform end-to-end solo — frontend, custom CMS apps, and the whole CI/CD + GCP pipeline — and reproducing the entire shape publicly (Lumen, Toolkit, RTE, plus Depot, Pulse, Girder) so it's inspectable, not just claimed. I turned NDA work into something a techlead can read.",
-    answer: `Frame around **ownership + tangibility**:
-- "Owning a **Contentful platform end-to-end** — the frontend, the custom in-CMS editor apps, and the entire **CI/CD + GCP pipeline** solo. And then reproducing the whole *shape* publicly so it's **inspectable**: Lumen (the platform), Editorial Toolkit, RTE — plus I built the backend side (Depot) and breadth pieces (Pulse, Girder)."
-- "I'm proud that I turned NDA work into something a techlead can **read the code and click the demos** — the résumé's claims are all verifiable."
+    shortAnswer: "The Paris Match feeds platform: event-driven (webhook → Pub/Sub → Node worker), partner feeds for MSN/Yahoo/Flipboard and Google News sitemaps, and making it idempotent enough to break a self-triggering webhook loop. Runner-up: shipping a feature through all three tiers at Anakatech (React → NestJS → Spring).",
+    answer: `Frame around **ownership + a hard problem solved**:
+- "The **feeds platform at Paris Match**. I built most of it: Contentful webhooks into a Cloud Run receiver, Pub/Sub, and a Node worker generating RSS and Google News sitemaps, including partner feeds for MSN, Yahoo and Flipboard. The part I'm proudest of is making it **idempotent**: the Post Feed sync was triggering itself through webhooks, and I broke that loop with edge filtering, a dedup window and field-level change checks."
+- Runner-up: "At Anakatech, shipping **Game Providers** through all three tiers myself: React screens, the NestJS layer, and the Spring service with an atomic publish."
 
-> Optionally add a specific: the round-trip-tested RTE transform, or the per-token CORS in Depot.`,
-    related: ["exp-specialty", "exp-media-client", "depot-cors"],
+> Optionally point to public code: the round-trip-tested RTE transform, or Depot.`,
+    related: ["exp-paris-feedback-loop", "exp-anakatech-game-providers", "exp-media-client"],
   },
   {
     slug: "exp-strengths", topic: "my-experience", kind: "behavioral", difficulty: "easy",
     prompt: "What are your strengths?",
     tags: ["strengths"],
-    shortAnswer: "1) End-to-end ownership — I take a product surface from architecture through the pipeline that ships it. 2) Calm, evidence-based judgment on trade-offs. 3) I bring structure to messy areas (process, design systems, testability). Back each with one concrete example.",
+    shortAnswer: "1) End-to-end ownership: I take features from UI through API to production. 2) Calm, evidence-based judgment on trade-offs. 3) I bring structure to messy areas (process, design systems, testability). Back each with one concrete example.",
     answer: `Pick 2–3, each with a **proof**:
-- **End-to-end ownership** — "I own a product surface from architecture to the CI/CD that ships it — at the media platform I ran the GCP pipeline solo."
-- **Calm, evidence-based judgment** — "I make trade-offs explicit and decide on data, not ego — e.g. rolling back a feature to avoid breaking 5 projects."
-- **I bring structure to chaos** — "I create process/design-systems/testability where they're missing — testing days and the UI-kit at EvionRP."
+- **End-to-end ownership:** "I own features from UI to production: at Anakatech I own the back office (React + NestJS) and ship releases; at Paris Match I built the feeds pipeline from webhook to CDN."
+- **Calm, evidence-based judgment:** "I make trade-offs explicit and decide on data, not ego, e.g. rolling back a feature to avoid breaking 5 projects."
+- **I bring structure to chaos:** "I create process/design-systems/testability where they're missing: testing days and the UI-kit at EvionRP."
 
 > Match the strengths you lead with to the **role's needs**. Always attach a one-line example.`,
     related: ["beh-weakness", "beh-quality", "exp-devops"],
@@ -204,15 +256,104 @@ The value: **delivery never blocks on someone else**. I know where my depth ends
     slug: "exp-resume-metrics", topic: "my-experience", kind: "behavioral", difficulty: "medium",
     prompt: "How do you back up your résumé bullets with numbers (defensibly)?",
     tags: ["metrics", "resume"],
-    shortAnswer: "Use real counts where you have them (solo pipeline = 0 DevOps; ~23 screens; 5 projects; 4 months); label improvements as estimates ('didn't benchmark, but roughly…'); prefer relative for the rest. Never state an invented precise number as fact.",
+    shortAnswer: "Use real counts from the repos (~190 tickets at Anakatech; ~290-commit / 3-environment release; ~80% of the feeds platform's commits; 3 partner feeds; ~23 screens at EvionRP); label improvements as estimates; prefer relative for the rest. Never state an invented precise number as fact.",
     answer: `Defensible framing per bullet:
-- **"cut launch time / UI latency" (RN rewrite):** hybrid→native removes the webview layer — lead **qualitative** ("noticeably faster cold start, smoother interactions"). If pushed: "we didn't benchmark, but **order of ~30–40% faster startup** is typical for that migration" — always flagged as an estimate.
-- **"custom in-CMS editor apps":** count them — "**~7 editor tools** across multiple field/page locations" (the Toolkit repro has seven).
-- **"ran GCP deploys solo":** the number is **solo / 0 dedicated DevOps** — say it plainly.
-- **"core UI framework"** every screen rendered through: **~23 interfaces**, ~6-person team.
-- **UI-kit impact:** reasoning-based estimate — new-screen dev "a few days → under a day" (~**3–5×**), derived from the workflow change (hand-rolling+debugging → composing kit parts).
+- **Anakatech:** ~**190 tickets** across 3 repos since Jan 2026; a release of a **~290-commit / ~200-file** MR to **3 prod environments**. Real counts from git.
+- **Paris Match:** wrote **~80%** of the feeds platform's commits; partner feeds for **3 partners** (MSN, Yahoo, Flipboard); the RTE app is **100%** mine. Don't claim other apps or the GKE/CI infra.
+- **RN rewrite (Internetica):** lead **qualitative** ("noticeably faster cold start"); if pushed, flag any number as an estimate.
+- **EvionRP:** **~23 interfaces**, ~6-person team; debounce "~70–80% fewer requests on input screens" is a derived estimate (typing bursts → 1–2 calls).
+- **UI-kit impact:** reasoning-based estimate, new-screen dev "a few days → under a day".
 
-> Rule: real counts = stated as fact; improvements = labeled estimates; everything else = relative ("far fewer duplicate bugs"). Be ready to explain how you'd derive any number.`,
+> Rule: real counts = stated as fact; improvements = labeled estimates; everything else = relative. Be ready to explain how you'd derive any number.`,
     related: ["beh-quantify-impact", "exp-internetica", "beh-initiative"],
+  },
+  {
+    slug: "exp-anakatech", topic: "my-experience", kind: "behavioral", difficulty: "medium",
+    prompt: "Walk me through your current role (Anakatech).",
+    tags: ["anakatech", "fullstack", "igaming"],
+    shortAnswer: "Fullstack on the back office of a multi-tenant B2B iGaming game aggregator: React/TS UI → NestJS BFF → Java 17/Spring Boot services. ~190 tickets since Jan 2026 across all three tiers: promo tools (tournaments, Win Rush, jackpots), reports, Brazilian regulatory work, query performance, a prize-model migration.",
+    answer: `**Engagement:** full-time **contract via InDevLabs** (German dev vendor) with Anakatech as the end client, since Jan 2026; I invoice as a registered sole proprietor. The contract scope says "React development", so my title is **Senior Frontend Engineer**; in practice I work across all three tiers below. If asked: "I was brought in for the React back office and grew into the NestJS layer and the Java services."
+
+**Context:** Anakatech builds a **B2B game aggregator**: it aggregates casino games from providers and distributes them to **regulated operators**, with a promo layer on top (tournaments, Win Rush, jackpots, translations, reports). Multi-tenant: data scoped by **customer → brand**.
+
+**Stack, and I work in all three tiers:**
+- **Back-office UI:** React + TypeScript, MUI DataGrid, Jest/RTL
+- **BFF:** NestJS (JWT/Passport, Swagger), proxying to the aggregator
+- **Core services:** Java 17 / Spring Boot 2.7, Redis (Redisson task scheduler), Flyway, Jenkins, SonarCloud gates
+
+**What I own:** features **end-to-end**. A typical ticket touches a screen, a BFF endpoint and a Spring service + tests. ~**190 tickets** since Jan 2026.
+
+**Autonomy (earned, not default):** I started with every back-office PR reviewed; once the team trusted my work, I became the **de facto owner of the back office: the React frontend and the NestJS BFF**. I take features from ticket to production on my own. On the **Java services** I still go through review from the backend team, deliberately: it's not my main stack, and review there catches the mistakes I'm likely to make.
+
+**Highlights (each has its own card):**
+- Brazilian regulation: admin-level time zones → \`exp-anakatech-brazil-tz\`
+- Normalizing tournament prizes without breaking consumers → \`exp-anakatech-prize-migration\`
+- A feature through all three tiers (Game Providers) → \`exp-anakatech-game-providers\`
+- Performance: N+1 → single paged query, batched winner counts, bounded aggregations, parallelized screen loads
+- Correctness/security: money in **minor units**, brand-scoped data, permission checks, escaping rich-text links (XSS)
+
+> Industry framing: "B2B platform for **regulated** operators", said calmly and matter-of-factly, then go straight to the engineering. Don't apologize for the domain.
+> ⚠️ Never phrase autonomy as "nobody reviews my code": on US teams that sounds like a process gap. Say "graduated from reviewed PRs to owning the back-office frontend and BFF", and present the Java review as **your** choice to keep quality high where you're less experienced. That reads as self-awareness, a senior signal.`,
+    related: ["exp-anakatech-brazil-tz", "exp-anakatech-prize-migration", "exp-anakatech-game-providers", "beh-release-stand-in"],
+  },
+  {
+    slug: "exp-anakatech-brazil-tz", topic: "my-experience", kind: "behavioral", difficulty: "medium",
+    prompt: "Tell me about implementing a regulatory/compliance requirement.",
+    tags: ["anakatech", "compliance", "time-zones", "star"],
+    shortAnswer: "Brazil's new betting regulation required operators to see reports and schedules in their own time zone. Time zone lived at the customer level; I moved it to the admin-account level and made every report, financial export, list and date picker work in the admin's zone, converting search ranges to UTC for the backend, with a safe default fallback.",
+    answer: `**Situation:** Brazil launched its regulated betting market, and our operators there needed the back office (reports, financial exports, promo schedules) to work in **their local time**. Time-zone config lived at the **customer** level, and most screens just used the browser's clock.
+
+**Task:** Make the platform time-zone-correct per **admin account**, without breaking non-Brazilian customers.
+
+**Action:**
+- Moved the time-zone setting from customer level to **admin-account level** (user management).
+- Added a single \`getAdminTimeZone\` source of truth with a **fallback default** when an admin has none set, so nothing could render "no zone".
+- Converted **search date ranges from admin TZ → UTC** before they hit the backend; formatted results back in admin TZ.
+- Applied it everywhere time shows up: financial report, Game History, tournaments list, Period presets, and **date pickers** ("today" and the minimum selectable date anchored to the admin's clock, not the browser's).
+
+**Result:** Brazilian operators got reports and schedules that match their legal day, and other customers saw no change. A whole class of "off-by-a-day near midnight" bugs disappeared.
+
+> Key insight to say out loud: *store and query in UTC, convert only at the edges, one source of truth for "whose clock".* Good bridge to any date/time-bugs question.`,
+    related: ["exp-anakatech", "beh-quality"],
+  },
+  {
+    slug: "exp-anakatech-prize-migration", topic: "my-experience", kind: "behavioral", difficulty: "hard",
+    prompt: "Tell me about a data-model change you made in a live system.",
+    tags: ["anakatech", "backend", "migration", "java", "star"],
+    shortAnswer: "Tournament prizes were stored as one packed string per tournament (placeValue). I normalized them into a row per place with a prize type, backfilled existing tournaments, kept places that had already paid out untouched, and rebuilt the legacy placeValue string from the rows wherever it was read, so old consumers kept working while the back office moved to the new model.",
+    answer: `**Situation:** In the Java aggregator, a tournament's prizes were a **packed string** (\`placeValue\`). You couldn't query by place, store a prize type per place, or record what a place actually paid.
+
+**Task:** Move to a **proper per-place model** without breaking existing consumers (widgets, reports, back office) or rewriting history for tournaments that already paid out.
+
+**Action:**
+- Introduced a **prize row per place** with its **prize type**; the back office now writes prizes through that path (write path covered by tests).
+- **Backfilled** every existing tournament's places with a prize type.
+- Guarded history: **kept the row of a place that already paid**, and recorded the paid prize type on tournament history.
+- **Backward compatibility:** built the legacy \`placeValue\` string *from the rows* wherever it's read, so old readers saw the same shape. When one consumer still expected the flat legacy shape, we reverted that read to it rather than forcing the change through.
+- Then dropped the packed column, removed reads of it from the result DTOs, and deleted stale prizes as a list.
+
+**Result:** Prizes became queryable and typed per place, history stayed accurate, and **no consumer broke** during the switch.
+
+> Name the pattern: **expand → backfill → dual-read/compat → contract.** That's the vocabulary interviewers listen for in "zero-downtime schema change".`,
+    related: ["exp-anakatech", "sd-api-design", "cicd-deploy-strategies"],
+  },
+  {
+    slug: "exp-anakatech-game-providers", topic: "my-experience", kind: "behavioral", difficulty: "medium",
+    prompt: "Walk me through a feature you built end-to-end, frontend to backend.",
+    tags: ["anakatech", "fullstack", "star"],
+    shortAnswer: "Game Providers management: React screens (list, search by status, create/edit through one call) → NestJS BFF forwarding the configuration → Spring Boot persisting provider config, hiding a switched-off provider's games, and publishing inactive providers atomically after reading the session once. Unit tests on every tier.",
+    answer: `**Situation:** Admins had no way to manage **game providers** (switch one off, configure it) from the back office.
+
+**Task:** Ship the whole feature across all three tiers.
+
+**Action:**
+- **Java / Spring Boot:** stored the provider configuration; when a provider is **switched off, its games are hidden**; read the session **once** and published the set of inactive providers **atomically** (no half-applied state visible to readers). Covered controllers and the name-uniqueness check with tests.
+- **NestJS BFF:** forwarded the configuration endpoints, covered the providers search with tests.
+- **React:** Game Providers screens: list with search by status, **save through a single call**, adopt the id the backend assigns on create, correct per-game brand counts.
+
+**Result:** One self-contained feature shipped by one person across UI, API and core service. Ops can turn a provider off and its games disappear for operators consistently.
+
+> This is THE answer to "are you really fullstack?". Lead with the **atomic publish** detail: it shows you think about consistency, not just CRUD.`,
+    related: ["exp-anakatech", "sd-consistency", "sd-api-design"],
   },
 ];
