@@ -29,6 +29,7 @@ import { experience } from "./data/experience.mjs";
 import { behavioral } from "./data/behavioral.mjs";
 import { meta } from "./data/meta.mjs";
 import { reposExtra } from "./data/repos-extra.mjs";
+import { wire } from "./data/wire.mjs";
 import { performance } from "./data/performance.mjs";
 import { accessibility } from "./data/accessibility.mjs";
 import { security } from "./data/security.mjs";
@@ -415,6 +416,7 @@ const questions = [
   ...behavioral,
   ...meta,
   ...reposExtra,
+  ...wire,
   ...performance,
   ...accessibility,
   ...security,
