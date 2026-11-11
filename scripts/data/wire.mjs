@@ -54,7 +54,9 @@ So retries, out-of-order jobs and republishes that change nothing all **converge
 
 **The loop at Paris Match:** a sync job wrote back to Contentful, which fired the webhook that started it. These three layers are the general fix: drop self-caused events at the edge, dedup, and make writes no-ops when nothing changed.
 
-> Bug I hit while deploying: demo sample dates were relative to each serverless instance's boot time, so a new instance produced different bytes and every rebuild looked like a full change. Fix: anchor dates to an epoch stored once in Redis. Good "a bug you found" story: determinism has to hold across instances, not just within one.`,
+> Bug I hit while deploying: demo sample dates were relative to each serverless instance's boot time, so a new instance produced different bytes and every rebuild looked like a full change. Fix: anchor dates to an epoch stored once in Redis. Good "a bug you found" story: determinism has to hold across instances, not just within one.
+
+> **Bug found going live (the better story):** QStash rejected ':' in the deduplication id, so every enqueue failed. The receiver had already set its Redis dedup marker, so Contentful's retry was dropped as a "duplicate": dedup turned a transient failure into a **lost event**. The log showed it plainly (\`deduped … publish:v7\` with no worker run). Fix: sanitize ids for QStash, and **release the marker when enqueueing fails** so the retry gets through; regression tests for both. Lesson: a dedup marker must only mean "handed off successfully", so set it and enqueue as one unit, or undo it on failure.`,
     related: ["exp-paris-feedback-loop", "sd-idempotency", "wire-why-queue"],
   },
   {
