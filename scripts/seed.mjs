@@ -37,6 +37,8 @@ import { performance } from "./data/performance.mjs";
 import { accessibility } from "./data/accessibility.mjs";
 import { security } from "./data/security.mjs";
 import { vetting } from "./data/vetting.mjs";
+import { market } from "./data/market.mjs";
+import { contentful } from "./data/contentful.mjs";
 
 const topics = [
   { slug: "my-repos", title: "My Repos", emoji: "🗂️", order: 0, description: "Deep-dives on the portfolio projects — be fluent when they open your code." },
@@ -51,6 +53,7 @@ const topics = [
   { slug: "web-performance", title: "Web Performance", emoji: "⚡", order: 9, description: "Core Web Vitals, loading, rendering." },
   { slug: "accessibility", title: "Accessibility", emoji: "♿", order: 10, description: "Semantic HTML, ARIA, keyboard, WCAG." },
   { slug: "security", title: "Security", emoji: "🔒", order: 11, description: "XSS, CSRF, CSP, auth, OWASP." },
+  { slug: "contentful", title: "Contentful", emoji: "🧩", order: 12, description: "APIs, content modeling, migrations, preview, apps, scale." },
 ];
 
 const coreQuestions = [
@@ -427,6 +430,8 @@ const questions = [
   ...accessibility,
   ...security,
   ...vetting,
+  ...market,
+  ...contentful,
 ];
 
 async function run() {
