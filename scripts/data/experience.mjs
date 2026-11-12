@@ -6,15 +6,15 @@ export const experience = [
     slug: "exp-pitch", topic: "my-experience", kind: "behavioral", difficulty: "medium",
     prompt: "Tell me about yourself / walk me through your background.",
     tags: ["pitch", "intro"],
-    shortAnswer: "60-sec Present → Past → Future: Now (fullstack, 6 yrs, React + Node/TS; own the back office of a B2B iGaming platform, plus Java services under review) → Proof (Paris Match: event-driven feeds platform + the newsroom's rich-text editor; EvionRP real-time game UI) → Why here (a remote product team in Europe, owning features end-to-end).",
+    shortAnswer: "60-sec Present → Past → Future: Now (fullstack, 6 yrs, React + Node/TS; own the back office of a B2B iGaming platform, plus Java services under review) → Proof (Paris Match: event-driven feeds platform + the newsroom's rich-text editor; EvionRP real-time game UI) → Why here (a remote B2B contract with a product team, owning features end-to-end).",
     answer: `A clean **Present → Past → Future** structure (~45–60s):
 
 - **Present:** "I'm a fullstack engineer, 6 years, mostly **React and Node.js in TypeScript**. Right now I'm at **Anakatech**, a B2B platform for regulated gaming operators, where I own the **back office**, the React app and its NestJS layer, and ship changes into the **Java/Spring** services when a feature needs it."
 - **Past (proof):** "Before that, at **Paris Match**, I built most of their **event-driven feeds platform**, Contentful webhooks through Pub/Sub to a Node worker publishing RSS and Google News sitemaps for MSN, Yahoo and Flipboard, and the newsroom's **custom rich-text editor**. Earlier, at EvionRP, I owned the UI framework of a **real-time multiplayer game client**."
-- **Future (why you):** "I'm looking for a **remote product team in Europe** where I can own features end-to-end. I've rebuilt patterns from my NDA work publicly, happy to walk through any of it."
+- **Future (why you):** "I work as a **remote B2B contractor**, and I'm looking for a product team where I can own features end-to-end. I've rebuilt patterns from my NDA work publicly, happy to walk through any of it."
 
 > Practice out loud until it's 45–60s and natural. End by inviting them in ("happy to go deeper on any of it").`,
-    related: ["exp-anakatech", "exp-media-client", "exp-why-europe"],
+    related: ["exp-anakatech", "exp-media-client", "exp-why-b2b"],
   },
   {
     slug: "exp-media-client", topic: "my-experience", kind: "behavioral", difficulty: "medium",
@@ -141,16 +141,16 @@ So: a frontend specialist who understands the platform above and below the UI.`,
     related: ["cicd-what-in-pipeline", "cicd-secrets", "beh-release-stand-in"],
   },
   {
-    slug: "exp-why-europe", topic: "my-experience", kind: "behavioral", difficulty: "easy",
-    prompt: "Why are you looking at remote roles in Europe?",
-    tags: ["positioning", "remote"],
-    shortAnswer: "I'm in Lisbon, on UTC+0 (UTC+1 in summer): the same working day as the UK and one hour behind most of the EU. My recent work is already European (Paris Match, and a European vendor at Anakatech), and I want a remote-first product team where I own features end-to-end.",
-    answer: `Keep it about **fit**:
-- **Timezone:** "I'm in **Lisbon**, so my day is the UK's day and one hour behind Paris or Berlin. Standups, reviews and incidents happen in my working hours."
-- **Track record:** "My recent work is European already: Paris Match's Contentful platform, and my current contract through a European vendor."
-- **Intent:** "I want a remote-first team doing serious product work, where I can own features from the UI to the release."
+    slug: "exp-why-b2b", topic: "my-experience", kind: "behavioral", difficulty: "easy",
+    prompt: "Why do you work as a remote B2B contractor rather than as an employee?",
+    tags: ["positioning", "remote", "contract"],
+    shortAnswer: "It's how I work today: I invoice through my own registered business, so any company can engage me without a local entity, an EOR or visa sponsorship. From Lisbon (UTC+0/+1) I cover the European day and overlap the US East Coast afternoon. What I want from the engagement is ownership of real product work, not a short body-shop gig.",
+    answer: `Keep it practical and about their convenience:
+- **Easy to engage:** "I invoice through my own registered business. No local entity, no EOR, no sponsorship on your side."
+- **Hours:** "I'm in **Lisbon**, UTC+0 (UTC+1 in summer): the whole European day, and the US East Coast morning is my afternoon."
+- **Commitment:** "Contract doesn't mean part-time attention. On my current contract I own the back office, the React app and its NestJS layer."
 
-> Lead with timezone and fit. Answer right-to-work questions with your exact status in one sentence (see \`meta-availability\`); don't bring up money unprompted.`,
+> If they only hire employees, ask whether contractor-to-hire or an EOR is possible; don't argue the model.`,
     related: ["exp-lisbon", "exp-pitch", "meta-availability"],
   },
   {
@@ -160,10 +160,10 @@ So: a frontend specialist who understands the platform above and below the UI.`,
     shortAnswer: "One personal sentence (yours, true), then the professional angle: Lisbon puts me on the UK and EU working day, with a tech scene and a good base for remote work.",
     answer: `Professional and brief:
 - **Your reason, one sentence.** Fill this in with the true reason and keep it short; interviewers ask to make sure you're settled, not for the story.
-- **Then the angle that matters to them:** "It puts me on the European working day: same hours as London, one hour behind Paris and Berlin."
+- **Then the angle that matters to them:** "As a remote contractor it's a convenient base: UTC+0/+1 covers the European day and overlaps the US East Coast."
 
 > ⚠️ Skip politics and long backstories. If they ask how long you've been there or plan to stay, answer plainly.`,
-    related: ["exp-why-europe"],
+    related: ["exp-why-b2b"],
   },
   {
     slug: "exp-leaving-evion", topic: "my-experience", kind: "behavioral", difficulty: "hard",
@@ -250,7 +250,7 @@ So: a frontend specialist who understands the platform above and below the UI.`,
 - **Growth:** "I want to grow toward **tech-lead** — more architecture and mentoring — while staying **hands-on**. I already mentor and drive initiatives; I want to do more of that."
 
 > Avoid "I want to be a manager in 2 years" unless true. Tie your goal to **what the role offers**.`,
-    related: ["exp-why-europe", "exp-strengths"],
+    related: ["exp-why-b2b", "exp-strengths"],
   },
   {
     slug: "exp-resume-metrics", topic: "my-experience", kind: "behavioral", difficulty: "medium",
