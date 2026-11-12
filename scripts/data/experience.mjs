@@ -6,15 +6,15 @@ export const experience = [
     slug: "exp-pitch", topic: "my-experience", kind: "behavioral", difficulty: "medium",
     prompt: "Tell me about yourself / walk me through your background.",
     tags: ["pitch", "intro"],
-    shortAnswer: "60-sec Present → Past → Future: Now (fullstack, 6 yrs, React + Node/TS; own the back office of a B2B iGaming platform, plus Java services under review) → Proof (Paris Match: event-driven feeds platform + the newsroom's rich-text editor; EvionRP real-time game UI) → Why here (remote team, US hours, own features end-to-end).",
+    shortAnswer: "60-sec Present → Past → Future: Now (fullstack, 6 yrs, React + Node/TS; own the back office of a B2B iGaming platform, plus Java services under review) → Proof (Paris Match: event-driven feeds platform + the newsroom's rich-text editor; EvionRP real-time game UI) → Why here (a remote B2B contract with a product team, owning features end-to-end).",
     answer: `A clean **Present → Past → Future** structure (~45–60s):
 
 - **Present:** "I'm a fullstack engineer, 6 years, mostly **React and Node.js in TypeScript**. Right now I'm at **Anakatech**, a B2B platform for regulated gaming operators, where I own the **back office**, the React app and its NestJS layer, and ship changes into the **Java/Spring** services when a feature needs it."
 - **Past (proof):** "Before that, at **Paris Match**, I built most of their **event-driven feeds platform**, Contentful webhooks through Pub/Sub to a Node worker publishing RSS and Google News sitemaps for MSN, Yahoo and Flipboard, and the newsroom's **custom rich-text editor**. Earlier, at EvionRP, I owned the UI framework of a **real-time multiplayer game client**."
-- **Future (why you):** "I'm looking for a **remote team on US hours** where I can own features end-to-end, UI to API. I've rebuilt patterns from my NDA work publicly, happy to walk through any of it."
+- **Future (why you):** "I work as a **remote B2B contractor**, and I'm looking for a product team where I can own features end-to-end. I've rebuilt patterns from my NDA work publicly, happy to walk through any of it."
 
 > Practice out loud until it's 45–60s and natural. End by inviting them in ("happy to go deeper on any of it").`,
-    related: ["exp-anakatech", "exp-media-client", "exp-why-us"],
+    related: ["exp-anakatech", "exp-media-client", "exp-why-b2b"],
   },
   {
     slug: "exp-media-client", topic: "my-experience", kind: "behavioral", difficulty: "medium",
@@ -102,7 +102,7 @@ Real-time instincts from here are shown publicly in **Pulse** (canvas + rAF at 6
     prompt: "Tell me about your work at Internetica (React Native rewrite + BIM tooling).",
     tags: ["internetica", "react-native", "bim"],
     shortAnswer: "Outsourcing for telecom/marketplace/construction-tech: rewrote a hybrid app to native React Native (cut launch time and UI latency), and built BIM viewer extensions on three.js — clash-review and element-grouping tooling on an embedded 3D component. Girder reproduces the BIM work clean-room.",
-    answer: `**Role:** Frontend Developer (outsourcing) — telecom, marketplace, and construction-tech clients.
+    answer: `**Role:** Frontend Engineer (outsourcing), Apr 2020 – May 2022, for telecom, marketplace and construction-tech clients.
 
 **Two highlights:**
 - **Hybrid → native React Native rewrite** — moved a hybrid app to native RN, cutting launch time and UI latency.
@@ -141,29 +141,29 @@ So: a frontend specialist who understands the platform above and below the UI.`,
     related: ["cicd-what-in-pipeline", "cicd-secrets", "beh-release-stand-in"],
   },
   {
-    slug: "exp-why-us", topic: "my-experience", kind: "behavioral", difficulty: "easy",
-    prompt: "Why are you looking for US remote roles specifically?",
-    tags: ["positioning", "remote"],
-    shortAnswer: "I'm in São Paulo, UTC-3: 1–2 hours ahead of US Eastern, so my whole working day overlaps with US teams. I want a remote-first team doing serious product work, which is concentrated in the US.",
-    answer: `Keep it about **fit and professionalism**:
-- **Timezone:** "I'm in **São Paulo, UTC-3**: 1–2 hours ahead of US Eastern (2 in winter, 1 in summer), so I work the team's day, not an offset one."
-- **Culture/market:** "I want a **remote-first** team doing serious product engineering, and that's concentrated in the US."
-- **Intent:** "I've set up my hours and my portfolio around working with US teams."
+    slug: "exp-why-b2b", topic: "my-experience", kind: "behavioral", difficulty: "easy",
+    prompt: "Why do you work as a remote B2B contractor rather than as an employee?",
+    tags: ["positioning", "remote", "contract"],
+    shortAnswer: "It's how I work today: I invoice through my own registered business, so any company can engage me without a local entity, an EOR or visa sponsorship. From Lisbon (UTC+0/+1) I cover the European day and overlap the US East Coast afternoon. What I want from the engagement is ownership of real product work, not a short body-shop gig.",
+    answer: `Keep it practical and about their convenience:
+- **Easy to engage:** "I invoice through my own registered business. No local entity, no EOR, no sponsorship on your side."
+- **Hours:** "I'm in **Lisbon**, UTC+0 (UTC+1 in summer): the whole European day, and the US East Coast morning is my afternoon."
+- **Commitment:** "Contract doesn't mean part-time attention. On my current contract I own the back office, the React app and its NestJS layer."
 
-> Lead with timezone + fit. Don't bring up visas or money unprompted.`,
-    related: ["exp-sao-paulo", "exp-pitch"],
+> If they only hire employees, ask whether contractor-to-hire or an EOR is possible; don't argue the model.`,
+    related: ["exp-lisbon", "exp-pitch", "meta-availability"],
   },
   {
-    slug: "exp-sao-paulo", topic: "my-experience", kind: "behavioral", difficulty: "easy",
-    prompt: "Why are you based in São Paulo / Brazil?",
+    slug: "exp-lisbon", topic: "my-experience", kind: "behavioral", difficulty: "easy",
+    prompt: "Why are you based in Lisbon?",
     tags: ["positioning", "location"],
-    shortAnswer: "A great base: a big tech scene and good quality of life. And the professional win: UTC-3, 1–2 hours ahead of US Eastern, with no daylight saving on my side, so my working day fully overlaps with US teams.",
-    answer: `Professional and upbeat:
-- "It's a great base: one of the largest tech communities in Latin America, and quality of life."
-- "The professional win is the **timezone**: UTC-3, 1–2 hours ahead of US Eastern (Brazil has no daylight saving), so I'm on the team's working day."
+    shortAnswer: "One personal sentence (yours, true), then the professional angle: Lisbon puts me on the UK and EU working day, with a tech scene and a good base for remote work.",
+    answer: `Professional and brief:
+- **Your reason, one sentence.** Fill this in with the true reason and keep it short; interviewers ask to make sure you're settled, not for the story.
+- **Then the angle that matters to them:** "As a remote contractor it's a convenient base: UTC+0/+1 covers the European day and overlaps the US East Coast."
 
-> ⚠️ Lead with the **timezone/professional** angle. Skip anything about prejudices/nationality/politics: it adds baggage the interviewer can't use. If asked about travel: you spent time in Colombia in late 2026, Brazil is your base.`,
-    related: ["exp-why-us"],
+> ⚠️ Skip politics and long backstories. If they ask how long you've been there or plan to stay, answer plainly.`,
+    related: ["exp-why-b2b"],
   },
   {
     slug: "exp-leaving-evion", topic: "my-experience", kind: "behavioral", difficulty: "hard",
@@ -250,7 +250,7 @@ So: a frontend specialist who understands the platform above and below the UI.`,
 - **Growth:** "I want to grow toward **tech-lead** — more architecture and mentoring — while staying **hands-on**. I already mentor and drive initiatives; I want to do more of that."
 
 > Avoid "I want to be a manager in 2 years" unless true. Tie your goal to **what the role offers**.`,
-    related: ["exp-why-us", "exp-strengths"],
+    related: ["exp-why-b2b", "exp-strengths"],
   },
   {
     slug: "exp-resume-metrics", topic: "my-experience", kind: "behavioral", difficulty: "medium",

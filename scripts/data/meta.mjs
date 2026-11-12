@@ -10,7 +10,7 @@ export const meta = [
 2. **Connect it to you** — why it fits your strengths and what you want (US remote, own a frontend surface end-to-end, strong practices).
 
 > ⚠️ Do the homework: skim their product, careers page, eng blog, and the JD. Mentioning something concrete ("I saw you're doing X on Y") beats any amount of generic enthusiasm. Prepare this **per company** — it's the easiest question to fail by winging.`,
-    related: ["exp-why-us", "meta-questions-to-ask"],
+    related: ["exp-why-b2b", "meta-questions-to-ask"],
   },
   {
     slug: "meta-questions-to-ask", topic: "interview-meta", kind: "behavioral", difficulty: "easy",
@@ -47,30 +47,30 @@ export const meta = [
 
 **Scripts:**
 - *Early ("What are your expectations?"):* "I'd like to learn more about the scope first. Could you share the budgeted range for this role? If it's in a reasonable market range for a senior fullstack contractor, I'm confident we'll align."
-- *Pushed for a number:* "For a senior fullstack contract role on US hours, I'm targeting **$6,000 to $7,500 a month**, depending on scope and the overall package." Then **stop talking**.
+- *Pushed for a number (B2B contract):* "For a senior frontend contract I'm targeting **$6,000 to $7,500 a month** with US clients, or **€4,500 to €5,500** with European ones, depending on scope." Then **stop talking**. Quote the client's currency.
 - *Hourly:* "Around **$40–45 an hour**, depending on scope and hours."
-- *"What are you making now?":* "My current contract is with a European vendor and isn't a useful benchmark for a US-market role. Based on the market for this level, I'm targeting $X–Y." Never say the number.
+- *"What are you making now?":* "My current contract isn't a useful benchmark for this role. Based on the market for this level, I'm targeting $X–Y." Never say the number.
 - *"That's above our budget":* "What range do you have? I'm flexible on structure: rate, hours, a review after 3 months." Don't drop more than ~10% on the spot; ask for time to think.
 - *Offer received:* "Thank you, I'm excited about it. Can I get back to you by {day}?" Always take a day. Counter once, politely, with a reason (scope, the three-tier experience, competing process if true).
 
 > ⚠️ The first number said out loud becomes the ceiling. Range bottom = a number you'd be happy with, not your minimum.
 > ⚠️ Your current rate is well below the US-remote market: treat it as irrelevant, never as a reference point.
 > Ask agencies what the **client** pays vs. what you get; a 40–60% markup is common, and knowing it helps you negotiate.`,
-    related: ["meta-availability", "exp-why-us"],
+    related: ["meta-availability", "exp-why-b2b"],
   },
   {
     slug: "meta-remote", topic: "interview-meta", kind: "behavioral", difficulty: "easy",
     prompt: "How do you work effectively as a remote engineer?",
     tags: ["remote", "communication"],
-    shortAnswer: "I'm in São Paulo on UTC-3, 1–2 hours ahead of US Eastern, so I'm reachable in real time. I over-communicate in writing (clear PRs, status, decisions), work async-friendly, flag blockers early, and keep a predictable schedule. I already work remotely with a team spread across Europe.",
+    shortAnswer: "I'm in Lisbon (UTC+0/+1), so I cover the European day and overlap the US East Coast in real time. I over-communicate in writing (clear PRs, status, decisions), work async-friendly, flag blockers early, and keep a predictable schedule. I already work remotely with a team spread across Europe.",
     answer: `Concrete habits (and lead with the timezone):
-- **Overlap:** "I'm in **São Paulo, UTC-3**: 1–2 hours ahead of US Eastern, so my full working day overlaps with US teams."
+- **Overlap:** "I'm in **Lisbon** (UTC+0, +1 in summer): the whole European day, and the US East Coast morning falls in my afternoon."
 - **Written-first:** clear **PR descriptions**, decisions written down, proactive **status updates**.
 - **Async-friendly:** default to docs/threads so people in other timezones aren't blocked on me. I do this today with a team in Europe.
 - **Flag blockers early**, keep a predictable schedule.
 
 > Remote success = **proactive communication**. Frame it as a strength you've deliberately built your setup around.`,
-    related: ["exp-why-us", "exp-sao-paulo"],
+    related: ["exp-why-b2b", "exp-lisbon"],
   },
   {
     slug: "meta-closing", topic: "interview-meta", kind: "behavioral", difficulty: "easy",
@@ -89,16 +89,17 @@ export const meta = [
     slug: "meta-availability", topic: "interview-meta", kind: "behavioral", difficulty: "easy",
     prompt: "When could you start? / logistics (notice, contract vs full-time).",
     tags: ["logistics", "contract"],
-    shortAnswer: "Know your answer cold: ~1 month notice, a start date, a registered sole proprietorship for B2B invoicing, full-time vs B2B contract (open to both), US working hours from São Paulo (UTC-3). Keep it simple and confident.",
+    shortAnswer: "Know your answer cold: ~1 month notice, a start date, a registered sole proprietorship for B2B invoicing, full-time vs B2B contract (open to both), remote B2B from Lisbon (UTC+0/+1). Keep it simple and confident.",
     answer: `Have the practical answers ready so you're not caught off guard:
 - **Start date / notice:** "About a month: my current contract has a one-month notice period."
 - **Contracting setup:** "I already invoice as a registered sole proprietor, so a B2B contract is straightforward; I'm also open to full-time through an EOR."
 - **Full-time vs B2B contract:** "open to both", and you can invoice as a contractor if that suits them.
-- **Hours/location:** "I'm in **São Paulo, Brazil, UTC-3**, 1–2 hours ahead of US Eastern: full overlap with US working hours."
+- **Hours/location:** "I'm in **Lisbon, Portugal**, on UTC+0 (UTC+1 in summer): the European day plus overlap with the US East Coast."
+- **Engagement model:** "I work B2B through my own registered business, so you don't need a local entity, an EOR or sponsorship."
 - Anything about equipment, tax/contracting logistics: handle briefly; don't over-share.
 
 > These are easy points to lose by fumbling. Rehearse a clean, confident 1-liner for each.`,
-    related: ["exp-why-us", "meta-salary"],
+    related: ["exp-why-b2b", "meta-salary"],
   },
   {
     slug: "meta-star-structure", topic: "interview-meta", kind: "behavioral", difficulty: "easy",
