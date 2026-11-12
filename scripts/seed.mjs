@@ -31,6 +31,8 @@ import { meta } from "./data/meta.mjs";
 import { reposExtra } from "./data/repos-extra.mjs";
 import { wire } from "./data/wire.mjs";
 import { podium } from "./data/podium.mjs";
+import { girder } from "./data/girder.mjs";
+import { standardsPass } from "./data/standards-pass.mjs";
 import { performance } from "./data/performance.mjs";
 import { accessibility } from "./data/accessibility.mjs";
 import { security } from "./data/security.mjs";
@@ -419,6 +421,8 @@ const questions = [
   ...reposExtra,
   ...wire,
   ...podium,
+  ...girder,
+  ...standardsPass,
   ...performance,
   ...accessibility,
   ...security,

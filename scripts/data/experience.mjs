@@ -102,7 +102,7 @@ Real-time instincts from here are shown publicly in **Pulse** (canvas + rAF at 6
     prompt: "Tell me about your work at Internetica (React Native rewrite + BIM tooling).",
     tags: ["internetica", "react-native", "bim"],
     shortAnswer: "Outsourcing for telecom/marketplace/construction-tech: rewrote a hybrid app to native React Native (cut launch time and UI latency), and built BIM viewer extensions on three.js — clash-review and element-grouping tooling on an embedded 3D component. Girder reproduces the BIM work clean-room.",
-    answer: `**Role:** Frontend Developer (outsourcing) — telecom, marketplace, and construction-tech clients.
+    answer: `**Role:** Frontend Engineer (outsourcing), Apr 2020 – May 2022, for telecom, marketplace and construction-tech clients.
 
 **Two highlights:**
 - **Hybrid → native React Native rewrite** — moved a hybrid app to native RN, cutting launch time and UI latency.
