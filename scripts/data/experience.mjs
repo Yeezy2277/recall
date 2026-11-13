@@ -294,7 +294,7 @@ So: a frontend specialist who understands the platform above and below the UI.`,
     prompt: "Walk me through your current role (Anakatech).",
     tags: ["anakatech", "fullstack", "igaming"],
     shortAnswer: "Fullstack on the back office of a multi-tenant B2B iGaming game aggregator: React/TS UI → NestJS BFF → Java 17/Spring Boot services. ~190 tickets since Jan 2026 across all three tiers: promo tools (tournaments, Win Rush, jackpots), reports, Brazilian regulatory work, query performance, a prize-model migration.",
-    answer: `**Engagement:** full-time **contract via InDevLabs** (German dev vendor) with Anakatech as the end client, since Jan 2026; I invoice as a registered sole proprietor. The contract scope says "React development", so my title is **Senior Frontend Engineer**; in practice I work across all three tiers below. If asked: "I was brought in for the React back office and grew into the NestJS layer and the Java services."
+    answer: `**Engagement:** full-time **contract via InDevLabs** (German dev vendor) with Anakatech as the end client, since Jan 2026; I invoice as a registered sole proprietor. The contract names no title, only the scope "React development"; my title is **Senior Full-stack Engineer, Contract** because that's the work: all three tiers below. If asked: "I was brought in for the React app and grew into the NestJS layer and the Java services." Don't argue that React or Next.js "is full-stack"; the work is the argument.
 
 **Context:** Anakatech builds a **B2B game aggregator**: it aggregates casino games from providers and distributes them to **regulated operators**, with a promo layer on top (tournaments, Win Rush, jackpots, translations, reports). Multi-tenant: data scoped by **customer → brand**.
 
