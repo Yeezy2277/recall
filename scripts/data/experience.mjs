@@ -6,10 +6,10 @@ export const experience = [
     slug: "exp-pitch", topic: "my-experience", kind: "behavioral", difficulty: "medium",
     prompt: "Tell me about yourself / walk me through your background.",
     tags: ["pitch", "intro"],
-    shortAnswer: "60-sec Present → Past → Future: Now (frontend engineer who works full-stack, 6 yrs, React + Node/TS; own the operator-facing app of a B2B iGaming platform and its NestJS BFF, plus Java services under review) → Proof (Paris Match: event-driven feeds platform + the newsroom's rich-text editor; EvionRP real-time game UI) → Why here (a remote B2B contract with a product team, owning features end-to-end).",
+    shortAnswer: "60-sec Present → Past → Future: Now (full-stack engineer who started in frontend, 6 yrs React/TS, Node.js since 2025; own the operator-facing app of a B2B iGaming platform and its NestJS BFF, plus Java services under review) → Proof (Paris Match: event-driven feeds platform + the newsroom's rich-text editor; EvionRP real-time game UI) → Why here (a remote B2B contract with a product team, owning features end-to-end).",
     answer: `A clean **Present → Past → Future** structure (~45–60s):
 
-- **Present:** "I'm a **frontend engineer who works full-stack**: six years of **React and TypeScript**, with **Node.js** behind it when a feature needs it. I build product web apps, mostly data-heavy tools, editors and real-time interfaces. Right now I'm at **Anakatech**, a B2B platform for regulated gaming operators, where I own the operator-facing app, the React frontend and its NestJS layer, and ship changes into the **Java/Spring** services when a feature needs it."
+- **Present:** "I'm a **full-stack engineer who started in frontend**. I've built web apps in **React and TypeScript** for six years, mostly data-heavy tools, editors and real-time interfaces, and since 2025 I take features through **Node.js** services and APIs as well. Right now I'm at **Anakatech**, a B2B platform for regulated gaming operators, where I own the operator-facing app from the React frontend through its NestJS layer, and ship changes into the **Java/Spring** services when a feature needs it."
 - **Past (proof):** "Before that, at **Paris Match**, I built most of their **event-driven feeds platform**, Contentful webhooks through Pub/Sub to a Node worker publishing RSS and Google News sitemaps for MSN, Yahoo and Flipboard, and the newsroom's **custom rich-text editor**. Earlier, at EvionRP, I owned the UI framework of a **real-time multiplayer game client**."
 - **Future (why you):** "I work as a **remote B2B contractor**, and I'm looking for a product team where I can own features end-to-end. I've rebuilt patterns from my NDA work publicly, happy to walk through any of it."
 
@@ -19,20 +19,23 @@ export const experience = [
   },
   {
     slug: "exp-frontend-or-fullstack", topic: "my-experience", kind: "behavioral", difficulty: "medium",
-    prompt: "Are you a frontend or a full-stack engineer? Your résumé says one thing and LinkedIn another.",
-    tags: ["positioning", "fullstack", "frontend"],
-    shortAnswer: "\"A frontend engineer who works full-stack.\" Six years of React and TypeScript is the core; Node.js is real production work, not side projects: the NestJS BFF I own at Anakatech and most of the Paris Match feeds platform (Cloud Run receiver, Pub/Sub, a Node worker). Java changes go through backend review. Every title, LinkedIn and the site say the same thing; résumés only change the order.",
+    prompt: "Your job titles say frontend but you apply for full-stack. Which are you?",
+    tags: ["positioning", "fullstack", "frontend", "career-path"],
+    shortAnswer: "\"A full-stack engineer who started in frontend.\" The titles are accurate for when I held them; the work moved. EvionRP: owned the frontend, its architecture and CI/CD. Paris Match (2025): most of what I built was Node.js, a webhook-driven feeds platform on Cloud Run and Pub/Sub. Anakatech now: features from the React app through the NestJS BFF, Java changes through review. Frontend is still where I'm strongest.",
     answer: `**The line:**
-> "I'm a frontend engineer who works full-stack. React and TypeScript are where I'm strongest, and I take features through the Node.js layer myself: I own a NestJS BFF today, and at Paris Match most of what I built was backend, the webhook receiver, Pub/Sub and the worker that publishes the feeds."
+> "I'm a full-stack engineer who started in frontend. The titles were right when I held them, but the work moved toward the backend over the last two roles, and today I take features from the UI to the API."
 
-**If they push on depth:**
-- **Backend I've owned:** NestJS BFF (Anakatech), the Node.js feeds worker with deduplication and an idempotent queue (Paris Match, rebuilt as Wire), a reading-time webhook service on Cloud Run.
-- **SQL and data:** the prize migration from a packed column to a per-place table without breaking the API; replacing N+1 queries with paged ones.
-- **Where I'm honest about limits:** Java/Spring Boot is working proficiency, through backend review; I haven't owned infrastructure (that was a platform engineer).
+**The path, in facts:**
+- **Internetica, Sberbank (2020–2023):** frontend. React, React Native, three.js, a shared component library.
+- **EvionRP (2023–2025):** owned the frontend of a game client: the UI framework, Feature-Sliced Design, a UI kit, and the CI/CD setup.
+- **Paris Match (2025–2026):** mostly backend. A Cloud Run receiver that checks webhook signatures, Pub/Sub, a Node.js worker that publishes RSS and Google News sitemaps, a reading-time service; plus the editor as a Contentful app.
+- **Anakatech (2026–):** the operator-facing app end to end: React, the NestJS BFF, Java/Spring Boot changes through backend review; a prize migration from a packed column to a table; N+1 queries replaced with paged ones.
 
-**Why it's consistent:** the full-stack résumé is titled "Senior Frontend / Full-stack Engineer", LinkedIn says "Senior Frontend Engineer, full-stack with Node.js", and the site says "who works full-stack". Same facts everywhere; only the order changes.
+**If they probe backend depth:** pick Wire (idempotency, dedup, queues), the feedback loop at Paris Match, the prize migration, and the N+1 fix. Say plainly where the limits are: Java is working proficiency through review, and infrastructure was a platform engineer's.
 
-> ⚠️ Don't call yourself a backend engineer and don't claim DevOps ownership. The precise version is stronger in interviews.`,
+**Why the résumé says "Senior Full-stack Engineer" and the job titles say frontend:** the top line describes the work I do now; job titles are what the contracts said. Both are true.
+
+> ⚠️ Don't rename past roles, don't call yourself a backend engineer, don't claim DevOps ownership.`,
     related: ["exp-pitch", "exp-anakatech", "exp-media-client", "exp-devops"],
   },
   {
