@@ -1,28 +1,30 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { GATE_COOKIE, computeToken } from "@/lib/gate";
 
+const OPEN = ["/login", "/api/unlock", "/api/health"];
+
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
-  if (pathname.startsWith("/login") || pathname.startsWith("/api/unlock")) {
+  if (OPEN.some((p) => pathname === p || pathname.startsWith(`${p}/`))) return NextResponse.next();
+
+  const secret = process.env.APP_SECRET?.trim();
+  if (!secret) {
+    // Local dev runs open. A deployed copy without its secret refuses instead
+    // of serving private notes to anyone.
+    if (process.env.VERCEL) return new NextResponse("Recall is not configured: set APP_PASSWORD and APP_SECRET.", { status: 503 });
     return NextResponse.next();
   }
-
-  const secret = process.env.APP_SECRET;
-  // If the gate isn't configured (local dev), don't lock. In production set
-  // both APP_PASSWORD and APP_SECRET so the app is private.
-  if (!secret) return NextResponse.next();
 
   const cookie = req.cookies.get(GATE_COOKIE)?.value;
-  if (cookie && cookie === (await computeToken(secret))) {
-    return NextResponse.next();
-  }
+  if (cookie && cookie === (await computeToken(secret))) return NextResponse.next();
 
   const url = req.nextUrl.clone();
   url.pathname = "/login";
-  url.searchParams.set("next", pathname);
+  url.search = "";
+  if (pathname !== "/") url.searchParams.set("next", pathname);
   return NextResponse.redirect(url);
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.svg).*)"],
 };
