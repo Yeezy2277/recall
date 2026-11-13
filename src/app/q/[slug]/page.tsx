@@ -1,63 +1,78 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getQuestion } from "@/lib/contentful";
-import { Markdown } from "@/components/Markdown";
-import { Confidence } from "@/components/Confidence";
+import { neighbours } from "@/core/content";
+import { getLibrary } from "@/lib/library";
+import { CardAnswer, CardHead } from "@/components/CardParts";
+import { RateBar } from "@/components/RateBar";
 
-export const revalidate = 60;
+// Must be a literal for Next; keep in step with REVALIDATE in lib/library.
+export const revalidate = 300;
 
-export default async function QuestionPage({ params }: { params: Promise<{ slug: string }> }) {
+type Params = { params: Promise<{ slug: string }> };
+
+export async function generateStaticParams() {
+  return (await getLibrary()).questions.map((q) => ({ slug: q.slug }));
+}
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
-  const q = await getQuestion(slug);
+  const q = (await getLibrary()).questions.find((x) => x.slug === slug);
+  return { title: q?.prompt ?? "Card not found" };
+}
+
+export default async function QuestionPage({ params }: Params) {
+  const { slug } = await params;
+  const lib = await getLibrary();
+  const q = lib.questions.find((x) => x.slug === slug);
   if (!q) notFound();
+  const topic = lib.topics.find((t) => t.slug === q.topic);
+  const bySlug = new Map(lib.questions.map((x) => [x.slug, x]));
+  const related = q.related.map((s) => bySlug.get(s)).filter((x) => x !== undefined);
+  const { prev, next } = neighbours(lib, slug);
 
   return (
-    <main className="wrap">
-      <div className="topbar">
-        <Link href={q.topic ? `/topic/${q.topic.slug}` : "/"}>
-          ← {q.topic ? q.topic.title : "Home"}
-        </Link>
-        <span className={`pill pill--${q.kind}`}>{q.kind}</span>
-      </div>
+    <div className="page page--narrow">
+      <article>
+        <CardHead q={q} topic={topic} />
+        <CardAnswer q={q} />
+      </article>
+      <RateBar slug={q.slug} />
 
-      <h1 style={{ fontSize: "1.5rem" }}>{q.prompt}</h1>
-
-      {q.shortAnswer && (
-        <div className="short">
-          <strong>TL;DR — </strong>
-          {q.shortAnswer}
-        </div>
-      )}
-
-      {q.answer && <Markdown>{q.answer}</Markdown>}
-
-      {q.tags.length > 0 && (
-        <div className="row" style={{ marginTop: 16 }}>
-          {q.tags.map((t) => (
-            <span key={t} className="tag">
-              #{t}
-            </span>
-          ))}
-        </div>
-      )}
-
-      <hr style={{ border: "none", borderTop: "1px solid var(--border)", margin: "24px 0" }} />
-      <Confidence slug={q.slug} />
-
-      {q.related.length > 0 && (
-        <section style={{ marginTop: 26 }}>
-          <h2 style={{ fontSize: "1rem" }}>Related</h2>
-          <ul className="q-list">
-            {q.related.map((r) => (
-              <li key={r.slug} className="q-item">
-                <Link href={`/q/${r.slug}`} style={{ flex: 1 }}>
+      {related.length > 0 && (
+        <section className="section" aria-labelledby="related-title">
+          <div className="section__head">
+            <h2 id="related-title">Related cards</h2>
+          </div>
+          <ul className="rows">
+            {related.map((r) => (
+              <li key={r.slug} className="rows__item" style={{ gridTemplateColumns: "minmax(0, 1fr) auto" }}>
+                <Link className="rows__link" href={`/q/${r.slug}`}>
                   {r.prompt}
                 </Link>
+                <span className="rows__meta">{r.kind}</span>
               </li>
             ))}
           </ul>
         </section>
       )}
-    </main>
+
+      {(prev || next) && (
+        <nav className="pager" aria-label={topic ? `More in ${topic.title}` : "More cards"}>
+          {prev && (
+            <Link href={`/q/${prev.slug}`}>
+              <span className="eyebrow">Previous</span>
+              <span>{prev.prompt}</span>
+            </Link>
+          )}
+          {next && (
+            <Link href={`/q/${next.slug}`} className="pager__next">
+              <span className="eyebrow">Next</span>
+              <span>{next.prompt}</span>
+            </Link>
+          )}
+        </nav>
+      )}
+    </div>
   );
 }

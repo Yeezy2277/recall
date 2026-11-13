@@ -1,0 +1,61 @@
+import { z } from "zod";
+
+/**
+ * Server env, validated once. Contentful and the password gate each come as a
+ * pair: half a pair is a misconfiguration and fails loudly (listing the
+ * variable names, never their values) instead of silently changing mode.
+ */
+
+const opt = z.preprocess((v) => (typeof v === "string" && v.trim() === "" ? undefined : v), z.string().trim().optional());
+
+const Env = z
+  .object({
+    CONTENTFUL_SPACE_ID: opt,
+    CONTENTFUL_ACCESS_TOKEN: opt,
+    CONTENTFUL_ENVIRONMENT: opt,
+    APP_PASSWORD: opt,
+    APP_SECRET: opt,
+  })
+  .superRefine((e, ctx) => {
+    if (Boolean(e.CONTENTFUL_SPACE_ID) !== Boolean(e.CONTENTFUL_ACCESS_TOKEN)) {
+      ctx.addIssue({ code: "custom", message: "CONTENTFUL_SPACE_ID and CONTENTFUL_ACCESS_TOKEN must be set together" });
+    }
+    if (Boolean(e.APP_PASSWORD) !== Boolean(e.APP_SECRET)) {
+      ctx.addIssue({ code: "custom", message: "APP_PASSWORD and APP_SECRET must be set together" });
+    }
+    if (e.APP_SECRET && e.APP_SECRET.length < 16) {
+      ctx.addIssue({ code: "custom", message: "APP_SECRET is too short; generate one with: openssl rand -base64 32" });
+    }
+    // Values copied from .env.example would otherwise fail later as a 401.
+    for (const [key, value] of Object.entries(e)) {
+      if (value && /^(your_|replace-with|choose-a)/.test(value)) {
+        ctx.addIssue({ code: "custom", message: `${key} still has the .env.example placeholder; set it or remove the line` });
+      }
+    }
+  });
+
+export type ServerEnv = {
+  contentful: { space: string; token: string; environment: string } | null;
+  gate: { password: string; secret: string } | null;
+};
+
+export function parseEnv(source: Record<string, string | undefined>): ServerEnv {
+  const parsed = Env.safeParse(source);
+  if (!parsed.success) {
+    throw new Error(`Invalid environment:\n  - ${parsed.error.issues.map((i) => i.message).join("\n  - ")}`);
+  }
+  const e = parsed.data;
+  return {
+    contentful:
+      e.CONTENTFUL_SPACE_ID && e.CONTENTFUL_ACCESS_TOKEN
+        ? { space: e.CONTENTFUL_SPACE_ID, token: e.CONTENTFUL_ACCESS_TOKEN, environment: e.CONTENTFUL_ENVIRONMENT ?? "master" }
+        : null,
+    gate: e.APP_PASSWORD && e.APP_SECRET ? { password: e.APP_PASSWORD, secret: e.APP_SECRET } : null,
+  };
+}
+
+let cached: ServerEnv | null = null;
+export function serverEnv(): ServerEnv {
+  cached ??= parseEnv(process.env);
+  return cached;
+}

@@ -1,37 +1,63 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getTopics, getQuestionsByTopic } from "@/lib/contentful";
+import { toIndex } from "@/core/content";
+import { getLibrary } from "@/lib/library";
+import { TopicCards } from "@/components/TopicCards";
 
-export const revalidate = 60;
+// Must be a literal for Next; keep in step with REVALIDATE in lib/library.
+export const revalidate = 300;
 
-export default async function TopicPage({ params }: { params: Promise<{ slug: string }> }) {
+type Params = { params: Promise<{ slug: string }> };
+
+export async function generateStaticParams() {
+  return (await getLibrary()).topics.map((t) => ({ slug: t.slug }));
+}
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
-  const [topics, questions] = await Promise.all([getTopics(), getQuestionsByTopic(slug)]);
-  const topic = topics.find((t) => t.slug === slug);
+  const topic = (await getLibrary()).topics.find((t) => t.slug === slug);
+  return { title: topic?.title ?? "Topic not found" };
+}
+
+export default async function TopicPage({ params }: Params) {
+  const { slug } = await params;
+  const lib = await getLibrary();
+  const topic = lib.topics.find((t) => t.slug === slug);
   if (!topic) notFound();
+  const cards = toIndex(lib).filter((c) => c.topic === slug);
 
   return (
-    <main className="wrap">
-      <div className="topbar">
-        <Link href="/">← Home</Link>
-        <span className="muted">{questions.length} cards</span>
+    <div className="page page--narrow">
+      <div className="crumbs">
+        <Link href="/">Today</Link>
+        <span aria-hidden="true">/</span>
+        <span>Catalogue</span>
       </div>
-      <h1>
-        {topic.emoji} {topic.title}
-      </h1>
-      {topic.description && <p className="muted">{topic.description}</p>}
-
-      <ul className="q-list" style={{ marginTop: 20 }}>
-        {questions.map((q) => (
-          <li key={q.slug} className="q-item">
-            <Link href={`/q/${q.slug}`} style={{ flex: 1 }}>
-              {q.prompt}
-            </Link>
-            <span className={`pill pill--${q.kind}`}>{q.kind}</span>
-          </li>
-        ))}
-      </ul>
-      {questions.length === 0 && <p className="muted">No cards here yet.</p>}
-    </main>
+      <div className="topic-head" style={{ marginTop: 14 }}>
+        <div className="topic-head__title">
+          <span className="code" aria-hidden="true">
+            {topic.code}
+          </span>
+          <div>
+            <h1>{topic.title}</h1>
+            {topic.description && <p className="lede" style={{ marginTop: 4 }}>{topic.description}</p>}
+          </div>
+        </div>
+        {cards.length > 0 && (
+          <Link href={`/review?topic=${topic.slug}`} className="btn btn--primary">
+            Drill this topic
+          </Link>
+        )}
+      </div>
+      {cards.length === 0 ? (
+        <div className="empty" style={{ marginTop: 24 }}>
+          <h2>No cards in this topic yet</h2>
+          <p>Add them to the dataset in scripts/data and run the seed, or create them in Contentful.</p>
+        </div>
+      ) : (
+        <TopicCards cards={cards} />
+      )}
+    </div>
   );
 }
