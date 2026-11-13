@@ -46,6 +46,18 @@ export default function LoginPage() {
           Interview prep cards. Enter the password to continue.
         </p>
         <form onSubmit={submit} noValidate>
+          {/* A fixed username lets password managers keep separate entries for Recall and Docket,
+              which share a parent domain and would otherwise offer one app's password to the other. */}
+          <input
+            type="text"
+            name="username"
+            autoComplete="username"
+            value="recall"
+            readOnly
+            tabIndex={-1}
+            aria-hidden="true"
+            className="sr-only"
+          />
           <label htmlFor="password">Password</label>
           <input
             id="password"
