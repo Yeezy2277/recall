@@ -7,7 +7,7 @@ export const meta = [
     shortAnswer: "Research-based: name something specific about THIS company (product, tech, engineering culture, a blog/talk) + connect it to what you do and want. Generic enthusiasm reads as 'I applied everywhere'. 2–3 sentences, specific.",
     answer: `Never generic. Structure:
 1. **One specific thing about them** — the product/problem, their tech stack, an engineering blog post/talk, how they work.
-2. **Connect it to you** — why it fits your strengths and what you want (US remote, own a frontend surface end-to-end, strong practices).
+2. **Connect it to you** — why it fits your strengths and what you want (a direct remote B2B contract, owning a frontend surface end-to-end, strong practices).
 
 > ⚠️ Do the homework: skim their product, careers page, eng blog, and the JD. Mentioning something concrete ("I saw you're doing X on Y") beats any amount of generic enthusiasm. Prepare this **per company** — it's the easiest question to fail by winging.`,
     related: ["exp-why-b2b", "meta-questions-to-ask"],
@@ -32,21 +32,21 @@ export const meta = [
     slug: "meta-salary", topic: "interview-meta", kind: "behavioral", difficulty: "hard",
     prompt: "What are your compensation expectations? / What are you making now?",
     tags: ["salary", "negotiation", "contract"],
-    shortAnswer: "Get their range first. If pushed, give a range whose bottom you'd be happy with: ~$6,000–7,500/month (≈$37–45/h) for senior fullstack contract work from LatAm, scaled to the employer type. Never anchor on your current rate (it's below market); answer 'current' questions with expectations. Contract ≠ salary: you cover taxes, vacation and equipment, so price that in.",
-    answer: `**Your numbers (estimates from 2026 LatAm-remote postings; re-check every few weeks):**
+    shortAnswer: "Get their range first. If pushed, give a range whose bottom you'd be happy with: ~$6,000–7,500/month (≈$40–45/h) with US clients or €4,500–5,500 with European ones for a senior frontend B2B contract, scaled to the employer type. Never anchor on your current rate (it's below market); answer 'current' questions with expectations. Contract ≠ salary: you cover taxes, vacation and equipment, so price that in.",
+    answer: `**Your numbers (rough 2026 estimates for a remote B2B contractor in Portugal; re-check every few weeks):**
 
 | Employer type | Typical range | Your ask |
 |---|---|---|
-| LatAm agency / nearshore (BairesDev-style) | ~$3,600–5,800/mo | **$5,000–6,000** |
-| US startup hiring in LatAm directly / via EOR | ~$4,500–7,000+/mo | **$6,000–7,500** |
-| Hourly contract | ~$30–50/h | **$38–45/h** |
-| EU / Russian-speaking companies abroad | ~€3,500–5,500/mo | **€4,500–5,500** |
+| European agency / outstaffing vendor | ~€3,500–5,000/mo | **€4,500–5,000** |
+| European product company or Contentful partner, direct B2B | ~€4,500–6,500/mo | **€4,500–5,500+** |
+| US company, direct B2B | ~$5,500–8,000/mo | **$6,000–7,500** |
+| Hourly contract | ~$30–55/h | **$40–45/h** |
 
 - **Walk-away:** decide it before the call (e.g. **$4,500/mo**). Below it, say no politely.
 - **Contract math:** as a contractor you pay your own taxes, vacation, sick days, hardware. A contract rate should be ~20–30% above an equivalent salary.
 
 **Scripts:**
-- *Early ("What are your expectations?"):* "I'd like to learn more about the scope first. Could you share the budgeted range for this role? If it's in a reasonable market range for a senior fullstack contractor, I'm confident we'll align."
+- *Early ("What are your expectations?"):* "I'd like to learn more about the scope first. Could you share the budgeted range for this role? If it's in a reasonable market range for a senior frontend contractor, I'm confident we'll align."
 - *Pushed for a number (B2B contract):* "For a senior frontend contract I'm targeting **$6,000 to $7,500 a month** with US clients, or **€4,500 to €5,500** with European ones, depending on scope." Then **stop talking**. Quote the client's currency.
 - *Hourly:* "Around **$40–45 an hour**, depending on scope and hours."
 - *"What are you making now?":* "My current contract isn't a useful benchmark for this role. Based on the market for this level, I'm targeting $X–Y." Never say the number.
@@ -54,7 +54,7 @@ export const meta = [
 - *Offer received:* "Thank you, I'm excited about it. Can I get back to you by {day}?" Always take a day. Counter once, politely, with a reason (scope, the three-tier experience, competing process if true).
 
 > ⚠️ The first number said out loud becomes the ceiling. Range bottom = a number you'd be happy with, not your minimum.
-> ⚠️ Your current rate is well below the US-remote market: treat it as irrelevant, never as a reference point.
+> ⚠️ Your current rate is below what direct clients pay: treat it as irrelevant, never as a reference point.
 > Ask agencies what the **client** pays vs. what you get; a 40–60% markup is common, and knowing it helps you negotiate.`,
     related: ["meta-availability", "exp-why-b2b"],
   },
@@ -89,11 +89,11 @@ export const meta = [
     slug: "meta-availability", topic: "interview-meta", kind: "behavioral", difficulty: "easy",
     prompt: "When could you start? / logistics (notice, contract vs full-time).",
     tags: ["logistics", "contract"],
-    shortAnswer: "Know your answer cold: ~1 month notice, a start date, a registered sole proprietorship for B2B invoicing, full-time vs B2B contract (open to both), remote B2B from Lisbon (UTC+0/+1). Keep it simple and confident.",
+    shortAnswer: "Know your answer cold: ~1 month notice, a start date, a registered sole proprietorship for B2B invoicing, B2B contracts only, remote from Lisbon (UTC+0/+1). Keep it simple and confident.",
     answer: `Have the practical answers ready so you're not caught off guard:
 - **Start date / notice:** "About a month: my current contract has a one-month notice period."
-- **Contracting setup:** "I already invoice as a registered sole proprietor, so a B2B contract is straightforward; I'm also open to full-time through an EOR."
-- **Full-time vs B2B contract:** "open to both", and you can invoice as a contractor if that suits them.
+- **Contracting setup:** "I already invoice as a registered sole proprietor, so a B2B contract is straightforward."
+- **Employment vs contract:** "I work on B2B contracts." If they only hire employees, ask whether a contract or contractor-to-hire is possible; don't argue the model.
 - **Hours/location:** "I'm in **Lisbon, Portugal**, on UTC+0 (UTC+1 in summer): the European day plus overlap with the US East Coast."
 - **Engagement model:** "I work B2B through my own registered business, so you don't need a local entity, an EOR or sponsorship."
 - Anything about equipment, tax/contracting logistics: handle briefly; don't over-share.

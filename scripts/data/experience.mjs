@@ -150,7 +150,7 @@ So: a frontend specialist who understands the platform above and below the UI.`,
 - **Hours:** "I'm in **Lisbon**, UTC+0 (UTC+1 in summer): the whole European day, and the US East Coast morning is my afternoon."
 - **Commitment:** "Contract doesn't mean part-time attention. On my current contract I own the back office, the React app and its NestJS layer."
 
-> If they only hire employees, ask whether contractor-to-hire or an EOR is possible; don't argue the model.`,
+> If they only hire employees, ask whether a contract or contractor-to-hire is possible; don't argue the model.`,
     related: ["exp-lisbon", "exp-pitch", "meta-availability"],
   },
   {
@@ -244,13 +244,13 @@ So: a frontend specialist who understands the platform above and below the UI.`,
     slug: "exp-career-goal", topic: "my-experience", kind: "behavioral", difficulty: "easy",
     prompt: "What are you looking for in your next role / where do you see yourself?",
     tags: ["goals", "motivation"],
-    shortAnswer: "A US remote team where I own a meaningful frontend surface end-to-end, with strong engineering practices (real reviews, CI, tests). Growth toward tech-lead — deeper architecture and mentoring — while staying hands-on. Grounded, not grandiose.",
+    shortAnswer: "A remote product team, on a direct B2B contract, where I own a meaningful frontend surface end-to-end, with strong engineering practices (real reviews, CI, tests). Growth toward tech-lead — deeper architecture and mentoring — while staying hands-on. Grounded, not grandiose.",
     answer: `Keep it **grounded and mutual-fit**:
-- **Now:** "A **US remote** team where I own a meaningful frontend surface end-to-end, with strong engineering practices — real code review, CI, testing."
+- **Now:** "A **remote product team**, on a direct B2B contract, where I own a meaningful frontend surface end-to-end, with strong engineering practices — real code review, CI, testing."
 - **Growth:** "I want to grow toward **tech-lead** — more architecture and mentoring — while staying **hands-on**. I already mentor and drive initiatives; I want to do more of that."
 
 > Avoid "I want to be a manager in 2 years" unless true. Tie your goal to **what the role offers**.`,
-    related: ["exp-why-b2b", "exp-strengths"],
+    related: ["exp-why-b2b", "exp-strengths", "exp-why-leaving"],
   },
   {
     slug: "exp-resume-metrics", topic: "my-experience", kind: "behavioral", difficulty: "medium",
