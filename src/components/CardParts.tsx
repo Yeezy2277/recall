@@ -1,0 +1,50 @@
+import Link from "next/link";
+import type { Question, Topic } from "@/core/content";
+import { InlineMarkdown, Markdown } from "./Markdown";
+
+export function CardHead({ q, topic }: { q: Question; topic: Topic | undefined }) {
+  return (
+    <>
+      <div className="crumbs">
+        {topic ? (
+          <Link href={`/topic/${topic.slug}`}>
+            <span className="code code--sm" aria-hidden="true">
+              {topic.code}
+            </span>{" "}
+            {topic.title}
+          </Link>
+        ) : (
+          <Link href="/">Today</Link>
+        )}
+      </div>
+      <h1 className="prompt">{q.prompt}</h1>
+      <p className="meta">
+        <span className="meta__kind">{q.kind}</span>
+        <span>{q.difficulty}</span>
+      </p>
+    </>
+  );
+}
+
+export function CardAnswer({ q }: { q: Question }) {
+  return (
+    <>
+      {q.shortAnswer && (
+        <div className="index-card">
+          <span className="eyebrow index-card__label">In short</span>
+          <InlineMarkdown>{q.shortAnswer}</InlineMarkdown>
+        </div>
+      )}
+      {q.answer && <Markdown>{q.answer}</Markdown>}
+      {q.tags.length > 0 && (
+        <ul className="tags" aria-label="Tags" style={{ listStyle: "none", padding: 0 }}>
+          {q.tags.map((t) => (
+            <li key={t} className="tag">
+              {t}
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}

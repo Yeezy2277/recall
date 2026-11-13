@@ -1,52 +1,86 @@
-# Recall — private interview-prep knowledge base
+# Recall
 
-A personal, **Contentful-driven** system for interview prep: repo deep-dives,
-behavioral **STAR** stories, and technical banks (JS/TS/React/CI-CD/system design) —
-with a related-question graph and a spaced-repetition **review mode**.
+A private interview-prep deck: deep dives on my portfolio repos, STAR stories,
+technical banks and market notes, with spaced repetition. Content lives in
+Contentful; review progress lives in the browser. Password-gated and not
+indexed; not part of the public portfolio.
 
-Private by design (password-gated). Not part of the public portfolio.
+## What it does
 
-## Stack
+- **Today**: how many cards are due, how many new ones are left for the day,
+  progress per topic, and search (press `/`).
+- **Review**: the prompt first; say the answer out loud, reveal it (`Space`),
+  rate it `1`–`4` (Again, Hard, Good, Easy). The next card is already prefetched.
+- **Drill a topic**: every card in one topic, new ones included, for the day
+  before an interview.
+- **Cards**: a ruled "in short" index card, the full answer, related cards,
+  previous and next within the topic.
+- **Progress export/import** moves the review state between devices.
 
-- **Next.js 15** (App Router) + TypeScript
-- **Contentful** for content (`prepTopic` + `prepQuestion`, read-only via CDA)
-- A **password gate** (Next middleware + HMAC-signed cookie) — no third-party auth
-- **Review state in localStorage** (confidence + last-seen) — so the app never
-  needs a management token at runtime and there's no write path to secure
-
-## Content model
+## How it works
 
 ```
-prepTopic  ── (topic) ──<  prepQuestion  >── (related) ──  prepQuestion
+scripts/data/*.mjs ──seed──▶ Contentful (prepTopic, prepQuestion)
+        │                          │ CDA via fetch, cached 5 min
+        └── fallback (no config) ──┴──▶ src/core/content (Zod) ──▶ static pages
+                                                                     │
+                                  localStorage ◀── src/core/schedule ┘ (client)
 ```
 
-- **prepTopic**: an epic (React, Behavioral, My Repos, …)
-- **prepQuestion**: `prompt`, `shortAnswer` (cheat-sheet), `answer` (markdown, with
-  code fences / STAR headings), `kind` (technical/behavioral/repo), `tags`,
-  and `related` — the "click to drill into a related card" graph.
+- **Pure core** (`src/core`): Leitner-box scheduling, the review queue, search
+  and content parsing. No React, no Next; unit-tested.
+- **Content**: two Delivery API calls (topics, questions) with plain `fetch`,
+  so Next's data cache holds them between requests; links are resolved by id.
+  Every entry goes through a Zod schema; a broken one is skipped with a reason.
+  All card, topic and review pages are prerendered (`generateStaticParams`) and
+  refreshed every five minutes. Markdown renders on the server only.
+- **Zero config**: without Contentful credentials the app reads the same dataset
+  the seed writes, so `npm run dev`, CI and tests need no secrets.
+- **Progress**: a box, due date and history per card in localStorage, read
+  through `useSyncExternalStore` (no effect-synced state). The old 1–5
+  confidence format migrates automatically.
+- **Gate**: middleware checks an HMAC-signed cookie; the password is compared in
+  constant time. Env is validated at startup (pairs, placeholders), every
+  response carries security headers and `X-Robots-Tag: noindex`.
+- `GET /api/health` reports booleans and the card count, never values.
 
-Namespaced `prep*` so it lives in the **same Contentful space** as the portfolio
-(no second space needed on the free tier); the app reads only these two types.
+### Scheduling
 
-## Setup
+| Box | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|---|
+| Next review | 10 min | 1 d | 3 d | 7 d | 16 d | 35 d | 90 d |
+
+Good moves a card up one box, Easy two, Hard keeps it and halves the wait,
+Again sends it to box 0. From box 3 a card counts as learned. Ten new cards a
+day by default; "Learn more" doubles that for the day.
+
+## Design
+
+Index-card catalogue. Hanken Grotesk for text (200 vs 800 weights for
+contrast) and Martian Mono for counters, catalogue codes and keys. Warm card
+stock in light mode, a graphite desk in dark; vermilion from an index card's
+red rule is the accent. Signature: the TL;DR is a ruled index card, and topics
+carry two-letter catalogue codes.
+
+## Run it
 
 ```bash
-cp .env.example .env      # fill Contentful + APP_PASSWORD + APP_SECRET
 npm install
-npm run migrate           # creates prepTopic / prepQuestion in your space
-npm run seed              # seeds topics + starter cards (repo deep-dives, STAR, banks)
-npm run dev               # http://localhost:3000  → /login
+npm run dev          # http://localhost:3000, sample data from scripts/data
 ```
 
-- `APP_PASSWORD` unlocks the app; `APP_SECRET` (`openssl rand -base64 32`) signs the cookie.
-- On Vercel, set the same env vars. The middleware gate keeps it private on any plan.
+With Contentful:
 
-## Using it
+```bash
+cp .env.example .env  # fill Contentful, APP_PASSWORD, APP_SECRET
+npm run migrate       # creates prepTopic / prepQuestion
+npm run seed          # upserts the dataset (add -- --prune to remove orphans)
+```
 
-- **Home** — topics + a "review next" queue (lowest-confidence / never-seen first).
-- **Topic** — all cards in an area.
-- **Card** — prompt, TL;DR, deep answer, related cards, and a confidence rating.
-- **Review** (`/review`) — flip-card mode: say your answer out loud, reveal, rate recall.
+Checks: `npm run typecheck`, `npm test`, `npm run validate`, `npm run build`.
 
-Add new cards anytime in Contentful (or extend `scripts/seed.mjs`) — no redeploy
-needed (ISR, 60s).
+## Adding cards
+
+Write them in `scripts/data/<area>.mjs`, register the file in
+`scripts/data/index.mjs`, run `npm run validate`, then `npm run seed`. The site
+picks them up within five minutes.

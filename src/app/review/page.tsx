@@ -1,16 +1,17 @@
-import { getQuestions } from "@/lib/contentful";
-import { ReviewSession } from "@/components/ReviewSession";
+import type { Metadata } from "next";
+import { getLibrary } from "@/lib/library";
+import { ReviewStart } from "@/components/Review";
 
-export const revalidate = 60;
+// Must be a literal for Next; keep in step with REVALIDATE in lib/library.
+export const revalidate = 300;
+export const metadata: Metadata = { title: "Review" };
 
 export default async function ReviewPage() {
-  const questions = await getQuestions();
-  const cards = questions.map((q) => ({
-    slug: q.slug,
-    prompt: q.prompt,
-    kind: q.kind,
-    shortAnswer: q.shortAnswer,
-    answer: q.answer,
-  }));
-  return <ReviewSession cards={cards} />;
+  const lib = await getLibrary();
+  const deck = lib.questions.map((q) => ({ slug: q.slug, topic: q.topic }));
+  return (
+    <div className="page page--narrow">
+      <ReviewStart deck={deck} topics={lib.topics} />
+    </div>
+  );
 }
