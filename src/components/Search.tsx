@@ -1,61 +1,81 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useId, useRef } from "react";
 import Link from "next/link";
+import { search, type SearchDoc } from "@/core/search";
+import { setUrlParam, useUrlParam } from "@/lib/url";
 
-export type SearchItem = {
-  slug: string;
-  prompt: string;
-  kind: string;
-  topic: string;
-  tags: string[];
-  shortAnswer: string;
-};
+export type SearchItem = SearchDoc & { code: string };
 
 export function Search({ items }: { items: SearchItem[] }) {
-  const [q, setQ] = useState("");
-  const query = q.trim().toLowerCase();
+  // The query lives in the URL so a reload or the back button keeps it.
+  const query = useUrlParam("q") ?? "";
+  const input = useRef<HTMLInputElement>(null);
+  const id = useId();
+  const results = search(items, query);
+  const active = query.trim().length > 0;
 
-  const results = useMemo(() => {
-    if (!query) return [];
-    const terms = query.split(/\s+/);
-    return items
-      .map((it) => {
-        const hay = `${it.prompt} ${it.shortAnswer} ${it.topic} ${it.tags.join(" ")}`.toLowerCase();
-        const hits = terms.filter((t) => hay.includes(t)).length;
-        // Rank: prompt matches beat body matches.
-        const promptHits = terms.filter((t) => it.prompt.toLowerCase().includes(t)).length;
-        return { it, score: hits === terms.length ? hits + promptHits : 0 };
-      })
-      .filter((r) => r.score > 0)
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 40)
-      .map((r) => r.it);
-  }, [query, items]);
+  // "/" jumps to search from anywhere on the page, unless you're already typing.
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+      e.preventDefault();
+      input.current?.focus();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  function change(value: string) {
+    setUrlParam("q", value || null);
+  }
 
   return (
-    <div style={{ marginBottom: 28 }}>
-      <input
-        className="input"
-        placeholder="Search all cards…  (e.g. closures, useEffect, CORS)"
-        value={q}
-        onChange={(e) => setQ(e.target.value)}
-        autoComplete="off"
-      />
-      {query && (
-        <ul className="q-list" style={{ marginTop: 12 }}>
-          {results.length === 0 && <li className="muted">No matches for “{q}”.</li>}
+    <section className="search" aria-labelledby={`${id}-label`}>
+      <label id={`${id}-label`} htmlFor={`${id}-input`} className="sr-only">
+        Search all cards
+      </label>
+      <div className="search__field">
+        <input
+          ref={input}
+          id={`${id}-input`}
+          className="search__input"
+          type="search"
+          placeholder="Search cards"
+          value={query}
+          onChange={(e) => change(e.target.value)}
+          onKeyDown={(e) => e.key === "Escape" && change("")}
+          autoComplete="off"
+          spellCheck={false}
+        />
+        {!active && (
+          <span className="search__hint" aria-hidden="true">
+            press <kbd>/</kbd>
+          </span>
+        )}
+      </div>
+      <p className="search__status" aria-live="polite">
+        {active ? (results.length ? `${results.length} matching card${results.length === 1 ? "" : "s"}` : `No cards match “${query.trim()}”. Try fewer or shorter words.`) : ""}
+      </p>
+      {active && results.length > 0 && (
+        <ul className="rows">
           {results.map((r) => (
-            <li key={r.slug} className="q-item">
-              <Link href={`/q/${r.slug}`} style={{ flex: 1 }}>
+            <li key={r.slug} className="rows__item">
+              <span>
+                <span className="code code--sm" aria-hidden="true">
+                  {r.code}
+                </span>
+              </span>
+              <Link className="rows__link" href={`/q/${r.slug}`}>
                 {r.prompt}
               </Link>
-              <span className="tag">{r.topic}</span>
-              <span className={`pill pill--${r.kind}`}>{r.kind}</span>
+              <span className="rows__meta">{r.topic}</span>
             </li>
           ))}
         </ul>
       )}
-    </div>
+    </section>
   );
 }
