@@ -14,6 +14,7 @@ export const topics = [
   { slug: "accessibility", title: "Accessibility", order: 10, description: "Semantic HTML, ARIA, keyboard, WCAG." },
   { slug: "security", title: "Security", order: 11, description: "XSS, CSRF, CSP, auth, OWASP." },
   { slug: "contentful", title: "Contentful", order: 12, description: "APIs, content modeling, migrations, preview, apps, scale." },
+  { slug: "nextjs", title: "Next.js", order: 13, description: "Rendering modes, caching, App Router, performance, auth, Redux." },
 ];
 
 export const coreQuestions = [
