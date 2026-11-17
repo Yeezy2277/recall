@@ -46,6 +46,7 @@ const CODES: Record<string, string> = {
   accessibility: "AX",
   security: "SC",
   contentful: "CF",
+  nextjs: "NX",
 };
 
 export function topicCode(slug: string): string {
