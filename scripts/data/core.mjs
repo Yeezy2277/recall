@@ -14,6 +14,8 @@ export const topics = [
   { slug: "accessibility", title: "Accessibility", order: 10, description: "Semantic HTML, ARIA, keyboard, WCAG." },
   { slug: "security", title: "Security", order: 11, description: "XSS, CSRF, CSP, auth, OWASP." },
   { slug: "contentful", title: "Contentful", order: 12, description: "APIs, content modeling, migrations, preview, apps, scale." },
+  // order 13 is Next.js (cards/nextjs)
+  { slug: "ai-engineering", title: "AI Engineering", order: 14, description: "RAG, agents, evals, structured output, MCP, cost." },
 ];
 
 export const coreQuestions = [
