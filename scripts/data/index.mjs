@@ -20,6 +20,8 @@ import { security } from "./security.mjs";
 import { vetting } from "./vetting.mjs";
 import { market } from "./market.mjs";
 import { contentful } from "./contentful.mjs";
+import { porter } from "./porter.mjs";
+import { ai } from "./ai.mjs";
 
 export { topics };
 
@@ -44,4 +46,6 @@ export const questions = [
   ...vetting,
   ...market,
   ...contentful,
+  ...porter,
+  ...ai,
 ];

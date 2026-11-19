@@ -14,8 +14,9 @@ export const experience = [
 - **Future (why you):** "I work as a **remote B2B contractor**, and I'm looking for a product team where I can own features end-to-end. I've rebuilt patterns from my NDA work publicly, happy to walk through any of it."
 
 > Practice out loud until it's 45–60s and natural. End by inviting them in ("happy to go deeper on any of it").
+> **For an AI / AI Product role:** open with "I'm a product engineer who builds LLM features end to end", then Porter (RAG, agent, evals in CI, live), then the agentic work at jobs (Claude Code with MCP at Paris Match, daily at Anakatech), then the six years of product UI and services. See \`exp-ai-positioning\` for the "no commercial LLM" follow-up.
 > For a full-stack role, lead with Paris Match's feeds platform (webhooks, Pub/Sub, a Node worker) before the frontend work; for a frontend role, lead with the operator-facing app and the editor. Same facts, different order.`,
-    related: ["exp-anakatech", "exp-media-client", "exp-why-b2b", "exp-frontend-or-fullstack"],
+    related: ["exp-anakatech", "exp-media-client", "exp-why-b2b", "exp-frontend-or-fullstack", "exp-ai-positioning"],
   },
   {
     slug: "exp-frontend-or-fullstack", topic: "my-experience", kind: "behavioral", difficulty: "medium",
@@ -50,6 +51,7 @@ export const experience = [
 - **Article → Post Feed auto-sync**, including breaking a **webhook feedback loop** (see \`exp-paris-feedback-loop\`).
 - **Custom rich-text editor** (PlateJS, Contentful App Framework) for the newsroom: tables, lists, templates, embeds, paywall/article/media pickers, link editing, size validation, French UI.
 - **Reading-time** webhook service (Node, Docker, Cloud Run) and its display app; fixed word-count inflation on French text.
+- **Agentic development:** set up the company-provided Claude Code (CLAUDE.md, commands, hooks, subagents, MCP servers incl. Contentful MCP); wrote migrations and CMA scripts with agents (see \`exp-paris-agentic\`). Ran the architecture spike before the feeds platform; often turned short business briefs into scoped work.
 
 **Who did what (be precise):** deploy pipelines and the move to **GKE** were done by our platform/DevOps engineer; I containerized my services and worked inside that setup. Other custom apps (slug, related articles, authors…) were teammates' work.
 
@@ -377,5 +379,110 @@ So: a frontend specialist who understands the platform above and below the UI.`,
 
 > This is THE answer to "are you really fullstack?". Lead with the **atomic publish** detail: it shows you think about consistency, not just CRUD.`,
     related: ["exp-anakatech", "sd-consistency", "sd-api-design"],
+  },
+  {
+    slug: "exp-ai-positioning", topic: "my-experience", kind: "behavioral", difficulty: "hard",
+    prompt: "You're applying as an AI Product Engineer, but you haven't shipped LLM features to customers at a job. Why should we hire you?",
+    tags: ["positioning", "ai", "honesty", "porter"],
+    shortAnswer: "Say it straight, then show proof: \"At work I ship with agents every day: I set up Claude Code with MCP at Paris Match and use it on every feature at Anakatech. The LLM product side, structured output, RAG, agents and evals, I built end to end in Porter, which is live with its evals in CI. What I bring is six years of shipping product UI and services; what I'm adding is the LLM layer, and Porter shows how I do it: the model does judgement, code verifies, and everything is measured.\"",
+    answer: `**Don't dodge it, and don't inflate.** The interviewer is testing honesty and self-awareness as much as skill.
+
+**Structure:**
+1. **Acknowledge:** "Right, the customer-facing LLM features I've built are in Porter, my own product, not at an employer."
+2. **What's real at work:** agentic development daily. Paris Match: set up company-provided Claude Code (CLAUDE.md, commands, hooks, subagents, MCP servers incl. Contentful MCP), wrote migrations and CMA scripts with agents. Anakatech: most features drafted with Claude Code, reviewed, tested and owned by me.
+3. **Proof of the product side:** Porter, live, with numbers: RAG 98% / 96% recall on 53 cases, a tool-using agent with limits and a review queue, evals in CI. Offer to walk the code.
+4. **Why it transfers:** the hard parts of AI products are product engineering: data contracts, validation, UX for review, cost, failure handling. That's what I've done for six years.
+
+**Never say:** that Paris Match or Anakatech had RAG, agents or LLM features in the product. They didn't.
+
+> If they ask "why did you build Porter?": "I'd been on Contentful at Paris Match and saw how painful migrations are; it was the right problem to learn the LLM stack on properly, in public."`,
+    related: ["exp-pitch", "porter-architecture", "exp-paris-agentic", "ai-evals-basics"],
+  },
+  {
+    slug: "exp-paris-agentic", topic: "my-experience", kind: "behavioral", difficulty: "medium",
+    prompt: "How did you use AI / coding agents at Paris Match?",
+    tags: ["paris-match", "claude-code", "mcp", "agents", "ai"],
+    shortAnswer: "The company paid for Claude Code, and I set it up for the project: CLAUDE.md with the project's conventions, custom commands for repeated tasks, hooks, subagents, and MCP servers, the Contentful MCP among them. I used it for features, code review, tests and log analysis, and to write Contentful migrations and CMA scripts, which I reviewed and tested before they ran. It's how I got productive on Contentful fast.",
+    answer: `**Context:** part-time contract, new to Contentful, a lot to ship (feeds platform, editor app). The company provided Claude Code; the setup was my initiative.
+
+**What I set up:**
+- **CLAUDE.md:** the project's conventions and architecture, so the agent's drafts matched the codebase.
+- **Custom commands** for repeated tasks.
+- **Hooks** around the agent's actions.
+- **Subagents** for separate jobs.
+- **MCP servers**, including **Contentful MCP**, so the agent could read the content model and work against the space.
+
+**What I used it for:** feature drafts, code review, test generation, log analysis, Contentful migrations and Management API scripts.
+
+**How I kept it safe:** the agent drafts, I own it: read every diff, tests, and migrations checked before they ran.
+
+**Result:** productive on Contentful quickly, and shipped the feeds platform and the editor app as a part-timer.
+
+> ⚠️ Before interviews, write down your real specifics and add them here: 2–3 lines that were in CLAUDE.md, one custom command, what one hook did, what a subagent was for, which environment and token the Contentful MCP used. These are the follow-ups you'll get; never improvise them.`,
+    related: ["exp-media-client", "exp-agent-migrations", "ai-mcp", "exp-ai-positioning"],
+  },
+  {
+    slug: "exp-agent-migrations", topic: "my-experience", kind: "behavioral", difficulty: "hard",
+    prompt: "You let an AI agent write content-model migrations. How did you make sure they didn't break production content?",
+    tags: ["paris-match", "contentful", "migrations", "agents", "review"],
+    shortAnswer: "The agent drafted; I reviewed and tested every migration before it ran. The answer should name your actual safety steps; the standard Contentful pattern is: run against a sandbox environment cloned from master, check the content model and a sample of entries, make the migration idempotent or re-runnable, keep a way back (environment alias swap or a reverse migration), and only then run on master.",
+    answer: `**Frame:** "An agent writing a migration is a faster draft, not a lower bar. I treated the output like a junior's PR touching production data."
+
+**The safe Contentful flow (say only the parts you actually did):**
+1. **Read the diff:** field ids, types, validations, \`deleteField\` / \`changeFieldId\` are the dangerous ones.
+2. **Sandbox environment** cloned from master; run there first.
+3. **Verify:** content model in the web app, a sample of entries, the apps that read the fields (feeds worker, editor).
+4. **Re-runnable:** migrations that tolerate partial runs.
+5. **Rollback plan:** environment aliases (migrate a new environment, swap the alias) or a reverse migration.
+6. **Then master**, at a quiet time, with the team aware.
+
+**Where the agent helped:** CMA boilerplate, transform functions over many entries, reading the existing model via MCP.
+
+> ⚠️ Fill in from memory: which of these steps you really did at Paris Match, and one migration as an example (what changed and why). If you didn't use sandbox environments, say what you did instead; don't claim the textbook flow.`,
+    related: ["exp-paris-agentic", "cf-environments", "ai-mcp"],
+  },
+  {
+    slug: "exp-feeds-spike", topic: "my-experience", kind: "behavioral", difficulty: "medium",
+    prompt: "Tell me about a technical spike or an architecture decision you drove.",
+    tags: ["paris-match", "spike", "architecture", "feeds", "initiative"],
+    shortAnswer: "Before building the Paris Match feeds platform I ran the architecture spike: how Contentful events should reach feed generation and where feeds should live. Outcome: webhook → Cloud Run receiver with signature checks → Pub/Sub → Node.js worker → GCS behind a CDN, so the webhook acks fast, retries are free and feeds are static files. Then I built most of it.",
+    answer: `**Situation:** Paris Match needed RSS, Google News sitemaps and partner feeds (MSN, Yahoo, Flipboard) generated from Contentful.
+
+**Task:** decide the architecture before committing to it; that was my spike.
+
+**Questions a spike like this answers (keep the ones you actually covered):**
+- Do the work in the webhook, or queue it? (Webhooks want a fast 2xx; generation is slow and can fail → queue.)
+- Which queue? (Pub/Sub, already on GCP.)
+- Regenerate everything or patch incrementally? (Idempotent rebuilds are easier to make correct.)
+- Where do feeds live? (Static files on GCS behind a CDN: cheap, fast, survives worker outages.)
+- How do we trust the webhook? (Signature check in the receiver.)
+
+**Result:** that architecture shipped; I built most of it, and it later took the partner feeds and the article→post-feed sync without redesign. Public rebuild: Wire.
+
+> ⚠️ Fill in from memory: how long the spike took, what you prototyped, what you compared it against, who signed off.`,
+    related: ["exp-media-client", "wire-why-queue", "wire-architecture", "exp-paris-feedback-loop"],
+  },
+  {
+    slug: "exp-scoping-briefs", topic: "my-experience", kind: "behavioral", difficulty: "medium",
+    prompt: "Give an example of taking an ambiguous request and turning it into a shipped feature. (Product engineering / ownership.)",
+    tags: ["paris-match", "product-engineering", "ownership", "scoping", "ambiguity"],
+    shortAnswer: "At Paris Match the process was light: often I got a short brief from the business, and I took it from there: worked out the details, set the scope, split it into tasks and shipped it end to end across frontend, backend and Contentful. Pick one concrete feature and tell it as STAR: the one-line brief, the questions you asked, what you cut, what shipped.",
+    answer: `**The pattern (what a product engineer does):**
+1. **Clarify the goal**, not the solution: who uses it, what changes for them, how we know it worked.
+2. **Find the constraints:** content model, editors' workflow, partner specs, deadlines.
+3. **Scope:** smallest version that solves it; write down what's out.
+4. **Split into tasks** across Contentful (model/migration), backend (webhook/worker), frontend (app/UI).
+5. **Ship and check** with the people who asked.
+
+**STAR skeleton to fill:**
+- **S:** "The business asked for ___ in one or two sentences."
+- **T:** "No spec; I owned turning it into something buildable."
+- **A:** "I asked ___, decided ___, cut ___, built it across ___."
+- **R:** "Shipped in ___; editors/partners ___."
+
+**Candidates from your real work:** a partner feed (MSN / Yahoo / Flipboard), the article→post-feed sync, a feature of the editor app, the reading-time service.
+
+> ⚠️ Pick one and fill the blanks from memory before interviews. Most tasks still came from the business; say that, the point is what you did between the brief and production.`,
+    related: ["exp-media-client", "beh-ambiguity", "beh-ownership", "exp-feeds-spike"],
   },
 ];
