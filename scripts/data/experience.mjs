@@ -6,10 +6,10 @@ export const experience = [
     slug: "exp-pitch", topic: "my-experience", kind: "behavioral", difficulty: "medium",
     prompt: "Tell me about yourself / walk me through your background.",
     tags: ["pitch", "intro"],
-    shortAnswer: "60-sec Present → Past → Future: Now (full-stack engineer who started in frontend, 6 yrs React/TS, Node.js since 2025; own the operator-facing app of a B2B iGaming platform and its NestJS BFF, plus Java services under review) → Proof (Paris Match: event-driven feeds platform + the newsroom's rich-text editor; EvionRP real-time game UI) → Why here (a remote B2B contract with a product team, owning features end-to-end).",
+    shortAnswer: "60-sec Present → Past → Future: Now (full-stack engineer who started in frontend, 6 yrs React/TS, Node.js APIs since 2020, backend a main part of the work since 2025; own the operator-facing app of a B2B iGaming platform and its NestJS BFF, plus Java services under review) → Proof (Paris Match: event-driven feeds platform + the newsroom's rich-text editor; EvionRP real-time game UI) → Why here (a remote B2B contract with a product team, owning features end-to-end).",
     answer: `A clean **Present → Past → Future** structure (~45–60s):
 
-- **Present:** "I'm a **full-stack engineer who started in frontend**. I've built web apps in **React and TypeScript** for six years, mostly data-heavy tools, editors and real-time interfaces, and since 2025 I take features through **Node.js** services and APIs as well. Right now I'm at **Anakatech**, a B2B platform for regulated gaming operators, where I own the operator-facing app from the React frontend through its NestJS layer, and ship changes into the **Java/Spring** services when a feature needs it."
+- **Present:** "I'm a **full-stack engineer who started in frontend**. I've built web apps in **React and TypeScript** for six years, mostly data-heavy tools, editors and real-time interfaces, I've written **Node.js** APIs since 2020, and since 2025 backend services are a main part of my work. Right now I'm at **Anakatech**, a B2B platform for regulated gaming operators, where I own the operator-facing app from the React frontend through its NestJS layer, and ship changes into the **Java/Spring** services when a feature needs it."
 - **Past (proof):** "Before that, at **Paris Match**, I built most of their **event-driven feeds platform**, Contentful webhooks through Pub/Sub to a Node worker publishing RSS and Google News sitemaps for MSN, Yahoo and Flipboard, and the newsroom's **custom rich-text editor**. Earlier, at EvionRP, I owned the UI framework of a **real-time multiplayer game client**."
 - **Future (why you):** "I work as a **remote B2B contractor**, and I'm looking for a product team where I can own features end-to-end. I've rebuilt patterns from my NDA work publicly, happy to walk through any of it."
 
@@ -27,8 +27,9 @@ export const experience = [
 > "I'm a full-stack engineer who started in frontend. The titles were right when I held them, but the work moved toward the backend over the last two roles, and today I take features from the UI to the API."
 
 **The path, in facts:**
-- **Internetica, Sberbank (2020–2023):** frontend. React, React Native, three.js, a shared component library.
-- **EvionRP (2023–2025):** owned the frontend of a game client: the UI framework, Feature-Sliced Design, a UI kit, and the CI/CD setup.
+- **Internetica (2020–2022):** mostly frontend (React, React Native, three.js), plus REST and GraphQL APIs in Node.js: Express with MongoDB I modelled and set up, NestJS on later projects.
+- **Sberbank (2022–2023):** frontend only: feature flags, a shared component library.
+- **EvionRP (2023–2025):** owned the frontend of a game client: the UI framework, Feature-Sliced Design, a UI kit, and the CI/CD setup; REST and GraphQL endpoints in NestJS when features needed them.
 - **Paris Match (2025–2026):** mostly backend. A Cloud Run receiver that checks webhook signatures, Pub/Sub, a Node.js worker that publishes RSS and Google News sitemaps, a reading-time service; plus the editor as a Contentful app.
 - **Anakatech (2026–):** the operator-facing app end to end: React, the NestJS BFF, Java/Spring Boot changes through backend review; a prize migration from a packed column to a table; N+1 queries replaced with paged ones.
 
@@ -489,5 +490,23 @@ So: a frontend specialist who understands the platform above and below the UI.`,
 
 > ⚠️ Pick one and fill the blanks from memory before interviews. Most tasks still came from the business; say that, the point is what you did between the brief and production.`,
     related: ["exp-media-client", "beh-ambiguity", "beh-ownership", "exp-feeds-spike"],
+  },
+  {
+    slug: "exp-node-years", topic: "my-experience", kind: "behavioral", difficulty: "medium",
+    prompt: "How many years of Node.js do you have? The role asks for 5+ years of Node.js and React.",
+    tags: ["node.js", "positioning", "years", "mongodb"],
+    shortAnswer: "\"Node.js since 2020, so about six years, but at different depths. At Internetica I built REST and GraphQL APIs in Express with MongoDB I modelled myself, then NestJS on later projects; at EvionRP NestJS endpoints next to the frontend I owned. Since 2025 backend is a main part of my job: an event-driven feeds platform at Paris Match, and a NestJS BFF plus Java changes at Anakatech.\" React: six years, all of it in production.",
+    answer: `**Answer with the arc, not a single number:**
+- **2020–2022, Internetica:** REST and GraphQL APIs in Node.js for client projects. Express with **MongoDB that I modelled and set up**, NestJS on later projects. Mostly routine API work next to frontend.
+- **2023–2025, EvionRP:** NestJS endpoints when features needed them; the frontend was my main job.
+- **2025–2026, Paris Match:** mostly backend: Cloud Run receiver, Pub/Sub, Node.js workers, idempotency.
+- **2026–, Anakatech:** NestJS BFF in production, plus Java/Spring changes through review.
+
+**If they push on "5+ years of serious Node.js":** "Five years of Node.js API work, and the last two with backend as a main part of the job. The deep distributed work (queues, idempotency, BFF in production) is from the last two."
+
+**MongoDB:** real, at Internetica (schema design and setup for Express projects). Recent production data work is PostgreSQL and Redis; say so if they ask about Mongo at scale.
+
+> ⚠️ Don't inflate the Internetica/EvionRP API work into "backend owner". It was API work alongside frontend; the honest arc is the strong answer.`,
+    related: ["exp-frontend-or-fullstack", "exp-pitch", "exp-anakatech"],
   },
 ];
