@@ -168,26 +168,31 @@ So: a frontend specialist who understands the platform above and below the UI.`,
     slug: "exp-why-b2b", topic: "my-experience", kind: "behavioral", difficulty: "easy",
     prompt: "Why do you work as a remote B2B contractor rather than as an employee?",
     tags: ["positioning", "remote", "contract"],
-    shortAnswer: "It's how I work today: I invoice through my own registered business, so any company can engage me without a local entity, an EOR or visa sponsorship. From Lisbon (UTC+0/+1) I cover the European day and overlap the US East Coast afternoon. What I want from the engagement is ownership of real product work, not a short body-shop gig.",
+    shortAnswer: "It's how I work today: I invoice through my own registered business, so any company can engage me without a local entity, an EOR or visa sponsorship. I'm relocating to Berlin (German visa in progress); until then I work from Colombia, overlapping the European afternoon and the full US East Coast day. What I want from the engagement is ownership of real product work, not a short body-shop gig.",
     answer: `Keep it practical and about their convenience:
 - **Easy to engage:** "I invoice through my own registered business. No local entity, no EOR, no sponsorship on your side."
-- **Hours:** "I'm in **Lisbon**, UTC+0 (UTC+1 in summer): the whole European day, and the US East Coast morning is my afternoon."
+- **Hours:** "Until the move I work from Colombia (UTC-5): the whole US East Coast day, and the European afternoon overlaps my morning."
 - **Commitment:** "Contract doesn't mean part-time attention. On my current contract I own the back office, the React app and its NestJS layer."
 
 > If they only hire employees, ask whether a contract or contractor-to-hire is possible; don't argue the model.`,
-    related: ["exp-lisbon", "exp-pitch", "meta-availability"],
+    related: ["exp-location", "exp-pitch", "meta-availability"],
   },
   {
-    slug: "exp-lisbon", topic: "my-experience", kind: "behavioral", difficulty: "easy",
-    prompt: "Why are you based in Lisbon?",
-    tags: ["positioning", "location"],
-    shortAnswer: "One personal sentence (yours, true), then the professional angle: Lisbon puts me on the UK and EU working day, with a tech scene and a good base for remote work.",
-    answer: `Professional and brief:
-- **Your reason, one sentence.** Fill this in with the true reason and keep it short; interviewers ask to make sure you're settled, not for the story.
-- **Then the angle that matters to them:** "As a remote contractor it's a convenient base: UTC+0/+1 covers the European day and overlaps the US East Coast."
+    slug: "exp-location", topic: "my-experience", kind: "behavioral", difficulty: "medium",
+    prompt: "Your résumé says Berlin. Where are you based right now?",
+    tags: ["positioning", "location", "berlin", "honesty"],
+    shortAnswer: "Say it plainly: \"I'm relocating to Berlin; my long-term German visa is in progress. Until then I work remotely from Colombia, UTC-5, which covers the US East Coast day and the European afternoon. I work B2B through my own business, so my location doesn't change the contract.\" Never claim to be in Berlin before you are.",
+    answer: `**Why it gets asked:** contracts name the contractor's country, and a team wants to know your real hours. A clear answer up front reads as organised; a vague one reads as hiding something.
 
-> ⚠️ Skip politics and long backstories. If they ask how long you've been there or plan to stay, answer plainly.`,
-    related: ["exp-why-b2b"],
+**The answer:**
+- "I'm **relocating to Berlin**; the long-term German visa is in progress." (Add the expected date once you have one.)
+- "Until then I work from **Colombia (UTC-5)**: the full US East Coast day, and my morning overlaps the European afternoon."
+- "I'm a B2B contractor through my own registered business, so the location doesn't change anything on your side: no entity, no EOR."
+
+**If they ask about EU core hours:** say exactly what you can commit to (e.g. "I start at 7:00 my time, that's 13:00 in Berlin"), not "full CET day".
+
+> ⚠️ Never say you're in Berlin now, and don't let a "Berlin" résumé turn into an office or employee offer you can't accept: B2B and remote only, say so early.`,
+    related: ["exp-why-b2b", "meta-availability", "meta-remote"],
   },
   {
     slug: "exp-leaving-evion", topic: "my-experience", kind: "behavioral", difficulty: "hard",
