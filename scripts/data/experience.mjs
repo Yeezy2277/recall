@@ -169,10 +169,10 @@ So: a frontend specialist who understands the platform above and below the UI.`,
     slug: "exp-why-b2b", topic: "my-experience", kind: "behavioral", difficulty: "easy",
     prompt: "Why do you work as a remote B2B contractor rather than as an employee?",
     tags: ["positioning", "remote", "contract"],
-    shortAnswer: "It's how I work today: I invoice through my own registered business, so any company can engage me without a local entity, an EOR or visa sponsorship. I'm relocating to Berlin (German visa in progress); until then I work from Colombia, overlapping the European afternoon and the full US East Coast day. What I want from the engagement is ownership of real product work, not a short body-shop gig.",
+    shortAnswer: "It's how I work today: I invoice through my own registered business, so any company can engage me without a local entity, an EOR or visa sponsorship. I live in Medellín, Colombia (UTC-5): the full US Eastern day and the European afternoon. What I want from the engagement is ownership of real product work, not a short body-shop gig.",
     answer: `Keep it practical and about their convenience:
 - **Easy to engage:** "I invoice through my own registered business. No local entity, no EOR, no sponsorship on your side."
-- **Hours:** "Until the move I work from Colombia (UTC-5): the whole US East Coast day, and the European afternoon overlaps my morning."
+- **Hours:** "I'm in Medellín (UTC-5): the whole US Eastern day, Pacific mornings, and my morning overlaps the European afternoon."
 - **Commitment:** "Contract doesn't mean part-time attention. On my current contract I own the back office, the React app and its NestJS layer."
 
 > If they only hire employees, ask whether a contract or contractor-to-hire is possible; don't argue the model.`,
@@ -180,19 +180,19 @@ So: a frontend specialist who understands the platform above and below the UI.`,
   },
   {
     slug: "exp-location", topic: "my-experience", kind: "behavioral", difficulty: "medium",
-    prompt: "Your résumé says Berlin. Where are you based right now?",
-    tags: ["positioning", "location", "berlin", "honesty"],
-    shortAnswer: "Say it plainly: \"I'm relocating to Berlin; my long-term German visa is in progress. Until then I work remotely from Colombia, UTC-5, which covers the US East Coast day and the European afternoon. I work B2B through my own business, so my location doesn't change the contract.\" Never claim to be in Berlin before you are.",
-    answer: `**Why it gets asked:** contracts name the contractor's country, and a team wants to know your real hours. A clear answer up front reads as organised; a vague one reads as hiding something.
+    prompt: "You're in Medellín. How does that work for us, and are you planning to move?",
+    tags: ["positioning", "location", "medellin", "timezone", "honesty"],
+    shortAnswer: "\"I live in Medellín, Colombia, UTC-5 all year: the same clock as New York in winter and an hour behind in summer, so your Eastern workday is my workday. I work B2B through my own company and invoice in USD, so there's no payroll or EOR on your side. Longer term a German visa is in progress; if a move ever falls inside a contract, I'll tell you before we sign and keep the hours we agreed.\"",
+    answer: `**Why it gets asked:** a US team wants to know your real hours, how they pay you, and whether you'll still be on their hours in six months.
 
 **The answer:**
-- "I'm **relocating to Berlin**; the long-term German visa is in progress." (Add the expected date once you have one.)
-- "Until then I work from **Colombia (UTC-5)**: the full US East Coast day, and my morning overlaps the European afternoon."
-- "I'm a B2B contractor through my own registered business, so the location doesn't change anything on your side: no entity, no EOR."
+- **Hours:** "Medellín, UTC-5 all year. Your Eastern day is my day; Pacific teams get their whole morning."
+- **Paying me:** "I'm a B2B contractor through my own registered business and invoice in USD. You keep a W-8 on file; no US payroll, no EOR." (Check with an accountant whether a Georgian sole proprietor signs W-8BEN or W-8BEN-E.)
+- **Plans:** only if they ask, or if a move would fall inside the contract: "A German long-term visa is in progress. If I move during our contract, I'll tell you in advance and keep the hours we agreed." Never let a client find out after signing.
 
-**If they ask about EU core hours:** say exactly what you can commit to (e.g. "I start at 7:00 my time, that's 13:00 in Berlin"), not "full CET day".
+**For European clients** the same facts in the other order: the Berlin move first, then the hours you can overlap now (the European afternoon).
 
-> ⚠️ Never say you're in Berlin now, and don't let a "Berlin" résumé turn into an office or employee offer you can't accept: B2B and remote only, say so early.`,
+> ⚠️ Never claim to live somewhere you don't, and never promise US work authorization or on-site work.`,
     related: ["exp-why-b2b", "meta-availability", "meta-remote"],
   },
   {

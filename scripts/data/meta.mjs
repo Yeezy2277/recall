@@ -62,9 +62,9 @@ export const meta = [
     slug: "meta-remote", topic: "interview-meta", kind: "behavioral", difficulty: "easy",
     prompt: "How do you work effectively as a remote engineer?",
     tags: ["remote", "communication"],
-    shortAnswer: "I'm relocating to Berlin (German visa in progress) and work from Colombia until then (UTC-5): the US East Coast day in full and the European afternoon. I over-communicate in writing (clear PRs, status, decisions), work async-friendly, flag blockers early, and keep a predictable schedule. I already work remotely with a team spread across Europe.",
+    shortAnswer: "I live in Medellín, Colombia (UTC-5): the US Eastern day in full, Pacific mornings, and the European afternoon. I over-communicate in writing (clear PRs, status, decisions), work async-friendly, flag blockers early, and keep a predictable schedule. I already work remotely with a team spread across Europe.",
     answer: `Concrete habits (and lead with the timezone):
-- **Overlap:** "I'm relocating to **Berlin**; my German visa is in progress. Until the move I work from Colombia (UTC-5): the whole US East Coast day, and the European afternoon overlaps my morning."
+- **Overlap:** "I'm in **Medellín, Colombia** (UTC-5): the whole US East Coast day, and the European afternoon overlaps my morning."
 - **Written-first:** clear **PR descriptions**, decisions written down, proactive **status updates**.
 - **Async-friendly:** default to docs/threads so people in other timezones aren't blocked on me. I do this today with a team in Europe.
 - **Flag blockers early**, keep a predictable schedule.
@@ -89,12 +89,12 @@ export const meta = [
     slug: "meta-availability", topic: "interview-meta", kind: "behavioral", difficulty: "easy",
     prompt: "When could you start? / logistics (notice, contract vs full-time).",
     tags: ["logistics", "contract"],
-    shortAnswer: "Know your answer cold: ~1 month notice, a start date, a registered sole proprietorship for B2B invoicing, B2B contracts only, relocating to Berlin (visa in progress), working remotely from Colombia (UTC-5) meanwhile. Keep it simple and confident.",
+    shortAnswer: "Know your answer cold: ~1 month notice, a start date, a registered sole proprietorship for B2B invoicing, B2B contracts only, remote from Medellín, Colombia (UTC-5), US Eastern hours. Keep it simple and confident.",
     answer: `Have the practical answers ready so you're not caught off guard:
 - **Start date / notice:** "About a month: my current contract has a one-month notice period."
 - **Contracting setup:** "I already invoice as a registered sole proprietor, so a B2B contract is straightforward."
 - **Employment vs contract:** "I work on B2B contracts." If they only hire employees, ask whether a contract or contractor-to-hire is possible; don't argue the model.
-- **Hours/location:** "I'm relocating to **Berlin**; the long-term German visa is in progress. Until the move I work from Colombia (UTC-5): the whole US East Coast day, and the European afternoon overlaps my morning."
+- **Hours/location:** "I'm in **Medellín, Colombia** (UTC-5): the whole US East Coast day, and the European afternoon overlaps my morning."
 - **Engagement model:** "I work B2B through my own registered business, so you don't need a local entity, an EOR or sponsorship."
 - Anything about equipment, tax/contracting logistics: handle briefly; don't over-share.
 
