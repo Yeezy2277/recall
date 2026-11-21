@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { clearLearning } from "@/lib/learning";
 import { exportProgress, importProgress, resetAll, sanitize, useProgress, useSyncStatus, type SyncStatus } from "@/lib/progress";
 
 function readText(f: File): Promise<string> {
@@ -54,8 +55,9 @@ export function ProgressTools() {
   }
 
   async function reset() {
-    if (!window.confirm(`Reset progress for all ${count} cards, here and on the server? This can't be undone; export first if you want a copy.`)) return;
+    if (!window.confirm(`Reset progress for all ${count} cards and the roadmap, here and on the server? This can't be undone; export first if you want a copy.`)) return;
     await resetAll();
+    clearLearning();
     setMessage({ kind: "ok", text: "Progress reset." });
   }
 

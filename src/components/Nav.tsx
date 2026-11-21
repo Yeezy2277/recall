@@ -18,6 +18,9 @@ export function Nav({ slugs }: { slugs: string[] }) {
       <Link href="/" aria-current={pathname === "/" ? "page" : undefined}>
         Today
       </Link>
+      <Link href="/roadmap" aria-current={pathname.startsWith("/roadmap") ? "page" : undefined}>
+        Roadmap
+      </Link>
       <Link href="/review" aria-current={reviewActive ? "page" : undefined}>
         Review
         {today > 0 && (

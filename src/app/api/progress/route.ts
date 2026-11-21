@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { SyncBody, type SyncResponse } from "@/core/sync";
 import { apiError } from "@/lib/api";
+import { sameOrigin } from "@/lib/origin";
 import { databaseAvailable, getDb } from "@/db/client";
 import { readAll, resetProgress, syncProgress } from "@/db/progress";
 
@@ -14,11 +15,6 @@ export const dynamic = "force-dynamic";
 
 const OFF: SyncResponse = { enabled: false, reason: "No database is configured; progress stays in this browser." };
 
-function sameOrigin(req: Request): boolean {
-  const origin = req.headers.get("origin");
-  if (!origin) return req.headers.get("sec-fetch-site") === "same-origin";
-  return origin === new URL(req.url).origin;
-}
 
 export async function GET() {
   if (!databaseAvailable()) return NextResponse.json(OFF);

@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { CdaCollection, fromCda, fromRepo, withDrills, type Library } from "@/core/content";
 import { serverEnv } from "./env";
+import { withRoadmap } from "./roadmap";
 
 /** Seconds between background refreshes of the card library. */
 export const REVALIDATE = 300;
@@ -45,7 +46,7 @@ export const getLibrary = cache(async (): Promise<Library> => {
     const data = await import("../../scripts/data/index.mjs");
     lib = fromRepo(data.topics, data.questions);
   }
-  lib = await addDrills(lib);
+  lib = withRoadmap(await addDrills(lib));
   if (lib.skipped.length) console.warn(`[recall] skipped ${lib.skipped.length} invalid entries:\n${lib.skipped.join("\n")}`);
   return lib;
 });

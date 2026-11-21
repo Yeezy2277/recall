@@ -29,3 +29,28 @@ export const SyncBody = z.object({
 export type SyncBody = z.infer<typeof SyncBody>;
 
 export type SyncResponse = { enabled: true; cards: Progress } | { enabled: false; reason: string };
+
+// ---- roadmap learning state ----
+
+export const LessonId = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*\/[a-z0-9]+(-[a-z0-9]+)*$/, "Lesson ids look like node/lesson");
+const NodeId = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+
+export const LearningBody = z.object({
+  lessons: z.record(LessonId, ms).refine((l) => Object.keys(l).length <= 2000, "Too many lessons in one sync"),
+  nodes: z.record(NodeId, z.object({ at: ms, score: z.number().int().min(0).max(5) })).refine((n) => Object.keys(n).length <= 500, "Too many nodes"),
+});
+export type LearningBody = z.infer<typeof LearningBody>;
+
+export type LearningResponse = ({ enabled: true } & LearningBody) | { enabled: false; reason: string };
+
+/** Lessons: the first time it was learned stands. Tests: the better score, then the later attempt. */
+export function mergeLearning(a: LearningBody, b: LearningBody): LearningBody {
+  const lessons = { ...a.lessons };
+  for (const [id, at] of Object.entries(b.lessons)) lessons[id] = Math.min(lessons[id] ?? at, at);
+  const nodes = { ...a.nodes };
+  for (const [id, t] of Object.entries(b.nodes)) {
+    const cur = nodes[id];
+    if (!cur || t.score > cur.score || (t.score === cur.score && t.at > cur.at)) nodes[id] = t;
+  }
+  return { lessons, nodes };
+}
