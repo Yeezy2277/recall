@@ -66,6 +66,32 @@ export function rate(prev: CardState | undefined, rating: Rating, now: number): 
   }
 }
 
+/**
+ * The first look at a card is study, not a test: the answer is open. "Got it"
+ * brings it back as a question in ten minutes (the first recall, same
+ * session); "I knew this" skips ahead to box 2, three days out.
+ */
+export type StudyChoice = "studied" | "knew";
+
+export function study(choice: StudyChoice, now: number): CardState {
+  const box = choice === "knew" ? 2 : 0;
+  return { box, due: now + (box === 0 ? AGAIN_DELAY : intervalMs(box)), last: now, added: now, reps: 0, lapses: 0 };
+}
+
+/**
+ * Two copies of the progress (this browser and the server) merge card by card:
+ * the more recent rating wins. Ratings are rare and per card, so last-writer
+ * wins is enough and never loses a whole device's history.
+ */
+export function mergeProgress(a: Progress, b: Progress): Progress {
+  const out: Progress = { ...a };
+  for (const [slug, st] of Object.entries(b)) {
+    const cur = out[slug];
+    if (!cur || st.last > cur.last) out[slug] = st;
+  }
+  return out;
+}
+
 /** What each button would do, for the "1d / 3d" hints under the rating buttons. */
 export function preview(prev: CardState | undefined, now: number): Record<Rating, number> {
   return {

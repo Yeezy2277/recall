@@ -3,7 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { AnchorHTMLAttributes } from "react";
-import { replaceProgress } from "@/lib/progress";
+import { readProgress, replaceProgress, setTransport } from "@/lib/progress";
+import { StudyBar } from "./StudyBar";
 import { DAY } from "@/core/schedule";
 import type { CardIndexItem } from "@/core/content";
 import { RateBar } from "./RateBar";
@@ -19,6 +20,8 @@ const stored = () => JSON.parse(localStorage.getItem("recall:v2") ?? "{}").cards
 
 beforeEach(() => {
   localStorage.clear();
+  // Browser-only mode: component tests never touch the network.
+  setTransport(null);
   replaceProgress({});
   window.history.replaceState(null, "", "/");
 });
@@ -86,6 +89,26 @@ describe("Search", () => {
     render(<Search items={items} />);
     await userEvent.keyboard("/");
     expect(document.activeElement).toBe(screen.getByRole("searchbox"));
+  });
+});
+
+describe("StudyBar", () => {
+  it("studies a new card: it comes back as a question in ten minutes", async () => {
+    const before = Date.now();
+    const done = vi.fn();
+    render(<StudyBar slug="closures" onDone={done} />);
+    await userEvent.click(screen.getByRole("button", { name: /Got it, quiz me later/ }));
+    const st = readProgress().closures!;
+    expect(st.box).toBe(0);
+    expect(st.due - before).toBeGreaterThanOrEqual(10 * 60 * 1000);
+    expect(st.due - before).toBeLessThan(11 * 60 * 1000);
+    expect(done).toHaveBeenCalledWith("studied");
+  });
+
+  it("skips ahead for a card you already knew", async () => {
+    render(<StudyBar slug="hoisting" />);
+    await userEvent.click(screen.getByRole("button", { name: /I already knew this/ }));
+    expect(readProgress().hoisting!.box).toBe(2);
   });
 });
 

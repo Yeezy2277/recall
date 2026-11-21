@@ -10,7 +10,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
         <h1 style={{ fontSize: "1.6rem", marginTop: 6 }}>Couldn&apos;t load the cards</h1>
         <p>
           The card library didn&apos;t load, usually because Contentful is unreachable for a moment. Your progress is
-          safe in this browser. Try again in a few seconds.
+          safe. Try again in a few seconds.
           {error.digest ? ` Reference: ${error.digest}.` : ""}
         </p>
         <div className="today__actions">

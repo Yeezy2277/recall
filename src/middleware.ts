@@ -18,6 +18,10 @@ export async function middleware(req: NextRequest) {
   const cookie = req.cookies.get(GATE_COOKIE)?.value;
   if (cookie && cookie === (await computeToken(secret))) return NextResponse.next();
 
+  // An API call gets a 401 it can handle, not a redirect to the login page.
+  if (pathname.startsWith("/api/")) {
+    return NextResponse.json({ error: "unauthorized", message: "Sign in to Recall first." }, { status: 401 });
+  }
   const url = req.nextUrl.clone();
   url.pathname = "/login";
   url.search = "";

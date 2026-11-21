@@ -33,11 +33,11 @@ export function Today({ index, topics, children }: { index: CardIndexItem[]; top
             </span>
             <div className="today__label">
               <h1 id="today-title" style={{ fontSize: "1.35rem" }}>
-                {queue.length === 1 ? "card to review" : "cards to review"}
+                {queue.length === 1 ? "card for today" : "cards for today"}
                 <span className="sr-only">: {ready ? queue.length : ""}</span>
               </h1>
               <span className="eyebrow">
-                {ready ? `${dueCount} due, ${newCount} new` : "stored in this browser"}
+                {ready ? `${dueCount} to recall, ${newCount} to study` : "loading your progress"}
               </span>
             </div>
           </div>
@@ -45,11 +45,11 @@ export function Today({ index, topics, children }: { index: CardIndexItem[]; top
             {!ready ? (
               // Same size as the real button, so nothing jumps when progress loads.
               <span className="btn btn--primary" aria-disabled="true">
-                Start review
+                Start
               </span>
             ) : queue.length > 0 ? (
               <Link href="/review" className="btn btn--primary">
-                Start review
+                Start
               </Link>
             ) : (
               (
@@ -60,7 +60,7 @@ export function Today({ index, topics, children }: { index: CardIndexItem[]; top
             )}
             {ready && queue.length === 0 && all.new > 0 && (
               <Link href="/review?more=1" className="btn">
-                Learn {Math.min(NEW_PER_DAY, all.new)} more new
+                Study {Math.min(NEW_PER_DAY, all.new)} more
               </Link>
             )}
           </div>

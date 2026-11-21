@@ -12,9 +12,14 @@
     "test": "vitest run",
     "migrate": "contentful space migration --space-id \"$CONTENTFUL_SPACE_ID\" --environment-id \"${CONTENTFUL_ENVIRONMENT:-master}\" --management-token \"$CONTENTFUL_MANAGEMENT_TOKEN\" --yes content-model/migrations/000-create-prep.cjs",
     "validate": "node scripts/validate-content.mjs",
-    "seed": "node --env-file-if-exists=.env scripts/seed.mjs"
+    "seed": "node --env-file-if-exists=.env scripts/seed.mjs",
+    "db:generate": "drizzle-kit generate --dialect postgresql --schema ./src/db/schema.ts --out ./drizzle",
+    "db:migrate": "node --env-file-if-exists=.env scripts/migrate.mjs"
   },
   "dependencies": {
+    "@electric-sql/pglite": "^0.5.17",
+    "@neondatabase/serverless": "^1.2.1",
+    "drizzle-orm": "^0.45.4",
     "next": "^15.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
