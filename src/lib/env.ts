@@ -55,8 +55,22 @@ export type ServerEnv = {
   docket: { url: string; token: string } | null;
 };
 
+/**
+ * The Neon integration names the connection string DATABASE_URL, or
+ * POSTGRES_URL, or either with a custom prefix ("STORAGE_DATABASE_URL").
+ * Accept all of them so connecting the database is enough.
+ */
+export function databaseUrlFrom(source: Record<string, string | undefined>): string | undefined {
+  const exact = source.DATABASE_URL?.trim() || source.POSTGRES_URL?.trim();
+  if (exact) return exact;
+  const key = Object.keys(source)
+    .filter((k) => /_(DATABASE_URL|POSTGRES_URL)$/.test(k) && source[k]?.trim())
+    .sort()[0];
+  return key ? source[key]?.trim() : undefined;
+}
+
 export function parseEnv(source: Record<string, string | undefined>): ServerEnv {
-  const parsed = Env.safeParse(source);
+  const parsed = Env.safeParse({ ...source, DATABASE_URL: databaseUrlFrom(source) });
   if (!parsed.success) {
     throw new Error(`Invalid environment:\n  - ${parsed.error.issues.map((i) => i.message).join("\n  - ")}`);
   }

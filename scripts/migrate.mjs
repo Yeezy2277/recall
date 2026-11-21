@@ -4,7 +4,10 @@ import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
 import { migrate } from "drizzle-orm/neon-http/migrator";
 
-const url = process.env.DATABASE_URL?.trim();
+// Same lookup as src/lib/env.ts: DATABASE_URL, POSTGRES_URL, or either with a prefix.
+const env = process.env;
+const prefixed = Object.keys(env).filter((k) => /_(DATABASE_URL|POSTGRES_URL)$/.test(k) && env[k]?.trim()).sort()[0];
+const url = env.DATABASE_URL?.trim() || env.POSTGRES_URL?.trim() || (prefixed ? env[prefixed]?.trim() : undefined);
 if (!url) {
   console.log("db:migrate: no DATABASE_URL, skipping (progress stays in the browser on a deploy without one).");
   process.exit(0);
