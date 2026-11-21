@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { serverEnv } from "@/lib/env";
 import { getLibrary } from "@/lib/library";
+import { databaseAvailable, getDb } from "@/db/client";
+import { sql } from "drizzle-orm";
 
 export const dynamic = "force-dynamic";
 
@@ -20,8 +22,18 @@ export async function GET() {
   } catch {
     content = false;
   }
+  // Progress sync is optional: without a database Recall still works in browser-only mode.
+  let database = false;
+  if (databaseAvailable()) {
+    try {
+      await (await getDb()).execute(sql`select 1`);
+      database = true;
+    } catch {
+      database = false;
+    }
+  }
   return NextResponse.json(
-    { ok: content, env: true, contentful: Boolean(env.contentful), gate: Boolean(env.gate), docket: Boolean(env.docket), content, cards },
-    { status: content ? 200 : 503 },
+    { ok: content && (database || !databaseAvailable()), database, postgres: env.databaseUrl ? "neon" : databaseAvailable() ? "pglite" : "none", env: true, contentful: Boolean(env.contentful), gate: Boolean(env.gate), docket: Boolean(env.docket), content, cards },
+    { status: content && (database || !databaseAvailable()) ? 200 : 503 },
   );
 }

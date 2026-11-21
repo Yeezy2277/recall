@@ -9,6 +9,7 @@ import { readProgress, useNow, useProgress } from "@/lib/progress";
 import { bumpSession, reviewQueue, scopeQuery, sessionCount, type DeckItem, type ReviewScope } from "@/lib/review";
 import { useUrlParam } from "@/lib/url";
 import { RateBar } from "./RateBar";
+import { StudyBar } from "./StudyBar";
 
 function useScope(): ReviewScope {
   return { topic: useUrlParam("topic"), more: useUrlParam("more") === "1" };
@@ -52,7 +53,7 @@ export function ReviewStart({ deck, topics }: { deck: DeckItem[]; topics: Topic[
       <div className="today__actions">
         {!scope.topic && (
           <Link href="/review?more=1" className="btn btn--primary">
-            Learn more new cards
+            Study more new cards
           </Link>
         )}
         <Link href="/" className="btn">
@@ -83,6 +84,8 @@ export function ReviewCard({ slug, deck, topics, head, children }: CardProps) {
   const qs = scopeQuery(scope);
   const [revealed, setRevealed] = useState(false);
   const answer = useRef<HTMLDivElement>(null);
+  // A card never seen before is studied with the answer open, not tested.
+  const studying = now > 0 && progress[slug] === undefined;
   const left = now ? reviewQueue(deck, progress, now, scope).filter((s) => s !== slug).length + 1 : null;
   const topic = topics.find((t) => t.slug === scope.topic);
 
@@ -101,7 +104,7 @@ export function ReviewCard({ slug, deck, topics, head, children }: CardProps) {
     function onKey(e: KeyboardEvent) {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === "Escape") router.push("/");
-      else if (!revealed && (e.key === " " || e.key === "Enter") && (e.target as HTMLElement).tagName !== "BUTTON") {
+      else if (!studying && !revealed && (e.key === " " || e.key === "Enter") && (e.target as HTMLElement).tagName !== "BUTTON") {
         e.preventDefault();
         reveal();
       }
@@ -128,7 +131,12 @@ export function ReviewCard({ slug, deck, topics, head, children }: CardProps) {
         </span>
       </div>
       {head}
-      {!revealed ? (
+      {studying ? (
+        <div className="answer-in" aria-label="Answer" role="region">
+          {children}
+          <StudyBar slug={slug} shortcuts onDone={rated} />
+        </div>
+      ) : !revealed ? (
         <div className="reveal">
           <button type="button" className="btn btn--primary" onClick={reveal} autoFocus>
             Show answer <kbd aria-hidden="true">Space</kbd>

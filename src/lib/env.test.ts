@@ -3,7 +3,7 @@ import { parseEnv } from "./env";
 
 describe("parseEnv", () => {
   it("runs on repo data with no config", () => {
-    expect(parseEnv({})).toEqual({ contentful: null, gate: null, docket: null });
+    expect(parseEnv({})).toEqual({ contentful: null, gate: null, databaseUrl: null, docket: null });
   });
 
   it("treats blank and padded values like missing ones", () => {
@@ -38,5 +38,10 @@ describe("parseEnv", () => {
     expect(() => parseEnv({ DOCKET_URL: "https://docket.example.dev" })).toThrow(/DOCKET_DRILLS_TOKEN/);
     expect(() => parseEnv({ DOCKET_URL: "http://docket.example.dev", DOCKET_DRILLS_TOKEN: token })).toThrow(/https origin/);
     expect(() => parseEnv({ DOCKET_URL: "https://docket.example.dev/api", DOCKET_DRILLS_TOKEN: token })).toThrow(/https origin/);
+  });
+
+  it("accepts only a postgres connection string as DATABASE_URL", () => {
+    expect(parseEnv({ DATABASE_URL: "postgresql://u:p@host/db" }).databaseUrl).toBe("postgresql://u:p@host/db");
+    expect(() => parseEnv({ DATABASE_URL: "mysql://host/db" })).toThrow(/postgres/);
   });
 });

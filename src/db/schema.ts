@@ -1,0 +1,32 @@
+import { bigint, index, integer, pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
+
+/**
+ * Review progress, one row per card the user has studied. Times are epoch
+ * milliseconds as in the scheduling core (src/core/schedule), so the same
+ * CardState shape moves between the browser cache and the server untouched.
+ */
+const ms = (name: string) => bigint(name, { mode: "number" });
+
+export const cardProgress = pgTable("card_progress", {
+  slug: text("slug").primaryKey(),
+  box: integer("box").notNull(),
+  due: ms("due").notNull(),
+  last: ms("last").notNull(),
+  added: ms("added").notNull(),
+  reps: integer("reps").notNull(),
+  lapses: integer("lapses").notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+});
+
+/** Every rating, append-only: the basis for readiness per goal later. */
+export const reviewLog = pgTable(
+  "review_log",
+  {
+    id: serial("id").primaryKey(),
+    slug: text("slug").notNull(),
+    /** again | hard | good | easy, or studied | knew for the first look at a card. */
+    action: text("action").notNull(),
+    at: ms("at").notNull(),
+  },
+  (t) => [index("review_log_slug_at").on(t.slug, t.at)],
+);

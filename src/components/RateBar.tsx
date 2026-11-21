@@ -22,8 +22,10 @@ export function RateBar({ slug, shortcuts = false, onRated }: Props) {
   const hints = now ? preview(state, now) : null;
 
   function choose(r: Rating) {
-    const next = record(slug, r);
-    setSaved(`Saved as ${LABELS[r]}. Next review in ${formatInterval(next.due - Date.now())}.`);
+    // One clock reading for both, or a millisecond in between turns "1d" into "24h".
+    const at = Date.now();
+    const next = record(slug, r, at);
+    setSaved(`Saved as ${LABELS[r]}. Next review in ${formatInterval(next.due - at)}.`);
     onRated?.(r);
   }
 
