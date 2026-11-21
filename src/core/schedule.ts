@@ -78,7 +78,8 @@ export function preview(prev: CardState | undefined, now: number): Record<Rating
 
 export function formatInterval(ms: number): string {
   if (ms < 60 * MINUTE) return `${Math.max(1, Math.round(ms / MINUTE))}m`;
-  if (ms < DAY) return `${Math.round(ms / (60 * MINUTE))}h`;
+  // Anything that rounds to 24 hours reads as a day.
+  if (ms < DAY - 30 * MINUTE) return `${Math.round(ms / (60 * MINUTE))}h`;
   const days = Math.round(ms / DAY);
   if (days < 30) return `${days}d`;
   return `${Math.round(days / 30)}mo`;

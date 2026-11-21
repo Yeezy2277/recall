@@ -7,6 +7,7 @@ import {
   fromLegacy,
   LEARNED_BOX,
   MAX_BOX,
+  MINUTE,
   nextDue,
   preview,
   rate,
@@ -119,5 +120,12 @@ describe("fromLegacy", () => {
   it("ignores missing or broken values", () => {
     expect(fromLegacy(0, T0)).toBeUndefined();
     expect(fromLegacy(3, Number.NaN)).toBeUndefined();
+  });
+});
+
+describe("formatInterval near a day (regression)", () => {
+  it("shows a day, not 24h, when the interval is a hair under a day", () => {
+    expect(formatInterval(DAY - 1)).toBe("1d");
+    expect(formatInterval(DAY - 31 * MINUTE)).toBe("23h");
   });
 });
