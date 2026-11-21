@@ -47,6 +47,7 @@ const CODES: Record<string, string> = {
   security: "SC",
   contentful: "CF",
   drills: "DR",
+  roadmap: "RM",
 };
 
 export function topicCode(slug: string): string {

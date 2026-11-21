@@ -119,6 +119,9 @@ export function statusOf(state: CardState | undefined, now: number): Status {
   return state.box >= LEARNED_BOX ? "learned" : "learning";
 }
 
+/** Slugs of roadmap lesson cards (see src/core/roadmap lessonCardSlug). */
+export const LESSON_CARD_PREFIX = "rm-";
+
 export type QueueOptions = {
   now: number;
   /** Epoch ms of the start of the user's local day (converted at the edge). */
@@ -141,7 +144,8 @@ export function buildQueue(slugs: readonly string[], progress: Progress, opts: Q
     })
     .sort((a, b) => (progress[a]?.due ?? 0) - (progress[b]?.due ?? 0));
 
-  const fresh = slugs.filter((s) => progress[s] === undefined);
+  // Lesson cards start only when their lesson is learned on the roadmap, never as cold new cards.
+  const fresh = slugs.filter((s) => progress[s] === undefined && !s.startsWith(LESSON_CARD_PREFIX));
   const budget = opts.drill ? fresh.length : Math.max(0, opts.newPerDay - newToday(progress, opts.dayStart));
   return [...due, ...fresh.slice(0, budget)];
 }
