@@ -9,6 +9,17 @@ indexed; not part of the public portfolio.
 
 - **Today**: how many cards are due, how many new ones are left for the day,
   progress per topic, and search (press `/`).
+- **Roadmap** (`/roadmap`): about 50 skills from fundamentals to senior
+  across seven tracks (foundations, algorithms, frontend, backend, system
+  design, AI engineering, career), each a node with prerequisites. A written
+  node has lessons (read, then check yourself), practice problems, and a
+  five-question test to skip it: Claude grades free-text answers against
+  reference answers (`ANTHROPIC_API_KEY`), or you grade yourself without it;
+  four of five counts the node as known. Learning a lesson starts its cards in
+  review; lesson cards never appear as cold new cards. Today shows the next
+  lesson first. Structure in `scripts/data/roadmap/index.mjs`, one content
+  file per node in `scripts/data/roadmap/nodes/`, validated by
+  `src/core/roadmap.ts` (unknown references and cycles fail the tests).
 - **Study first, then recall**: a card you've never seen opens with the
   answer visible. "Got it" brings it back as a question ten minutes later;
   "I already knew this" skips ahead three days. After that it's a normal

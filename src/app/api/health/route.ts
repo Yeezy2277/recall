@@ -33,7 +33,7 @@ export async function GET() {
     }
   }
   return NextResponse.json(
-    { ok: content && (database || !databaseAvailable()), database, postgres: env.databaseUrl ? "neon" : databaseAvailable() ? "pglite" : "none", env: true, contentful: Boolean(env.contentful), gate: Boolean(env.gate), docket: Boolean(env.docket), content, cards },
+    { ok: content && (database || !databaseAvailable()), database, postgres: env.databaseUrl ? "neon" : databaseAvailable() ? "pglite" : "none", env: true, contentful: Boolean(env.contentful), gate: Boolean(env.gate), docket: Boolean(env.docket), claude: Boolean(env.anthropicKey), content, cards },
     { status: content && (database || !databaseAvailable()) ? 200 : 503 },
   );
 }

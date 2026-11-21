@@ -3,6 +3,7 @@ import { mergeProgress, type Progress } from "@/core/schedule";
 import type { LogEntry } from "@/core/sync";
 import type { Db } from "./client";
 import { cardProgress, reviewLog } from "./schema";
+import { resetLearning } from "./learning";
 
 export async function readAll(db: Db): Promise<Progress> {
   const rows = await db.select().from(cardProgress);
@@ -36,6 +37,8 @@ export async function syncProgress(db: Db, cards: Progress, log: readonly LogEnt
   return changed.length ? readAll(db) : merged;
 }
 
+/** Resets review progress and the roadmap with it: lessons learned without their cards would be a lie. */
 export async function resetProgress(db: Db): Promise<void> {
   await db.delete(cardProgress);
+  await resetLearning(db);
 }

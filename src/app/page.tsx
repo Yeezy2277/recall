@@ -3,6 +3,9 @@ import { getLibrary } from "@/lib/library";
 import { Today } from "@/components/Today";
 import { Search } from "@/components/Search";
 import { ProgressTools } from "@/components/ProgressTools";
+import { ContinueLearning } from "@/components/ContinueLearning";
+import { outline } from "@/core/roadmap";
+import { roadmap } from "@/lib/roadmap";
 
 // Must be a literal for Next; keep in step with REVALIDATE in lib/library.
 export const revalidate = 300;
@@ -19,6 +22,7 @@ export default async function Home() {
   return (
     <div className="page">
       <Today index={index} topics={lib.topics}>
+        <ContinueLearning nodes={outline(roadmap)} />
         <Search items={searchItems} />
       </Today>
       <ProgressTools />

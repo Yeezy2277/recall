@@ -435,3 +435,84 @@ kbd {
 @media (max-width: 760px) {
   .masthead .icon-btn { margin-left: auto; }
 }
+
+/* ---------------------------------------------------------------- roadmap
+ * Nodes are catalogue cards pinned to a board: the red top rule of an index
+ * card, status as text with a coloured rule (never colour alone). */
+.roadmap__title { font-size: clamp(1.8rem, 4.4vw, 2.8rem); font-weight: 800; letter-spacing: -0.03em; margin: 4px 0 6px; }
+.roadmap__head { margin-top: 22px; }
+.roadmap__next { font-size: 1.35rem; margin: 6px 0 0; }
+.lane { margin-top: 34px; }
+.lane .section__head { flex-wrap: wrap; gap: 4px 14px; }
+.lane__map { position: relative; margin: 18px auto 0; max-width: 100%; }
+.lane__edges { position: absolute; inset: 0; overflow: visible; }
+.lane__edges path { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.node {
+  position: absolute; display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
+  padding: 9px 12px 8px; text-decoration: none; color: var(--text);
+  background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--rule-red);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  transition: transform 120ms ease, border-color 120ms ease;
+}
+.node:hover { transform: translateY(-1px); border-color: var(--line-strong); border-top-color: var(--rule-red); }
+.node__title { font-weight: 700; font-size: 0.92rem; line-height: 1.2; }
+.node__status { font-family: var(--font-mono); font-size: 0.64rem; color: var(--text-3); letter-spacing: 0.02em; }
+.node__count { color: var(--text-2); }
+.node--soon { background: transparent; border-style: dashed; border-top-style: dashed; border-top-color: var(--line-strong); box-shadow: none; }
+.node--soon .node__title { color: var(--text-2); font-weight: 600; }
+.node--learning { box-shadow: inset 4px 0 0 var(--hard), var(--shadow); }
+.node--learning .node__status { color: var(--hard); }
+.node--done { box-shadow: inset 4px 0 0 var(--good), var(--shadow); }
+.node--done .node__status { color: var(--good); }
+.node--tested { box-shadow: inset 4px 0 0 var(--easy), var(--shadow); }
+.node--tested .node__status { color: var(--easy); }
+p.node__status { font-size: 0.74rem; margin: 6px 0 0; }
+.lane__list { display: none; list-style: none; margin: 14px 0 0; padding: 0; gap: 8px; }
+.node--row { position: static; min-height: 52px; }
+.lane__needs { margin: 4px 0 0 4px; font-size: 0.8rem; color: var(--text-3); }
+@media (max-width: 760px) {
+  .lane__map { display: none; }
+  .lane__list { display: grid; }
+}
+@media (prefers-reduced-motion: reduce) { .node { transition: none; } .node:hover { transform: none; } }
+
+.lessons { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.lessons__item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 4px; border-bottom: 1px solid var(--line); }
+.lessons__item a { font-weight: 650; text-decoration: none; }
+.lessons__item a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.lessons__state { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-3); }
+.lessons__item--done .lessons__state { color: var(--good); }
+.node-links { margin-top: 14px; font-size: 0.92rem; color: var(--text-2); }
+.node-links p { margin: 4px 0; }
+
+.plist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.plist__item { border-bottom: 1px solid var(--line); }
+.plist__item:hover { background: var(--surface); }
+.plist__link { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; padding: 11px 6px; text-decoration: none; font-weight: 600; color: var(--text); }
+.plist__meta { display: inline-flex; flex-wrap: wrap; gap: 4px 10px; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 400; color: var(--text-3); }
+.diff { text-transform: uppercase; letter-spacing: 0.06em; }
+.diff--easy { color: var(--good); }
+.diff--medium { color: var(--hard); }
+.diff--hard { color: var(--again); }
+
+.lesson { margin-top: 18px; }
+.checks { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 14px; }
+.checks__q { margin: 0 0 6px; font-weight: 650; }
+.checks details > summary, .quiz details > summary { cursor: pointer; color: var(--text-2); font-size: 0.9rem; min-height: 32px; display: inline-flex; align-items: center; }
+.lesson-done { margin-top: 30px; border-top: 3px solid var(--rule-red); }
+
+.quiz { margin: 18px 0; padding-left: 20px; display: grid; gap: 18px; }
+.quiz__item { padding-left: 4px; }
+.quiz__q { display: block; font-weight: 650; margin: 0 0 8px; }
+.quiz__answer { width: 100%; resize: vertical; min-height: 96px; padding: 10px 12px; font: inherit; line-height: 1.5; }
+.quiz__item--right { border-left: 3px solid var(--good); padding-left: 12px; }
+.quiz__item--wrong { border-left: 3px solid var(--again); padding-left: 12px; }
+.quiz__verdict { font-family: var(--font-mono); font-size: 0.72rem; margin: 0 0 4px; }
+.quiz__item--right .quiz__verdict { color: var(--good); }
+.quiz__item--wrong .quiz__verdict { color: var(--again); }
+.quiz__mine { white-space: pre-wrap; }
+.quiz__tick { display: flex; gap: 8px; align-items: flex-start; font-size: 0.9rem; margin-top: 6px; }
+.quiz__tick input { margin-top: 4px; width: 18px; height: 18px; flex: none; }
+.quiz-result:focus { outline: none; }
+.linklike { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.continue { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; border-top: 3px solid var(--rule-red); }

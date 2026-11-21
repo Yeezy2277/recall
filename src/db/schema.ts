@@ -30,3 +30,16 @@ export const reviewLog = pgTable(
   },
   (t) => [index("review_log_slug_at").on(t.slug, t.at)],
 );
+
+/** Lessons marked learned on the roadmap ("node/lesson" ids from scripts/data/roadmap). */
+export const lessonProgress = pgTable("lesson_progress", {
+  lessonId: text("lesson_id").primaryKey(),
+  at: ms("at").notNull(),
+});
+
+/** Roadmap nodes skipped by passing their test. */
+export const nodeTests = pgTable("node_tests", {
+  nodeId: text("node_id").primaryKey(),
+  at: ms("at").notNull(),
+  score: integer("score").notNull(),
+});
