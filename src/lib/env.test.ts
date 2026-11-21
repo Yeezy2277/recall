@@ -44,4 +44,11 @@ describe("parseEnv", () => {
     expect(parseEnv({ DATABASE_URL: "postgresql://u:p@host/db" }).databaseUrl).toBe("postgresql://u:p@host/db");
     expect(() => parseEnv({ DATABASE_URL: "mysql://host/db" })).toThrow(/postgres/);
   });
+
+  it("finds the Neon connection under the names the Vercel integration uses (regression)", () => {
+    const url = "postgresql://u:p@host/db";
+    expect(parseEnv({ POSTGRES_URL: url }).databaseUrl).toBe(url);
+    expect(parseEnv({ STORAGE_DATABASE_URL: url }).databaseUrl).toBe(url);
+    expect(parseEnv({ DATABASE_URL: url, STORAGE_DATABASE_URL: "postgresql://other/db" }).databaseUrl).toBe(url);
+  });
 });
