@@ -46,6 +46,7 @@ const CODES: Record<string, string> = {
   accessibility: "AX",
   security: "SC",
   contentful: "CF",
+  drills: "DR",
 };
 
 export function topicCode(slug: string): string {
@@ -198,4 +199,72 @@ export function neighbours(lib: Library, slug: string): { prev: Question | null;
   const siblings = lib.questions.filter((x) => x.topic === q.topic);
   const i = siblings.findIndex((x) => x.slug === slug);
   return { prev: siblings[i - 1] ?? null, next: siblings[i + 1] ?? null };
+}
+
+// ---------------------------------------------------------------- drill cards from Docket
+
+export const DRILLS_TOPIC = "drills";
+
+const DrillCard = z.object({
+  slug: z.string().regex(/^drill-\d+-\d+$/),
+  prompt: z.string().min(1),
+  shortAnswer: z.string().default(""),
+  answer: z.string().default(""),
+  difficulty: z.enum(DIFFICULTIES).catch("medium"),
+  opportunity: z.object({ title: z.string(), kind: z.enum(["cfp", "hackathon"]), deadline: z.string().nullable(), url: z.string() }),
+});
+
+export const DrillFeed = z.object({ version: z.literal(1), cards: z.array(z.unknown()) });
+
+function dayLabel(iso: string | null): string {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "no deadline";
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+}
+
+/**
+ * Adds a "Drills" topic with cards for upcoming judging stints and talks,
+ * pulled from Docket. They sit first: they have a date attached. A card whose
+ * slug the library already has is skipped rather than shadowing it.
+ */
+export function withDrills(lib: Library, feed: unknown): Library {
+  const parsed = DrillFeed.safeParse(feed);
+  if (!parsed.success) return { ...lib, skipped: [...lib.skipped, `drills feed: ${issue(parsed.error)}`] };
+  const skipped = [...lib.skipped];
+  const known = new Set(lib.questions.map((q) => q.slug));
+  const cards: Question[] = [];
+  for (const raw of parsed.data.cards) {
+    const c = DrillCard.safeParse(raw);
+    if (!c.success) {
+      skipped.push(`drill card: ${issue(c.error)}`);
+      continue;
+    }
+    if (known.has(c.data.slug)) {
+      skipped.push(`drill card ${c.data.slug}: slug already in the library`);
+      continue;
+    }
+    known.add(c.data.slug);
+    const o = c.data.opportunity;
+    const what = o.kind === "cfp" ? "talk (CFP)" : "hackathon judging";
+    cards.push({
+      slug: c.data.slug,
+      prompt: c.data.prompt,
+      kind: "behavioral",
+      difficulty: c.data.difficulty,
+      shortAnswer: cleanMarkdown(c.data.shortAnswer),
+      answer: `${cleanMarkdown(c.data.answer)}\n\n> For **${o.title}**, ${what}, deadline ${dayLabel(o.deadline)}.`,
+      tags: ["drill", o.kind],
+      topic: DRILLS_TOPIC,
+      related: [],
+    });
+  }
+  if (cards.length === 0) return { ...lib, skipped };
+  const topic: Topic = {
+    slug: DRILLS_TOPIC,
+    title: "Drills",
+    description: "Practice for upcoming judging stints and talks, written from each event's prep plan in Docket.",
+    order: -1,
+    code: topicCode(DRILLS_TOPIC),
+  };
+  const topics = [...lib.topics.filter((t) => t.slug !== DRILLS_TOPIC), topic];
+  return finish(topics, [...cards, ...lib.questions], skipped);
 }

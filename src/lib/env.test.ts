@@ -3,7 +3,7 @@ import { parseEnv } from "./env";
 
 describe("parseEnv", () => {
   it("runs on repo data with no config", () => {
-    expect(parseEnv({})).toEqual({ contentful: null, gate: null });
+    expect(parseEnv({})).toEqual({ contentful: null, gate: null, docket: null });
   });
 
   it("treats blank and padded values like missing ones", () => {
@@ -29,5 +29,14 @@ describe("parseEnv", () => {
 
   it("refuses placeholders copied from .env.example", () => {
     expect(() => parseEnv({ CONTENTFUL_SPACE_ID: "x", CONTENTFUL_ACCESS_TOKEN: "your_cda_token" })).toThrow(/placeholder/);
+  });
+
+  it("reads the Docket drills pair, requires both halves and an https origin", () => {
+    const token = "d".repeat(40);
+    expect(parseEnv({ DOCKET_URL: "https://docket.example.dev/", DOCKET_DRILLS_TOKEN: token }).docket).toEqual({ url: "https://docket.example.dev", token });
+    expect(parseEnv({ DOCKET_URL: "http://localhost:3600", DOCKET_DRILLS_TOKEN: token }).docket?.url).toBe("http://localhost:3600");
+    expect(() => parseEnv({ DOCKET_URL: "https://docket.example.dev" })).toThrow(/DOCKET_DRILLS_TOKEN/);
+    expect(() => parseEnv({ DOCKET_URL: "http://docket.example.dev", DOCKET_DRILLS_TOKEN: token })).toThrow(/https origin/);
+    expect(() => parseEnv({ DOCKET_URL: "https://docket.example.dev/api", DOCKET_DRILLS_TOKEN: token })).toThrow(/https origin/);
   });
 });

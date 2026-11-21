@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { CdaCollection, fromCda, fromRepo, type Library } from "@/core/content";
+import { CdaCollection, fromCda, fromRepo, withDrills, type Library } from "@/core/content";
 import { serverEnv } from "./env";
 
 /** Seconds between background refreshes of the card library. */
@@ -45,10 +45,33 @@ export const getLibrary = cache(async (): Promise<Library> => {
     const data = await import("../../scripts/data/index.mjs");
     lib = fromRepo(data.topics, data.questions);
   }
+  lib = await addDrills(lib);
   if (lib.skipped.length) console.warn(`[recall] skipped ${lib.skipped.length} invalid entries:\n${lib.skipped.join("\n")}`);
   return lib;
 });
 
 export function contentSource(): "contentful" | "repo" {
   return serverEnv().contentful ? "contentful" : "repo";
+}
+
+/**
+ * Drill cards from Docket's prep plans, refreshed with the rest of the
+ * library. Docket being down must never take Recall down: on any failure the
+ * library is served without the Drills topic and the reason is logged.
+ */
+export async function addDrills(lib: Library): Promise<Library> {
+  const docket = serverEnv().docket;
+  if (!docket) return lib;
+  try {
+    const res = await fetch(`${docket.url}/api/drills`, {
+      headers: { Authorization: `Bearer ${docket.token}` },
+      signal: AbortSignal.timeout(8_000),
+      next: { revalidate: REVALIDATE, tags: ["library"] },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return withDrills(lib, await res.json());
+  } catch (e) {
+    console.warn(`[recall] drills from Docket unavailable: ${e instanceof Error ? e.message : "unknown error"}`);
+    return lib;
+  }
 }
