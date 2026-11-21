@@ -15,6 +15,8 @@ const Env = z
     CONTENTFUL_ENVIRONMENT: opt,
     APP_PASSWORD: opt,
     APP_SECRET: opt,
+    DOCKET_URL: opt,
+    DOCKET_DRILLS_TOKEN: opt,
   })
   .superRefine((e, ctx) => {
     if (Boolean(e.CONTENTFUL_SPACE_ID) !== Boolean(e.CONTENTFUL_ACCESS_TOKEN)) {
@@ -22,6 +24,12 @@ const Env = z
     }
     if (Boolean(e.APP_PASSWORD) !== Boolean(e.APP_SECRET)) {
       ctx.addIssue({ code: "custom", message: "APP_PASSWORD and APP_SECRET must be set together" });
+    }
+    if (Boolean(e.DOCKET_URL) !== Boolean(e.DOCKET_DRILLS_TOKEN)) {
+      ctx.addIssue({ code: "custom", message: "DOCKET_URL and DOCKET_DRILLS_TOKEN must be set together" });
+    }
+    if (e.DOCKET_URL && !/^(https:\/\/[^/\s]+|http:\/\/localhost(:\d+)?)\/?$/.test(e.DOCKET_URL)) {
+      ctx.addIssue({ code: "custom", message: "DOCKET_URL must be an https origin (or http://localhost in development)" });
     }
     if (e.APP_SECRET && e.APP_SECRET.length < 16) {
       ctx.addIssue({ code: "custom", message: "APP_SECRET is too short; generate one with: openssl rand -base64 32" });
@@ -37,6 +45,8 @@ const Env = z
 export type ServerEnv = {
   contentful: { space: string; token: string; environment: string } | null;
   gate: { password: string; secret: string } | null;
+  /** Docket's drill feed; null means no Drills topic. */
+  docket: { url: string; token: string } | null;
 };
 
 export function parseEnv(source: Record<string, string | undefined>): ServerEnv {
@@ -51,6 +61,7 @@ export function parseEnv(source: Record<string, string | undefined>): ServerEnv 
         ? { space: e.CONTENTFUL_SPACE_ID, token: e.CONTENTFUL_ACCESS_TOKEN, environment: e.CONTENTFUL_ENVIRONMENT ?? "master" }
         : null,
     gate: e.APP_PASSWORD && e.APP_SECRET ? { password: e.APP_PASSWORD, secret: e.APP_SECRET } : null,
+    docket: e.DOCKET_URL && e.DOCKET_DRILLS_TOKEN ? { url: e.DOCKET_URL.replace(/\/$/, ""), token: e.DOCKET_DRILLS_TOKEN } : null,
   };
 }
 

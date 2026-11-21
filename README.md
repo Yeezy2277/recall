@@ -16,6 +16,10 @@ indexed; not part of the public portfolio.
 - **Cards**: a ruled "in short" index card, the full answer, related cards,
   previous and next within the topic.
 - **Progress export/import** moves the review state between devices.
+- **Drills** (optional): cards for upcoming judging stints and talks, pulled
+  from the prep plans in Docket (`GET /api/drills`, bearer token). Set
+  `DOCKET_URL` and `DOCKET_DRILLS_TOKEN`; without them, or when Docket is
+  down, Recall simply has no Drills topic.
 
 ## How it works
 

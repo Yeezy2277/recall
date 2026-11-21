@@ -21,7 +21,7 @@ export async function GET() {
     content = false;
   }
   return NextResponse.json(
-    { ok: content, env: true, contentful: Boolean(env.contentful), gate: Boolean(env.gate), content, cards },
+    { ok: content, env: true, contentful: Boolean(env.contentful), gate: Boolean(env.gate), docket: Boolean(env.docket), content, cards },
     { status: content ? 200 : 503 },
   );
 }
