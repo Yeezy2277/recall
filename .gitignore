@@ -22,5 +22,13 @@ npm-debug.log*
 .vercel
 *.tsbuildinfo
 
-# claude local dev config
-.claude/
+# claude local dev config; project skills are shared
+.claude/*
+!.claude/skills/
+
+# languages module: recordings stay local
+languages/audio/*
+!languages/audio/.gitkeep
+
+# python
+__pycache__/

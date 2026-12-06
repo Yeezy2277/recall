@@ -118,3 +118,13 @@ Checks: `npm run typecheck`, `npm test`, `npm run validate`, `npm run build`.
 Write them in `scripts/data/<area>.mjs`, register the file in
 `scripts/data/index.mjs`, run `npm run validate`, then `npm run seed`. The site
 picks them up within five minutes.
+
+## Languages module
+
+`languages/` holds a separate self-study track (English B2 → C1+, French and
+German A1 → C1) driven by Claude Code skills in `.claude/skills/`: `/plan` for the
+week, `/next FR` for the next module, `/next FR done` to close it, `/audit` every
+four modules. Progress lives in `languages/roadmap.md`; the app doesn't read any
+of it. Rules and file layout: `CLAUDE.md`; spec: `languages/PRD_LANGUAGES.md`.
+Pronunciation checks run Whisper locally (`python3 -m pip install --user
+faster-whisper`, then `python3 scripts/transcribe.py <file> --lang fr`).
