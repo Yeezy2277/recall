@@ -3,46 +3,67 @@
 Private interview-prep app (Next.js + Contentful). The portfolio rules in the
 parent `CLAUDE.md` apply to the app code. This file adds the languages module.
 
-## Languages module (`languages/`, `.claude/skills/`)
+## Languages module
 
-A self-study track for English B2 → C1+, French A1 → C1 and German A1 → C1.
-Spec: `languages/PRD_LANGUAGES.md`. It is content and skills only; the Next app
-doesn't read it, so app checks (`lint`, `typecheck`, `test`, `validate`, `build`)
-are unaffected by changes here.
+English B2 → C1+, French A1 → C1 and German A1 → C1, built into Recall as three
+more areas next to interview prep (spec: `languages/PRD_LANGUAGES.md`). Same
+patterns as the rest of the app: data in `scripts/data`, Zod in `src/core`,
+progress in Neon through an API route, cards through validate → seed → Contentful.
 
-### Files
-
-| Path | Role |
+| Where | What |
 |---|---|
-| `languages/roadmap.md` | the single source of progress: status table, modules `[ ]`/`[x]`, AUDIT checkpoints every 4 modules, audit log |
-| `languages/cheatsheet.md` | sound laws, shifts, suffix maps, pronunciation traps, false friends; lessons cite its sections |
-| `languages/media-library.md` | resource ladder per language and level + the 6-step listening protocol |
-| `languages/notes/<LANG>_<Level>_<Num>_<slug>.md` | lesson notes (`FR_A1_03_etre-avoir-articles.md`) |
-| `languages/notes/anki/*.csv` | Anki imports (UTF-8, `;`); moved to `imported/` after import |
-| `languages/audio/` | local recordings for `/pronunciation`; git-ignored, never commit or upload |
-| `scripts/transcribe.py` | local faster-whisper transcription with word probabilities |
-| `.claude/skills/*/SKILL.md` | the 13 commands: `/next`, `/plan`, `/en-upgrade`, `/cognates-lesson`, `/etymology-map`, `/grammar-drill`, `/decode-text`, `/false-friends`, `/media`, `/voice-prep`, `/pronunciation`, `/anki-export`, `/audit` |
+| `scripts/data/languages/syllabus.mjs` | the path: 104 modules + 26 checkpoints, ids like `FR-A1-03`, `DE-AUDIT-2` (never renamed once published) |
+| `scripts/data/languages/cards/{en,fr,de}.mjs` | language cards; part of the main dataset (`scripts/data/index.mjs`) |
+| `scripts/data/languages/cheatsheet.mjs`, `media.mjs` | the comparative cheatsheet (sections by id) and the media ladder |
+| `src/core/content.ts` | card schema incl. the optional language fields; `domain` absent = interview |
+| `src/core/languages.ts` | syllabus validation, statuses (locked → available → in-progress → completed), checkpoints, schedule |
+| `language_modules` table, `/api/languages` | progress: step ticks, completion, checkpoint scores (later change wins) |
+| `scripts/languages.mjs` (`npm run lang -- …`) | the skills' way to read and record progress, through the API |
+| `/lang`, `/lang/<en/fr/de>`, `/lang/<track>/<module>` | Roadmap & Schedule, each track's path, a module's steps and cards |
+| `/review?domain=fr` | a language's own review queue and daily new-card budget |
+| `scripts/transcribe.py`, `languages/audio/` | local Whisper check; recordings are git-ignored |
+| `.claude/skills/*` | `/next /plan /en-upgrade /etymology-map /grammar-drill /decode-text /false-friends /media /voice-prep /pronunciation /audit` |
+
+### Writing a language card
+
+Append to `scripts/data/languages/cards/<lang>.mjs`, then `npm run validate` (it
+checks the module exists on that track and the metadata is complete):
+
+```js
+{
+  slug: "fr-a1-02-nation",            // <module-id-lowercase>-<word>, unique
+  topic: "lang-fr",                   // lang-en | lang-fr | lang-de
+  kind: "technical", difficulty: "easy",
+  domain: "fr", cefrLevel: "A1", moduleId: "FR-A1-02",
+  cardType: "etymology",              // etymology | grammar | false-friend | en-upgrade | dialogue | pronunciation
+  prompt: "…",                        // plain text, no markdown; quote words with «»
+  shortAnswer: "…", answer: `…`,      // markdown
+  etymologyBridge: { root, ru, en, es_pt, phoneticRule },  // optional rows; omit, never invent
+  phoneticsHint: "…",                 // optional
+  upgrade: { b2, c1, context },       // required for en-upgrade
+  say: "…",                           // target-language text for the Listen button
+  tags: ["…"],
+}
+```
+
+New cards show locally at once (`npm run dev`); production gets them after
+`npm run seed` (Contentful; the language fields need `npm run migrate:languages`
+once) and the data file goes through a PR like any card.
 
 ### Rules for every language session
 
-- **One target language per session.** The others appear only as bridges (a cognate,
-  a parallel structure), never as a second thing to learn.
-- **Explanation language**: EN track entirely in English. FR/DE: explanations in
-  Russian through B1, then in the target language from B2 (examples are always in
-  the target language).
-- **Bridges**: FR through ES/PT (B1 vocabulary only) for grammar and core words, and
-  through EN for abstract/Latinate vocabulary. DE through EN for the Germanic core
-  and through Russian for cases. Every rule gets its *why* (PIE, Latin,
-  Proto-Germanic, sound law), never "just memorize".
-- **Every FR/DE lesson has a traps block**: false friends and pronunciation traps
-  for Russian speakers.
-- **Practice comes without answers.** Wait for the user's attempt, then correct with
-  the reason.
-- **Etymology must be real.** Mark reconstructed forms with `*`, say "disputed"
-  when it is, never invent a cognate. Distinguish inherited words from borrowings.
-- **Progress lives in `roadmap.md` only.** `/next … done` and `/audit` are the only
-  writers of the status table; keep its counts consistent with the checkboxes.
-- **EN content about the user's career** comes from the Recall cards
-  (`scripts/data/*.mjs`); upgrade the language, never the claims.
-- Don't commit on the user's behalf; roadmap, notes and CSVs are committed by the
-  user (through a branch and PR, like the rest of the repo).
+- **One target language per session**; the others are bridges only.
+- **Explanation language**: EN in English. FR/DE in Russian through B1, then in the
+  target language from B2; examples always in the target language.
+- **Bridges**: FR through ES/PT (B1 vocabulary only) and EN's Latinate layer; DE
+  through EN and Russian cases. Every rule gets its why (PIE, Latin,
+  Proto-Germanic, a sound law), never "just memorize".
+- **Every FR/DE lesson has a traps block**: false friends and Russian-speaker sound traps.
+- **Practice comes without answers**: wait for the attempt, then correct with the reason.
+- **Etymology must be real**: `*` on reconstructions, "disputed" when it is, no
+  invented cognates, inherited vs borrowed kept apart.
+- **Progress is recorded only through Recall** (`npm run lang`, or the app). Never edit
+  the database or invent progress; if the app is unreachable, say so.
+- **English about the user's career** comes from the interview cards; upgrade the
+  language, never the claims.
+- Don't commit on the user's behalf; card files go through a branch and PR.

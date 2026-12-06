@@ -14,6 +14,50 @@ export type Difficulty = (typeof DIFFICULTIES)[number];
 
 export type Topic = { slug: string; title: string; description: string; order: number; code: string };
 
+/**
+ * Which part of Recall a card belongs to. Interview prep is the default, so
+ * every card written before the languages module keeps its meaning without a
+ * field; language cards carry their track and the metadata below.
+ */
+export const DOMAINS = ["interview", "en", "fr", "de"] as const;
+export type Domain = (typeof DOMAINS)[number];
+export type LangDomain = Exclude<Domain, "interview">;
+export const LANG_DOMAINS = ["en", "fr", "de"] as const satisfies readonly LangDomain[];
+export const CEFR_LEVELS = ["A1", "A2", "B1", "B2", "C1"] as const;
+export type CefrLevel = (typeof CEFR_LEVELS)[number];
+export const CARD_TYPES = ["etymology", "grammar", "false-friend", "en-upgrade", "dialogue", "pronunciation"] as const;
+export type CardType = (typeof CARD_TYPES)[number];
+
+export const EtymologyBridge = z
+  .object({
+    root: z.string().min(1),
+    ru: z.string().min(1),
+    en: z.string().min(1),
+    es_pt: z.string().min(1),
+    phoneticRule: z.string().min(1),
+  })
+  .partial()
+  .refine((b) => Object.values(b).some(Boolean), "an etymology bridge needs at least one row");
+export type EtymologyBridge = z.infer<typeof EtymologyBridge>;
+
+/** English C1+ cards: the plain version, the upgrade, and where it lands. */
+export const Upgrade = z.object({ b2: z.string().min(1), c1: z.string().min(1), context: z.string().min(1) });
+export type Upgrade = z.infer<typeof Upgrade>;
+
+export const MODULE_ID = /^(EN|FR|DE)-(A1|A2|B1|B2|C1)-\d{2}$/;
+
+export type LangFields = {
+  cefrLevel: CefrLevel;
+  /** The syllabus module it was made in: FR-A1-02. */
+  moduleId: string;
+  cardType: CardType;
+  etymologyBridge: EtymologyBridge | null;
+  phoneticsHint: string | null;
+  upgrade: Upgrade | null;
+  /** Target-language text the card's speak button reads aloud. */
+  say: string | null;
+};
+
 export type Question = {
   slug: string;
   prompt: string;
@@ -24,7 +68,15 @@ export type Question = {
   tags: string[];
   topic: string | null;
   related: string[];
+  /** Absent means interview prep. */
+  domain?: Domain;
+  /** Present on language cards only. */
+  lang?: LangFields;
 };
+
+export function domainOf(q: Pick<Question, "domain">): Domain {
+  return q.domain ?? "interview";
+}
 
 export type Library = { topics: Topic[]; questions: Question[]; skipped: string[] };
 
@@ -48,6 +100,9 @@ const CODES: Record<string, string> = {
   contentful: "CF",
   drills: "DR",
   roadmap: "RM",
+  "lang-en": "EN",
+  "lang-fr": "FR",
+  "lang-de": "DE",
 };
 
 export function topicCode(slug: string): string {
@@ -74,7 +129,50 @@ const BaseQuestion = {
   shortAnswer: z.string().optional().default(""),
   answer: z.string().optional().default(""),
   tags: z.array(z.string()).optional().default([]),
+  domain: z.enum(DOMAINS).optional(),
+  cefrLevel: z.enum(CEFR_LEVELS).optional(),
+  moduleId: z.string().regex(MODULE_ID, "moduleId looks like FR-A1-02").optional(),
+  cardType: z.enum(CARD_TYPES).optional(),
+  etymologyBridge: EtymologyBridge.nullish(),
+  phoneticsHint: z.string().min(1).nullish(),
+  upgrade: Upgrade.nullish(),
+  say: z.string().min(1).nullish(),
 };
+
+type LangInput = {
+  domain?: Domain;
+  cefrLevel?: CefrLevel;
+  moduleId?: string;
+  cardType?: CardType;
+  etymologyBridge?: EtymologyBridge | null;
+  phoneticsHint?: string | null;
+  upgrade?: Upgrade | null;
+  say?: string | null;
+};
+
+/**
+ * The domain and language metadata of a parsed entry, or why it can't be
+ * used: a language card needs its level, module and type, and its module must
+ * be on its own track.
+ */
+export function readLang(f: LangInput): { domain?: Domain; lang?: LangFields } | { error: string } {
+  const domain = f.domain ?? "interview";
+  if (domain === "interview") return f.domain ? { domain } : {};
+  if (!f.cefrLevel || !f.moduleId || !f.cardType) return { error: `a ${domain} card needs cefrLevel, moduleId and cardType` };
+  if (!f.moduleId.startsWith(`${domain.toUpperCase()}-`)) return { error: `moduleId ${f.moduleId} is not on the ${domain} track` };
+  return {
+    domain,
+    lang: {
+      cefrLevel: f.cefrLevel,
+      moduleId: f.moduleId,
+      cardType: f.cardType,
+      etymologyBridge: f.etymologyBridge ?? null,
+      phoneticsHint: f.phoneticsHint ?? null,
+      upgrade: f.upgrade ?? null,
+      say: f.say ?? null,
+    },
+  };
+}
 
 const Link = z.object({ sys: z.object({ id: z.string() }) });
 
@@ -134,17 +232,26 @@ export function fromCda(topicRes: CdaCollection, questionRes: CdaCollection): Li
   }
   const slugById = new Map(parsedQuestions.map((q) => [q.id, q.f.slug]));
 
-  const questions = parsedQuestions.map(({ f }): Question => ({
-    slug: f.slug,
-    prompt: f.prompt,
-    kind: f.kind,
-    difficulty: f.difficulty,
-    shortAnswer: cleanMarkdown(f.shortAnswer),
-    answer: cleanMarkdown(f.answer),
-    tags: f.tags,
-    topic: (f.topic && topicById.get(f.topic.sys.id)?.slug) ?? null,
-    related: f.related.map((l) => slugById.get(l.sys.id)).filter((s): s is string => Boolean(s)),
-  }));
+  const questions: Question[] = [];
+  for (const { id, f } of parsedQuestions) {
+    const lang = readLang(f);
+    if ("error" in lang) {
+      skipped.push(`question ${id}: ${lang.error}`);
+      continue;
+    }
+    questions.push({
+      slug: f.slug,
+      prompt: f.prompt,
+      kind: f.kind,
+      difficulty: f.difficulty,
+      shortAnswer: cleanMarkdown(f.shortAnswer),
+      answer: cleanMarkdown(f.answer),
+      tags: f.tags,
+      topic: (f.topic && topicById.get(f.topic.sys.id)?.slug) ?? null,
+      related: f.related.map((l) => slugById.get(l.sys.id)).filter((s): s is string => Boolean(s)),
+      ...lang,
+    });
+  }
   return finish([...topicById.values()], questions, skipped);
 }
 
@@ -166,6 +273,11 @@ export function fromRepo(rawTopics: readonly unknown[], rawQuestions: readonly u
       continue;
     }
     const f = parsed.data;
+    const lang = readLang(f);
+    if ("error" in lang) {
+      skipped.push(`question ${f.slug}: ${lang.error}`);
+      continue;
+    }
     questions.push({
       slug: f.slug,
       prompt: f.prompt,
@@ -176,6 +288,7 @@ export function fromRepo(rawTopics: readonly unknown[], rawQuestions: readonly u
       tags: f.tags,
       topic: f.topic && topicSlugs.has(f.topic) ? f.topic : null,
       related: f.related,
+      ...lang,
     });
   }
   return finish(topics, questions, skipped);
@@ -191,6 +304,13 @@ export function toIndex(lib: Library): CardIndexItem[] {
     tags,
     topic,
   }));
+}
+
+/** One domain's slice of the library: its cards and the topics they use. */
+export function forDomain(lib: Library, domain: Domain): Library {
+  const questions = lib.questions.filter((q) => domainOf(q) === domain);
+  const used = new Set(questions.map((q) => q.topic));
+  return { topics: lib.topics.filter((t) => used.has(t.slug)), questions, skipped: lib.skipped };
 }
 
 /** Previous and next card inside the same topic, for card-to-card navigation. */

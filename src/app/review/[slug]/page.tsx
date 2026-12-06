@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { domainOf } from "@/core/content";
 import { getLibrary } from "@/lib/library";
 import { CardAnswer, CardHead } from "@/components/CardParts";
 import { ReviewCard } from "@/components/Review";
@@ -20,7 +21,7 @@ export default async function ReviewCardPage({ params }: Params) {
   const q = lib.questions.find((x) => x.slug === slug);
   if (!q) notFound();
   const topic = lib.topics.find((t) => t.slug === q.topic);
-  const deck = lib.questions.map((x) => ({ slug: x.slug, topic: x.topic }));
+  const deck = lib.questions.map((x) => ({ slug: x.slug, topic: x.topic, domain: domainOf(x) }));
 
   return (
     <div className="page page--narrow">

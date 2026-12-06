@@ -6,13 +6,13 @@ import { useRouter } from "next/navigation";
 import { formatInterval, nextDue } from "@/core/schedule";
 import type { Topic } from "@/core/content";
 import { readProgress, useNow, useProgress } from "@/lib/progress";
-import { bumpSession, reviewQueue, scopeQuery, sessionCount, type DeckItem, type ReviewScope } from "@/lib/review";
+import { bumpSession, domainHome, parseDomain, reviewQueue, scopeQuery, sessionCount, type DeckItem, type ReviewScope } from "@/lib/review";
 import { useUrlParam } from "@/lib/url";
 import { RateBar } from "./RateBar";
 import { StudyBar } from "./StudyBar";
 
 function useScope(): ReviewScope {
-  return { topic: useUrlParam("topic"), more: useUrlParam("more") === "1" };
+  return { topic: useUrlParam("topic"), more: useUrlParam("more") === "1", domain: parseDomain(useUrlParam("domain")) };
 }
 
 /** `/review`: sends you to the first card of today's queue, or says you're done. */
@@ -27,7 +27,7 @@ export function ReviewStart({ deck, topics }: { deck: DeckItem[]; topics: Topic[
 
   useEffect(() => {
     if (first) router.replace(`/review/${first}${scopeQuery(scope)}`);
-  }, [first, router, scope.topic, scope.more]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [first, router, scope.topic, scope.more, scope.domain]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!queue || first) {
     return (
@@ -38,9 +38,13 @@ export function ReviewStart({ deck, topics }: { deck: DeckItem[]; topics: Topic[
     );
   }
 
-  const scoped = scope.topic ? deck.filter((d) => d.topic === scope.topic) : deck;
+  const scoped = scope.topic ? deck.filter((d) => d.topic === scope.topic) : deck.filter((d) => d.domain === scope.domain);
   const soonest = nextDue(scoped.map((d) => d.slug), progress, now);
   const done = sessionCount();
+  const home = domainHome(scope.domain);
+  const inDomain = new Set(deck.filter((d) => d.domain === scope.domain).map((d) => d.topic));
+  const drillTopics = topics.filter((t) => inDomain.has(t.slug));
+  const more = scopeQuery({ ...scope, topic: null, more: true });
 
   return (
     <div className="empty">
@@ -52,19 +56,19 @@ export function ReviewStart({ deck, topics }: { deck: DeckItem[]; topics: Topic[
       </p>
       <div className="today__actions">
         {!scope.topic && (
-          <Link href="/review?more=1" className="btn btn--primary">
+          <Link href={`/review${more}`} className="btn btn--primary">
             Study more new cards
           </Link>
         )}
-        <Link href="/" className="btn">
-          Back to today
+        <Link href={home} className="btn">
+          {scope.domain === "interview" ? "Back to today" : "Back to the path"}
         </Link>
       </div>
       <h2 style={{ marginTop: 28 }}>Drill a topic</h2>
       <p>Every card in one topic, new ones included. Useful the day before an interview.</p>
       <div className="chips">
-        {topics.map((t) => (
-          <Link key={t.slug} href={`/review?topic=${t.slug}`} className="chip" style={{ textDecoration: "none" }}>
+        {drillTopics.map((t) => (
+          <Link key={t.slug} href={`/review${scopeQuery({ ...scope, more: false, topic: t.slug })}`} className="chip" style={{ textDecoration: "none" }}>
             {t.title}
           </Link>
         ))}
@@ -103,7 +107,7 @@ export function ReviewCard({ slug, deck, topics, head, children }: CardProps) {
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key === "Escape") router.push("/");
+      if (e.key === "Escape") router.push(domainHome(scope.domain));
       else if (!studying && !revealed && (e.key === " " || e.key === "Enter") && (e.target as HTMLElement).tagName !== "BUTTON") {
         e.preventDefault();
         reveal();
@@ -122,7 +126,7 @@ export function ReviewCard({ slug, deck, topics, head, children }: CardProps) {
   return (
     <>
       <div className="review__top">
-        <Link href="/" className="btn" style={{ minHeight: 34 }}>
+        <Link href={domainHome(scope.domain)} className="btn" style={{ minHeight: 34 }}>
           Exit <kbd aria-hidden="true">Esc</kbd>
         </Link>
         <span className="eyebrow">

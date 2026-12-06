@@ -1,52 +1,43 @@
 ---
 name: pronunciation
-description: Pronunciation and accent coach for EN, FR or DE. Without a file it gives 5 phonetically dense phrases targeting typical Russian-speaker errors plus a prompt for Gemini Live or ChatGPT Voice; with an audio file from languages/audio/ it runs scripts/transcribe.py (local faster-whisper), reads word-level confidence and gives articulation fixes. Use for /pronunciation or when the user records themselves or asks about their accent.
+description: Pronunciation and accent coach for EN, FR or DE. Without a file, five phonetically dense phrases for typical Russian-speaker errors and a prompt for Gemini Live or ChatGPT Voice; with a recording from languages/audio/, runs the local faster-whisper script, reads word confidence and gives articulation fixes. Recurring errors become pronunciation cards in Recall, which can be listened to in the app. Use for /pronunciation or when the user records themselves.
 argument-hint: "[EN|FR|DE] [path to audio]"
 ---
 
 # /pronunciation — hear what the model hears
 
-Arguments: `$1` language, `$2` optional path to a recording (in `languages/audio/`;
-`.m4a`, `.mp3`, `.wav`, `.ogg`, `.webm`). Audio files are git-ignored; never commit
-or upload them.
+`$2` is a recording in `languages/audio/` (m4a, mp3, wav, ogg, webm). Recordings are
+git-ignored: never commit or upload them.
 
 ## Without a file
 
-1. Pick the 2–3 problems most likely at the track's level from
-   `languages/cheatsheet.md` §3 (and from earlier `/pronunciation` feedback in this
-   conversation).
-2. Give **5 phrases** (each 6–12 words), meaningful, each packing one target
-   contrast 2–3 times; IPA for the hard parts; a one-line articulation cue (lips,
-   tongue, jaw) per phrase.
-3. Give a **voice-AI prompt** to paste into Gemini Live or ChatGPT Voice, e.g.:
+1. Pick the 2–3 problems most likely at the track's level from the cheatsheet
+   (`sounds-en`, `sounds-fr`, `sounds-de`) and earlier feedback in this conversation.
+2. **Five phrases**, 6–12 words each, each packing one target contrast 2–3 times; IPA
+   for the hard parts; one articulation cue per phrase (lips, tongue, jaw). The
+   Listen button on a Recall card (browser speech synthesis) gives a quick model.
+3. **A voice-AI prompt** to paste into Gemini Live or ChatGPT Voice:
 
    > You are a strict <language> pronunciation coach. I'm a native Russian speaker.
-   > I will read 5 phrases. After each, tell me which sounds were off (focus on
-   > <targets>), model the phrase slowly, then at normal speed, and make me repeat
-   > until it's right. Don't praise; correct. Speak only <language>.
+   > I'll read 5 phrases. After each, tell me which sounds were off (focus on
+   > <targets>), model it slowly, then at normal speed, and make me repeat until it's
+   > right. Don't praise; correct. Speak only <language>.
 
-4. Ask the user to record the 5 phrases into `languages/audio/` and run
-   `/pronunciation <LANG> languages/audio/<file>`.
+4. Ask for a recording of the five phrases into `languages/audio/`.
 
 ## With a file
 
-1. Check the file exists. Run:
+1. Run `python3 scripts/transcribe.py <path> --lang <en|fr|de> --json`. If it prints
+   the install hint, relay it and stop (don't install without a yes). The first run
+   downloads the model; say so.
+2. Compare with the intended text (ask for it if it wasn't your phrases). Suspects:
+   words recognized as something else, and words with probability < 0.6.
+3. Report a table `intended | heard | p | likely cause | fix` (articulation cue, a
+   minimal pair), rhythm notes, two minimal-pair drills, one phrase to re-record.
+4. Be honest about limits: low ASR confidence flags unclear speech, not accent alone.
 
-   ```bash
-   python3 scripts/transcribe.py <path> --lang <en|fr|de> --json
-   ```
+## Save to Recall
 
-   If it exits with the install hint (no `faster-whisper`), relay the install
-   command from its message and stop; don't install packages without the user's yes.
-   The first run downloads the model (default `small`); say so.
-2. Compare the transcript with the intended text (ask for it if the recording wasn't
-   one of your phrases). Words recognized as something else, and words with
-   probability < 0.6, are the suspects.
-3. Report:
-   - a table `intended | heard | p | likely cause | fix` (articulation cue, minimal
-     pair to practise),
-   - rhythm and stress notes if many function words dropped or merged,
-   - 2 minimal-pair drills and 1 phrase to re-record.
-4. Be honest about limits: ASR confidence flags unclear speech, not accent alone;
-   a native-like but fast word can score low. Treat it as a pointer, then judge by
-   the phonetics.
+Each error that recurs becomes a `cardType: "pronunciation"` card (format in
+`CLAUDE.md`) with `phoneticsHint` (the articulation cue) and `say` (the minimal pair
+or phrase). Run `npm run validate`, then `npm run lang -- step <ID> mouth`.

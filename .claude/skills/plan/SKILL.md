@@ -1,56 +1,46 @@
 ---
 name: plan
-description: Builds the weekly or daily study schedule for the languages module (DE mornings, EN C1 during the workday, FR evenings, Sunday review and live practice) from languages/roadmap.md, with the 50/50 screen-vs-ears rule and a deload week every 7–8 weeks. Use when the user says /plan, asks what to study this week or today, or wants a schedule for one language.
-argument-hint: "[week|today|EN|FR|DE]"
+description: Builds the week or the day for Recall's languages area — German mornings, English C1 in the workday, French evenings, Sunday review and live practice — from the progress Recall holds, with the 50/50 screen-vs-ears rule and a deload every eighth week. Use for /plan or when the user asks what to study this week or today.
+argument-hint: "[week|today]"
 ---
 
-# /plan — schedule producer
+# /plan — the schedule, from Recall's progress
 
 ## Inputs
 
-- `languages/roadmap.md`: the status table (next module per track, start date, last
-  and next deload week).
-- Today's date. Week 1 starts on the roadmap's "Started" date; compute the current
-  week number from it.
-- `$1`: `week` (default), `today`, or a track (`EN` / `FR` / `DE`) for a plan of that
-  track only for the coming week.
+- `npm run lang -- status`: the current module or checkpoint per track, its steps.
+- `scripts/data/languages/syllabus.mjs`: `started` (week 1 starts there) and titles.
+- `WEEK_TEMPLATE`, `DELOAD_EVERY` and `weekOf` in `src/core/languages.ts`: the fixed
+  week and the deload rule. The app's Roadmap & Schedule page (`/lang`) shows the
+  same; this skill turns it into concrete tasks.
 
-## Fixed load
+## The fixed week
 
 | Slot | Track | Time | Content |
 |---|---|---|---|
-| Morning, Mon–Sat | DE | 1.5 h | module work (lesson → drills → media) |
-| Workday, Mon–Fri | EN | 20–30 min | one `/en-upgrade` task on real material (a Slack message, a PR, a STAR story from Recall) |
-| Evening, Mon–Sat | FR | 1.5 h | module work |
-| Sunday | all | 2–3 h | hardest topic of the week, `/audit` if due, one live conversation (Tandem / HelloTalk / tutor) |
+| Morning, Mon–Sat | DE | 90 min | module work: lesson → drills → media |
+| Workday, Mon–Fri | EN | 20–30 min | one `/en-upgrade` on real material (a Slack message, a PR, a STAR story from Recall's interview cards) |
+| Evening, Mon–Sat | FR | 90 min | module work |
+| Sunday | all | 2–3 h | the week's hardest topic, a checkpoint if due, one live conversation |
 
-The 10 h/week budget per new language is the ceiling, not the target: six 1.5 h
-sessions = 9 h plus Sunday. When a day is lost, drop the session; never double up
-the next day.
+A missed session is dropped, never doubled the next day.
 
 ## Rules
 
-- **50/50**: at most half of each session at a screen. Mark each block `🖥` (screen:
-  reading, exercises, notes) or `🎧` (ears/mouth: listening, shadowing, speaking,
-  recording). Every session needs at least one `🎧` block of 30+ min.
-- **One language per session**: DE and FR never share a block.
-- **Deload every 7–8 weeks**: if the current week is a deload week (from the status
-  block, or 7–8 weeks after the last one), plan half the time, only review, media
-  and conversation, no new modules. After a deload, set "Last deload week" and "Next
-  deload week" in `roadmap.md`.
-- **Audits**: if a track's next open line is an AUDIT, schedule it on Sunday.
-- **Pace check**: at A1–A2 a module takes ~2 sessions, at B1 ~3, at B2–C1 ~4. If a
-  track is more than 2 modules behind that pace, say so and propose the smallest fix
-  (fewer media items, not more hours).
+- **50/50**: mark each block `screen` (reading, exercises) or `ears/voice`
+  (listening, shadowing, speaking, recording). Every session has 30+ min of ears/voice.
+- **One language per session.**
+- **Deload**: every 8th week (`week % 8 === 0`): half the time, review and
+  conversation only, no new modules.
+- **Checkpoints** go on Sunday.
+- **Pace**: A1–A2 module ≈ 2 sessions, B1 ≈ 3, B2–C1 ≈ 4. More than two modules
+  behind: say so and propose the smallest fix (fewer media items, not more hours).
 
 ## Output
 
-- `week`: a table, Mon–Sun × slots, each cell = module id + concrete task
-  (`/next DE` "DE-A1-03 part 1: genders", `/media FR` "Journal en français facile,
-  today's episode", etc.), `🖥`/`🎧` marks, then a 3-line summary: modules expected to
-  close this week, audits due, deload status.
-- `today`: three blocks (morning DE, workday EN, evening FR) or Sunday's block, each
-  with the exact command to start it.
-- `EN` / `FR` / `DE`: the same week table for that track only.
+- `week` (default): a Mon–Sun table of slots, each cell = module id + concrete task
+  (`/next DE` on DE-A1-03 part 1, `/media FR` …), screen/ears marks, then: modules
+  expected to close, checkpoints due, deload status.
+- `today`: today's blocks with the exact command to start each.
 
-Do not write the plan to a file unless asked.
+Write nothing to files; the plan lives in the conversation.

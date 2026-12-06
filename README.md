@@ -119,12 +119,29 @@ Write them in `scripts/data/<area>.mjs`, register the file in
 `scripts/data/index.mjs`, run `npm run validate`, then `npm run seed`. The site
 picks them up within five minutes.
 
-## Languages module
+## Languages
 
-`languages/` holds a separate self-study track (English B2 → C1+, French and
-German A1 → C1) driven by Claude Code skills in `.claude/skills/`: `/plan` for the
-week, `/next FR` for the next module, `/next FR done` to close it, `/audit` every
-four modules. Progress lives in `languages/roadmap.md`; the app doesn't read any
-of it. Rules and file layout: `CLAUDE.md`; spec: `languages/PRD_LANGUAGES.md`.
-Pronunciation checks run Whisper locally (`python3 -m pip install --user
-faster-whisper`, then `python3 scripts/transcribe.py <file> --lang fr`).
+Besides interview prep, Recall carries three language tracks, each an area of
+its own in the header: **English C1+** (24 modules), **Français** and **Deutsch**
+(A1 → C1, 40 modules each), plus **Roadmap & Schedule** for all three.
+
+- **A sequential path** (`/lang/fr`): modules in a fixed order with a checkpoint
+  after every four. A module is locked until the one before it is done, so there
+  is never a choice of what to study next. Each module page has its steps to
+  tick (lesson, practice, ears, mouth, cards), its cards, two media picks for its
+  level, and the Claude Code command that teaches it.
+- **Language cards** are ordinary Recall cards with optional metadata (`domain`,
+  `cefrLevel`, `moduleId`, `cardType`, an etymology bridge, a phonetics hint, a
+  B2 → C1+ upgrade). Review renders the bridge, false-friend warnings, the upgrade
+  ladder and a Listen button (browser speech synthesis). Each language has its own
+  review queue and daily new-card budget; the interview queue never sees them.
+- **Progress** (steps, completion, checkpoint scores) lives in Neon next to review
+  progress, via `/api/languages`, and syncs the same way.
+- **Claude Code skills** in `.claude/skills/` (`/next`, `/plan`, `/audit`,
+  `/en-upgrade`, `/etymology-map`, `/false-friends`, …) teach a module, write its
+  cards into `scripts/data/languages/cards/`, and record progress through
+  `npm run lang` (a small client of the same API). Pronunciation checks run
+  Whisper locally: `python3 scripts/transcribe.py <file> --lang fr`.
+
+The first lesson: `npm run dev`, open `/lang`, then in Claude Code run `/next DE`
+(morning) or `/next FR` (evening).

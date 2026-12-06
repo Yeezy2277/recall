@@ -1,6 +1,12 @@
 import Link from "next/link";
-import type { Question, Topic } from "@/core/content";
+import { domainOf, type LangDomain, type Question, type Topic } from "@/core/content";
 import { InlineMarkdown, Markdown } from "./Markdown";
+import { LangBlocks, LangMeta } from "./lang/LangCard";
+
+const langDomain = (q: Question): LangDomain | null => {
+  const d = domainOf(q);
+  return d === "interview" ? null : d;
+};
 
 export function CardHead({ q, topic }: { q: Question; topic: Topic | undefined }) {
   return (
@@ -18,10 +24,14 @@ export function CardHead({ q, topic }: { q: Question; topic: Topic | undefined }
         )}
       </div>
       <h1 className="prompt">{q.prompt}</h1>
-      <p className="meta">
-        <span className="meta__kind">{q.kind}</span>
-        <span>{q.difficulty}</span>
-      </p>
+      {q.lang && langDomain(q) ? (
+        <LangMeta lang={q.lang} domain={langDomain(q)!} />
+      ) : (
+        <p className="meta">
+          <span className="meta__kind">{q.kind}</span>
+          <span>{q.difficulty}</span>
+        </p>
+      )}
     </>
   );
 }
@@ -35,6 +45,7 @@ export function CardAnswer({ q }: { q: Question }) {
           <InlineMarkdown>{q.shortAnswer}</InlineMarkdown>
         </div>
       )}
+      {q.lang && langDomain(q) && <LangBlocks lang={q.lang} domain={langDomain(q)!} />}
       {q.answer && <Markdown>{q.answer}</Markdown>}
       {q.tags.length > 0 && (
         <ul className="tags" aria-label="Tags" style={{ listStyle: "none", padding: 0 }}>

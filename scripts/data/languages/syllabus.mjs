@@ -1,0 +1,246 @@
+// The languages syllabus: three tracks, modules in order, a checkpoint after
+// every four modules. Plain data validated by src/core/languages.ts; progress
+// (steps, done, audit scores) lives in the database, never here.
+//
+// Module ids are TRACK-LEVEL-NN (FR-A1-02) and never change once published:
+// cards and progress point at them.
+
+export const syllabus = {
+  started: "2026-12-07",
+  tracks: [
+    {
+      id: "en",
+      title: "English C1+",
+      subtitle: "Tech, business and fluency",
+      span: "B2 → C1+",
+      groups: [
+        {
+          title: "Block 1 · Precision vocabulary",
+          items: [
+            { id: "EN-C1-01", title: "De-clichéing verbs: make/do/get/tell → streamline, walk through, elaborate on, surface" },
+            { id: "EN-C1-02", title: "Engineering collocations: tight coupling, sustained load, critical path, hard constraint" },
+            { id: "EN-C1-03", title: "Discourse markers and signposting: having said that, by the same token, to put it into perspective" },
+            { id: "EN-C1-04", title: "Hedging and modality: certainty scales, softening without sounding unsure" },
+            { id: "EN-AUDIT-1", audit: true },
+          ],
+        },
+        {
+          title: "Block 2 · Interview core",
+          items: [
+            { id: "EN-C1-05", title: "The 60-second pitch without Russian syntax (articles, word order, no \"I am working since\")" },
+            { id: "EN-C1-06", title: "STAR → Staff-level STAR: scope, trade-off, measurable result, what I'd do differently" },
+            { id: "EN-C1-07", title: "Thinking aloud in system design: framing, assumptions, back-of-envelope, trade-offs" },
+            { id: "EN-C1-08", title: "Defending a decision and disagreeing politely (\"I see it differently, and here's why\")" },
+            { id: "EN-AUDIT-2", audit: true },
+          ],
+        },
+        {
+          title: "Block 3 · Async and stakeholder English",
+          items: [
+            { id: "EN-C1-09", title: "Slack and PR descriptions: bottom line first, async-friendly, no filler" },
+            { id: "EN-C1-10", title: "Code review tone: nits, blocking concerns, suggestions, praise that isn't empty" },
+            { id: "EN-C1-11", title: "Calls with PMs and stakeholders: framing trade-offs, saying no, pushing back on scope" },
+            { id: "EN-C1-12", title: "Incidents and postmortems: blameless language, timelines, remediation" },
+            { id: "EN-AUDIT-3", audit: true },
+          ],
+        },
+        {
+          title: "Block 4 · Contracts and rates",
+          items: [
+            { id: "EN-C1-13", title: "Rate negotiation: anchoring, ranges, conditional offers (\"if…, then I could…\")" },
+            { id: "EN-C1-14", title: "B2B contract vocabulary: SOW, retainer, net 30, IP assignment, termination notice" },
+            { id: "EN-C1-15", title: "Handling objections and pushback without conceding by reflex" },
+            { id: "EN-C1-16", title: "Closing and follow-up emails: recap, next steps, deadlines" },
+            { id: "EN-AUDIT-4", audit: true },
+          ],
+        },
+        {
+          title: "Block 5 · Naturalness",
+          items: [
+            { id: "EN-C1-17", title: "Phrasal verbs of engineering: roll out, spin up, phase out, iron out, back out of" },
+            { id: "EN-C1-18", title: "Idioms that land in a tech room (and the dated ones to drop)" },
+            { id: "EN-C1-19", title: "Connected speech: linking, weak forms, sentence stress, chunking" },
+            { id: "EN-C1-20", title: "Fillers → strategic pauses; replacing \"like / so / actually / basically\"" },
+            { id: "EN-AUDIT-5", audit: true },
+          ],
+        },
+        {
+          title: "Block 6 · Executive presence",
+          items: [
+            { id: "EN-C1-21", title: "Storytelling arcs: stakes, tension, turn, resolution" },
+            { id: "EN-C1-22", title: "Executive summaries: BLUF, three-sentence updates, numbers that carry the point" },
+            { id: "EN-C1-23", title: "Grammar for nuance: inversion, cleft sentences, mixed conditionals" },
+            { id: "EN-C1-24", title: "Capstone: full mock loop (pitch, behavioral, design, rate talk)" },
+            { id: "EN-AUDIT-6", audit: true },
+          ],
+        },
+      ],
+    },
+    {
+      id: "fr",
+      title: "Français",
+      subtitle: "Through Latin, ES/PT and English",
+      span: "A1 → C1",
+      groups: [
+        {
+          title: "A1",
+          items: [
+            { id: "FR-A1-01", title: "Sound system: nasal vowels, silent finals, liaison, the French [y] and [ʁ]", bridge: "PT nasals" },
+            { id: "FR-A1-02", title: "Cognate engine I: -ción/-ção → -tion, -dad/-dade → -té, -mente → -ment", bridge: "ES/PT/EN" },
+            { id: "FR-A1-03", title: "être / avoir, subject pronouns, gender and articles", bridge: "ES ser/estar collapse into être" },
+            { id: "FR-A1-04", title: "Present of -er verbs, negation ne … pas", bridge: "ES -ar" },
+            { id: "FR-AUDIT-1", audit: true },
+            { id: "FR-A1-05", title: "Numbers, dates, time; soixante-dix and quatre-vingts as vigesimal relics" },
+            { id: "FR-A1-06", title: "Questions: intonation, est-ce que, inversion, qu'est-ce que" },
+            { id: "FR-A1-07", title: "aller / faire / venir; futur proche and passé récent", bridge: "ES ir a + inf." },
+            { id: "FR-A1-08", title: "Partitive du / de la / des, contractions au / du (no ES/PT equivalent)" },
+            { id: "FR-AUDIT-2", audit: true },
+          ],
+        },
+        {
+          title: "A2",
+          items: [
+            { id: "FR-A2-09", title: "Passé composé with avoir; past participles", bridge: "PT/ES compound past" },
+            { id: "FR-A2-10", title: "Passé composé with être; agreement of the participle" },
+            { id: "FR-A2-11", title: "Imparfait vs passé composé", bridge: "ES imperfecto / pretérito" },
+            { id: "FR-A2-12", title: "Object pronouns le / la / lui / leur and their order" },
+            { id: "FR-AUDIT-3", audit: true },
+            { id: "FR-A2-13", title: "y and en (Latin ibi / inde) — the pronouns ES/PT lost" },
+            { id: "FR-A2-14", title: "Reflexive verbs; daily routine" },
+            { id: "FR-A2-15", title: "Futur simple = infinitive + avoir (Latin cantare habeo)", bridge: "ES/PT future" },
+            { id: "FR-A2-16", title: "Comparatives, superlatives, adverbs in -ment (Latin mente)" },
+            { id: "FR-AUDIT-4", audit: true },
+          ],
+        },
+        {
+          title: "B1",
+          items: [
+            { id: "FR-B1-17", title: "Conditionnel présent: politeness and hypotheses" },
+            { id: "FR-B1-18", title: "Relative pronouns qui / que / dont / où" },
+            { id: "FR-B1-19", title: "Subjonctif présent I: triggers (il faut que, vouloir que)", bridge: "ES subjuntivo" },
+            { id: "FR-B1-20", title: "Vulgar Latin sound laws: ca → cha, lost intervocalic consonants, s + cons. → é- / ^" },
+            { id: "FR-AUDIT-5", audit: true },
+            { id: "FR-B1-21", title: "Plus-que-parfait; si-clauses types 1–2" },
+            { id: "FR-B1-22", title: "Connectors: cependant, pourtant, donc, alors que, puisque" },
+            { id: "FR-B1-23", title: "Giving opinions; subjonctif after negated opinion verbs" },
+            { id: "FR-B1-24", title: "Work and tech French: entretien, déploiement, mise en production, retour d'expérience" },
+            { id: "FR-AUDIT-6", audit: true },
+          ],
+        },
+        {
+          title: "B2",
+          items: [
+            { id: "FR-B2-25", title: "Subjonctif II: bien que, quoique, avant que; passé du subjonctif" },
+            { id: "FR-B2-26", title: "Passive voice, se faire + infinitive, on" },
+            { id: "FR-B2-27", title: "Gérondif and participe présent" },
+            { id: "FR-B2-28", title: "Reported speech and concordance des temps" },
+            { id: "FR-AUDIT-7", audit: true },
+            { id: "FR-B2-29", title: "Si-clauses type 3, conditionnel passé" },
+            { id: "FR-B2-30", title: "Nominalization through the Latinate layer of EN (amélioration, mise en œuvre)" },
+            { id: "FR-B2-31", title: "Register: tu / vous, formal emails and letters" },
+            { id: "FR-B2-32", title: "Spoken French: dropped ne, ça, on, chunks, verlan basics" },
+            { id: "FR-AUDIT-8", audit: true },
+          ],
+        },
+        {
+          title: "C1",
+          items: [
+            { id: "FR-C1-33", title: "Passé simple and literary tenses (recognition)" },
+            { id: "FR-C1-34", title: "Argument structure: thèse / antithèse / synthèse, nuanced connectors" },
+            { id: "FR-C1-35", title: "Idioms and expressions imagées" },
+            { id: "FR-C1-36", title: "Mise en relief: c'est … qui, ce que …, c'est; pronoun clusters" },
+            { id: "FR-AUDIT-9", audit: true },
+            { id: "FR-C1-37", title: "Learned vs popular doublets: hôtel / hôpital, frêle / fragile, chose / cause" },
+            { id: "FR-C1-38", title: "Press reading: Le Monde editorials, summarizing and arguing back" },
+            { id: "FR-C1-39", title: "Professional French: meetings, negotiation, disagreeing with tact" },
+            { id: "FR-C1-40", title: "Capstone: 10-minute talk on a project + Q&A" },
+            { id: "FR-AUDIT-10", audit: true },
+          ],
+        },
+      ],
+    },
+    {
+      id: "de",
+      title: "Deutsch",
+      subtitle: "Through Germanic sound laws and Russian cases",
+      span: "A1 → C1",
+      groups: [
+        {
+          title: "A1",
+          items: [
+            { id: "DE-A1-01", title: "Sound system: umlauts, ich-/ach-Laut, final devoicing (like RU), word stress" },
+            { id: "DE-A1-02", title: "Cognate engine I: Grimm's law + the second consonant shift (water → Wasser, apple → Apfel)" },
+            { id: "DE-A1-03", title: "sein / haben, pronouns, three genders and der / die / das", bridge: "RU three genders" },
+            { id: "DE-A1-04", title: "Present tense, verb-second (V2) word order" },
+            { id: "DE-AUDIT-1", audit: true },
+            { id: "DE-A1-05", title: "Numbers (einundzwanzig order), dates, time" },
+            { id: "DE-A1-06", title: "W-questions, yes/no questions, nicht vs kein" },
+            { id: "DE-A1-07", title: "Accusative", bridge: "RU винительный" },
+            { id: "DE-A1-08", title: "Modal verbs and the sentence bracket (Satzklammer)" },
+            { id: "DE-AUDIT-2", audit: true },
+          ],
+        },
+        {
+          title: "A2",
+          items: [
+            { id: "DE-A2-09", title: "Perfekt with haben: ge- … -t / ge- … -en" },
+            { id: "DE-A2-10", title: "Perfekt with sein; Ablaut I (singen–sang–gesungen ↔ sing–sang–sung)" },
+            { id: "DE-A2-11", title: "Dative and dative prepositions", bridge: "RU дательный / предложный" },
+            { id: "DE-A2-12", title: "Two-way prepositions: wo? (Dat.) vs wohin? (Akk.)", bridge: "RU в чём / во что" },
+            { id: "DE-AUDIT-3", audit: true },
+            { id: "DE-A2-13", title: "Separable and inseparable prefixes ↔ EN phrasal verbs (aufstehen / get up)" },
+            { id: "DE-A2-14", title: "Subordinate clauses: weil, dass, wenn — verb at the end" },
+            { id: "DE-A2-15", title: "Reflexive verbs; Präteritum of sein / haben / modals" },
+            { id: "DE-A2-16", title: "Adjective endings I: after the definite article" },
+            { id: "DE-AUDIT-4", audit: true },
+          ],
+        },
+        {
+          title: "B1",
+          items: [
+            { id: "DE-B1-17", title: "Adjective endings II: indefinite and zero article" },
+            { id: "DE-B1-18", title: "Genitive and genitive prepositions", bridge: "RU родительный" },
+            { id: "DE-B1-19", title: "Relative clauses" },
+            { id: "DE-B1-20", title: "Konjunktiv II: würde, wäre, hätte — politeness and wishes" },
+            { id: "DE-AUDIT-5", audit: true },
+            { id: "DE-B1-21", title: "Strong-verb Ablaut series, systematically (7 classes)" },
+            { id: "DE-B1-22", title: "Passive with werden (Vorgangspassiv)" },
+            { id: "DE-B1-23", title: "Word formation: -ung, -heit, -keit, -schaft ↔ -ing, -hood, -ship; compounds" },
+            { id: "DE-B1-24", title: "Work and tech German: Vorstellungsgespräch, Bereitstellung, Rückmeldung" },
+            { id: "DE-AUDIT-6", audit: true },
+          ],
+        },
+        {
+          title: "B2",
+          items: [
+            { id: "DE-B2-25", title: "Infinitive clauses: zu, um … zu, ohne … zu, statt … zu" },
+            { id: "DE-B2-26", title: "Konjunktiv I: reported speech in the news" },
+            { id: "DE-B2-27", title: "Passive alternatives: sich lassen, sein + zu, Zustandspassiv" },
+            { id: "DE-B2-28", title: "n-declension; Plusquamperfekt" },
+            { id: "DE-AUDIT-7", audit: true },
+            { id: "DE-B2-29", title: "Modal particles: doch, mal, ja, eben, halt" },
+            { id: "DE-B2-30", title: "Funktionsverbgefüge: in Frage kommen, zur Verfügung stellen" },
+            { id: "DE-B2-31", title: "Connectors: obwohl, trotzdem, je … desto, zwar … aber" },
+            { id: "DE-B2-32", title: "Register: Sie / du, formal emails, Amtsdeutsch" },
+            { id: "DE-AUDIT-8", audit: true },
+          ],
+        },
+        {
+          title: "C1",
+          items: [
+            { id: "DE-C1-33", title: "Nominal style and extended participle attributes (der von uns entwickelte Ansatz)" },
+            { id: "DE-C1-34", title: "Konjunktiv II past; complex conditionals" },
+            { id: "DE-C1-35", title: "Idioms and Redewendungen" },
+            { id: "DE-C1-36", title: "Prefix semantics: ver-, zer-, ent-, er-, be-" },
+            { id: "DE-AUDIT-9", audit: true },
+            { id: "DE-C1-37", title: "Latin and French loans in German; doublets (Pfalz / palace, Pforte / port)" },
+            { id: "DE-C1-38", title: "Press reading: Die Zeit / FAZ, summarizing and arguing back" },
+            { id: "DE-C1-39", title: "Professional German: meetings, negotiation, disagreeing with tact" },
+            { id: "DE-C1-40", title: "Capstone: 10-minute talk on a project + Q&A" },
+            { id: "DE-AUDIT-10", audit: true },
+          ],
+        },
+      ],
+    },
+  ],
+};

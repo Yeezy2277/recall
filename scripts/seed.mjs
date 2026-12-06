@@ -23,6 +23,17 @@ import {
 
 import { topics, questions } from "./data/index.mjs";
 
+/**
+ * Language metadata, sent only for language cards: interview cards keep the
+ * exact field set they were written with, so re-seeding leaves them unchanged
+ * (and works before `npm run migrate:languages` has added the fields).
+ */
+function langFields(q, f) {
+  if (!q.domain || q.domain === "interview") return {};
+  const out = { domain: q.domain, cefrLevel: q.cefrLevel, moduleId: q.moduleId, cardType: q.cardType };
+  for (const k of ["etymologyBridge", "phoneticsHint", "upgrade", "say"]) if (q[k] != null) out[k] = q[k];
+  return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, f(v)]));
+}
 
 async function run() {
   const cfg = getConfig();
@@ -35,7 +46,8 @@ async function run() {
   // before touching Contentful — the same check CI runs. Dynamic import keeps
   // the seed ⇄ validator module graph acyclic.
   const { validateContent } = await import("./validate-content.mjs");
-  validateContent({ topics, questions });
+  const { syllabus } = await import("./data/languages/index.mjs");
+  validateContent({ topics, questions, syllabus });
 
   const env = await getEnvironment(cfg);
   const topicCache = await loadBySlug(env, "prepTopic", LOCALE);
@@ -64,6 +76,7 @@ async function run() {
       kind: f(q.kind), difficulty: f(q.difficulty ?? "medium"),
       shortAnswer: f(q.shortAnswer ?? ""), answer: f(q.answer ?? ""),
       tags: f(q.tags ?? []),
+      ...langFields(q, f),
     }, { locale: LOCALE, stats, dryRun: flags.dryRun });
     qId[q.slug] = (e ?? questionCache.get(q.slug))?.sys.id;
   }

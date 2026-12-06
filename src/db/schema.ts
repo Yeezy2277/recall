@@ -43,3 +43,16 @@ export const nodeTests = pgTable("node_tests", {
   at: ms("at").notNull(),
   score: integer("score").notNull(),
 });
+
+/**
+ * Languages module progress, one row per syllabus module or checkpoint
+ * ("FR-A1-03", "DE-AUDIT-2"). `steps` is a bitmask of the module's steps;
+ * `at` is the last change, and the later change wins a sync.
+ */
+export const languageModules = pgTable("language_modules", {
+  moduleId: text("module_id").primaryKey(),
+  steps: integer("steps").notNull(),
+  doneAt: ms("done_at"),
+  score: integer("score"),
+  at: ms("at").notNull(),
+});
