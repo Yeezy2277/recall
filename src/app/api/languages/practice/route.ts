@@ -3,9 +3,9 @@ import { PracticeRequest, TutorError, parsePractice, practiceBody, score, selfRe
 import { apiError } from "@/lib/api";
 import { askClaude } from "@/lib/claude";
 import { sameOrigin } from "@/lib/origin";
-import { lessonModule } from "@/lib/tutor";
+import { findLesson, lessonModule } from "@/lib/tutor";
 import { databaseAvailable, getDb } from "@/db/client";
-import { readLesson, savePractice } from "@/db/tutor";
+import { deleteLesson, savePractice } from "@/db/tutor";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
@@ -23,7 +23,7 @@ export async function POST(req: Request) {
   if (!m) return apiError(404, "unknown_module", "No such lesson module.");
   if (!databaseAvailable()) return apiError(503, "no_database", "No database is configured, so there's no stored lesson to practise.");
   const db = await getDb();
-  const stored = await readLesson(db, m.id);
+  const stored = await findLesson(db, m.id);
   if (!stored) return apiError(404, "no_lesson", "This module has no lesson yet. Write it first.");
 
   const { answers, marks } = parsed.data;
@@ -42,6 +42,8 @@ export async function POST(req: Request) {
       throw e;
     }
   }
+  // The course lesson replaces one Claude wrote earlier; drop that and its old practice.
+  if (stored.source === "course") await deleteLesson(db, m.id);
   await savePractice(db, m.id, result);
   return NextResponse.json({ practice: result }, { headers: { "Cache-Control": "no-store" } });
 }

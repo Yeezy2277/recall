@@ -260,7 +260,7 @@ export const ru: Dict = {
       pronunciation: "Произношение",
     },
     steps: {
-      lesson: { label: "Урок", hint: "Прочитайте урок, который Recall пишет для модуля" },
+      lesson: { label: "Урок", hint: "Прочитайте урок модуля на этой странице" },
       practice: { label: "Практика", hint: "Пять заданий под уроком, проверяет Claude" },
       ears: { label: "Уши", hint: "Один материал по протоколу из шести шагов" },
       mouth: { label: "Рот", hint: "Задание «Сказать» вслух, через микрофон" },
@@ -357,6 +357,7 @@ export const ru: Dict = {
       writingNote: "Обычно одна-две минуты. Не уходите со страницы.",
       claudeOff: "Claude не подключён, поэтому Recall пока не может писать уроки: задайте ANTHROPIC_API_KEY на сервере.",
       noDatabase: "База данных не настроена, поэтому урок не сохранится: при следующем заходе он будет написан заново.",
+      fromCourse: "Урок курса Recall",
       written: (date) => `Написан Claude, ${date}`,
       goal: "Цель",
       traps: "Ловушки",

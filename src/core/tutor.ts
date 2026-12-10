@@ -28,8 +28,9 @@ export const LessonCard = z.object({
   prompt: z.string().min(1),
   shortAnswer: z.string().min(1),
   answer: z.string().min(1),
-  say: z.string().min(1).nullable(),
-  phoneticsHint: z.string().min(1).nullable(),
+  // Optional in a pre-written lesson's file; Claude always sends them (null when empty).
+  say: z.string().min(1).nullable().default(null),
+  phoneticsHint: z.string().min(1).nullable().default(null),
 });
 export type LessonCard = z.infer<typeof LessonCard>;
 
@@ -47,6 +48,12 @@ export type Lesson = z.infer<typeof Lesson>;
 
 /** A stored lesson: what Claude wrote plus when and with which model. */
 export type StoredLesson = { moduleId: string; lesson: Lesson; model: string; createdAt: number };
+
+/** A lesson pre-written in scripts/data/languages/lessons, reviewed in a PR. */
+export const RepoLesson = Lesson.extend({ moduleId: z.string().regex(/^(EN|FR|DE)-(A1|A2|B1|B2|C1)-\d{2}$/) });
+
+/** Where the lesson a learner sees comes from: the course files, or written by Claude on request. */
+export type LessonSource = "course" | "claude";
 
 export const Verdict = z.object({ correct: z.boolean(), feedback: z.string() });
 export type Verdict = z.infer<typeof Verdict>;
@@ -250,7 +257,7 @@ export class TutorError extends Error {}
  * Reads the structured answer out of a Messages API response, or explains why
  * there is none. `what` names the job in the messages ("lesson", "grading").
  */
-export function readStructured<T>(res: unknown, schema: z.ZodType<T>, what: string): T {
+export function readStructured<T>(res: unknown, schema: z.ZodType<T, z.ZodTypeDef, unknown>, what: string): T {
   const r = z
     .object({ stop_reason: z.string().nullable().optional(), content: z.array(z.object({ type: z.string(), text: z.string().optional() })) })
     .safeParse(res);

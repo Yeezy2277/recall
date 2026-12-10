@@ -3,6 +3,7 @@ import { LessonRequest, TUTOR_MODEL, TutorError, lessonBody, parseLesson, type S
 import { apiError } from "@/lib/api";
 import { askClaude } from "@/lib/claude";
 import { sameOrigin } from "@/lib/origin";
+import { courseLessons } from "@/lib/languages";
 import { lessonContext, lessonModule } from "@/lib/tutor";
 import { databaseAvailable, getDb } from "@/db/client";
 import { deleteLesson, readLesson, saveLesson } from "@/db/tutor";
@@ -25,6 +26,8 @@ export async function POST(req: Request) {
   const parsed = LessonRequest.safeParse(body);
   const m = parsed.success ? lessonModule(parsed.data.module) : undefined;
   if (!m) return apiError(404, "unknown_module", "No such lesson module.");
+  const course = courseLessons.get(m.id);
+  if (course) return NextResponse.json({ lesson: course, stored: true, source: "course" }, { headers: NO_STORE });
   const fresh = body?.fresh === true;
   const db = databaseAvailable() ? await getDb() : null;
 

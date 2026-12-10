@@ -247,7 +247,7 @@ export function mediaFor(m: LangModule, media: readonly MediaItem[], n = 2): Med
 
 /** The steps of a regular module, in the order they're done. */
 export const STEPS = [
-  { id: "lesson", label: "Lesson", hint: "Read the lesson Recall writes for this module" },
+  { id: "lesson", label: "Lesson", hint: "Read the module's lesson on this page" },
   { id: "practice", label: "Practice", hint: "The five tasks, solved before looking at the key" },
   { id: "ears", label: "Ears", hint: "One media item through the six-step protocol" },
   { id: "mouth", label: "Mouth", hint: "A one-minute recording or a /pronunciation check" },

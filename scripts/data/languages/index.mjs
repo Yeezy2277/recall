@@ -4,6 +4,9 @@
 import { enCards } from "./cards/en.mjs";
 import { frCards } from "./cards/fr.mjs";
 import { deCards } from "./cards/de.mjs";
+import { enLessons } from "./lessons/en.mjs";
+import { frLessons } from "./lessons/fr.mjs";
+import { deLessons } from "./lessons/de.mjs";
 
 export { syllabus } from "./syllabus.mjs";
 export { cheatsheet } from "./cheatsheet.mjs";
@@ -15,4 +18,27 @@ export const languageTopics = [
   { slug: "lang-de", title: "Deutsch", order: 32, description: "German from A1 to C1, through Germanic sound laws and Russian cases." },
 ];
 
-export const languageCards = [...enCards, ...frCards, ...deCards];
+/** Pre-written lessons (the app falls back to a Claude-written one for a module without). */
+export const lessons = [...enLessons, ...frLessons, ...deLessons];
+
+const DIFFICULTY = { A1: "easy", A2: "easy", B1: "medium", B2: "medium", C1: "hard" };
+
+/** A lesson's cards as ordinary language cards: the module's track, level and topic filled in. */
+export function lessonCards(list) {
+  return list.flatMap((l) => {
+    const [track, level] = l.moduleId.split("-");
+    const domain = track.toLowerCase();
+    return (l.cards ?? []).map((c) => ({
+      topic: `lang-${domain}`,
+      kind: "technical",
+      difficulty: DIFFICULTY[level],
+      domain,
+      cefrLevel: level,
+      moduleId: l.moduleId,
+      tags: [],
+      ...c,
+    }));
+  });
+}
+
+export const languageCards = [...enCards, ...frCards, ...deCards, ...lessonCards(lessons)];

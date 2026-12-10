@@ -1,7 +1,8 @@
-import { cheatsheet as rawCheatsheet, media as rawMedia, mediaProtocol, syllabus as rawSyllabus } from "../../scripts/data/languages/index.mjs";
+import { cheatsheet as rawCheatsheet, lessons as rawLessons, media as rawMedia, mediaProtocol, syllabus as rawSyllabus } from "../../scripts/data/languages/index.mjs";
 import { z } from "zod";
 import { LANG_DOMAINS } from "@/core/content";
 import { buildMedia, buildSyllabus } from "@/core/languages";
+import { RepoLesson, type Lesson } from "@/core/tutor";
 
 /** Validated once per server process: a broken data file fails the build, not a page. */
 export const syllabus = buildSyllabus(rawSyllabus);
@@ -20,3 +21,11 @@ export const cheatsheet = z.array(CheatsheetSection).parse(rawCheatsheet);
 export function trackById(id: string) {
   return syllabus.tracks.find((t) => t.id === id);
 }
+
+/** Pre-written lessons by module id; a malformed file fails the build. */
+export const courseLessons: ReadonlyMap<string, Lesson> = new Map(
+  rawLessons.map((raw) => {
+    const { moduleId, ...lesson } = RepoLesson.parse(raw);
+    return [moduleId, lesson];
+  }),
+);

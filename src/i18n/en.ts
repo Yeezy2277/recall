@@ -263,7 +263,7 @@ export const en = {
       pronunciation: "Pronunciation",
     } satisfies Record<CardType, string>,
     steps: {
-      lesson: { label: "Lesson", hint: "Read the lesson Recall writes for this module" },
+      lesson: { label: "Lesson", hint: "Read the module's lesson on this page" },
       practice: { label: "Practice", hint: "The five practice tasks, checked by Claude" },
       ears: { label: "Ears", hint: "One media item through the six-step protocol" },
       mouth: { label: "Mouth", hint: "The Speak task out loud, with the mic" },
@@ -361,6 +361,7 @@ export const en = {
       writingNote: "Usually one to two minutes. Stay on this page.",
       claudeOff: "Claude isn't connected, so Recall can't write lessons yet: set ANTHROPIC_API_KEY on the server.",
       noDatabase: "No database is configured, so this lesson isn't kept: it is written again on the next visit.",
+      fromCourse: "Recall course lesson",
       written: (date: string) => `Written by Claude, ${date}`,
       goal: "Goal",
       traps: "Traps",

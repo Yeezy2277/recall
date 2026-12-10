@@ -20,7 +20,7 @@ const VALID_CARD_TYPES = new Set(["etymology", "grammar", "false-friend", "en-up
  * Returns an array of human-readable problems. Throws when `throwOnError` and
  * any exist, so the seed aborts before writing.
  */
-export function validateContent({ topics, questions, syllabus }, { throwOnError = true } = {}) {
+export function validateContent({ topics, questions, syllabus, lessons = [] }, { throwOnError = true } = {}) {
   const errors = [];
   const moduleIds = new Set(
     (syllabus?.tracks ?? []).flatMap((t) => t.groups.flatMap((g) => g.items.filter((i) => !i.audit && !i.exam).map((i) => i.id))),
@@ -73,6 +73,31 @@ export function validateContent({ topics, questions, syllabus }, { throwOnError 
     if (q.cardType === "en-upgrade" && !q.upgrade) errors.push(`question ${q.slug} → an en-upgrade card needs upgrade { b2, c1, context }`);
   }
 
+  // Pre-written lessons: a real module, once; five tasks in the fixed order; 4-10 cards named after the module.
+  const TASK_ORDER = ["recognize", "transform", "produce", "translate", "speak"];
+  const lessonIds = new Set();
+  for (const l of lessons) {
+    const id = l.moduleId;
+    if (!moduleIds.has(id)) {
+      errors.push(`lesson ${id} → unknown module`);
+      continue;
+    }
+    if (lessonIds.has(id)) errors.push(`lesson ${id} → written twice`);
+    lessonIds.add(id);
+    for (const f of ["goal", "body", "traps"]) if (typeof l[f] !== "string" || l[f].trim().length < 20) errors.push(`lesson ${id} → "${f}" is missing or too short`);
+    const kinds = (l.tasks ?? []).map((t) => t.kind).join(",");
+    if (kinds !== TASK_ORDER.join(",")) errors.push(`lesson ${id} → tasks must be ${TASK_ORDER.join(", ")} (got ${kinds || "none"})`);
+    for (const [i, t] of (l.tasks ?? []).entries()) {
+      if (!t.prompt || !t.reference || !Array.isArray(t.points) || t.points.length === 0 || t.points.length > 6) errors.push(`lesson ${id} → task ${i + 1} needs prompt, reference and 1-6 points`);
+    }
+    const n = l.cards?.length ?? 0;
+    if (n < 4 || n > 10) errors.push(`lesson ${id} → needs 4-10 cards (has ${n})`);
+    for (const c of l.cards ?? []) {
+      if (!c.slug?.startsWith(`${id.toLowerCase()}-`)) errors.push(`lesson ${id} → card slug "${c.slug}" must start with ${id.toLowerCase()}-`);
+      if (!c.shortAnswer || !c.answer) errors.push(`lesson ${id} → card ${c.slug} needs shortAnswer and answer`);
+    }
+  }
+
   // `related` links must resolve to a real question, and shouldn't self-link.
   for (const q of questions) {
     for (const rel of q.related ?? []) {
@@ -94,12 +119,12 @@ export function validateContent({ topics, questions, syllabus }, { throwOnError 
 // CLI: validate the full dataset with no Contentful credentials.
 if (import.meta.url === `file://${process.argv[1]}`) {
   const { topics, questions } = await import("./seed.mjs");
-  const { syllabus } = await import("./data/languages/index.mjs");
-  const errors = validateContent({ topics, questions, syllabus }, { throwOnError: false });
+  const { syllabus, lessons } = await import("./data/languages/index.mjs");
+  const errors = validateContent({ topics, questions, syllabus, lessons }, { throwOnError: false });
   if (errors.length) {
     console.error(`✗ ${errors.length} content problem(s):`);
     for (const e of errors) console.error(`  - ${e}`);
     process.exit(1);
   }
-  console.log(`✓ content OK — ${topics.length} topics, ${questions.length} questions, all links resolve.`);
+  console.log(`✓ content OK — ${topics.length} topics, ${questions.length} questions, ${lessons.length} lessons, all links resolve.`);
 }

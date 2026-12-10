@@ -9,9 +9,8 @@ import { ModulePanel } from "@/components/lang/ModulePanel";
 import { CopyCommand } from "@/components/lang/CopyCommand";
 import { LessonPanel, type LessonView } from "@/components/lang/LessonPanel";
 import { Markdown } from "@/components/Markdown";
-import type { StoredLesson } from "@/core/tutor";
 import { serverEnv } from "@/lib/env";
-import { lessonState } from "@/lib/tutor";
+import { lessonState, type ShownLesson } from "@/lib/tutor";
 import { i18n } from "@/i18n";
 
 // The lesson and the last practice live in the database and change as you study.
@@ -32,9 +31,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 /** Claude's markdown rendered here, on the server; react-markdown escapes any HTML in it. */
-function lessonView(s: StoredLesson): LessonView {
+function lessonView(s: ShownLesson): LessonView {
   const l = s.lesson;
   return {
+    source: s.source,
     createdAt: s.createdAt,
     goal: <Markdown>{l.goal}</Markdown>,
     body: <Markdown>{l.body}</Markdown>,
