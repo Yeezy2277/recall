@@ -34,7 +34,7 @@ describe("syllabus", () => {
     expect(shape).toEqual([
       ["en", "Cambridge English (B2 First → C1 Advanced)", 36, 1, 6],
       ["fr", "DELF / DALF", 142, 13, 5],
-      ["de", "Goethe-Zertifikat / TestDaF", 40, 5, 5],
+      ["de", "Goethe-Zertifikat / TestDaF", 145, 13, 5],
     ]);
     const certified = (id: "en" | "fr" | "de") => track(id).modules.filter((m) => m.exam?.certifies).map((m) => [m.id, m.title]);
     expect(certified("fr")).toEqual([
@@ -68,7 +68,7 @@ describe("syllabus", () => {
     expect(findModule(syllabus, "EN-EXAM-B2")).toMatchObject({ covers: expect.arrayContaining(["EN-B2-01", "EN-B2-12"]), exam: { partMax: 20, certifies: "B2" } });
     expect(findModule(syllabus, "EN-EXAM-B2")?.covers).toHaveLength(12);
     expect(findModule(syllabus, "EN-EXAM-C1")?.covers).toHaveLength(36);
-    expect(siblings(track("de"), "DE-A1-04").next?.id).toBe("DE-AUDIT-1");
+    expect(siblings(track("de"), "DE-A1-43").next?.id).toBe("DE-AUDIT-1");
   });
 
   it("names the command that runs each item", () => {
