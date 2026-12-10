@@ -1,0 +1,93 @@
+import { describe, expect, it } from "vitest";
+import { explainIn, lessonBody, parseLesson, parsePractice, practiceBody, score, selfResults, TUTOR_MODEL, type LessonContext } from "./tutor";
+import { LESSON } from "./tutor.fixture";
+import { markStep } from "./languages";
+
+const ok = (json: unknown) => ({ stop_reason: "end_turn", content: [{ type: "thinking" }, { type: "text", text: JSON.stringify(json) }] });
+
+const ctx = (track: "en" | "fr" | "de", level: "A1" | "B1" | "B2"): LessonContext => ({
+  track: { id: track, title: "Français", family: "DELF / DALF" },
+  module: { id: `${track.toUpperCase()}-${level}-01`, track, level, title: "Se présenter", bridge: "ES ser/estar", group: "A1", align: { level, skills: ["PO"], standards: [], canDo: "Can introduce themselves." } },
+  skills: ["PO (Production orale)"],
+  cheatsheet: ["latin-to-french: Latin to French"],
+});
+
+describe("explainIn", () => {
+  it("explains EN in English and FR/DE in Russian through B1, then in the target language", () => {
+    expect(explainIn({ track: "en", level: "B1" })).toBe("English");
+    expect(explainIn({ track: "fr", level: "A1" })).toBe("Russian");
+    expect(explainIn({ track: "de", level: "B1" })).toBe("Russian");
+    expect(explainIn({ track: "fr", level: "B2" })).toBe("French");
+    expect(explainIn({ track: "de", level: "C1" })).toBe("German");
+  });
+});
+
+describe("lessonBody", () => {
+  it("asks the default model for schema-shaped JSON with the module's context", () => {
+    const body = lessonBody(ctx("fr", "A1"));
+    expect(body.model).toBe(TUTOR_MODEL);
+    expect(body.output_config.format.type).toBe("json_schema");
+    expect(body.fallbacks).toBe("default");
+    const text = body.messages[0]!.content;
+    expect(text).toContain("FR-A1-01 · Se présenter");
+    expect(text).toContain("Explanation language: Russian");
+    expect(text).toContain("Traps are mandatory");
+    expect(text).toContain("latin-to-french");
+    expect(text).toContain("Can introduce themselves.");
+  });
+
+  it("doesn't put array length limits in the JSON schema (structured outputs reject them); Zod checks them", () => {
+    expect(JSON.stringify(lessonBody(ctx("de", "B2")).output_config.format.schema)).not.toMatch(/minItems|maxItems/);
+  });
+});
+
+describe("parseLesson", () => {
+  it("reads a lesson and skips thinking blocks", () => {
+    expect(parseLesson(ok(LESSON))).toEqual(LESSON);
+  });
+
+  it("refuses a lesson without five tasks or with too few cards", () => {
+    expect(() => parseLesson(ok({ ...LESSON, tasks: LESSON.tasks.slice(0, 4) }))).toThrow(/tasks/);
+    expect(() => parseLesson(ok({ ...LESSON, cards: LESSON.cards.slice(0, 2) }))).toThrow(/cards/);
+  });
+
+  it("explains refusals, truncation and non-JSON", () => {
+    expect(() => parseLesson({ stop_reason: "refusal", content: [] })).toThrow(/declined/);
+    expect(() => parseLesson({ stop_reason: "max_tokens", content: [] })).toThrow(/cut off/);
+    expect(() => parseLesson({ stop_reason: "end_turn", content: [{ type: "text", text: "{" }] })).toThrow(/valid JSON/);
+    expect(() => parseLesson({ nope: 1 })).toThrow(/unexpected shape/);
+  });
+});
+
+describe("practice", () => {
+  it("puts each answer next to its task, reference and points", () => {
+    const text = practiceBody({ id: "FR-A1-01", track: "fr", level: "A1", title: "Se présenter" }, LESSON, ["a1", "", "a3", "a4", "a5"]).messages[0]!.content;
+    expect(text).toContain('<item n="5" kind="speak">');
+    expect(text).toContain("<learner_answer>a1</learner_answer>");
+    expect(text).toContain("<learner_answer>(no answer)</learner_answer>");
+    expect(text).toContain("<reference>r-translate</reference>");
+    expect(text).toContain("Explanation language: Russian");
+  });
+
+  it("reads five verdicts and counts the right ones", () => {
+    const five = [true, true, false, true, false].map((correct) => ({ correct, feedback: "f" }));
+    expect(parsePractice(ok({ results: five }))).toEqual(five);
+    expect(score(five)).toBe(3);
+    expect(() => parsePractice(ok({ results: five.slice(1) }))).toThrow(/expected format/);
+  });
+
+  it("turns self-marks into verdicts", () => {
+    expect(selfResults([true, false])).toEqual([
+      { correct: true, feedback: "" },
+      { correct: false, feedback: "" },
+    ]);
+  });
+});
+
+describe("markStep", () => {
+  it("ticks a step once and leaves a ticked one alone", () => {
+    const ticked = markStep(undefined, "practice", 5)!;
+    expect(ticked.steps).toBe(2);
+    expect(markStep(ticked, "practice", 9)).toBe(ticked);
+  });
+});

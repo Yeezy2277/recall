@@ -247,7 +247,7 @@ export function mediaFor(m: LangModule, media: readonly MediaItem[], n = 2): Med
 
 /** The steps of a regular module, in the order they're done. */
 export const STEPS = [
-  { id: "lesson", label: "Lesson", hint: "Work through the module with /next in Claude Code" },
+  { id: "lesson", label: "Lesson", hint: "Read the lesson Recall writes for this module" },
   { id: "practice", label: "Practice", hint: "The five tasks, solved before looking at the key" },
   { id: "ears", label: "Ears", hint: "One media item through the six-step protocol" },
   { id: "mouth", label: "Mouth", hint: "A one-minute recording or a /pronunciation check" },
@@ -305,6 +305,11 @@ export function hasStep(st: ModuleState | undefined, step: StepId): boolean {
 export function toggleStep(st: ModuleState | undefined, step: StepId, now: number): ModuleState {
   const cur = st ?? BLANK;
   return { ...cur, steps: cur.steps ^ bit(step), at: now };
+}
+
+/** Ticks a step the app saw done (a graded practice); unchanged when it already is, so a sync isn't wasted. */
+export function markStep(st: ModuleState | undefined, step: StepId, now: number): ModuleState | undefined {
+  return hasStep(st, step) ? st : toggleStep(st, step, now);
 }
 
 /** Completing ticks every step; reopening keeps the ticks, so a misclick loses nothing. */

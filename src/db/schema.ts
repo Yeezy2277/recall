@@ -1,4 +1,4 @@
-import { bigint, index, integer, pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
+import { bigint, index, integer, jsonb, pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
 
 /**
  * Review progress, one row per card the user has studied. Times are epoch
@@ -54,5 +54,23 @@ export const languageModules = pgTable("language_modules", {
   steps: integer("steps").notNull(),
   doneAt: ms("done_at"),
   score: integer("score"),
+  at: ms("at").notNull(),
+});
+
+/** A module's lesson as Claude wrote it, generated once and reused. JSON matches core/tutor Lesson. */
+export const languageLessons = pgTable("language_lessons", {
+  moduleId: text("module_id").primaryKey(),
+  lesson: jsonb("lesson").notNull(),
+  model: text("model").notNull(),
+  createdAt: ms("created_at").notNull(),
+});
+
+/** The latest practice attempt per module: answers and verdicts (core/tutor PracticeResult). */
+export const languagePractice = pgTable("language_practice", {
+  moduleId: text("module_id").primaryKey(),
+  answers: jsonb("answers").notNull(),
+  results: jsonb("results").notNull(),
+  score: integer("score").notNull(),
+  graded: text("graded").notNull(),
   at: ms("at").notNull(),
 });

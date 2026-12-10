@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 import {
   LanguagesBody,
+  markStep,
   mergeLanguages,
   recordAudit,
   recordExam,
@@ -120,6 +121,13 @@ function update(id: string, next: (st: ModuleState | undefined) => ModuleState):
 
 export function tickStep(id: string, step: StepId, now = Date.now()): void {
   update(id, (st) => toggleStep(st, step, now));
+}
+
+/** Ticks a step if it isn't yet: the app's own record that it was done. */
+export function ensureStep(id: string, step: StepId, now = Date.now()): void {
+  const cur = getSnapshot()[id];
+  const next = markStep(cur, step, now);
+  if (next && next !== cur) update(id, () => next);
 }
 
 export function completeModule(id: string, done: boolean, now = Date.now()): void {
