@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { isDeload, nextDeload, toSlug, trackStatuses, trackSummary, weekOf, WEEK_TEMPLATE, type LangTrack } from "@/core/languages";
+import { isDeload, moduleCode, nextDeload, toSlug, trackStatuses, trackSummary, weekOf, WEEK_TEMPLATE, type LangTrack } from "@/core/languages";
 import { useLanguageProgress } from "@/lib/languageProgress";
 import { useNow } from "@/lib/progress";
 import { StatusTag } from "./TrackPath";
@@ -56,7 +56,7 @@ export function PlanBoard({ tracks, started }: { tracks: LangTrack[]; started: s
                   <li key={s.id} className="todo__item">
                     <span className={`todo__track todo__track--${s.track}`}>{s.track === "all" ? P.all : s.track.toUpperCase()}</span>
                     <span>
-                      <strong>{mins(s)}</strong> · {m ? <Link href={`/lang/${m.track}/${toSlug(m.id)}`}>{m.id}</Link> : what(s)}
+                      <strong>{mins(s)}</strong> · {m ? <Link href={`/lang/${m.track}/${toSlug(m.id)}`}>{moduleCode(m)}</Link> : what(s)}
                       {m && <span className="todo__what">{label(m)}</span>}
                     </span>
                   </li>
@@ -99,7 +99,7 @@ export function PlanBoard({ tracks, started }: { tracks: LangTrack[]; started: s
                 </span>
                 {sum.current && st && (
                   <p className="trackcard__next">
-                    <StatusTag status={st} /> <Link href={`/lang/${t.id}/${toSlug(sum.current.id)}`}>{sum.current.id}</Link>{" "}
+                    <StatusTag status={st} /> <Link href={`/lang/${t.id}/${toSlug(sum.current.id)}`}>{moduleCode(sum.current)}</Link>{" "}
                     {label(sum.current)}
                   </p>
                 )}
@@ -141,7 +141,7 @@ export function PlanBoard({ tracks, started }: { tracks: LangTrack[]; started: s
                     </td>
                     <td>{mins(s)}</td>
                     <td>{what(s)}</td>
-                    <td>{m ? <Link href={`/lang/${m.track}/${toSlug(m.id)}`}>{m.id}</Link> : P.sundayNow}</td>
+                    <td>{m ? <Link href={`/lang/${m.track}/${toSlug(m.id)}`}>{moduleCode(m)}</Link> : P.sundayNow}</td>
                   </tr>
                 );
               })}

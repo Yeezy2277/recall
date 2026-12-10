@@ -44,7 +44,7 @@ export type EtymologyBridge = z.infer<typeof EtymologyBridge>;
 export const Upgrade = z.object({ b2: z.string().min(1), c1: z.string().min(1), context: z.string().min(1) });
 export type Upgrade = z.infer<typeof Upgrade>;
 
-export const MODULE_ID = /^(EN|FR|DE)-(A1|A2|B1|B2|C1)-\d{2}$/;
+export const MODULE_ID = /^(EN|FR|DE)-(A1|A2|B1|B2|C1)-\d{2,3}$/;
 
 export type LangFields = {
   cefrLevel: CefrLevel;

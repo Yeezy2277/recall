@@ -79,7 +79,7 @@ describe("ModulePanel", () => {
     expect(screen.getByText("Locked")).toBeTruthy();
     expect(screen.getByRole("checkbox", { name: /lesson/i }).matches(":disabled")).toBe(true);
     expect((screen.getByRole("button", { name: "Mark the module complete" }) as HTMLButtonElement).disabled).toBe(true);
-    expect(screen.getByRole("link", { name: "FR-A1-01" }).getAttribute("href")).toBe("/lang/fr/fr-a1-01");
+    expect(screen.getByRole("link", { name: "A1·01" }).getAttribute("href")).toBe("/lang/fr/fr-a1-01");
   });
 
   it("keeps the checkpoint form disabled until its modules are done", () => {
