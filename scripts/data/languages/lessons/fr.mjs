@@ -166,6 +166,250 @@ export const frLessons = [
     ],
   },
 
+  // ------------------------------------------------------------------ FR-A1-41
+  {
+    moduleId: "FR-A1-41",
+    goal: "Поздороваться и попрощаться в нужном регистре (*tu* или *vous*), продиктовать по буквам имя и email и попросить повторить, если не поняли.",
+    body: `## Ты или вы: как в русском
+
+Во французском, как и в русском, есть два «ты»: **tu** — для друзей, семьи, детей и коллег, которые сами предложили; **vous** — для незнакомых, старших, на работе, в магазине и на экзамене. *vous* — это ещё и множественное «вы», как в русском.
+
+Различие пришло из латыни поздней Империи, где к императору обращались во множественном числе (*vōs*). Русское «вы» устроено так же, только появилось позже. Английский, наоборот, потерял своё *thou* и оставил одно *you*.
+
+**На экзамене DELF и с незнакомыми — всегда vous**, пока вам не предложат *On se tutoie ?* («Перейдём на ты?»).
+
+## Здравствуйте и до свидания
+
+| С vous (нейтрально, вежливо) | С tu (по-дружески) | Значение |
+|---|---|---|
+| Bonjour, madame. Bonjour, monsieur. | Salut ! | Здравствуйте / привет |
+| Bonsoir. | Salut ! | Добрый вечер (после ~18 часов) |
+| Comment allez-vous ? | Ça va ? | Как дела? |
+| Je vais bien, merci. Et vous ? | Ça va bien. Et toi ? | Хорошо, спасибо. А вы / а ты? |
+| Au revoir, madame. | Salut ! Ciao ! | До свидания / пока |
+| Bonne journée ! Bonne soirée ! | | Хорошего дня / вечера! |
+| À bientôt ! | À bientôt ! | До скорого! |
+
+- **salut** — от латинского *salūtem* «здоровье», как ES *salud* и русское «здравствуй» (желаем здоровья). Им здороваются и прощаются, но только на «ты».
+- **bonjour** — *bon* + *jour* «день» (лат. *diurnum*), как ES *buenos días*. С *bonjour* начинается любой разговор во Франции: в магазине, в автобусе, у врача. Без него вас сочтут грубым.
+- **au revoir** — буквально «до нового свидания» (*revoir* — «увидеть снова»), калька с русским «до свидания» почти полная.
+- К незнакомым добавляют **madame / monsieur** без фамилии: *Bonjour, madame.* Это нормальная вежливость, а не официоз.
+- *Comment allez-vous ?* — «как вы поживаете», буквально «как вы идёте». Ответ: *Je vais bien* «я иду хорошо». *Ça va ?* — «оно идёт?», ответ *Ça va* или *Ça va bien*.
+
+## Вежливые слова
+
+| Слово | Значение | Откуда |
+|---|---|---|
+| s'il vous plaît / s'il te plaît | пожалуйста (букв. «если вам / тебе угодно») | лат. *placēre* «нравиться», ES *por favor* — другое слово |
+| merci | спасибо | лат. *mercēdem* «плата, награда», ES *merced* «милость» |
+| pardon | простите (чтобы пройти, переспросить) | от *per-dōnāre* «отдать полностью» |
+| excusez-moi / excuse-moi | извините / извини (чтобы обратиться) | лат. *excūsāre* |
+| de rien | не за что | букв. «ни за что» |
+
+## Если не поняли
+
+Это главные фразы экзамена: экзаменатор DELF их ждёт и не снижает за них балл.
+
+- *Pardon ?* — Простите? (переспросить)
+- *Je ne comprends pas.* — Я не понимаю. (*comprendre* — лат. *comprehendere*, EN *comprehend*)
+- *Vous pouvez répéter, s'il vous plaît ?* — Можете повторить, пожалуйста?
+- *Plus lentement, s'il vous plaît.* — Помедленнее, пожалуйста.
+- *Comment ça s'écrit ?* — Как это пишется?
+
+## Алфавит: где ошибаются русские
+
+Большинство букв звучат предсказуемо: B [be], D [de], F [ɛf], L [ɛl], M [ɛm], N [ɛn], O [o], P [pe], S [ɛs], T [te], V [ve], Z [zɛd]. Ловушки:
+
+| Буква | Звук | Ловушка |
+|---|---|---|
+| A | [a] | |
+| E | [ə] | не «е», а короткий нейтральный звук |
+| I | [i] | путают с E |
+| G | [ʒe] | не «гэ» |
+| J | [ʒi] | G и J — пара наоборот по сравнению с английским |
+| H | [aʃ] | «аш» |
+| Q | [ky] | |
+| R | [ɛʁ] | французское r |
+| U | [y] | губы трубочкой, как в *tu* |
+| W | [dublə ve] | «двойное v» |
+| X | [iks] | |
+| Y | [igʁɛk] | «греческое i» |
+| C | [se] | |
+| K | [ka] | |
+
+Значки тоже диктуют:
+
+- **é** — *e accent aigu*, **è** — *e accent grave*, **ê** — *e accent circonflexe*, **ç** — *c cédille*.
+- Две одинаковые буквы: *deux L*, *deux N* (*Anne* — A, deux N, E).
+- Заглавная: *majuscule*, строчная: *minuscule*.
+
+## Email по буквам
+
+| Символ | Как сказать |
+|---|---|
+| @ | arobase |
+| . | point |
+| - | tiret |
+| _ | tiret bas |
+
+*ivan.petrov@mail.ru* — «I, V, A, N, point, P, E, T, R, O, V, arobase, mail, point, R, U».
+
+## Как назвать имя
+
+*Je m'appelle Ivan.* — Меня зовут Иван (готовая фраза; подробно разберём её в модуле «Представиться»). Вопрос: *Comment vous appelez-vous ?* или *Comment tu t'appelles ?*
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| salut | привет / пока (на «ты») |
+| bonsoir | добрый вечер |
+| au revoir | до свидания |
+| à bientôt | до скорого |
+| bonne journée, bonne soirée | хорошего дня, вечера |
+| madame, monsieur | госпожа, господин (обращение) |
+| Ça va ? Ça va bien. | Как дела? Хорошо. |
+| Comment allez-vous ? Je vais bien. | Как вы поживаете? Хорошо. |
+| et toi ? et vous ? | а ты? а вы? |
+| s'il vous plaît, s'il te plaît | пожалуйста |
+| pardon, excusez-moi | простите, извините |
+| de rien | не за что |
+| je ne comprends pas | я не понимаю |
+| Vous pouvez répéter ? | Можете повторить? |
+| Comment ça s'écrit ? | Как это пишется? |
+| je m'appelle… | меня зовут… |
+| arobase, point, tiret | @, точка, дефис |`,
+    traps: `- **Не смешивать регистры**: *Salut, madame !* звучит странно. *Salut* — только на «ты», с *madame / monsieur* — *Bonjour*.
+- **Bonjour вечером** после 18–19 часов меняют на *Bonsoir*. *Bonne nuit* — только «спокойной ночи» перед сном, это не приветствие.
+- **G и J**: французское G [ʒe], J [ʒi]; по английской привычке их путают местами.
+- **E и I**: E [ə], I [i]. Русскому уху хочется сказать «е» вместо E.
+- **U [y]** при диктовке — не «у»: «у» — это OU.
+- **excusez-moi** и **pardon**: *excusez-moi* — чтобы обратиться («извините, …»), *pardon* — чтобы пройти или переспросить.
+- **H не звучит** в словах (*hôpital* [ɔpital]), но буква называется [aʃ].`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Кому вы говорите «tu», а кому «vous»? 1) другу; 2) продавщице в булочной; 3) экзаменатору DELF; 4) ребёнку; 5) двум друзьям сразу.",
+        reference: "1) *tu*; 2) *vous*; 3) *vous*; 4) *tu*; 5) *vous* — множественное «вы» для двух и больше, даже если каждому вы говорите *tu*.",
+        points: ["другу и ребёнку — tu", "продавщице и экзаменатору — vous", "двум друзьям — vous (множественное)"],
+      },
+      {
+        kind: "transform",
+        prompt: "Переведите разговор с «ты» на «вы» (вы говорите с незнакомой женщиной): *Salut ! Ça va ? — Ça va bien, merci. Et toi ? — Salut, à bientôt !*",
+        reference: "*Bonjour, madame. Comment allez-vous ? — Je vais bien, merci. Et vous ? — Au revoir, madame. Bonne journée !* (или *À bientôt*).",
+        points: ["Salut → Bonjour, madame", "Ça va ? → Comment allez-vous ?", "Et toi ? → Et vous ?", "прощание через Au revoir"],
+      },
+      {
+        kind: "produce",
+        prompt: "Запишите, как вы продиктуете по-французски по буквам: имя *Julie*, фамилию *Hugo* и email *anna_g@mail.fr*.",
+        reference: "*Julie*: J [ʒi], U [y], L [ɛl], I [i], E [ə]. *Hugo*: H [aʃ], U [y], G [ʒe], O [o]. *anna_g@mail.fr*: A, deux N, A, tiret bas, G [ʒe], arobase, M, A, I, L, point, F, R.",
+        points: ["J — [ʒi], G — [ʒe]", "U — [y], E — [ə], I — [i]", "H — [aʃ]", "deux N", "tiret bas, arobase, point"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите на французский (вы говорите с экзаменатором): «Простите? Я не понимаю. Можете повторить, пожалуйста? Как это пишется?»",
+        reference: "*Pardon ? Je ne comprends pas. Vous pouvez répéter, s'il vous plaît ? Comment ça s'écrit ?*",
+        points: ["Pardon ?", "Je ne comprends pas", "Vous pouvez répéter, s'il vous plaît ?", "Comment ça s'écrit ?"],
+      },
+      {
+        kind: "speak",
+        prompt: "Нажмите «Диктовать» и скажите вслух, как на экзамене: *Bonjour, madame. Je m'appelle …* (ваше имя), а затем продиктуйте имя по буквам. Закончите: *Merci. Au revoir, madame. Bonne journée !*",
+        reference: "*Bonjour, madame. Je m'appelle Ivan : I, V, A, N. Merci. Au revoir, madame. Bonne journée !* — следите за [ʁ] в *bonjour*, *merci*, *au revoir* и за тем, чтобы I звучала [i], а не «ай».",
+        points: ["приветствие с madame", "je m'appelle + имя", "имя по буквам с французскими названиями букв", "прощание"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-a1-41-tu-vous",
+        cardType: "grammar",
+        prompt: "Когда говорить «tu», а когда «vous»?",
+        shortAnswer: "*tu* — друзьям, семье, детям; *vous* — незнакомым, старшим, на работе, на экзамене и любой группе людей. Как русское «ты / вы».",
+        answer: `Различие ты / вы во французском устроено как в русском: *vous* — и вежливое, и множественное.
+
+Пока собеседник не предложил *On se tutoie ?*, говорите *vous*. На DELF — всегда *vous*.
+
+*Salut* и *Ça va ?* — только на «ты»; на «вы» — *Bonjour* и *Comment allez-vous ?*`,
+        say: "Salut, ça va ? Bonjour, madame, comment allez-vous ?",
+        tags: ["greetings", "register"],
+      },
+      {
+        slug: "fr-a1-41-salut",
+        cardType: "etymology",
+        prompt: "Откуда «salut» и почему им здороваются?",
+        shortAnswer: "Лат. *salūtem* «здоровье» (ES *salud*). Как русское «здравствуй»: при встрече желают здоровья.",
+        answer: `*salut* < лат. *salūs, salūtem* «здоровье, благополучие». Отсюда же ES *salud*, EN *salute*, *salutation*.
+
+Русское «здравствуй» — та же идея: пожелание здоровья. Во французском *salut* — неформальное «привет» и «пока», только на «ты».`,
+        etymologyBridge: { root: "лат. salūs, salūtem «здоровье»", ru: "здравствуй (та же идея, другой корень)", en: "salute, salutation", es_pt: "ES salud, PT saúde" },
+        say: "Salut !",
+        tags: ["greetings"],
+      },
+      {
+        slug: "fr-a1-41-bonjour-bonsoir",
+        cardType: "dialogue",
+        prompt: "Как поздороваться с продавцом в 10 утра и в 8 вечера?",
+        shortAnswer: "Утром и днём — *Bonjour, monsieur / madame*; вечером — *Bonsoir, monsieur / madame*.",
+        answer: `*Bonjour* (*bon* + *jour* «день») — до вечера; *Bonsoir* — примерно после 18–19 часов. К незнакомым добавляют *madame* или *monsieur* без фамилии.
+
+*Bonne nuit* — только «спокойной ночи», не приветствие.`,
+        say: "Bonjour, monsieur. Bonsoir, madame.",
+        tags: ["greetings"],
+      },
+      {
+        slug: "fr-a1-41-ne-comprends-pas",
+        cardType: "dialogue",
+        prompt: "Как попросить экзаменатора повторить, если вы не поняли?",
+        shortAnswer: "*Pardon ? Je ne comprends pas. Vous pouvez répéter, s'il vous plaît ?*",
+        answer: `Эти фразы на DELF не снижают балл, а показывают, что вы умеете управлять разговором.
+
+- *Pardon ?* — Простите?
+- *Je ne comprends pas.* — Я не понимаю.
+- *Vous pouvez répéter, s'il vous plaît ?* — Можете повторить?
+- *Plus lentement, s'il vous plaît.* — Помедленнее.`,
+        say: "Pardon ? Je ne comprends pas. Vous pouvez répéter, s'il vous plaît ?",
+        tags: ["exam", "survival"],
+      },
+      {
+        slug: "fr-a1-41-g-j",
+        cardType: "pronunciation",
+        prompt: "Как называются по-французски буквы G и J?",
+        shortAnswer: "G — [ʒe] («жэ»), J — [ʒi] («жи»). Наоборот по сравнению с английским.",
+        answer: `При диктовке имени это главная ловушка:
+
+| Буква | FR | EN |
+|---|---|---|
+| G | [ʒe] | [dʒiː] |
+| J | [ʒi] | [dʒeɪ] |
+
+Ещё: E [ə], I [i], U [y], H [aʃ], W [dublə ve], Y [igʁɛk].`,
+        say: "G, J. E, I, U. H, W, Y.",
+        tags: ["alphabet"],
+      },
+      {
+        slug: "fr-a1-41-email",
+        cardType: "dialogue",
+        prompt: "Как продиктовать по-французски символы @, точку и подчёркивание в email?",
+        shortAnswer: "@ — *arobase*, точка — *point*, _ — *tiret bas*, дефис — *tiret*.",
+        answer: `*anna_g@mail.fr*: A, deux N, A, tiret bas, G, arobase, M, A, I, L, point, F, R.
+
+Две одинаковые буквы подряд — *deux N*, *deux L*.`,
+        say: "anna, tiret bas, g, arobase, mail, point, f, r",
+        tags: ["alphabet", "email"],
+      },
+      {
+        slug: "fr-a1-41-svp",
+        cardType: "etymology",
+        prompt: "Что буквально значит «s'il vous plaît»?",
+        shortAnswer: "«Если вам угодно»: *plaire* «нравиться» < лат. *placēre* (EN *please*, *pleasure*).",
+        answer: `*s'il vous plaît* = *si* «если» + *il* «это» + *vous plaît* «вам нравится». На «ты» — *s'il te plaît*.
+
+Английское *please* — сокращённое *if you please*, заимствованное из французского. Корень тот же: лат. *placēre*.`,
+        etymologyBridge: { root: "лат. placēre «нравиться»", en: "please, pleasure", es_pt: "ES placer «удовольствие»" },
+        say: "s'il vous plaît, s'il te plaît",
+        tags: ["politeness"],
+      },
+    ],
+  },
   // ------------------------------------------------------------------ FR-A1-02
   {
     moduleId: "FR-A1-02",
@@ -736,6 +980,202 @@ export const frLessons = [
       },
     ],
   },
+  // ------------------------------------------------------------------ FR-A1-42
+  {
+    moduleId: "FR-A1-42",
+    goal: "Указать на вещь или человека и сказать, чьё это: *mon, ma, mes*, *ce, cette, ces*, и выбрать между *c'est* и *il est*.",
+    body: `## Мой, моя, мои: род вещи, а не хозяина
+
+Притяжательное слово во французском согласуется с **предметом**, как в русском «мой стол / моя книга»:
+
+| | муж. ед. | жен. ед. | мн. |
+|---|---|---|---|
+| мой | **mon** | **ma** | **mes** |
+| твой | **ton** | **ta** | **tes** |
+| его / её | **son** | **sa** | **ses** |
+| наш | **notre** | **notre** | **nos** |
+| ваш | **votre** | **votre** | **vos** |
+| их | **leur** | **leur** | **leurs** |
+
+*mon, ma* — из латинских *meum, meam* (ES *mi*, PT *meu, minha*); *ton, ta* — из *tuum, tuam*; *son, sa* — из *suum, suam*.
+
+**Главная ловушка для русских**: *son* и *sa* значат и «его», и «её». Выбор зависит от рода **вещи**, а не от того, кто владелец:
+
+- *son livre* — его книга **или** её книга (*le livre* — мужской род).
+- *sa clé* — его ключ **или** её ключ (*la clé* — женский род).
+
+Русское «свой» отдельного слова во французском не имеет: *Il parle avec son ami* — «он говорит со своим другом».
+
+**Перед гласной** женский род берёт мужскую форму, чтобы не было зияния: *mon amie* (не ~~ma amie~~), *ton université*, *son adresse*. Так же, как *l'* вместо *la* перед гласной (модуль «Представиться»).
+
+## Этот, эта, эти
+
+| | муж. | муж. перед гласной | жен. | мн. |
+|---|---|---|---|---|
+| этот / эта / эти | **ce** | **cet** | **cette** | **ces** |
+
+*ce livre*, *cet ami* [sɛtami], *cette clé*, *ces livres*. *cet* и *cette* звучат одинаково — [sɛt].
+
+Происхождение: народная латынь *\*ecce istum* «вот этот» (*ecce* — «вот»). Отсюда же старофранцузское *cest*; немая s пропала, остался *cet*.
+
+Если нужно противопоставить «этот / тот», добавляют *-ci* и *-là*: *ce livre-ci* «вот эта книга», *ce livre-là* «та книга».
+
+## C'est или il est?
+
+Обе фразы переводятся «это / он есть», но работают по-разному.
+
+| | c'est | il / elle est |
+|---|---|---|
+| после | артикль, притяжательное, имя | прилагательное, профессия, национальность **без артикля** |
+| пример | *C'est mon ami. C'est un ingénieur. C'est Anna.* | *Il est ingénieur. Elle est russe. Il est petit.* |
+
+- *C'est* указывает и называет: «это — …». Во множественном: *Ce sont mes amis.*
+- *Il est / elle est* описывает: «он — какой, кто по профессии».
+- *Qu'est-ce que c'est ?* — «Что это?»; *Qui est-ce ?* — «Кто это?»
+
+Так что: *C'est un ingénieur* и *Il est ingénieur* — обе фразы верны, но после *c'est* нужен артикль, а после *il est* его нет (это правило из модуля «Представиться»).
+
+## Предметы урока
+
+| Слово | Значение | Заметка |
+|---|---|---|
+| le livre | книга | лат. *liber* «книга», EN *library* (не «либрари» = «книжный»!) |
+| le stylo | ручка | |
+| la clé | ключ | лат. *clāvem*, ES *llave* |
+| le sac | сумка | |
+| le téléphone | телефон | |
+| l'ordinateur (м.) | компьютер | |
+| la voiture | машина | |
+| l'adresse (ж.) | адрес | |
+| le prénom, le nom | имя, фамилия | |
+| un ami, une amie | друг, подруга | *amie* звучит так же, как *ami* |
+| Qu'est-ce que c'est ? | Что это? | |
+| Qui est-ce ? | Кто это? | |
+| c'est, ce sont | это | |`,
+    traps: `- **son / sa — не «его / её»**: род берётся у вещи. *Anna et son livre* — «Анна и её книга» (*livre* мужского рода → *son*).
+- **ma + гласная → mon**: *mon amie, mon adresse*. Это не ошибка, а правило.
+- **cet и cette звучат одинаково** [sɛt]; различаются только на письме.
+- **C'est + прилагательное о человеке** — ошибка: не ~~C'est petit~~ о человеке, а *Il est petit*. *C'est* + прилагательное говорит о ситуации: *C'est bon !* «Это вкусно / хорошо!»
+- **le livre ≠ la librairie / library**: *la librairie* — книжный магазин, *la bibliothèque* — библиотека (ложный друг с EN *library*).
+- **nos, vos, mes, tes, ses** перед гласной дают liaison [z]: *mes amis* [mezami], *vos adresses*.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Чья это вещь? Переведите на русский двумя способами, где возможно: *son livre*, *sa voiture*, *leurs clés*, *mon amie*.",
+        reference: "*son livre* — его книга / её книга; *sa voiture* — его машина / её машина; *leurs clés* — их ключи; *mon amie* — моя подруга (*mon* перед гласной, хотя *amie* женского рода).",
+        points: ["son / sa — его или её, по контексту", "leurs — их, мн. число вещей", "mon amie — mon перед гласной"],
+      },
+      {
+        kind: "transform",
+        prompt: "Поставьте указательное слово (ce, cet, cette, ces): ___ livre, ___ ordinateur, ___ clé, ___ amis, ___ voiture, ___ adresse.",
+        reference: "*ce livre, cet ordinateur, cette clé, ces amis, cette voiture, cette adresse* (*adresse* — женский род, поэтому *cette*, а не *cet*).",
+        points: ["ce livre", "cet ordinateur — гласная", "cette clé, cette voiture, cette adresse", "ces amis"],
+      },
+      {
+        kind: "produce",
+        prompt: "Вставьте c'est, ce sont, il est или elle est: 1) ___ mon ami Paul. 2) ___ ingénieur. 3) ___ mes clés. 4) Anna ? ___ russe. 5) ___ une voiture française.",
+        reference: "1) *C'est* mon ami Paul. 2) *Il est* ingénieur. 3) *Ce sont* mes clés. 4) *Elle est* russe. 5) *C'est* une voiture française.",
+        points: ["c'est + притяжательное / артикль", "il est + профессия без артикля", "ce sont во множественном", "elle est + национальность"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Что это? — Это мой телефон. Кто это? — Это моя подруга Анна. Она француженка. Её адрес? Это её машина.»",
+        reference: "*Qu'est-ce que c'est ? — C'est mon téléphone. Qui est-ce ? — C'est mon amie Anna. Elle est française. Son adresse ? C'est sa voiture.*",
+        points: ["Qu'est-ce que c'est ? / Qui est-ce ?", "mon téléphone, mon amie", "elle est française", "son adresse, sa voiture — по роду вещи"],
+      },
+      {
+        kind: "speak",
+        prompt: "DELF A1, Production orale, часть 2 в миниатюре: возьмите три предмета со стола и нажмите «Диктовать». Про каждый скажите, что это и чьё: *C'est mon téléphone. Ce sont mes clés. C'est le livre de mon ami.*",
+        reference: "Например: *C'est mon téléphone. Ce sont mes clés. C'est mon stylo. Cette voiture ? C'est la voiture de mon amie.* (*de* — «чей»: *la voiture de mon amie* — «машина моей подруги»).",
+        points: ["c'est / ce sont по числу", "притяжательное по роду вещи", "хотя бы одно указательное ce / cette"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-a1-42-son-sa",
+        cardType: "grammar",
+        prompt: "Как сказать «её книга» и «его машина»? Почему «son» может значить «её»?",
+        shortAnswer: "*son livre* (её книга), *sa voiture* (его машина): притяжательное согласуется с родом **вещи**, а не владельца.",
+        answer: `| | вещь муж. | вещь жен. | мн. |
+|---|---|---|---|
+| его / её | son | sa | ses |
+
+*le livre* — мужской род → *son livre* и для «его», и для «её». *la voiture* — женский → *sa voiture*.
+
+Русское «свой» передаётся тем же *son / sa*: *Il parle avec son ami*.`,
+        say: "son livre, sa voiture, ses clés",
+        tags: ["possessives"],
+      },
+      {
+        slug: "fr-a1-42-mon-amie",
+        cardType: "grammar",
+        prompt: "Почему «mon amie», а не «ma amie»?",
+        shortAnswer: "Перед гласной *ma, ta, sa* заменяются на *mon, ton, son*, чтобы две гласные не столкнулись: *mon amie, ton adresse*.",
+        answer: `Французский избегает зияния (две гласные подряд на стыке слов). Поэтому *la* → *l'* (*l'amie*), а *ma* → *mon* (*mon amie*).
+
+Род слова не меняется: *mon amie* — всё равно подруга. На слух *mon ami* и *mon amie* одинаковы: [mɔ̃nami].`,
+        say: "mon amie, ton adresse, son université",
+        tags: ["possessives"],
+      },
+      {
+        slug: "fr-a1-42-ce-cet-cette",
+        cardType: "grammar",
+        prompt: "Какое указательное слово перед «ordinateur», «clé», «livre», «amis»?",
+        shortAnswer: "*cet ordinateur* (муж., гласная), *cette clé*, *ce livre*, *ces amis*.",
+        answer: `| муж. | муж. перед гласной | жен. | мн. |
+|---|---|---|---|
+| ce | cet | cette | ces |
+
+*cet* и *cette* звучат одинаково [sɛt]. Происхождение: народная латынь *\\*ecce istum* «вот этот».`,
+        say: "ce livre, cet ordinateur, cette clé, ces amis",
+        tags: ["demonstratives"],
+      },
+      {
+        slug: "fr-a1-42-cest-ilest",
+        cardType: "grammar",
+        prompt: "«C'est ingénieur» или «Il est ingénieur»?",
+        shortAnswer: "*Il est ingénieur* (без артикля) или *C'est un ingénieur* (с артиклем). После *c'est* — артикль или притяжательное, после *il est* — профессия или прилагательное без артикля.",
+        answer: `| c'est | il / elle est |
+|---|---|
+| *C'est un ingénieur.* | *Il est ingénieur.* |
+| *C'est mon ami.* | *Il est russe.* |
+| *C'est Anna.* | *Elle est petite.* |
+
+Во множественном: *Ce sont mes amis* / *Ils sont ingénieurs*.`,
+        say: "C'est un ingénieur. Il est ingénieur.",
+        tags: ["c'est"],
+      },
+      {
+        slug: "fr-a1-42-quest-ce",
+        cardType: "dialogue",
+        prompt: "Как спросить «Что это?» и «Кто это?»",
+        shortAnswer: "*Qu'est-ce que c'est ?* — Что это? *Qui est-ce ?* — Кто это?",
+        answer: `- *Qu'est-ce que c'est ? — C'est mon téléphone.*
+- *Qui est-ce ? — C'est mon amie Anna.*
+
+*Qu'est-ce que* — «что это такое, что», готовый вопросительный блок; разберём его в модуле про вопросы.`,
+        say: "Qu'est-ce que c'est ? Qui est-ce ?",
+        tags: ["questions"],
+      },
+      {
+        slug: "fr-a1-42-livre-librairie",
+        cardType: "false-friend",
+        prompt: "Что значат «le livre», «la librairie» и «la bibliothèque»?",
+        shortAnswer: "*le livre* — книга, *la librairie* — книжный магазин, *la bibliothèque* — библиотека. EN *library* = *bibliothèque*, не *librairie*.",
+        answer: `Все от лат. *liber* «книга» (и «лыко», на котором писали). Но значения разошлись:
+
+| FR | значение | EN-ловушка |
+|---|---|---|
+| la librairie | книжный магазин | library = библиотека |
+| la bibliothèque | библиотека | |
+
+*bibliothèque* — из греческого *biblio-* «книга» + *thēkē* «хранилище».`,
+        etymologyBridge: { root: "лат. liber «книга»", en: "library (≠ librairie)", es_pt: "ES librería — тоже книжный магазин" },
+        say: "le livre, la librairie, la bibliothèque",
+        tags: ["false-friends"],
+      },
+    ],
+  },
   // ------------------------------------------------------------------ FR-A1-05
   {
     moduleId: "FR-A1-05",
@@ -942,6 +1382,447 @@ export const frLessons = [
     ],
   },
 
+  // ------------------------------------------------------------------ FR-A1-43
+  {
+    moduleId: "FR-A1-43",
+    goal: "Описать человека: внешность, одежду и характер, с прилагательными в нужном роде, числе и на нужном месте.",
+    body: `## Прилагательное согласуется, как в русском
+
+Прилагательное принимает род и число существительного: *un ami grand*, *une amie grande*, *des amis grands*, *des amies grandes*. Это наследие латыни (*bonus, bona*), то же в испанском (*alto, alta*) и в русском («высокий, высокая»). Английский окончания потерял.
+
+| | муж. | жен. | муж. мн. | жен. мн. |
+|---|---|---|---|---|
+| обычно | grand | grand**e** | grand**s** | grand**es** |
+| на -e | jeune | jeune | jeune**s** | jeune**s** |
+| -eux → -euse | sérieux | sérieu**se** | sérieux | sérieu**ses** |
+| -if → -ive | sportif | sporti**ve** | sportif**s** | sporti**ves** |
+| -on, -en → двойная n | bon, italien | bo**nne**, italie**nne** | bons | bo**nnes** |
+
+**На слух** женская -e «включает» немую согласную (правило из модуля про звуки): *grand* [gʁɑ̃] — *grande* [gʁɑ̃d], *petit* [pəti] — *petite* [pətit]. Множественное -s обычно не слышно: *grand* и *grands* звучат одинаково.
+
+## Где стоит прилагательное
+
+**Обычно после существительного**, в отличие от русского и английского: *un homme sympathique*, *une voiture rouge*, *un ami français*. Цвет, национальность, форма — всегда после.
+
+**Короткие частые прилагательные — перед**: их запоминают по слову **BAGS** (Beauty, Age, Goodness, Size):
+
+| | перед существительным |
+|---|---|
+| Beauty | beau, joli |
+| Age | jeune, vieux, nouveau |
+| Goodness | bon, mauvais |
+| Size | grand, petit, gros |
+
+*un petit garçon*, *une jolie robe*, *un bon ami*, *une grande maison*. Это остаток старой латинской свободы порядка слов: самые частые оценки закрепились впереди.
+
+**beau, nouveau, vieux** перед гласной меняют форму в мужском роде: *un bel homme*, *un nouvel ami*, *un vieil ami* (как *cet ami*: та же логика без зияния).
+
+| муж. | муж. перед гласной | жен. |
+|---|---|---|
+| beau | bel | belle |
+| nouveau | nouvel | nouvelle |
+| vieux | vieil | vieille |
+
+## Внешность
+
+- *Il est grand / petit / mince* — высокий / маленький / худой.
+- *Elle a les cheveux longs / courts / bruns / blonds.* — У неё длинные / короткие / тёмные / светлые волосы.
+- *Il a les yeux bleus / verts / marron.* — У него голубые / зелёные / карие глаза.
+
+Волосы и глаза — через **avoir + les**: «она имеет волосы длинные», как ES *tiene el pelo largo*. **marron** («каштановый», цвет глаз) не меняется: *les yeux marron*.
+
+## Цвета
+
+| муж. | жен. | значение |
+|---|---|---|
+| noir | noire | чёрный |
+| blanc | blan**che** | белый |
+| rouge | rouge | красный |
+| bleu | bleue | синий |
+| vert | verte | зелёный |
+| jaune | jaune | жёлтый |
+| gris | grise | серый |
+| marron | marron | коричневый (не меняется) |
+
+*blanc* — из германского *\*blank* «блестящий» (франки принесли во французский; ES *blanco* — оттуда же). *rouge* — из лат. *rubeum* (EN *ruby*).
+
+## Одежда
+
+| Слово | Значение |
+|---|---|
+| le pantalon | брюки (ед. число!) |
+| la chemise | рубашка |
+| le pull | свитер |
+| la robe | платье |
+| la jupe | юбка |
+| la veste | пиджак, куртка |
+| les chaussures | обувь |
+| porter | носить (глагол на -er) |
+
+*Elle porte une robe rouge et des chaussures noires.*
+
+## Характер
+
+| Слово | Значение |
+|---|---|
+| sympathique (sympa) | приятный, милый |
+| gentil, gentille | добрый (не «джентльмен»!) |
+| sérieux, sérieuse | серьёзный |
+| drôle | смешной |
+| timide | застенчивый |
+| sportif, sportive | спортивный |
+| intelligent(e) | умный |
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| grand(e), petit(e), mince | высокий, маленький, худой |
+| jeune, vieux / vieille | молодой, старый |
+| beau / belle, joli(e) | красивый |
+| les cheveux, les yeux | волосы, глаза |
+| long(ue), court(e) | длинный, короткий |
+| brun(e), blond(e) | темноволосый, светловолосый |
+| цвета и одежда | из таблиц выше |
+| porter | носить |
+| un homme, une femme, un garçon, une fille | мужчина, женщина, мальчик, девочка |`,
+    traps: `- **Прилагательное после**: не ~~une rouge voiture~~, а *une voiture rouge*. Перед — только BAGS.
+- **gentil ≠ gentleman / «гентильный»**: *gentil* — «добрый, милый». *gentille* читается [ʒɑ̃tij].
+- **marron** не согласуется: *des yeux marron*, не ~~marrons~~.
+- **le pantalon** — единственное число, в отличие от русского «брюки» и EN *trousers*.
+- **les cheveux** — множественное (каждый волос), как EN не скажет *hairs*; русское «волосы» совпадает.
+- **vieil, bel, nouvel** звучат как женская форма: *un vieil ami* [vjɛj], *un bel homme* [bɛl].
+- **-s множественного не слышно**: число узнают по артиклю (*le / les*, *un / des*).`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "О ком речь, о мужчине или о женщине? Определите по прилагательному: 1) *Je suis sportive.* 2) *Tu es sérieux.* 3) *Elle est jeune.* 4) *Je suis grande et blonde.* 5) *Tu es gentil.*",
+        reference: "1) женщина (*sportive*); 2) мужчина (*sérieux*); 3) по *elle* — женщина, но *jeune* не меняется; 4) женщина (*grande*, *blonde*); 5) мужчина (*gentil*).",
+        points: ["sportive, grande, blonde — женский род", "sérieux, gentil — мужской", "jeune одинаково в обоих родах"],
+      },
+      {
+        kind: "transform",
+        prompt: "Сделайте женский род: *un petit garçon sérieux* → *une petite fille …*; *un homme beau et sportif* → *une femme …*; *un vieux pull blanc* → *une … chemise …*",
+        reference: "*une petite fille sérieuse*; *une femme belle et sportive*; *une vieille chemise blanche*.",
+        points: ["sérieuse", "belle, sportive", "vieille, blanche"],
+      },
+      {
+        kind: "produce",
+        prompt: "Поставьте прилагательное на место и согласуйте: 1) une maison (grand) 2) une voiture (rouge) 3) un ami (nouveau) 4) des chaussures (noir) 5) une fille (joli, blond).",
+        reference: "1) *une grande maison*; 2) *une voiture rouge*; 3) *un nouvel ami*; 4) *des chaussures noires*; 5) *une jolie fille blonde*.",
+        points: ["grand и joli — перед (BAGS)", "rouge, noir, blond — после", "nouvel перед гласной", "согласование в роде и числе"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Мой брат высокий и худой. У него короткие тёмные волосы и голубые глаза. Он носит синие брюки и белую рубашку. Он добрый и смешной.»",
+        reference: "*Mon frère est grand et mince. Il a les cheveux courts et bruns et les yeux bleus. Il porte un pantalon bleu et une chemise blanche. Il est gentil et drôle.*",
+        points: ["il a les cheveux / les yeux", "un pantalon — ед. число", "une chemise blanche — blanche после и в жен. роде", "gentil, drôle"],
+      },
+      {
+        kind: "speak",
+        prompt: "DELF A1, Production orale: опишите вслух человека с фотографии или себя (5–6 фраз): рост, волосы, глаза, одежда, характер. Нажмите «Диктовать».",
+        reference: "Например: *C'est mon amie Anna. Elle est petite et mince. Elle a les cheveux longs et blonds et les yeux verts. Aujourd'hui, elle porte une robe bleue et une veste noire. Elle est sympa et un peu timide.*",
+        points: ["рост и фигура через être", "волосы и глаза через avoir les", "одежда через porter, цвет после", "согласование по роду"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-a1-43-bags",
+        cardType: "grammar",
+        prompt: "Какие прилагательные во французском стоят перед существительным?",
+        shortAnswer: "Короткие частые: BAGS — Beauty (beau, joli), Age (jeune, vieux, nouveau), Goodness (bon, mauvais), Size (grand, petit, gros). Остальные, включая цвета и национальности, после.",
+        answer: `*une grande maison, un bon ami, une jolie robe* — но *une voiture rouge, un ami français, un homme sympathique*.
+
+beau / nouveau / vieux перед гласной в мужском роде: *bel, nouvel, vieil* (*un bel homme, un vieil ami*).`,
+        say: "une grande maison, une voiture rouge, un bel homme",
+        tags: ["adjectives"],
+      },
+      {
+        slug: "fr-a1-43-feminine",
+        cardType: "grammar",
+        prompt: "Женский род от «sérieux», «sportif», «bon», «blanc»?",
+        shortAnswer: "*sérieuse, sportive, bonne, blanche*.",
+        answer: `| муж. | жен. |
+|---|---|
+| -eux | -euse (*sérieuse*) |
+| -if | -ive (*sportive*) |
+| -on, -en | -onne, -enne (*bonne, italienne*) |
+| blanc | blanche |
+
+На слух женская -e включает немую согласную: *petit* [pəti] — *petite* [pətit].`,
+        say: "sérieux, sérieuse. sportif, sportive. bon, bonne. blanc, blanche.",
+        tags: ["adjectives"],
+      },
+      {
+        slug: "fr-a1-43-cheveux-yeux",
+        cardType: "grammar",
+        prompt: "Как сказать «у неё длинные светлые волосы и зелёные глаза»?",
+        shortAnswer: "*Elle a les cheveux longs et blonds et les yeux verts.* — через avoir + les, прилагательные после.",
+        answer: `Внешние черты — через **avoir les**: «она имеет волосы длинные», как ES *tiene el pelo largo*.
+
+Карие глаза — *les yeux marron*: *marron* не меняется.`,
+        say: "Elle a les cheveux longs et blonds et les yeux verts.",
+        tags: ["description"],
+      },
+      {
+        slug: "fr-a1-43-gentil",
+        cardType: "false-friend",
+        prompt: "Что значит «Il est gentil»?",
+        shortAnswer: "«Он добрый, милый». Не «благородный» и не EN *gentle* («мягкий») в точности.",
+        answer: `*gentil* < лат. *gentīlis* «из хорошего рода». Во французском значение сместилось к «добрый, любезный»: *C'est gentil !* — «Очень мило с вашей стороны!»
+
+EN *gentle* — «мягкий, нежный», *gentleman* — «благородный человек»: тот же корень, другие значения.`,
+        etymologyBridge: { root: "лат. gentīlis «из хорошего рода»", en: "gentle, gentleman (другое значение)", es_pt: "ES gentil «любезный, изящный»" },
+        say: "Il est gentil. Elle est gentille. C'est gentil !",
+        tags: ["false-friends"],
+      },
+      {
+        slug: "fr-a1-43-pantalon",
+        cardType: "grammar",
+        prompt: "«Он носит чёрные брюки» — как по-французски и почему ед. число?",
+        shortAnswer: "*Il porte un pantalon noir.* — *le pantalon* единственного числа, в отличие от «брюки» и *trousers*.",
+        answer: `*le pantalon* — от имени персонажа итальянской комедии Панталоне, который носил длинные штаны. Одна вещь — одно слово.
+
+Ещё одежда: *la chemise* (рубашка), *le pull* (свитер), *la robe* (платье), *la jupe* (юбка), *la veste* (пиджак), *les chaussures* (обувь).`,
+        say: "Il porte un pantalon noir et une chemise blanche.",
+        tags: ["clothes"],
+      },
+      {
+        slug: "fr-a1-43-colours",
+        cardType: "etymology",
+        prompt: "Откуда «blanc» и «rouge»?",
+        shortAnswer: "*blanc* — германское *\\*blank* «блестящий» (от франков; ES *blanco*). *rouge* — лат. *rubeum* «красный» (EN *ruby*).",
+        answer: `Латинское *albus* «белый» во французском не выжило как цвет (осталось в *album*, *aube* «рассвет»). Его вытеснило франкское *\\*blank*, которое попало и в испанский, и в итальянский (*bianco*).
+
+*rouge* < *rubeum*; от того же корня EN *ruby*, *rubric*, русское «руда» (в значении «кровь», родство через ПИЕ *\\*h₁rewdʰ-*).`,
+        etymologyBridge: { root: "франк. *blank; лат. rubeum", ru: "руда (*h₁rewdʰ- «красный»)", en: "blank, ruby", es_pt: "ES blanco, PT branco" },
+        say: "blanc, blanche, rouge",
+        tags: ["colours"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-A1-44
+  {
+    moduleId: "FR-A1-44",
+    goal: "Рассказать о своём обычном дне по часам: возвратные глаголы (*se lever*), глаголы на -ir и -re (*finir, partir, attendre*).",
+    body: `## Возвратные глаголы: «-ся» стоит впереди
+
+В русском «-ся» приклеивается в конец: «одеваюсь». Во французском возвратное местоимение стоит **перед** глаголом и меняется по лицам. Испанский устроен так же: *me levanto, te levantas*.
+
+| | se lever (вставать) | ES levantarse |
+|---|---|---|
+| je | **me** lève | me levanto |
+| tu | **te** lèves | te levantas |
+| il, elle | **se** lève | se levanta |
+| nous | **nous** levons | nos levantamos |
+| vous | **vous** levez | os levantáis |
+| ils, elles | **se** lèvent | se levantan |
+
+Перед гласной *me, te, se* → *m', t', s'*: *je m'appelle*, *il s'habille*. Так фраза *je m'appelle* из первых уроков оказывается обычным возвратным глаголом: «я себя называю».
+
+*lever* < лат. *levāre* «поднимать» (EN *lever*, *elevator*, ES *levantar*). Обратите внимание: *je lève* с è. Когда окончание немое, e перед одной согласной открывается [ɛ] и получает знак: *je lève* [lɛv], но *nous levons* [ləvɔ̃].
+
+**Отрицание обнимает местоимение вместе с глаголом**: *Je **ne** me lève **pas** tôt.*
+
+Глаголы дня:
+
+| Глагол | Значение |
+|---|---|
+| se réveiller | просыпаться |
+| se lever | вставать |
+| se laver | умываться |
+| se doucher | принимать душ |
+| s'habiller | одеваться |
+| se reposer | отдыхать |
+| se coucher | ложиться спать |
+
+Все они на -er и спрягаются как *parler*, только с местоимением.
+
+## Глаголы на -ir: finir
+
+Вторая группа: около 300 глаголов с **-iss-** во множественном.
+
+| finir (заканчивать) | |
+|---|---|
+| je finis | nous fin**iss**ons |
+| tu finis | vous fin**iss**ez |
+| il finit | ils fin**iss**ent |
+
+*-iss-* — след латинского суффикса *-ēsc-/-īsc-* «начинать делать» (*flōrēscere* «расцветать»). В испанском он остался в *florecer*, *conocer*. Так же: *choisir* (выбирать), *réussir* (преуспевать).
+
+## Неправильные на -ir: partir, sortir, dormir
+
+Эта группа теряет последнюю согласную корня в единственном числе:
+
+| partir (уезжать, уходить) | dormir (спать) |
+|---|---|
+| je pars | je dors |
+| tu pars | tu dors |
+| il part | il dort |
+| nous partons | nous dormons |
+| vous partez | vous dormez |
+| ils partent | ils dorment |
+
+*sortir* (выходить) — как *partir*: *je sors*. *partir* < лат. *partīrī* «делить» (уходя, «отделяешься»; EN *part*, *depart*).
+
+## Глаголы на -re: attendre
+
+| attendre (ждать) | |
+|---|---|
+| j'attends | nous attendons |
+| tu attends | vous attendez |
+| il attend | ils attendent |
+
+В единственном числе **d не звучит**: *il attend* [atɑ̃]. В *ils attendent* [atɑ̃d] звучит. Так же: *répondre* (отвечать), *entendre* (слышать), *descendre* (спускаться).
+
+**Ловушка значения**: *attendre* = «ждать», а не «посещать» (EN *attend*). Посещать занятия — *aller en cours*, разберём позже.
+
+## Время дня
+
+Из модуля про числа вы знаете *à sept heures*, *et demie*. Добавим:
+
+- *à sept heures et quart* — в 7:15; *à huit heures moins le quart* — в 7:45 (букв. «восемь минус четверть»).
+- *à midi* — в полдень, *à minuit* — в полночь.
+- *tôt / tard* — рано / поздно.
+- *d'abord, ensuite, puis, après, enfin* — сначала, затем, потом, после, наконец.
+- *le matin, le soir* без предлога = «по утрам, по вечерам»: *Le matin, je me lève à sept heures.*
+- *du lundi au vendredi* — с понедельника по пятницу; *le week-end* — по выходным.
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| se réveiller, se lever | просыпаться, вставать |
+| se doucher, s'habiller | принимать душ, одеваться |
+| se reposer, se coucher | отдыхать, ложиться спать |
+| finir, choisir | заканчивать, выбирать |
+| partir, sortir, dormir | уходить, выходить, спать |
+| attendre, répondre | ждать, отвечать |
+| le travail, le bureau | работа, офис |
+| le bus, le métro | автобус, метро |
+| tôt, tard | рано, поздно |
+| d'abord, ensuite, puis, enfin | сначала, затем, потом, наконец |
+| et quart, moins le quart | с четвертью, без четверти |
+| midi, minuit | полдень, полночь |`,
+    traps: `- **attendre ≠ attend**: *J'attends le bus* — «я жду автобус», не «посещаю».
+- **Возвратное местоимение — перед глаголом**, и меняется: *je me, tu te, nous nous*. Не ~~je se lève~~.
+- **Отрицание**: *Je ne me lève pas*, а не ~~je me ne lève pas~~.
+- **je lève — с è**, *nous levons* — без знака: звук меняется вместе с ударением.
+- **Немые окончания**: *je pars, tu pars, il part* звучат одинаково [paʁ]; *il attend* — без [d].
+- **se laver ≠ «лавировать»**; *laver* — «мыть» (EN *lavatory*, ES *lavar*).
+- **dormir** — не «дремать»: просто «спать»; *s'endormir* — «засыпать».`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Какой глагол возвратный и почему? 1) *Je me lève à sept heures.* 2) *Je lève la main.* 3) *Il s'habille.* 4) *Il habille son fils.*",
+        reference: "1) и 3) возвратные: действие на себя («встаю», «одевается»). 2) *lever* — «поднимаю руку»; 4) *habiller* — «одевает сына»: действие на другого, местоимения нет.",
+        points: ["me lève, s'habille — на себя", "lève la main, habille son fils — на другого"],
+      },
+      {
+        kind: "transform",
+        prompt: "Проспрягайте в нужном лице: 1) nous (se lever) 2) tu (finir) 3) ils (partir) 4) je (attendre) 5) vous (se coucher) 6) elle (dormir).",
+        reference: "1) *nous nous levons*; 2) *tu finis*; 3) *ils partent*; 4) *j'attends*; 5) *vous vous couchez*; 6) *elle dort*.",
+        points: ["nous nous, vous vous — местоимение повторяется", "finis — 2-я группа", "partent, dort — неправильные -ir", "j'attends"],
+      },
+      {
+        kind: "produce",
+        prompt: "Запишите время словами с *à*: 6:30, 7:15, 8:45, 12:00, 23:00.",
+        reference: "*à six heures et demie*, *à sept heures et quart*, *à neuf heures moins le quart*, *à midi*, *à vingt-trois heures* (или *à onze heures du soir*).",
+        points: ["et demie", "et quart", "moins le quart — от следующего часа", "midi"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «По утрам я просыпаюсь в семь. Сначала принимаю душ, потом одеваюсь. Я жду автобус в восемь. Я заканчиваю работу в шесть. Я не ложусь спать поздно.»",
+        reference: "*Le matin, je me réveille à sept heures. D'abord, je me douche, puis je m'habille. J'attends le bus à huit heures. Je finis le travail à six heures. Je ne me couche pas tard.*",
+        points: ["le matin без предлога", "je me réveille, je me douche, je m'habille", "j'attends le bus", "je finis", "je ne me couche pas"],
+      },
+      {
+        kind: "speak",
+        prompt: "DELF A1, Production orale, часть 1: экзаменатор спрашивает *Parlez de votre journée.* Расскажите о своём обычном дне от подъёма до сна (6–8 фраз, со временем и словами d'abord, ensuite, enfin). Нажмите «Диктовать».",
+        reference: "Например: *Du lundi au vendredi, je me lève à sept heures. D'abord, je me douche et je m'habille. Ensuite, je pars au bureau à huit heures et quart. Je travaille de neuf heures à six heures. Le soir, je me repose. Enfin, je me couche à onze heures.*",
+        points: ["возвратные глаголы с правильным местоимением", "время с à", "связки d'abord / ensuite / enfin", "хотя бы один глагол -ir или -re"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-a1-44-se-lever",
+        cardType: "grammar",
+        prompt: "Проспрягайте «se lever» в настоящем времени.",
+        shortAnswer: "*je me lève, tu te lèves, il se lève, nous nous levons, vous vous levez, ils se lèvent*.",
+        answer: `Местоимение — перед глаголом и меняется по лицам, как ES *me levanto, te levantas*.
+
+Отрицание: *Je ne me lève pas.* Перед гласной: *je m'habille*, *il s'appelle*.
+
+*lève* с è там, где окончание немое: e перед одной согласной открывается.`,
+        etymologyBridge: { root: "лат. levāre «поднимать»", en: "lever, elevator", es_pt: "ES levantarse, levantar" },
+        say: "je me lève, tu te lèves, nous nous levons",
+        tags: ["pronominal"],
+      },
+      {
+        slug: "fr-a1-44-finir",
+        cardType: "grammar",
+        prompt: "Как спрягается «finir» и откуда -iss-?",
+        shortAnswer: "*je finis, tu finis, il finit, nous finissons, vous finissez, ils finissent*. -iss- — след латинского суффикса -ēsc- (ES *florecer*).",
+        answer: `Вторая группа (~300 глаголов): *choisir, réussir* — так же.
+
+Латинский суффикс *-ēsc-/-īsc-* значил «начинать делать» (*flōrēscere* «расцветать»). Во французском он стал просто частью спряжения, в испанском — в *-ecer* (*florecer, conocer*).`,
+        say: "je finis, nous finissons, ils finissent",
+        tags: ["verbs"],
+      },
+      {
+        slug: "fr-a1-44-partir",
+        cardType: "grammar",
+        prompt: "«je pars», «il part», «nous partons»: почему в ед. числе нет t?",
+        shortAnswer: "У *partir, sortir, dormir* в ед. числе выпадает последняя согласная корня: *je pars, je sors, je dors*; во мн. она возвращается: *partons, sortons, dormons*.",
+        answer: `| partir | dormir |
+|---|---|
+| je pars | je dors |
+| il part | il dort |
+| nous partons | nous dormons |
+| ils partent | ils dorment |
+
+*je pars, tu pars, il part* звучат одинаково [paʁ].`,
+        say: "je pars, il part, nous partons. je dors, nous dormons.",
+        tags: ["verbs"],
+      },
+      {
+        slug: "fr-a1-44-attendre",
+        cardType: "false-friend",
+        prompt: "Что значит «J'attends le bus»?",
+        shortAnswer: "«Я жду автобус». *attendre* = ждать, не EN *attend* «посещать».",
+        answer: `*attendre* < лат. *attendere* «направлять внимание». Французский сузил значение до «ждать», английский — до «посещать, присутствовать».
+
+Спряжение: *j'attends, il attend* [atɑ̃] (d не звучит), *nous attendons, ils attendent*. Так же *répondre, entendre*.`,
+        etymologyBridge: { root: "лат. attendere «направлять внимание»", en: "attend (≠ ждать), attention", es_pt: "ES atender «обслуживать, уделять внимание»" },
+        say: "J'attends le bus. Il attend. Ils attendent.",
+        tags: ["false-friends", "verbs"],
+      },
+      {
+        slug: "fr-a1-44-quart",
+        cardType: "grammar",
+        prompt: "Как сказать «в 7:15» и «в 8:45»?",
+        shortAnswer: "*à sept heures et quart*, *à neuf heures moins le quart* (8:45 = «девять минус четверть»).",
+        answer: `- :15 — *et quart*
+- :30 — *et demie*
+- :45 — *moins le quart* от следующего часа
+
+В официальном времени (вокзал, расписание) говорят прямо: *huit heures quarante-cinq*.`,
+        say: "à sept heures et quart, à neuf heures moins le quart",
+        tags: ["time"],
+      },
+      {
+        slug: "fr-a1-44-routine",
+        cardType: "dialogue",
+        prompt: "Расскажите об утре в трёх фразах со связками «сначала, затем, наконец».",
+        shortAnswer: "*D'abord, je me lève à sept heures. Ensuite, je me douche et je m'habille. Enfin, je pars au bureau.*",
+        answer: `Связки делают рассказ на DELF связным: *d'abord* (сначала), *ensuite / puis* (затем, потом), *après* (после), *enfin* (наконец).
+
+*Le matin* без предлога — «по утрам».`,
+        say: "D'abord, je me lève à sept heures. Ensuite, je me douche et je m'habille. Enfin, je pars au bureau.",
+        tags: ["routine"],
+      },
+    ],
+  },
   // ------------------------------------------------------------------ FR-A1-06
   {
     moduleId: "FR-A1-06",
