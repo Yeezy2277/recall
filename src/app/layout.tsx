@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Hanken_Grotesk, Martian_Mono } from "next/font/google";
 import { getLibrary } from "@/lib/library";
-import { Nav } from "@/components/Nav";
+import { Nav, type Decks } from "@/components/Nav";
+import { domainOf } from "@/core/content";
 import { ThemeToggle, themeScript } from "@/components/ThemeToggle";
 import "./globals.css";
 
@@ -24,6 +25,8 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const lib = await getLibrary();
+  const decks: Decks = { interview: [], en: [], fr: [], de: [] };
+  for (const q of lib.questions) decks[domainOf(q)].push(q.slug);
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
@@ -39,7 +42,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <span className="brand__card" aria-hidden="true" />
               Recall
             </Link>
-            <Nav slugs={lib.questions.map((q) => q.slug)} />
+            <Nav decks={decks} />
             <ThemeToggle />
           </div>
         </header>
@@ -47,7 +50,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <footer className="footer">
           <div className="footer__inner">
             <span>Private interview prep. Not indexed.</span>
-            <span>{lib.questions.length} cards</span>
+            <span>
+              {decks.interview.length} interview cards · {decks.en.length + decks.fr.length + decks.de.length} language cards
+            </span>
           </div>
         </footer>
       </body>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { domainOf } from "@/core/content";
 import { getLibrary } from "@/lib/library";
 import { ReviewStart } from "@/components/Review";
 
@@ -8,7 +9,7 @@ export const metadata: Metadata = { title: "Review" };
 
 export default async function ReviewPage() {
   const lib = await getLibrary();
-  const deck = lib.questions.map((q) => ({ slug: q.slug, topic: q.topic }));
+  const deck = lib.questions.map((q) => ({ slug: q.slug, topic: q.topic, domain: domainOf(q) }));
   return (
     <div className="page page--narrow">
       <ReviewStart deck={deck} topics={lib.topics} />

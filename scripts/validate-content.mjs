@@ -12,13 +12,19 @@
 
 const VALID_KINDS = new Set(["repo", "behavioral", "technical"]);
 const VALID_DIFFICULTY = new Set(["easy", "medium", "hard"]);
+const VALID_DOMAINS = new Set(["interview", "en", "fr", "de"]);
+const VALID_LEVELS = new Set(["A1", "A2", "B1", "B2", "C1"]);
+const VALID_CARD_TYPES = new Set(["etymology", "grammar", "false-friend", "en-upgrade", "dialogue", "pronunciation"]);
 
 /**
  * Returns an array of human-readable problems. Throws when `throwOnError` and
  * any exist, so the seed aborts before writing.
  */
-export function validateContent({ topics, questions }, { throwOnError = true } = {}) {
+export function validateContent({ topics, questions, syllabus }, { throwOnError = true } = {}) {
   const errors = [];
+  const moduleIds = new Set(
+    (syllabus?.tracks ?? []).flatMap((t) => t.groups.flatMap((g) => g.items.filter((i) => !i.audit && !i.exam).map((i) => i.id))),
+  );
 
   // Topics: unique slugs, required fields.
   const topicSlugs = new Set();
@@ -52,6 +58,21 @@ export function validateContent({ topics, questions }, { throwOnError = true } =
     }
   }
 
+  // Language cards: their metadata, and a module that exists on their own track.
+  for (const q of questions) {
+    if (!q.domain || q.domain === "interview") continue;
+    if (!VALID_DOMAINS.has(q.domain)) {
+      errors.push(`question ${q.slug} → invalid domain "${q.domain}"`);
+      continue;
+    }
+    if (q.topic !== `lang-${q.domain}`) errors.push(`question ${q.slug} → a ${q.domain} card belongs to topic lang-${q.domain}`);
+    if (!VALID_LEVELS.has(q.cefrLevel)) errors.push(`question ${q.slug} → invalid cefrLevel "${q.cefrLevel}"`);
+    if (!VALID_CARD_TYPES.has(q.cardType)) errors.push(`question ${q.slug} → invalid cardType "${q.cardType}"`);
+    if (!moduleIds.has(q.moduleId)) errors.push(`question ${q.slug} → unknown moduleId "${q.moduleId}"`);
+    else if (!q.moduleId.startsWith(`${q.domain.toUpperCase()}-`)) errors.push(`question ${q.slug} → module ${q.moduleId} is not on the ${q.domain} track`);
+    if (q.cardType === "en-upgrade" && !q.upgrade) errors.push(`question ${q.slug} → an en-upgrade card needs upgrade { b2, c1, context }`);
+  }
+
   // `related` links must resolve to a real question, and shouldn't self-link.
   for (const q of questions) {
     for (const rel of q.related ?? []) {
@@ -73,7 +94,8 @@ export function validateContent({ topics, questions }, { throwOnError = true } =
 // CLI: validate the full dataset with no Contentful credentials.
 if (import.meta.url === `file://${process.argv[1]}`) {
   const { topics, questions } = await import("./seed.mjs");
-  const errors = validateContent({ topics, questions }, { throwOnError: false });
+  const { syllabus } = await import("./data/languages/index.mjs");
+  const errors = validateContent({ topics, questions, syllabus }, { throwOnError: false });
   if (errors.length) {
     console.error(`✗ ${errors.length} content problem(s):`);
     for (const e of errors) console.error(`  - ${e}`);

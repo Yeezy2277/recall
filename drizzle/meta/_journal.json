@@ -15,6 +15,13 @@
       "when": 1795223519663,
       "tag": "0001_learning",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796592955383,
+      "tag": "0002_languages",
+      "breakpoints": true
     }
   ]
 }

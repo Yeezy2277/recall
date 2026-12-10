@@ -22,8 +22,11 @@ import { market } from "./market.mjs";
 import { contentful } from "./contentful.mjs";
 import { porter } from "./porter.mjs";
 import { ai } from "./ai.mjs";
+import { languageTopics, languageCards } from "./languages/index.mjs";
 
-export { topics };
+// Interview topics first; the language topics follow (domain en / fr / de).
+const allTopics = [...topics, ...languageTopics];
+export { allTopics as topics };
 
 export const questions = [
   ...coreQuestions,
@@ -48,4 +51,5 @@ export const questions = [
   ...contentful,
   ...porter,
   ...ai,
+  ...languageCards,
 ];

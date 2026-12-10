@@ -1,4 +1,4 @@
-import { toIndex } from "@/core/content";
+import { forDomain, toIndex } from "@/core/content";
 import { getLibrary } from "@/lib/library";
 import { Today } from "@/components/Today";
 import { Search } from "@/components/Search";
@@ -11,7 +11,8 @@ import { roadmap } from "@/lib/roadmap";
 export const revalidate = 300;
 
 export default async function Home() {
-  const lib = await getLibrary();
+  // Today is interview prep; each language has its own path and queue under /lang.
+  const lib = forDomain(await getLibrary(), "interview");
   const index = toIndex(lib);
   const topicBySlug = new Map(lib.topics.map((t) => [t.slug, t]));
   const searchItems = index.map((c) => {

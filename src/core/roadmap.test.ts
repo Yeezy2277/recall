@@ -19,8 +19,10 @@ describe("the real roadmap", () => {
     const r = real();
     const owned = new Set([...assignCards(r, questions as never).values()].flat());
     const personal = new Set(data.personalTopics);
-    for (const q of questions as { slug: string; topic: string }[]) {
-      if (personal.has(q.topic)) expect(owned.has(q.slug)).toBe(false);
+    for (const q of questions as { slug: string; topic: string; domain?: string }[]) {
+      // Language cards live on their own path under /lang, not on the skill map.
+      if (q.domain) expect(owned.has(q.slug)).toBe(false);
+      else if (personal.has(q.topic)) expect(owned.has(q.slug)).toBe(false);
       else expect(owned.has(q.slug), `${q.slug} (${q.topic}) has no node`).toBe(true);
     }
   });

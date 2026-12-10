@@ -146,13 +146,19 @@ export function buildQueue(slugs: readonly string[], progress: Progress, opts: Q
 
   // Lesson cards start only when their lesson is learned on the roadmap, never as cold new cards.
   const fresh = slugs.filter((s) => progress[s] === undefined && !s.startsWith(LESSON_CARD_PREFIX));
-  const budget = opts.drill ? fresh.length : Math.max(0, opts.newPerDay - newToday(progress, opts.dayStart));
+  // The budget counts only this deck's cards, so French cards started today
+  // don't eat into interview prep's ten (or the other way round).
+  const budget = opts.drill ? fresh.length : Math.max(0, opts.newPerDay - newToday(progress, opts.dayStart, slugs));
   return [...due, ...fresh.slice(0, budget)];
 }
 
-export function newToday(progress: Progress, dayStart: number): number {
+/** Cards first studied since `dayStart`, among `among` when given (else all). */
+export function newToday(progress: Progress, dayStart: number, among?: readonly string[]): number {
   let n = 0;
-  for (const st of Object.values(progress)) if (st.added >= dayStart) n++;
+  for (const slug of among ?? Object.keys(progress)) {
+    const st = progress[slug];
+    if (st && st.added >= dayStart) n++;
+  }
   return n;
 }
 
