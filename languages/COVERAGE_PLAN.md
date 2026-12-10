@@ -122,8 +122,11 @@ videos: [
       (A1 20, A2 21, B1 33, B2 32, C1 36), 13 checkpoints
 - [x] DE: coverage map A1–C1 (`languages/coverage/de.md`), syllabus at 145 modules
       (A1 22, A2 23, B1 32, B2 32, C1 36), 13 checkpoints
-- [ ] EN: coverage maps B2, C1, IELTS; syllabus to ~70 modules
-- [ ] Checkpoints re-spaced to one per ~10 modules (FR and DE done; EN with its syllabus)
+- [x] EN: coverage map (`languages/coverage/en.md`), syllabus at 71 modules
+      (B2 stage 24, C1 blocks 1–4: 37, Block 5 IELTS Academic 8.0: 10)
+- [x] Checkpoints re-spaced: FR and DE one per ~10 modules; EN B2 has two, the
+      C1 blocks close on their part mocks, the IELTS block on a checkpoint
+- [ ] An IELTS mock (needs a mock skill of its own; /cae-mock is Cambridge)
 
 ### Phase 3: lessons, level by level (checked against the demo paper)
 Order: what the learner is on first.
@@ -132,13 +135,13 @@ Order: what the learner is on first.
 |---|---|---|---|---|---|
 | FR | A1 | 20 | 8 | 8 | yes (8 of 8) |
 | DE | A1 | 22 | 0 | 0 | — |
-| EN | B2 | ~24 | 0 | 0 | — |
+| EN | B2 | 24 | 0 | 0 | — |
 | FR | A2 | 21 | 0 | 0 | — |
 | DE | A2 | 23 | 0 | 0 | — |
-| EN | IELTS | ~10 | 0 | 0 | — |
+| EN | IELTS (block 5) | 10 | 0 | 0 | — |
 | FR | B1 | 33 | 0 | 0 | — |
 | DE | B1 | 32 | 0 | 0 | — |
-| EN | C1 | ~36 | 0 | 0 | — |
+| EN | C1 (blocks 1–4) | 37 | 0 | 0 | — |
 | FR | B2 | 32 | 0 | 0 | — |
 | DE | B2 | 32 | 0 | 0 | — |
 | FR | C1 | 36 | 0 | 0 | — |

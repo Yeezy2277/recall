@@ -12,7 +12,7 @@ progress in Neon through an API route, cards through validate → seed → Conte
 
 | Where | What |
 |---|---|
-| `scripts/data/languages/syllabus.mjs` | the path, aligned to exams: FR → DELF A1–B2 / DALF C1, DE → Goethe A1–B2 / Goethe C1 + TestDaF, EN → Cambridge B2 First (+ IELTS 6.5), then C1 Advanced + IELTS 8.0 + interview work. 323 modules (each with `skills` and a `canDo`; FR at full DELF/DALF coverage, 142; DE at full Goethe/TestDaF coverage, 145), 27 checkpoints, 16 mock exams; ids like `FR-A1-03`, `DE-AUDIT-2`, `FR-EXAM-B1`, never renamed once published. A new module takes the next free number on its track (`FR-A1-41`) and its place in the list sets the order; the app shows the place (`A1·02`) |
+| `scripts/data/languages/syllabus.mjs` | the path, aligned to exams: FR → DELF A1–B2 / DALF C1, DE → Goethe A1–B2 / Goethe C1 + TestDaF, EN → Cambridge B2 First (+ IELTS 6.5), then C1 Advanced + IELTS 8.0 + interview work. 358 modules (each with `skills` and a `canDo`; FR 142 for DELF/DALF, DE 145 for Goethe/TestDaF, EN 71 for B2 First, C1 Advanced and IELTS Academic), 29 checkpoints, 16 mock exams; ids like `FR-A1-03`, `DE-AUDIT-2`, `FR-EXAM-B1`, never renamed once published. A new module takes the next free number on its track (`FR-A1-41`) and its place in the list sets the order; the app shows the place (`A1·02`) |
 | `languages/COVERAGE_PLAN.md`, `languages/coverage/<track>.md` | the plan to full exam coverage, and per track the map from each exam/inventory item to its modules |
 | `scripts/data/languages/cards/{en,fr,de}.mjs` | language cards; part of the main dataset (`scripts/data/index.mjs`) |
 | `scripts/data/languages/cheatsheet.mjs`, `media.mjs` | the comparative cheatsheet (sections by id) and the media ladder |
