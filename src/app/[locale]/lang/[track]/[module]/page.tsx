@@ -39,7 +39,7 @@ export default async function ModulePage({ params }: Params) {
   const lib = await getLibrary();
   const cards = lib.questions.filter((q) => domainOf(q) === track.id && q.lang?.moduleId === m.id);
   const covered = m.kind !== "module" ? lib.questions.filter((q) => q.lang && m.covers.includes(q.lang.moduleId)) : [];
-  const picks = m.kind === "module" ? mediaFor(m, media, track) : [];
+  const picks = m.kind === "module" ? mediaFor(m, media) : [];
   const sections = cheatsheet.filter((s) => s.tracks.includes(track.id));
   const { prev, next } = siblings(track, m.id);
   const cmd = commandFor(m);

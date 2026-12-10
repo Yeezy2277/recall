@@ -31,7 +31,7 @@ describe("syllabus", () => {
   it("aligns each track to its exam family, with a mock closing every level", () => {
     const shape = syllabus.tracks.map((t) => [t.id, t.family, ...(["module", "audit", "exam"] as const).map((k) => t.modules.filter((m) => m.kind === k).length)]);
     expect(shape).toEqual([
-      ["en", "Cambridge C1 Advanced (CAE)", 24, 0, 5],
+      ["en", "Cambridge English (B2 First → C1 Advanced)", 36, 1, 6],
       ["fr", "DELF / DALF", 40, 5, 5],
       ["de", "Goethe-Zertifikat / TestDaF", 40, 5, 5],
     ]);
@@ -44,7 +44,10 @@ describe("syllabus", () => {
       ["FR-EXAM-C1", "DALF C1 Mock Exam"],
     ]);
     expect(certified("de").map(([, t]) => t)).toEqual(["Goethe A1 Mock Exam", "Goethe A2 Mock Exam", "Goethe B1 Mock Exam", "Goethe B2 Mock Exam", "Goethe C1 / TestDaF Mock Exam"]);
-    expect(certified("en")).toEqual([["EN-EXAM-C1", "Cambridge C1 Advanced (CAE) & Executive Mock"]]);
+    expect(certified("en")).toEqual([
+      ["EN-EXAM-B2", "Cambridge B2 First mock"],
+      ["EN-EXAM-C1", "Cambridge C1 Advanced (CAE) & Executive Mock"],
+    ]);
     // Every level's last item is its exam, and every module says what it trains and what it unlocks.
     for (const t of syllabus.tracks) {
       for (const g of t.groups) expect(t.modules.filter((m) => m.group === g).at(-1)?.kind).toBe("exam");
@@ -60,14 +63,17 @@ describe("syllabus", () => {
     expect(findModule(syllabus, "DE-EXAM-A2")?.exam).toMatchObject({ pass: 60, partMin: 0 });
     expect(findModule(syllabus, "DE-EXAM-B1")?.exam).toMatchObject({ pass: 60, partMin: 15 });
     expect(findModule(syllabus, "EN-EXAM-1")).toMatchObject({ covers: expect.arrayContaining(["EN-C1-01", "EN-C1-06"]), exam: { partMax: 50, certifies: null } });
-    expect(findModule(syllabus, "EN-EXAM-C1")?.covers).toHaveLength(24);
+    expect(findModule(syllabus, "EN-AUDIT-1")).toMatchObject({ level: "B2", covers: ["EN-B2-01", "EN-B2-02", "EN-B2-03", "EN-B2-04", "EN-B2-05", "EN-B2-06"] });
+    expect(findModule(syllabus, "EN-EXAM-B2")).toMatchObject({ covers: expect.arrayContaining(["EN-B2-01", "EN-B2-12"]), exam: { partMax: 20, certifies: "B2" } });
+    expect(findModule(syllabus, "EN-EXAM-B2")?.covers).toHaveLength(12);
+    expect(findModule(syllabus, "EN-EXAM-C1")?.covers).toHaveLength(36);
     expect(siblings(track("de"), "DE-A1-04").next?.id).toBe("DE-AUDIT-1");
   });
 
   it("names the command that runs each item", () => {
     const cmd = (id: string) => commandFor(findModule(syllabus, id)!);
     expect([cmd("FR-A1-03"), cmd("FR-AUDIT-1"), cmd("FR-EXAM-B2"), cmd("DE-EXAM-C1")]).toEqual(["/next FR", "/audit FR", "/delf-mock B2 FULL", "/goethe-mock C1 FULL"]);
-    expect([cmd("EN-EXAM-1"), cmd("EN-EXAM-4"), cmd("EN-EXAM-C1")]).toEqual(["/cae-mock UseOfEnglish", "/cae-mock Listening+Speaking", "/cae-mock FULL"]);
+    expect([cmd("EN-AUDIT-1"), cmd("EN-EXAM-B2"), cmd("EN-EXAM-1"), cmd("EN-EXAM-4"), cmd("EN-EXAM-C1")]).toEqual(["/audit EN", "/cae-mock B2 FULL", "/cae-mock UseOfEnglish", "/cae-mock Listening+Speaking", "/cae-mock FULL"]);
   });
 
   it("refuses duplicates, unknown skills, empty checkpoints and exams that don't add up", () => {
@@ -175,9 +181,10 @@ describe("progress", () => {
     expect(s.current?.id).toBe("FR-A2-09");
   });
 
-  it("bars English by block, since all its modules are C1", () => {
+  it("bars English by level and starts it at the B2 stage", () => {
     const s = trackSummary(track("en"), {});
-    expect(s.bars.map((b) => b.label)).toEqual(["Block 1", "Block 2", "Block 3", "Block 4"]);
+    expect(s.bars.map((b) => b.label)).toEqual(["B2", "C1"]);
+    expect(s.current?.id).toBe("EN-B2-01");
   });
 });
 
@@ -185,12 +192,11 @@ describe("media and schedule", () => {
   const media = buildMedia(rawMedia);
 
   it("picks rungs that fit the module's level", () => {
-    const fr = track("fr");
-    const picks = mediaFor(findModule(syllabus, "FR-A1-03")!, media, fr);
+    const picks = mediaFor(findModule(syllabus, "FR-A1-03")!, media);
     expect(picks.length).toBe(2);
     for (const p of picks) expect(p.levels).toContain("A1");
-    const en = mediaFor(findModule(syllabus, "EN-C1-01")!, media, track("en"));
-    expect(en.some((x) => x.levels.includes("B2"))).toBe(true);
+    expect(mediaFor(findModule(syllabus, "EN-B2-01")!, media).every((x) => x.levels.includes("B2"))).toBe(true);
+    expect(mediaFor(findModule(syllabus, "EN-C1-01")!, media).every((x) => x.levels.includes("C1"))).toBe(true);
   });
 
   it("counts weeks from the start date and plans a deload every eighth week", () => {

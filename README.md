@@ -133,18 +133,19 @@ picks them up within five minutes.
 ## Languages
 
 Besides interview prep, Recall carries three language tracks, each an area of
-its own in the header: **English C1+** (24 modules), **Français** and **Deutsch**
+its own in the header: **English C1+** (B1+ → C1+, 36 modules), **Français** and **Deutsch**
 (A1 → C1, 40 modules each), plus **Roadmap & Schedule** for all three.
 
 - **Aligned to real exams**: French to DELF A1–B2 and DALF C1, German to
-  Goethe-Zertifikat A1–B2 and Goethe C1 / TestDaF, English to Cambridge C1
-  Advanced with IELTS 8.0 and Staff-level interview work. Every module names the
-  exam skills it trains (CO/CE/PE/PO, Lesen/Hören/Schreiben/Sprechen, the CAE
+  Goethe-Zertifikat A1–B2 and Goethe C1 / TestDaF, English to Cambridge
+  B2 First (the path starts at B1+), then C1 Advanced with IELTS 8.0 and
+  Staff-level interview work. Every module names the
+  exam skills it trains (CO/CE/PE/PO, Lesen/Hören/Schreiben/Sprechen, the Cambridge
   papers) and a can-do statement.
 - **A sequential path** (`/lang/fr`): modules in a fixed order, a checkpoint halfway
   through each level, and a **mock exam that closes it**, scored by the exam's own
   rule (DELF 50/100 with at least 5/25 per part; Goethe 60/100, every module at 60%
-  from B1; CAE 60% ≈ Grade C). A module is locked until the one before it is done,
+  from B1; B2 First and CAE 60% ≈ Grade C). A module is locked until the one before it is done,
   so the next level opens only after its mock passes. Each module page has its steps to
   tick (lesson, practice, ears, mouth, cards), its cards, two media picks for its
   level, and the Claude Code command that teaches it.

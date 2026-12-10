@@ -15,6 +15,7 @@ export const mediaProtocol = [
 /** levels: the CEFR bands a rung fits; English rungs use B2 and C1. */
 export const media = [
   // ---------------- English C1+
+  { track: "en", levels: ["B1", "B2"], name: "BBC Learning English: 6 Minute English", format: "podcast", use: "Short and clear, with a transcript: the warm-up rung for the B2 stage" },
   { track: "en", levels: ["B2"], name: "Software Engineering Daily", format: "podcast", use: "Engineering vocabulary in natural speech" },
   { track: "en", levels: ["B2"], name: "The Changelog", format: "podcast", use: "Developer conversation, phrasal verbs, informal register" },
   { track: "en", levels: ["B2", "C1"], name: "Syntax.fm", format: "podcast", use: "Front-end talk at native speed" },

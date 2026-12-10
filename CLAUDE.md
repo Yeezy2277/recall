@@ -5,14 +5,14 @@ parent `CLAUDE.md` apply to the app code. This file adds the languages module.
 
 ## Languages module
 
-English B2 → C1+, French A1 → C1 and German A1 → C1, built into Recall as three
+English B1+ → C1+, French A1 → C1 and German A1 → C1, built into Recall as three
 more areas next to interview prep (spec: `languages/PRD_LANGUAGES.md`). Same
 patterns as the rest of the app: data in `scripts/data`, Zod in `src/core`,
 progress in Neon through an API route, cards through validate → seed → Contentful.
 
 | Where | What |
 |---|---|
-| `scripts/data/languages/syllabus.mjs` | the path, aligned to exams: FR → DELF A1–B2 / DALF C1, DE → Goethe A1–B2 / Goethe C1 + TestDaF, EN → Cambridge C1 Advanced + IELTS 8.0 + interview work. 104 modules (each with `skills` and a `canDo`), 10 mid-level checkpoints, 15 mock exams; ids like `FR-A1-03`, `DE-AUDIT-2`, `FR-EXAM-B1` (never renamed once published) |
+| `scripts/data/languages/syllabus.mjs` | the path, aligned to exams: FR → DELF A1–B2 / DALF C1, DE → Goethe A1–B2 / Goethe C1 + TestDaF, EN → Cambridge B2 First (+ IELTS 6.5), then C1 Advanced + IELTS 8.0 + interview work. 116 modules (each with `skills` and a `canDo`), 11 mid-level checkpoints, 16 mock exams; ids like `FR-A1-03`, `DE-AUDIT-2`, `FR-EXAM-B1` (never renamed once published) |
 | `scripts/data/languages/cards/{en,fr,de}.mjs` | language cards; part of the main dataset (`scripts/data/index.mjs`) |
 | `scripts/data/languages/cheatsheet.mjs`, `media.mjs` | the comparative cheatsheet (sections by id) and the media ladder |
 | `src/core/content.ts` | card schema incl. the optional language fields; `domain` absent = interview |
@@ -63,7 +63,9 @@ once) and the data file goes through a PR like any card.
 ### Rules for every language session
 
 - **One target language per session**; the others are bridges only.
-- **Explanation language**: EN in English. FR/DE in Russian through B1, then in the
+- **Explanation language**: EN in English; in the B2 stage (`EN-B2-*`) plain English
+  with a one-line Russian contrast where the rule differs from Russian (articles,
+  tenses). FR/DE in Russian through B1, then in the
   target language from B2; examples always in the target language.
 - **Bridges**: FR through ES/PT (B1 vocabulary only) and EN's Latinate layer; DE
   through EN and Russian cases. Every rule gets its why (PIE, Latin,

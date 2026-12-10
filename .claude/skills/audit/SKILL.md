@@ -18,7 +18,7 @@ Each track is aligned to an exam family, and a level closes only on its mock:
 |---|---|---|---|
 | FR | `FR-AUDIT-n` after four modules | `FR-EXAM-<A1…C1>`: DELF A1–B2, DALF C1 → **`/delf-mock <level> FULL`** | 50/100 and ≥ 5/25 in CO, CE, PE, PO |
 | DE | `DE-AUDIT-n` after four modules | `DE-EXAM-<A1…C1>`: Goethe A1–B2, Goethe C1 / TestDaF → **`/goethe-mock <level> FULL`** | 60/100; from B1 also ≥ 15/25 in every module |
-| EN | none | `EN-EXAM-1…4` after each block (part mocks), `EN-EXAM-C1` at the end → **`/cae-mock …`** | 60/100 (≈ Grade C); C1 confirmed by `EN-EXAM-C1` |
+| EN | `EN-AUDIT-1` after six B2-stage modules | `EN-EXAM-B2`: B2 First → **`/cae-mock B2 FULL`**; then `EN-EXAM-1…4` after each C1 block (part mocks), `EN-EXAM-C1` at the end → **`/cae-mock …`** | 60/100 (≈ Grade C); B2 confirmed by `EN-EXAM-B2`, C1 by `EN-EXAM-C1` |
 
 - **The current item is a `*-EXAM-*` node**, or every module of the current level or
   block is completed: this is a level close, not a checkpoint. Read the track's mock
@@ -45,6 +45,11 @@ the syllabus), so the end-of-level mock holds no surprises:
 | 8 | a 60–80 word reading + 1 question | discourse markers in a paragraph |
 | 9 | a sentence typed from memory after one read | a STAR outline under 90 s |
 | 10 | a 60 s monologue on a covered topic | a 60 s answer to an interview question |
+
+For `EN-AUDIT-1` (the B2 stage) the EN column is one level down: tasks 1–2 correct
+two sentences with article and tense errors, 3–4 conditionals and modals, 5–6 B2 First
+key word transformations, 7 indirect questions, 8 linking words in a paragraph,
+9 a 140-word email outline, 10 a 60 s description of the user's current project.
 
 Ask all ten at once; wait.
 
