@@ -7,6 +7,8 @@ import { buildSyllabus, findModule } from "@/core/languages";
 import { clearLanguageProgress, readLanguageProgress, setLanguagesTransport } from "@/lib/languageProgress";
 import { ModulePanel } from "./ModulePanel";
 import { LangBlocks } from "./LangCard";
+import { LocaleProvider } from "@/i18n/client";
+import { en } from "@/i18n/en";
 
 vi.mock("next/link", () => ({
   default: ({ href, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) => <a href={href} {...rest} />,
@@ -153,6 +155,7 @@ describe("LangBlocks", () => {
     render(
       <LangBlocks
         domain="en"
+        t={en}
         lang={{ cefrLevel: "C1", moduleId: "EN-C1-01", cardType: "en-upgrade", etymologyBridge: null, phoneticsHint: null, say: null, upgrade: { b2: "I fixed it.", c1: "I traced it to the cache.", context: "Incident review" } }}
       />,
     );
@@ -164,11 +167,30 @@ describe("LangBlocks", () => {
     render(
       <LangBlocks
         domain="fr"
+        t={en}
         lang={{ cefrLevel: "A2", moduleId: "FR-A1-02", cardType: "false-friend", etymologyBridge: { root: "Latin librarius", es_pt: "librería / livraria" }, phoneticsHint: "[li.bʁɛʁ]", say: null, upgrade: null }}
       />,
     );
     expect(screen.getByRole("note").textContent).toMatch(/False friend/);
     expect(screen.getAllByRole("term")).toHaveLength(2);
     expect(screen.getByText("[li.bʁɛʁ]", { exact: false })).toBeTruthy();
+  });
+});
+
+describe("in Russian", () => {
+  it("labels the exam form and its errors in the interface language", async () => {
+    const { completeModule, saveAudit } = await import("@/lib/languageProgress");
+    completeModule("FR-A1-01", true);
+    completeModule("FR-A1-02", true);
+    saveAudit("FR-AUDIT-1", 80);
+    render(
+      <LocaleProvider locale="ru">
+        <ModulePanel module={mod_("FR-EXAM-A1")} track={track} />
+      </LocaleProvider>,
+    );
+    expect(screen.getByRole("heading", { name: "Пробный экзамен" })).toBeTruthy();
+    expect(screen.getByText(/не меньше 5\/25 в каждой части/)).toBeTruthy();
+    await userEvent.click(screen.getByRole("button", { name: "Сохранить результат" }));
+    expect(screen.getByRole("alert").textContent).toMatch(/от 0 до 25/);
   });
 });

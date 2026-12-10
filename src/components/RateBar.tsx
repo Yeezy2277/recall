@@ -4,8 +4,7 @@ import { useEffect, useState } from "react";
 import { formatInterval, preview, RATINGS, type Rating } from "@/core/schedule";
 import { record, useNow, useProgress } from "@/lib/progress";
 import { statusText } from "./status";
-
-const LABELS: Record<Rating, string> = { again: "Again", hard: "Hard", good: "Good", easy: "Easy" };
+import { useLocale, useT } from "@/i18n/client";
 
 type Props = {
   slug: string;
@@ -17,6 +16,9 @@ type Props = {
 export function RateBar({ slug, shortcuts = false, onRated }: Props) {
   const progress = useProgress();
   const now = useNow();
+  const t = useT();
+  const locale = useLocale();
+  const LABELS = t.rate.labels;
   const state = progress[slug];
   const [saved, setSaved] = useState("");
   const hints = now ? preview(state, now) : null;
@@ -25,7 +27,7 @@ export function RateBar({ slug, shortcuts = false, onRated }: Props) {
     // One clock reading for both, or a millisecond in between turns "1d" into "24h".
     const at = Date.now();
     const next = record(slug, r, at);
-    setSaved(`Saved as ${LABELS[r]}. Next review in ${formatInterval(next.due - at)}.`);
+    setSaved(t.rate.saved(LABELS[r], formatInterval(next.due - at, locale)));
     onRated?.(r);
   }
 
@@ -42,13 +44,13 @@ export function RateBar({ slug, shortcuts = false, onRated }: Props) {
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  const current = now ? statusText(state, now) : null;
+  const current = now ? statusText(state, now, t, locale) : null;
 
   return (
     <section className="ratebar" aria-labelledby={`rate-${slug}`}>
       <div className="ratebar__head">
         <h2 id={`rate-${slug}`} style={{ fontSize: "1rem" }}>
-          How well did you know it?
+          {t.rate.title}
         </h2>
         {current && <span className={`status status--${current.status}`}>{current.text}</span>}
       </div>
@@ -59,7 +61,7 @@ export function RateBar({ slug, shortcuts = false, onRated }: Props) {
               {LABELS[r]}
               {shortcuts && <kbd aria-hidden="true">{i + 1}</kbd>}
             </span>
-            <span className="rate__when">{hints ? `next in ${formatInterval(hints[r])}` : " "}</span>
+            <span className="rate__when">{hints ? t.rate.nextIn(formatInterval(hints[r], locale)) : " "}</span>
           </button>
         ))}
       </div>

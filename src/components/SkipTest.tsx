@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import { PASS_MARK, passed } from "@/core/roadmap";
 import { testOutNode, useLearning } from "@/lib/learning";
+import { useT } from "@/i18n/client";
 
 type Question = { q: string; reference: string; points: string[] };
 type Props = { nodeId: string; nodeTitle: string; quiz: Question[]; cardSlugs: string[]; lessons: { id: string; title: string }[] };
@@ -29,6 +30,7 @@ export function SkipTest({ nodeId, nodeTitle, quiz, cardSlugs, lessons }: Props)
   const result = useRef<HTMLDivElement>(null);
   const baseId = useId();
   const previous = learning.nodes[nodeId];
+  const T = useT().roadmap.test;
 
   function finish(verdicts: Verdict[], by: "claude" | "self") {
     const correct = verdicts.map((v) => v.correct);
@@ -48,13 +50,13 @@ export function SkipTest({ nodeId, nodeTitle, quiz, cardSlugs, lessons }: Props)
       });
       const body = (await res.json()) as { mode?: string; results?: Verdict[]; message?: string };
       if (!res.ok) {
-        setState({ kind: "error", message: body.message ?? "Grading failed. Try again, or grade yourself against the reference." });
+        setState({ kind: "error", message: body.message ?? T.gradeFailed });
         return;
       }
       if (body.mode === "self") setState({ kind: "self" });
       else if (body.results) finish(body.results, "claude");
     } catch {
-      setState({ kind: "error", message: "Couldn't reach Recall to grade the test. Check your connection and try again." });
+      setState({ kind: "error", message: T.unreachable });
     }
   }
 
@@ -62,15 +64,15 @@ export function SkipTest({ nodeId, nodeTitle, quiz, cardSlugs, lessons }: Props)
     const right = state.verdicts.filter((v) => v.correct).length;
     const ok = right >= PASS_MARK;
     return (
-      <div ref={result} tabIndex={-1} className="quiz-result" role="region" aria-label="Test result">
+      <div ref={result} tabIndex={-1} className="quiz-result" role="region" aria-label={T.resultLabel}>
         <h2>
-          {right} of {quiz.length}
-          {ok ? ": tested out" : ": not yet"}
+          {T.of(right, quiz.length)}
+          {ok ? T.testedOut : T.notYet}
         </h2>
         <p className="lede">
           {ok
-            ? `${nodeTitle} counts as known. Its cards you hadn't studied are in Review, three days out, to keep it fresh.`
-            : `You need ${PASS_MARK} of ${quiz.length}. Read the lessons below for the ones you missed; the cards come with them.`}
+            ? T.passBody(nodeTitle)
+            : T.failBody(PASS_MARK, quiz.length)}
         </p>
         <ol className="quiz">
           {quiz.map((q, i) => {
@@ -78,10 +80,10 @@ export function SkipTest({ nodeId, nodeTitle, quiz, cardSlugs, lessons }: Props)
             return (
               <li key={q.q} className={v.correct ? "quiz__item quiz__item--right" : "quiz__item quiz__item--wrong"}>
                 <p className="quiz__q">{q.q}</p>
-                <p className="quiz__verdict">{v.correct ? "Right" : "Missed"}</p>
+                <p className="quiz__verdict">{v.correct ? T.right : T.missed}</p>
                 {v.feedback && <p>{v.feedback}</p>}
                 <details>
-                  <summary>Reference answer</summary>
+                  <summary>{T.reference}</summary>
                   <p>{q.reference}</p>
                 </details>
               </li>
@@ -91,12 +93,12 @@ export function SkipTest({ nodeId, nodeTitle, quiz, cardSlugs, lessons }: Props)
         <div className="today__actions">
           {ok ? (
             <Link href="/roadmap" className="btn btn--primary">
-              Back to the roadmap
+              {T.backRoadmap}
             </Link>
           ) : (
             lessons[0] && (
               <Link href={`/roadmap/${nodeId}/${lessons[0].id}`} className="btn btn--primary">
-                Start the lessons
+                {T.startLessons}
               </Link>
             )
           )}
@@ -108,10 +110,10 @@ export function SkipTest({ nodeId, nodeTitle, quiz, cardSlugs, lessons }: Props)
               setTicks(quiz.map(() => false));
             }}
           >
-            Try again
+            {T.tryAgain}
           </button>
         </div>
-        {state.by === "self" && <p className="lede">Graded by you against the reference answers.</p>}
+        {state.by === "self" && <p className="lede">{T.bySelf}</p>}
       </div>
     );
   }
@@ -128,28 +130,28 @@ export function SkipTest({ nodeId, nodeTitle, quiz, cardSlugs, lessons }: Props)
           );
         }}
       >
-        <p className="lede">Claude isn&apos;t set up here, so compare your answers with the reference and tick the ones you really got.</p>
+        <p className="lede">{T.selfLede}</p>
         <ol className="quiz">
           {quiz.map((q, i) => (
             <li key={q.q} className="quiz__item">
               <p className="quiz__q">{q.q}</p>
               <p className="quiz__mine">
-                <span className="eyebrow">You wrote </span>
-                {answers[i]?.trim() || "(nothing)"}
+                <span className="eyebrow">{T.youWrote}</span>
+                {answers[i]?.trim() || T.nothing}
               </p>
               <p>
-                <span className="eyebrow">Reference </span>
+                <span className="eyebrow">{T.referenceShort}</span>
                 {q.reference}
               </p>
               <label className="quiz__tick">
-                <input type="checkbox" checked={ticks[i]} onChange={(e) => setTicks(ticks.map((t, j) => (j === i ? e.target.checked : t)))} /> I
-                covered the key points: {q.points.join("; ")}
+                <input type="checkbox" checked={ticks[i]} onChange={(e) => setTicks(ticks.map((t, j) => (j === i ? e.target.checked : t)))} />
+                {T.covered(q.points.join("; "))}
               </label>
             </li>
           ))}
         </ol>
         <button type="submit" className="btn btn--primary">
-          Count my result
+          {T.count}
         </button>
       </form>
     );
@@ -159,7 +161,7 @@ export function SkipTest({ nodeId, nodeTitle, quiz, cardSlugs, lessons }: Props)
     <form onSubmit={submit} aria-busy={state.kind === "grading"}>
       {previous && (
         <p className="lede">
-          You tested out of this node before ({previous.score}/5). Taking it again keeps your best score.
+          {T.before(previous.score)}
         </p>
       )}
       <ol className="quiz">
@@ -175,7 +177,7 @@ export function SkipTest({ nodeId, nodeTitle, quiz, cardSlugs, lessons }: Props)
               maxLength={4000}
               value={answers[i]}
               onChange={(e) => setAnswers(answers.map((a, j) => (j === i ? e.target.value : a)))}
-              placeholder="Your answer, as you'd say it in an interview"
+              placeholder={T.placeholder}
             />
           </li>
         ))}
@@ -184,12 +186,12 @@ export function SkipTest({ nodeId, nodeTitle, quiz, cardSlugs, lessons }: Props)
         <p className="error" role="alert">
           {state.message}{" "}
           <button type="button" className="linklike" onClick={() => setState({ kind: "self" })}>
-            Grade it myself
+            {T.gradeSelf}
           </button>
         </p>
       )}
       <button type="submit" className="btn btn--primary" disabled={state.kind === "grading" || answers.every((a) => !a.trim())}>
-        {state.kind === "grading" ? "Grading… (up to a minute)" : "Check my answers"}
+        {state.kind === "grading" ? T.grading : T.check}
       </button>
     </form>
   );

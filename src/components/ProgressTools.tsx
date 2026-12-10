@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import { clearLearning } from "@/lib/learning";
-import { exportProgress, importProgress, resetAll, sanitize, useProgress, useSyncStatus, type SyncStatus } from "@/lib/progress";
+import { useT } from "@/i18n/client";
+import { exportProgress, importProgress, resetAll, sanitize, useProgress, useSyncStatus } from "@/lib/progress";
 
 function readText(f: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -13,17 +14,11 @@ function readText(f: File): Promise<string> {
   });
 }
 
-const WHERE: Record<SyncStatus, string> = {
-  idle: "Checking the server…",
-  syncing: "Saving to the server…",
-  synced: "Saved on the server, the same on every device you sign in on.",
-  local: "Saved in this browser only: the server has no database configured.",
-  offline: "Saved in this browser; the server couldn't be reached, so it will catch up on the next change or reload.",
-};
-
 /** Progress syncs through the server; export and import stay for backups. */
 export function ProgressTools() {
   const progress = useProgress();
+  const t = useT();
+  const P = t.progressTools;
   const sync = useSyncStatus();
   const file = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
@@ -36,7 +31,7 @@ export function ProgressTools() {
     a.download = `recall-progress-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
-    setMessage({ kind: "ok", text: `Exported ${count} cards.` });
+    setMessage({ kind: "ok", text: P.exported(count) });
   }
 
   async function load(f: File) {
@@ -44,39 +39,39 @@ export function ProgressTools() {
       const cards = sanitize(JSON.parse(await readText(f)));
       const n = Object.keys(cards).length;
       if (n === 0) {
-        setMessage({ kind: "error", text: "That file has no Recall progress in it. Choose a file exported from Recall." });
+        setMessage({ kind: "error", text: P.empty });
         return;
       }
       await importProgress(cards);
-      setMessage({ kind: "ok", text: `Imported ${n} cards, merged with your progress (the newer rating of each card wins).` });
+      setMessage({ kind: "ok", text: P.imported(n) });
     } catch {
-      setMessage({ kind: "error", text: "Couldn't read that file as JSON. Choose a file exported from Recall." });
+      setMessage({ kind: "error", text: P.badFile });
     }
   }
 
   async function reset() {
-    if (!window.confirm(`Reset progress for all ${count} cards and the roadmap, here and on the server? This can't be undone; export first if you want a copy.`)) return;
+    if (!window.confirm(P.confirmReset(count))) return;
     await resetAll();
     clearLearning();
-    setMessage({ kind: "ok", text: "Progress reset." });
+    setMessage({ kind: "ok", text: P.resetDone });
   }
 
   return (
     <section className="section" aria-labelledby="progress-title">
       <div className="panel">
-        <h2 id="progress-title">Your progress</h2>
+        <h2 id="progress-title">{P.title}</h2>
         <p>
-          {count} {count === 1 ? "card" : "cards"} studied. <span aria-live="polite">{WHERE[sync]}</span> Export keeps a backup file.
+          {P.studied(count)} <span aria-live="polite">{P.where[sync]}</span> {P.backup}
         </p>
         <div className="today__actions">
           <button type="button" className="btn" onClick={download} disabled={count === 0}>
-            Export
+            {P.export}
           </button>
           <button type="button" className="btn" onClick={() => file.current?.click()}>
-            Import
+            {P.import}
           </button>
           <button type="button" className="btn" onClick={() => void reset()} disabled={count === 0}>
-            Reset
+            {P.reset}
           </button>
           <input
             ref={file}
@@ -84,7 +79,7 @@ export function ProgressTools() {
             accept="application/json,.json"
             className="sr-only"
             tabIndex={-1}
-            aria-label="Progress file to import"
+            aria-label={P.fileLabel}
             onChange={(e) => {
               const f = e.target.files?.[0];
               if (f) void load(f);

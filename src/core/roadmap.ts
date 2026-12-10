@@ -221,14 +221,6 @@ export type LearningState = {
 
 export type NodeStatus = "soon" | "new" | "learning" | "done" | "tested";
 
-export const NODE_STATUS_LABEL: Record<NodeStatus, string> = {
-  soon: "Lessons coming",
-  new: "Not started",
-  learning: "In progress",
-  done: "Learned",
-  tested: "Tested out",
-};
-
 export type NodeProgress = { status: NodeStatus; lessonsDone: number; lessonsTotal: number };
 
 /**

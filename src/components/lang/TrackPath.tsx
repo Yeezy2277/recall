@@ -2,18 +2,21 @@
 
 import Link from "next/link";
 import type { LangDomain } from "@/core/content";
-import { MODULE_STATUS_LABEL, toSlug, trackStatuses, trackSummary, type LangTrack, type ModuleStatus } from "@/core/languages";
+import { toSlug, trackStatuses, trackSummary, type LangTrack, type ModuleStatus } from "@/core/languages";
 import { buildQueue } from "@/core/schedule";
 import { useLanguageProgress } from "@/lib/languageProgress";
 import { localDayStart, NEW_PER_DAY, useNow, useProgress } from "@/lib/progress";
+import { useT } from "@/i18n/client";
 
 export function StatusTag({ status }: { status: ModuleStatus }) {
-  return <span className={`mstatus mstatus--${status}`}>{MODULE_STATUS_LABEL[status]}</span>;
+  const t = useT();
+  return <span className={`mstatus mstatus--${status}`}>{t.lang.moduleStatus[status]}</span>;
 }
 
 function Bars({ bars }: { bars: { label: string; done: number; total: number }[] }) {
+  const t = useT();
   return (
-    <ul className="lbars" aria-label="Progress by level">
+    <ul className="lbars" aria-label={t.lang.path.byLevel}>
       {bars.map((b) => (
         <li key={b.label} className="lbars__row">
           <span className="lbars__label">{b.label}</span>
@@ -39,41 +42,43 @@ export function TrackPath({ track, cardCounts, slugs }: { track: LangTrack; card
   const due = now ? buildQueue(slugs, progress, { now, dayStart: localDayStart(now), newPerDay: NEW_PER_DAY }).length : null;
   const domain: LangDomain = track.id;
   const cur = sum.current;
+  const P = useT().lang.path;
+  const title = (m: { id: string; kind: string; title: string }) => (m.kind === "audit" ? P.checkpoint(m.id.split("-").pop() ?? "") : m.title);
 
   return (
     <>
       <section className="today lang-head" aria-labelledby="continue-title">
         <div>
-          <p className="eyebrow">Continue</p>
+          <p className="eyebrow">{P.continue}</p>
           {cur ? (
             <>
               <h2 id="continue-title" className="roadmap__next">
-                <span className="mcode">{cur.id}</span> {cur.kind === "audit" ? `${cur.title}: test ${cur.covers[0]}…${cur.covers.at(-1)?.slice(-2)}` : cur.kind === "exam" ? `[EXAM] ${cur.title}` : cur.title}
+                <span className="mcode">{cur.id}</span> {cur.kind === "audit" ? P.checkpointTests(title(cur), cur.covers[0] ?? "", cur.covers.at(-1)?.slice(-2) ?? "") : cur.kind === "exam" ? `[EXAM] ${cur.title}` : cur.title}
               </h2>
               <div className="today__actions">
                 <Link href={`/lang/${domain}/${toSlug(cur.id)}`} className="btn btn--primary">
-                  {cur.kind === "exam" ? "Open the mock exam" : cur.kind === "audit" ? "Open the checkpoint" : "Open the module"}
+                  {cur.kind === "exam" ? P.openExam : cur.kind === "audit" ? P.openCheckpoint : P.openModule}
                 </Link>
                 {due !== null && due > 0 && (
                   <Link href={`/review?domain=${domain}`} className="btn">
-                    Review {due} card{due === 1 ? "" : "s"}
+                    {P.reviewN(due)}
                   </Link>
                 )}
               </div>
             </>
           ) : (
             <h2 id="continue-title" className="roadmap__next">
-              The whole {track.title} path is done
+              {P.allDone(track.title)}
             </h2>
           )}
         </div>
         <div>
           <dl className="stats">
             {[
-              ["Modules", `${sum.done}/${sum.total}`],
-              ["Level confirmed", sum.reached ?? "—"],
-              ["Cards", String(slugs.length)],
-              ["Due today", due === null ? "–" : String(due)],
+              [P.stats.modules, `${sum.done}/${sum.total}`],
+              [P.stats.confirmed, sum.reached ?? "—"],
+              [P.stats.cards, String(slugs.length)],
+              [P.stats.due, due === null ? "–" : String(due)],
             ].map(([label, n]) => (
               <div className="stat" key={label}>
                 <dt className="eyebrow">{label}</dt>
@@ -97,7 +102,7 @@ export function TrackPath({ track, cardCounts, slugs }: { track: LangTrack; card
                 {g}
               </h2>
               <span className="eyebrow">
-                {items.filter((m) => statuses.get(m.id) === "completed").length}/{items.length} done
+                {P.doneOf(items.filter((m) => statuses.get(m.id) === "completed").length, items.length)}
               </span>
             </div>
             <ol className="tiles">
@@ -109,14 +114,14 @@ export function TrackPath({ track, cardCounts, slugs }: { track: LangTrack; card
                     <Link href={`/lang/${domain}/${toSlug(m.id)}`} className={`tile tile--${st} tile--${m.kind}`}>
                       <span className="tile__code">{m.id}</span>
                       <span className="tile__title">
-                        {m.kind === "exam" && <span className="sr-only">Exam: </span>}
-                        {m.title}
+                        {m.kind === "exam" && <span className="sr-only">{P.exam}</span>}
+                        {title(m)}
                       </span>
                       <span className="tile__foot">
                         <StatusTag status={st} />
                         {m.kind === "module" && n > 0 && (
                           <span className="tile__cards">
-                            {n} card{n === 1 ? "" : "s"}
+                            {P.cardsN(n)}
                           </span>
                         )}
                       </span>

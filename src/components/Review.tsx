@@ -10,6 +10,7 @@ import { bumpSession, domainHome, parseDomain, reviewQueue, scopeQuery, sessionC
 import { useUrlParam } from "@/lib/url";
 import { RateBar } from "./RateBar";
 import { StudyBar } from "./StudyBar";
+import { useLocale, useT } from "@/i18n/client";
 
 function useScope(): ReviewScope {
   return { topic: useUrlParam("topic"), more: useUrlParam("more") === "1", domain: parseDomain(useUrlParam("domain")) };
@@ -21,6 +22,9 @@ export function ReviewStart({ deck, topics }: { deck: DeckItem[]; topics: Topic[
   const progress = useProgress();
   const now = useNow();
   const scope = useScope();
+  const t = useT();
+  const locale = useLocale();
+  const R = t.review;
   const queue = now ? reviewQueue(deck, progress, now, scope) : null;
   const first = queue?.[0];
   const topic = topics.find((t) => t.slug === scope.topic);
@@ -32,8 +36,8 @@ export function ReviewStart({ deck, topics }: { deck: DeckItem[]; topics: Topic[
   if (!queue || first) {
     return (
       <div className="empty" aria-busy="true">
-        <p className="eyebrow">Review</p>
-        <h1 style={{ fontSize: "1.4rem", marginTop: 6 }}>Pulling today&apos;s cards…</h1>
+        <p className="eyebrow">{R.eyebrow}</p>
+        <h1 style={{ fontSize: "1.4rem", marginTop: 6 }}>{R.pulling}</h1>
       </div>
     );
   }
@@ -48,24 +52,24 @@ export function ReviewStart({ deck, topics }: { deck: DeckItem[]; topics: Topic[
 
   return (
     <div className="empty">
-      <p className="eyebrow">{topic ? `Drill: ${topic.title}` : "Review"}</p>
-      <h1 style={{ fontSize: "1.6rem", marginTop: 6 }}>All caught up</h1>
+      <p className="eyebrow">{topic ? R.drill(topic.title) : R.eyebrow}</p>
+      <h1 style={{ fontSize: "1.6rem", marginTop: 6 }}>{R.caughtUp}</h1>
       <p>
-        {done > 0 ? `${done} card${done === 1 ? "" : "s"} reviewed this session. ` : ""}
-        {soonest ? `The next card is due in ${formatInterval(soonest - now)}.` : "Nothing is scheduled yet."}
+        {done > 0 ? R.reviewed(done) : ""}
+        {soonest ? R.nextIn(formatInterval(soonest - now, locale)) : R.nothing}
       </p>
       <div className="today__actions">
         {!scope.topic && (
           <Link href={`/review${more}`} className="btn btn--primary">
-            Study more new cards
+            {R.studyMore}
           </Link>
         )}
         <Link href={home} className="btn">
-          {scope.domain === "interview" ? "Back to today" : "Back to the path"}
+          {scope.domain === "interview" ? R.backToday : R.backPath}
         </Link>
       </div>
-      <h2 style={{ marginTop: 28 }}>Drill a topic</h2>
-      <p>Every card in one topic, new ones included. Useful the day before an interview.</p>
+      <h2 style={{ marginTop: 28 }}>{R.drillTitle}</h2>
+      <p>{R.drillBody}</p>
       <div className="chips">
         {drillTopics.map((t) => (
           <Link key={t.slug} href={`/review${scopeQuery({ ...scope, more: false, topic: t.slug })}`} className="chip" style={{ textDecoration: "none" }}>
@@ -85,6 +89,8 @@ export function ReviewCard({ slug, deck, topics, head, children }: CardProps) {
   const progress = useProgress();
   const now = useNow();
   const scope = useScope();
+  const t = useT();
+  const R = t.review;
   const qs = scopeQuery(scope);
   const [revealed, setRevealed] = useState(false);
   const answer = useRef<HTMLDivElement>(null);
@@ -127,28 +133,28 @@ export function ReviewCard({ slug, deck, topics, head, children }: CardProps) {
     <>
       <div className="review__top">
         <Link href={domainHome(scope.domain)} className="btn" style={{ minHeight: 34 }}>
-          Exit <kbd aria-hidden="true">Esc</kbd>
+          {R.exit} <kbd aria-hidden="true">Esc</kbd>
         </Link>
         <span className="eyebrow">
-          {topic ? `Drill: ${topic.title}, ` : ""}
-          {left === null ? "" : `${left} left today`}
+          {topic ? `${R.drill(topic.title)}, ` : ""}
+          {left === null ? "" : R.left(left)}
         </span>
       </div>
       {head}
       {studying ? (
-        <div className="answer-in" aria-label="Answer" role="region">
+        <div className="answer-in" aria-label={t.card.answer} role="region">
           {children}
           <StudyBar slug={slug} shortcuts onDone={rated} />
         </div>
       ) : !revealed ? (
         <div className="reveal">
           <button type="button" className="btn btn--primary" onClick={reveal} autoFocus>
-            Show answer <kbd aria-hidden="true">Space</kbd>
+            {R.show} <kbd aria-hidden="true">Space</kbd>
           </button>
-          <p>Say your answer out loud first, then check it.</p>
+          <p>{R.sayFirst}</p>
         </div>
       ) : (
-        <div className="answer-in" ref={answer} tabIndex={-1} aria-label="Answer" role="region">
+        <div className="answer-in" ref={answer} tabIndex={-1} aria-label={t.card.answer} role="region">
           {children}
           <RateBar slug={slug} shortcuts onRated={rated} />
         </div>

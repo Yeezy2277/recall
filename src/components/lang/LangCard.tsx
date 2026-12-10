@@ -1,30 +1,16 @@
 import Link from "next/link";
-import type { CardType, LangDomain, LangFields } from "@/core/content";
+import type { LangDomain, LangFields } from "@/core/content";
+import type { Dict } from "@/i18n";
 import { toSlug } from "@/core/languages";
 import { Speak } from "./Speak";
 
-export const CARD_TYPE_LABEL: Record<CardType, string> = {
-  etymology: "Etymology",
-  grammar: "Grammar",
-  "false-friend": "False friend",
-  "en-upgrade": "B2 → C1+",
-  dialogue: "Dialogue",
-  pronunciation: "Pronunciation",
-};
-
-const BRIDGE_ROWS = [
-  ["root", "Root"],
-  ["ru", "Русский"],
-  ["en", "English"],
-  ["es_pt", "Español / Português"],
-  ["phoneticRule", "Rule"],
-] as const;
+const BRIDGE_ROWS = ["root", "ru", "en", "es_pt", "phoneticRule"] as const;
 
 /** The meta line of a language card: level, type and the module it came from. */
-export function LangMeta({ lang, domain }: { lang: LangFields; domain: LangDomain }) {
+export function LangMeta({ lang, domain, t }: { lang: LangFields; domain: LangDomain; t: Dict }) {
   return (
     <p className="meta">
-      <span className="meta__kind">{CARD_TYPE_LABEL[lang.cardType]}</span>
+      <span className="meta__kind">{t.lang.cardType[lang.cardType]}</span>
       <span>{lang.cefrLevel}</span>
       <Link href={`/lang/${domain}/${toSlug(lang.moduleId)}`}>{lang.moduleId}</Link>
     </p>
@@ -36,23 +22,24 @@ export function LangMeta({ lang, domain }: { lang: LangFields; domain: LangDomai
  * etymology bridge, the false-friend warning and the pronunciation hint, each
  * labelled in text so none of it rests on colour.
  */
-export function LangBlocks({ lang, domain }: { lang: LangFields; domain: LangDomain }) {
+export function LangBlocks({ lang, domain, t }: { lang: LangFields; domain: LangDomain; t: Dict }) {
+  const c = t.lang.card;
   return (
     <div className="lang-blocks">
       {lang.say && <Speak text={lang.say} lang={domain} />}
 
       {lang.upgrade && (
-        <ol className="upgrade" aria-label="From B2 to C1+">
+        <ol className="upgrade" aria-label={c.ladder}>
           <li className="upgrade__step upgrade__step--b2">
-            <span className="eyebrow">Before · B2</span>
+            <span className="eyebrow">{c.before}</span>
             <p>{lang.upgrade.b2}</p>
           </li>
           <li className="upgrade__step upgrade__step--c1">
-            <span className="eyebrow">After · C1+</span>
+            <span className="eyebrow">{c.after}</span>
             <p>{lang.upgrade.c1}</p>
           </li>
           <li className="upgrade__step upgrade__step--ctx">
-            <span className="eyebrow">Where it lands</span>
+            <span className="eyebrow">{c.lands}</span>
             <p>{lang.upgrade.context}</p>
           </li>
         </ol>
@@ -60,17 +47,18 @@ export function LangBlocks({ lang, domain }: { lang: LangFields; domain: LangDom
 
       {lang.cardType === "false-friend" && (
         <p className="ff-warn" role="note">
-          <strong>False friend.</strong> It looks like a word you know and means something else. Check the bridge below before trusting it.
+          <strong>{c.ffStrong}</strong>
+          {c.ffBody}
         </p>
       )}
 
       {lang.etymologyBridge && (
         <figure className="bridge">
-          <figcaption className="eyebrow">Etymology bridge</figcaption>
+          <figcaption className="eyebrow">{c.bridge}</figcaption>
           <dl className="bridge__rows">
-            {BRIDGE_ROWS.filter(([k]) => lang.etymologyBridge?.[k]).map(([k, label]) => (
+            {BRIDGE_ROWS.filter((k) => lang.etymologyBridge?.[k]).map((k) => (
               <div key={k} className={`bridge__row bridge__row--${k}`}>
-                <dt>{label}</dt>
+                <dt>{t.lang.bridge[k]}</dt>
                 <dd>{lang.etymologyBridge?.[k]}</dd>
               </div>
             ))}
@@ -80,7 +68,7 @@ export function LangBlocks({ lang, domain }: { lang: LangFields; domain: LangDom
 
       {lang.phoneticsHint && (
         <p className="phon">
-          <span className="eyebrow">Say it</span> {lang.phoneticsHint}
+          <span className="eyebrow">{c.sayIt}</span> {lang.phoneticsHint}
         </p>
       )}
     </div>

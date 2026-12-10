@@ -5,6 +5,7 @@ import { useId, useState, type FormEvent } from "react";
 import { AUDIT_PASS, AUDIT_STRONG, STEPS, commandFor, hasStep, scoreExam, skillLabel, toSlug, trackStatuses, trackSummary, type Exam, type LangModule, type LangTrack, type ModuleState } from "@/core/languages";
 import { completeModule, saveAudit, saveExam, tickStep, useLanguageProgress } from "@/lib/languageProgress";
 import { StatusTag } from "./TrackPath";
+import { useT } from "@/i18n/client";
 
 /** Steps, completion and checkpoint score for one module, saved to the synced store as you click. */
 export function ModulePanel({ module: m, track }: { module: LangModule; track: LangTrack }) {
@@ -14,12 +15,14 @@ export function ModulePanel({ module: m, track }: { module: LangModule; track: L
   const current = trackSummary(track, lp).current;
   const locked = status === "locked";
   const done = status === "completed";
+  const t = useT();
+  const P = t.lang.panel;
 
   return (
     <section className="panel mpanel" aria-labelledby="mpanel-title">
       <div className="mpanel__head">
         <h2 id="mpanel-title" className="mpanel__title">
-          {m.kind === "exam" ? "Mock exam" : m.kind === "audit" ? "Checkpoint" : "Your progress"}
+          {m.kind === "exam" ? P.mock : m.kind === "audit" ? P.checkpoint : P.progress}
         </h2>
         <span aria-live="polite">
           <StatusTag status={status} />
@@ -28,15 +31,15 @@ export function ModulePanel({ module: m, track }: { module: LangModule; track: L
 
       {locked && current && (
         <p className="mpanel__note">
-          This one opens after <Link href={`/lang/${track.id}/${toSlug(current.id)}`}>{current.id}</Link>. The path is sequential so there is never a
-          choice to make about what comes next.
+          {P.lockedNote} <Link href={`/lang/${track.id}/${toSlug(current.id)}`}>{current.id}</Link>
+          {P.lockedWhy}
         </p>
       )}
 
       {m.kind === "module" ? (
         <>
           <fieldset className="steps" disabled={locked}>
-            <legend className="sr-only">Steps</legend>
+            <legend className="sr-only">{t.lang.stepsLegend}</legend>
             {STEPS.map((s, i) => (
               <label key={s.id} className="steps__item">
                 <input type="checkbox" checked={hasStep(st, s.id)} onChange={() => tickStep(m.id, s.id)} />
@@ -44,8 +47,8 @@ export function ModulePanel({ module: m, track }: { module: LangModule; track: L
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span>
-                  <strong>{s.label}</strong>
-                  <span className="steps__hint">{s.hint}</span>
+                  <strong>{t.lang.steps[s.id].label}</strong>
+                  <span className="steps__hint">{t.lang.steps[s.id].hint}</span>
                 </span>
               </label>
             ))}
@@ -53,11 +56,11 @@ export function ModulePanel({ module: m, track }: { module: LangModule; track: L
           <div className="today__actions">
             {done ? (
               <button type="button" className="btn" onClick={() => completeModule(m.id, false)}>
-                Reopen the module
+                {P.reopen}
               </button>
             ) : (
               <button type="button" className="btn btn--primary" disabled={locked} onClick={() => completeModule(m.id, true)}>
-                Mark the module complete
+                {P.complete}
               </button>
             )}
           </div>
@@ -75,12 +78,13 @@ function AuditForm({ module: m, score, disabled }: { module: LangModule; score: 
   const id = useId();
   const [value, setValue] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const P = useT().lang.panel;
 
   function submit(e: FormEvent) {
     e.preventDefault();
     const n = Number(value);
     if (value.trim() === "" || !Number.isInteger(n) || n < 0 || n > 100) {
-      setError("Enter the score as a whole number from 0 to 100.");
+      setError(P.scoreError);
       return;
     }
     setError(null);
@@ -91,16 +95,19 @@ function AuditForm({ module: m, score, disabled }: { module: LangModule; score: 
   return (
     <>
       <p className="mpanel__note">
-        Run <code>/audit {m.track.toUpperCase()}</code> in Claude Code: ten tasks on {m.covers.join(", ")}. It records the score itself; you can also
-        enter it here. {AUDIT_PASS}% passes; under {AUDIT_STRONG}% comes with a repair week. The level itself closes on its mock exam.
+        {P.run}
+        <code>/audit {m.track.toUpperCase()}</code>
+        {P.auditAfter(m.covers.join(", "))}
+        {P.auditRule(AUDIT_PASS, AUDIT_STRONG)}
       </p>
       {score !== null && (
         <p className="mpanel__score" aria-live="polite">
-          Last score: <strong>{score}%</strong>, {score >= AUDIT_STRONG ? "strong pass" : score >= AUDIT_PASS ? "passed; repair the weak spots this week" : "not passed; review and retake on Sunday"}
+          {P.lastScore}
+          <strong>{score}%</strong>, {score >= AUDIT_STRONG ? P.strong : score >= AUDIT_PASS ? P.passedRepair : P.notPassed}
         </p>
       )}
       <form className="audit-form" onSubmit={submit} noValidate>
-        <label htmlFor={id}>Score, %</label>
+        <label htmlFor={id}>{P.scoreLabel}</label>
         <input
           id={id}
           inputMode="numeric"
@@ -111,7 +118,7 @@ function AuditForm({ module: m, score, disabled }: { module: LangModule; score: 
           aria-describedby={error ? `${id}-err` : undefined}
         />
         <button type="submit" className="btn btn--primary" disabled={disabled}>
-          Save the score
+          {P.saveScore}
         </button>
       </form>
       {error && (
@@ -132,12 +139,15 @@ function ExamForm({ module: m, exam, track, state, disabled }: { module: LangMod
   const [values, setValues] = useState<string[]>(() => exam.parts.map(() => ""));
   const [error, setError] = useState<string | null>(null);
   const [weak, setWeak] = useState<string[]>([]);
+  const t = useT();
+  const P = t.lang.panel;
+  const skill = (s: string) => t.lang.skillGloss[s] ?? skillLabel(track, s);
 
   function submit(e: FormEvent) {
     e.preventDefault();
     const nums = values.map((v) => Number(v));
     if (values.some((v, i) => v.trim() === "" || !Number.isInteger(nums[i]) || nums[i]! < 0 || nums[i]! > exam.partMax)) {
-      setError(`Enter every part as a whole number from 0 to ${exam.partMax}.`);
+      setError(P.partsError(exam.partMax));
       return;
     }
     setError(null);
@@ -147,36 +157,38 @@ function ExamForm({ module: m, exam, track, state, disabled }: { module: LangMod
     setValues(exam.parts.map(() => ""));
   }
 
-  const rule =
-    exam.partMin > 0 ? `${exam.pass}/100 overall and at least ${exam.partMin}/${exam.partMax} in every part` : `${exam.pass}/100 overall`;
+  const rule = exam.partMin > 0 ? P.ruleParts(exam.pass, exam.partMin, exam.partMax) : P.ruleTotal(exam.pass);
   const passed = state?.doneAt != null;
 
   return (
     <>
       <p className="mpanel__note">
-        Run <code>{commandFor(m)}</code> in Claude Code. It sets the papers in the official format, marks them against the exam&apos;s criteria and
-        records the result itself; you can also enter it here. Pass: {rule}.{" "}
-        {exam.final ? `Passing confirms ${exam.certifies ?? "the track"} and closes the track.` : exam.certifies ? `Passing confirms ${exam.certifies} and opens the next level.` : "Passing opens the next block."}
+        {P.run}
+        <code>{commandFor(m)}</code>
+        {P.inClaude}
+        {P.examRun} {P.pass(rule)}{" "}
+        {exam.final ? P.closesTrack(exam.certifies ?? track.title) : exam.certifies ? P.opensLevel(exam.certifies) : P.opensBlock}
       </p>
       {state?.score != null && (
         <p className="mpanel__score" aria-live="polite">
-          Last result: <strong>{state.score}/100</strong>, {passed ? (exam.certifies ? `passed, ${exam.certifies} confirmed` : "passed") : "not passed; review the weak parts and retake"}
-          {!passed && weak.length > 0 && <> (below the floor in {weak.map((w) => skillLabel(track, w)).join(", ")})</>}
+          {P.lastResult}
+          <strong>{state.score}/100</strong>, {passed ? (exam.certifies ? P.passedConfirmed(exam.certifies) : P.passed) : P.failed}
+          {!passed && weak.length > 0 && P.belowFloor(weak.map(skill).join(", "))}
         </p>
       )}
       <form className="exam-form" onSubmit={submit} noValidate aria-describedby={error ? `${id}-err` : undefined}>
         <fieldset disabled={disabled}>
-          <legend className="sr-only">Score per part</legend>
+          <legend className="sr-only">{P.perPart}</legend>
           <div className="exam-form__parts">
             {exam.parts.map((p, i) => (
               <label key={p} className="exam-form__part">
-                <span title={skillLabel(track, p)}>
+                <span title={skill(p)}>
                   {p} <span className="exam-form__max">/ {exam.partMax}</span>
                 </span>
                 <input
                   inputMode="numeric"
                   value={values[i]}
-                  aria-label={`${skillLabel(track, p)}, out of ${exam.partMax}`}
+                  aria-label={P.outOf(skill(p), exam.partMax)}
                   aria-invalid={error && (values[i] ?? "").trim() === "" ? true : undefined}
                   onChange={(e) => setValues((cur) => cur.map((x, j) => (j === i ? e.target.value : x)))}
                 />
@@ -184,7 +196,7 @@ function ExamForm({ module: m, exam, track, state, disabled }: { module: LangMod
             ))}
           </div>
           <button type="submit" className="btn btn--primary">
-            Save the result
+            {P.saveResult}
           </button>
         </fieldset>
       </form>
