@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { domainOf } from "@/core/content";
-import { commandFor, fromSlug, mediaFor, siblings, skillLabel, toSlug } from "@/core/languages";
+import { commandFor, fromSlug, mediaFor, moduleCode, siblings, skillLabel, toSlug } from "@/core/languages";
 import { getLibrary } from "@/lib/library";
 import { cheatsheet, media, mediaProtocol, trackById } from "@/lib/languages";
 import { ModulePanel } from "@/components/lang/ModulePanel";
@@ -68,11 +68,11 @@ export default async function ModulePage({ params }: Params) {
         <span>{m.group}</span>
       </div>
       <p className="mcode mcode--lg" style={{ marginTop: 14 }}>
-        {m.id}
+        {track.id.toUpperCase()} {moduleCode(m)}
       </p>
       <h1 className="mtitle">
         {m.kind === "exam" && <span className="sr-only">{t.lang.path.exam}</span>}
-        {m.kind === "audit" ? t.lang.path.checkpoint(m.id.split("-").pop() ?? "") : m.title}
+        {m.kind === "audit" ? t.lang.path.checkpoint(String(m.place)) : m.title}
       </h1>
       {m.bridge && (
         <p className="mbridge">
@@ -164,7 +164,7 @@ export default async function ModulePage({ params }: Params) {
               const x = track.modules.find((y) => y.id === id);
               return (
                 <li key={id} className="rows__item" style={{ gridTemplateColumns: "auto minmax(0, 1fr)" }}>
-                  <span className="mcode">{id}</span>
+                  <span className="mcode">{x ? moduleCode(x) : id}</span>
                   <Link className="rows__link" href={`/lang/${track.id}/${toSlug(id)}`}>
                     {x?.title}
                   </Link>
@@ -221,7 +221,7 @@ export default async function ModulePage({ params }: Params) {
         <nav className="pager" aria-label={L.pager}>
           {prev ? (
             <Link href={`/lang/${track.id}/${toSlug(prev.id)}`}>
-              <span className="eyebrow">{L.previous(prev.id)}</span>
+              <span className="eyebrow">{L.previous(moduleCode(prev))}</span>
               <span>{prev.title}</span>
             </Link>
           ) : (
@@ -229,7 +229,7 @@ export default async function ModulePage({ params }: Params) {
           )}
           {next && (
             <Link href={`/lang/${track.id}/${toSlug(next.id)}`} style={{ textAlign: "right" }}>
-              <span className="eyebrow">{L.next(next.id)}</span>
+              <span className="eyebrow">{L.next(moduleCode(next))}</span>
               <span>{next.title}</span>
             </Link>
           )}

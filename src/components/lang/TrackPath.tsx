@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { LangDomain } from "@/core/content";
-import { toSlug, trackStatuses, trackSummary, type LangTrack, type ModuleStatus } from "@/core/languages";
+import { moduleCode, toSlug, trackStatuses, trackSummary, type LangTrack, type ModuleStatus } from "@/core/languages";
 import { buildQueue } from "@/core/schedule";
 import { useLanguageProgress } from "@/lib/languageProgress";
 import { localDayStart, NEW_PER_DAY, useNow, useProgress } from "@/lib/progress";
@@ -43,7 +43,11 @@ export function TrackPath({ track, cardCounts, slugs }: { track: LangTrack; card
   const domain: LangDomain = track.id;
   const cur = sum.current;
   const P = useT().lang.path;
-  const title = (m: { id: string; kind: string; title: string }) => (m.kind === "audit" ? P.checkpoint(m.id.split("-").pop() ?? "") : m.title);
+  const title = (m: { kind: string; title: string; place: number }) => (m.kind === "audit" ? P.checkpoint(String(m.place)) : m.title);
+  const codeOf = (id: string | undefined) => {
+    const m = track.modules.find((x) => x.id === id);
+    return m ? moduleCode(m) : "";
+  };
 
   return (
     <>
@@ -53,7 +57,7 @@ export function TrackPath({ track, cardCounts, slugs }: { track: LangTrack; card
           {cur ? (
             <>
               <h2 id="continue-title" className="roadmap__next">
-                <span className="mcode">{cur.id}</span> {cur.kind === "audit" ? P.checkpointTests(title(cur), cur.covers[0] ?? "", cur.covers.at(-1)?.slice(-2) ?? "") : cur.kind === "exam" ? `[EXAM] ${cur.title}` : cur.title}
+                <span className="mcode">{moduleCode(cur)}</span> {cur.kind === "audit" ? P.checkpointTests(title(cur), codeOf(cur.covers[0]), codeOf(cur.covers.at(-1))) : cur.kind === "exam" ? `[EXAM] ${cur.title}` : cur.title}
               </h2>
               <div className="today__actions">
                 <Link href={`/lang/${domain}/${toSlug(cur.id)}`} className="btn btn--primary">
@@ -112,7 +116,7 @@ export function TrackPath({ track, cardCounts, slugs }: { track: LangTrack; card
                 return (
                   <li key={m.id}>
                     <Link href={`/lang/${domain}/${toSlug(m.id)}`} className={`tile tile--${st} tile--${m.kind}`}>
-                      <span className="tile__code">{m.id}</span>
+                      <span className="tile__code">{moduleCode(m)}</span>
                       <span className="tile__title">
                         {m.kind === "exam" && <span className="sr-only">{P.exam}</span>}
                         {title(m)}

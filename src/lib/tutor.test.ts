@@ -5,10 +5,10 @@ import { lessonContext, lessonModule } from "./tutor";
 describe("lessonContext", () => {
   it("lists only the earlier regular modules as studied, and none for the first module", () => {
     expect(lessonContext(lessonModule("FR-A1-01")!).studied).toEqual([]);
-    const second = lessonContext(lessonModule("FR-A1-02")!).studied;
+    const second = lessonContext(lessonModule("FR-A1-41")!).studied;
     expect(second).toHaveLength(1);
     expect(second[0]).toMatch(/^FR-A1-01 · /);
-    expect(lessonContext(lessonModule("FR-A2-09")!).studied).toHaveLength(8);
+    expect(lessonContext(lessonModule("FR-A2-09")!).studied).toHaveLength(20);
   });
 });
 

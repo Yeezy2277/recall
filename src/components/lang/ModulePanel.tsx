@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, useState, type FormEvent } from "react";
-import { AUDIT_PASS, AUDIT_STRONG, STEPS, commandFor, hasStep, scoreExam, skillLabel, toSlug, trackStatuses, trackSummary, type Exam, type LangModule, type LangTrack, type ModuleState } from "@/core/languages";
+import { AUDIT_PASS, AUDIT_STRONG, STEPS, commandFor, hasStep, moduleCode, scoreExam, skillLabel, toSlug, trackStatuses, trackSummary, type Exam, type LangModule, type LangTrack, type ModuleState } from "@/core/languages";
 import { completeModule, saveAudit, saveExam, tickStep, useLanguageProgress } from "@/lib/languageProgress";
 import { StatusTag } from "./TrackPath";
 import { useT } from "@/i18n/client";
@@ -31,7 +31,7 @@ export function ModulePanel({ module: m, track }: { module: LangModule; track: L
 
       {locked && current && (
         <p className="mpanel__note">
-          {P.lockedNote} <Link href={`/lang/${track.id}/${toSlug(current.id)}`}>{current.id}</Link>
+          {P.lockedNote} <Link href={`/lang/${track.id}/${toSlug(current.id)}`}>{moduleCode(current)}</Link>
           {P.lockedWhy}
         </p>
       )}

@@ -7,8 +7,8 @@ next unchecked item, works it to the definition of done below, ticks it here
 and opens a PR. Update the status tables in the same PR.
 
 Decided on 2026-12-10: build the full syllabus first (every module titled and
-mapped to the official inventories), then write lessons level by level; add a
-YouTube video to every lesson.
+mapped to the official inventories), then write lessons level by level; videos
+for the remaining lessons come last (phase 4).
 
 ## 1. How many modules, and why
 
@@ -113,42 +113,48 @@ videos: [
 - [x] Lesson video player, `videos` in the lesson schema, CSP and referrer,
       "doesn't fit" stored in Neon, `npm run check:videos` + weekly CI
 - [x] Videos for the 8 FR A1 lessons (23 candidates, all pass `check:videos`)
-- [x] Ids with 2–3 digits in `RepoLesson`
-- [ ] Position numbering in the UI ("module 5 of 20"); syllabus validation for 3-digit ids
+- [x] Ids with 2–3 digits; place numbering in the UI (`A1·05`, checkpoints `✓3`);
+      levels may not go backwards; a started module stays open when a new one
+      is inserted before it
 
 ### Phase 2: full syllabus (titles, skills, can-do, coverage map) — one PR per track
-- [ ] FR: coverage maps A1–C1, syllabus to ~140 modules
+- [x] FR: coverage map A1–C1 (`languages/coverage/fr.md`), syllabus at 142 modules
+      (A1 20, A2 21, B1 33, B2 32, C1 36), 13 checkpoints
 - [ ] DE: coverage maps A1–C1, syllabus to ~140 modules
 - [ ] EN: coverage maps B2, C1, IELTS; syllabus to ~70 modules
-- [ ] Checkpoints (audits) re-spaced: one per ~10 modules
+- [ ] Checkpoints re-spaced to one per ~10 modules (FR done; DE and EN with their syllabus)
 
-### Phase 3: lessons, level by level (each with videos, checked against the demo paper)
+### Phase 3: lessons, level by level (checked against the demo paper)
 Order: what the learner is on first.
 
-| Track | Level | Modules (target) | Lessons written | Videos | Checked vs demo paper |
+| Track | Level | Modules | Lessons written | Videos | Checked vs demo paper |
 |---|---|---|---|---|---|
-| FR | A1 | ~20 | 8 | 8 | yes (8 of 8) |
+| FR | A1 | 20 | 8 | 8 | yes (8 of 8) |
 | DE | A1 | ~20 | 0 | 0 | — |
 | EN | B2 | ~24 | 0 | 0 | — |
-| FR | A2 | ~20 | 0 | 0 | — |
+| FR | A2 | 21 | 0 | 0 | — |
 | DE | A2 | ~20 | 0 | 0 | — |
 | EN | IELTS | ~10 | 0 | 0 | — |
-| FR | B1 | ~32 | 0 | 0 | — |
+| FR | B1 | 33 | 0 | 0 | — |
 | DE | B1 | ~32 | 0 | 0 | — |
 | EN | C1 | ~36 | 0 | 0 | — |
-| FR | B2 | ~32 | 0 | 0 | — |
+| FR | B2 | 32 | 0 | 0 | — |
 | DE | B2 | ~32 | 0 | 0 | — |
-| FR | C1 | ~36 | 0 | 0 | — |
+| FR | C1 | 36 | 0 | 0 | — |
 | DE | C1 | ~36 | 0 | 0 | — |
 
 Pace: 8–12 checked lessons per session.
+
+### Phase 4: videos (last, decided 2026-12-10)
+Videos for every written lesson, picked from trusted channels, after the
+syllabus and lessons. FR A1 already has them.
 
 ## 6. Definition of done, per lesson
 - Builds only on what earlier modules taught (word table in the body).
 - Five tasks recognize → transform → produce → translate → speak; one in the
   exam's format, scaled to the level.
 - Traps block; real etymology (`*` on reconstructions, "disputed" marked).
-- 4–10 cards; 1–3 videos that pass `check:videos`.
+- 4–10 cards. Videos are added in phase 4, not per lesson.
 - `npm run validate`, typecheck, tests and build pass; one look in the browser.
 - After merge: `npm run seed` (cards reach Review in production).
 

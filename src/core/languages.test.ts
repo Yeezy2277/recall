@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { syllabus as rawSyllabus, media as rawMedia } from "../../scripts/data/languages/index.mjs";
 import { scoreExam as cliScoreExam } from "../../scripts/languages.mjs";
 import {
+  moduleCode,
   ALL_STEPS,
   buildMedia,
   buildSyllabus,
@@ -32,7 +33,7 @@ describe("syllabus", () => {
     const shape = syllabus.tracks.map((t) => [t.id, t.family, ...(["module", "audit", "exam"] as const).map((k) => t.modules.filter((m) => m.kind === k).length)]);
     expect(shape).toEqual([
       ["en", "Cambridge English (B2 First → C1 Advanced)", 36, 1, 6],
-      ["fr", "DELF / DALF", 40, 5, 5],
+      ["fr", "DELF / DALF", 142, 13, 5],
       ["de", "Goethe-Zertifikat / TestDaF", 40, 5, 5],
     ]);
     const certified = (id: "en" | "fr" | "de") => track(id).modules.filter((m) => m.exam?.certifies).map((m) => [m.id, m.title]);
@@ -56,10 +57,10 @@ describe("syllabus", () => {
   });
 
   it("gives checkpoints and exams the level and the modules they cover", () => {
-    expect(findModule(syllabus, "FR-AUDIT-2")).toMatchObject({ level: "A2", covers: ["FR-A2-09", "FR-A2-10", "FR-A2-11", "FR-A2-12"] });
+    expect(findModule(syllabus, "FR-AUDIT-2")).toMatchObject({ level: "A2", place: 3, covers: ["FR-A2-09", "FR-A2-55", "FR-A2-10", "FR-A2-53", "FR-A2-11", "FR-A2-12"] });
     const a1 = findModule(syllabus, "FR-EXAM-A1")!;
     expect(a1).toMatchObject({ kind: "exam", level: "A1", exam: { parts: ["CO", "CE", "PE", "PO"], partMax: 25, pass: 50, partMin: 5, certifies: "A1" } });
-    expect(a1.covers).toHaveLength(8);
+    expect(a1.covers).toHaveLength(20);
     expect(findModule(syllabus, "DE-EXAM-A2")?.exam).toMatchObject({ pass: 60, partMin: 0 });
     expect(findModule(syllabus, "DE-EXAM-B1")?.exam).toMatchObject({ pass: 60, partMin: 15 });
     expect(findModule(syllabus, "EN-EXAM-1")).toMatchObject({ covers: expect.arrayContaining(["EN-C1-01", "EN-C1-06"]), exam: { partMax: 50, certifies: null } });
@@ -161,7 +162,8 @@ describe("progress", () => {
     const fr = track("fr");
     const p: LanguageProgress = { "FR-A1-01": done(), "FR-A1-02": toggleStep(undefined, "lesson", 1), "FR-A1-05": done() };
     const s = trackStatuses(fr, p);
-    expect([s.get("FR-A1-01"), s.get("FR-A1-02"), s.get("FR-A1-03"), s.get("FR-A1-05")]).toEqual(["completed", "in-progress", "locked", "completed"]);
+    // FR-A1-41 was added between 01 and 02: it is next, and the started 02 stays open.
+    expect([s.get("FR-A1-01"), s.get("FR-A1-41"), s.get("FR-A1-02"), s.get("FR-A1-03"), s.get("FR-A1-05")]).toEqual(["completed", "available", "in-progress", "locked", "completed"]);
     expect(trackStatuses(fr, {}).get("FR-A1-01")).toBe("available");
   });
 
@@ -171,9 +173,9 @@ describe("progress", () => {
     for (const m of fr.modules) if (m.level === "A1" && m.kind !== "exam") p[m.id] = m.kind === "audit" ? recordAudit(undefined, 90, 2) : done(1);
     let s = trackSummary(fr, p);
     // Every A1 module done, but A1 isn't confirmed until the mock passes.
-    expect(s).toMatchObject({ done: 8, total: 40, reached: null, lastScore: { id: "FR-AUDIT-1", score: 90, passed: true } });
+    expect(s).toMatchObject({ done: 20, total: 142, reached: null, lastScore: { id: "FR-AUDIT-6", score: 90, passed: true } });
     expect(s.current?.id).toBe("FR-EXAM-A1");
-    expect(s.bars[0]).toEqual({ label: "A1", done: 8, total: 8 });
+    expect(s.bars[0]).toEqual({ label: "A1", done: 20, total: 20 });
 
     p["FR-EXAM-A1"] = recordExam(undefined, scoreExam(s.current!.exam!, [20, 18, 15, 16]), 3);
     s = trackSummary(fr, p);
@@ -205,5 +207,30 @@ describe("media and schedule", () => {
     expect(weekOf("2026-12-07", start)).toBe(1);
     expect(weekOf("2026-12-07", start + 7 * 86_400_000)).toBe(2);
     expect([nextDeload(0), nextDeload(3), nextDeload(8), nextDeload(9)]).toEqual([8, 8, 8, 16]);
+  });
+});
+
+describe("module places", () => {
+  const raw = (items: unknown[]) => ({
+    started: "2026-12-07",
+    tracks: ["en", "fr", "de"].map((id) => ({
+      id,
+      title: id,
+      subtitle: "x",
+      span: "x",
+      exam: { family: "xx", skills: [{ id: "CO", label: "CO" }, { id: "PO", label: "PO" }] },
+      groups: [{ title: "g", items: id === "fr" ? items : [{ id: `${id.toUpperCase()}-A1-01`, title: "One", skills: ["CO"], canDo: "I can do one thing." }] }],
+    })),
+  });
+  const mod = (id: string) => ({ id, title: "Title", skills: ["CO"], canDo: "I can do the thing." });
+
+  it("numbers modules by position within the level, so a later id can sit early", () => {
+    const fr = buildSyllabus(raw([mod("FR-A1-01"), mod("FR-A1-41"), mod("FR-A1-02"), { id: "FR-AUDIT-6", audit: true }, mod("FR-A2-09")])).tracks.find((t) => t.id === "fr")!;
+    expect(fr.modules.map(moduleCode)).toEqual(["A1·01", "A1·02", "A1·03", "✓1", "A2·01"]);
+    expect(fr.modules.find((m) => m.id === "FR-A1-41")!.place).toBe(2);
+  });
+
+  it("refuses a module whose level goes backwards", () => {
+    expect(() => buildSyllabus(raw([mod("FR-A2-09"), mod("FR-A1-41")]))).toThrow(/FR-A1-41 \(A1\) comes after FR-A2-09/);
   });
 });

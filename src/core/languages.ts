@@ -26,7 +26,9 @@ const ExamSpec = z.object({
 });
 
 const ModuleItem = z.object({
-  id: z.string().regex(/^(EN|FR|DE)-(A1|A2|B1|B2|C1)-\d{2}$/),
+  // Numbers run on per track and are never reused; a module added later takes
+  // the next free number and gets its place from where it sits in the list.
+  id: z.string().regex(/^(EN|FR|DE)-(A1|A2|B1|B2|C1)-\d{2,3}$/),
   title: z.string().min(3),
   bridge: z.string().min(2).optional(),
   skills: z.array(z.string()).min(1),
@@ -77,6 +79,12 @@ export type LangModule = {
   /** Checkpoints and exams take the level of the last module they cover. */
   level: CefrLevel;
   title: string;
+  /**
+   * Where it sits, for display: a module's number within its level (5 for the
+   * fifth A1 module, whatever its id), a checkpoint's number within the track,
+   * 0 for an exam. Ids keep their original numbers, so they can't show order.
+   */
+  place: number;
   bridge: string | null;
   group: string;
   /** Checkpoints: the modules since the previous checkpoint or exam. Exams: since the previous exam (final: the whole track). */
@@ -113,6 +121,8 @@ export function buildSyllabus(raw: unknown): Syllabus {
     let sinceAudit: LangModule[] = [];
     let sinceExam: LangModule[] = [];
     let lastModule: LangModule | undefined;
+    const perLevel = new Map<CefrLevel, number>();
+    let checkpoints = 0;
     for (const g of t.groups) {
       for (const item of g.items) {
         if (seen.has(item.id)) problems.push(`${item.id} is listed twice`);
@@ -124,7 +134,8 @@ export function buildSyllabus(raw: unknown): Syllabus {
             problems.push(`${item.id} has no modules before it`);
             continue;
           }
-          modules.push({ id: item.id, track: t.id, kind: "audit", level: last!.level, title: `Checkpoint ${item.id.split("-").pop()}`, bridge: null, group: g.title, covers: sinceAudit.map((m) => m.id), align: null, exam: null });
+          checkpoints += 1;
+          modules.push({ id: item.id, track: t.id, kind: "audit", level: last!.level, title: `Checkpoint ${checkpoints}`, place: checkpoints, bridge: null, group: g.title, covers: sinceAudit.map((m) => m.id), align: null, exam: null });
           sinceAudit = [];
         } else if ("exam" in item) {
           const e = item.exam;
@@ -144,6 +155,7 @@ export function buildSyllabus(raw: unknown): Syllabus {
             kind: "exam",
             level: e.certifies ?? last.level,
             title: e.title,
+            place: 0,
             bridge: null,
             group: g.title,
             covers: covers.map((m) => m.id),
@@ -156,12 +168,15 @@ export function buildSyllabus(raw: unknown): Syllabus {
           for (const sk of item.skills) if (!skillIds.has(sk)) problems.push(`${item.id}: skill "${sk}" isn't a ${t.id} skill`);
           for (const st of item.standards ?? []) if (!standards.has(st)) problems.push(`${item.id}: standard "${st}" isn't listed for ${t.id}`);
           const level = item.id.split("-")[1] as CefrLevel;
+          if (last && CEFR_LEVELS.indexOf(level) < CEFR_LEVELS.indexOf(last.level)) problems.push(`${item.id} (${level}) comes after ${last.id} (${last.level})`);
+          perLevel.set(level, (perLevel.get(level) ?? 0) + 1);
           const m: LangModule = {
             id: item.id,
             track: t.id,
             kind: "module",
             level,
             title: item.title,
+            place: perLevel.get(level)!,
             bridge: item.bridge ?? null,
             group: g.title,
             covers: [],
@@ -194,6 +209,13 @@ export function commandFor(m: LangModule): string {
   if (m.exam.certifies === "B2") return "/cae-mock B2 FULL";
   const full = m.exam.parts.length === Object.keys(CAE_MODE).length;
   return `/cae-mock ${full ? "FULL" : [...new Set(m.exam.parts.map((p) => CAE_MODE[p] ?? p))].join("+")}`;
+}
+
+/** The short code shown for an item: "A1·05" for a module, "✓3" for a checkpoint, the exam's id otherwise. */
+export function moduleCode(m: Pick<LangModule, "kind" | "level" | "place" | "id">): string {
+  if (m.kind === "module") return `${m.level}·${String(m.place).padStart(2, "0")}`;
+  if (m.kind === "audit") return `✓${m.place}`;
+  return m.id.replace(/^(EN|FR|DE)-/, "");
 }
 
 /** A skill id spelled out for the page ("CO" → "Compréhension de l'oral"). */
@@ -263,7 +285,7 @@ export const AUDIT_STRONG = 80;
 const ms = z.number().int().nonnegative().max(8.64e15);
 export const ModuleId = z
   .string()
-  .regex(/^(EN|FR|DE)-((A1|A2|B1|B2|C1)-\d{2}|AUDIT-\d{1,2}|EXAM-(A1|A2|B1|B2|C1|\d))$/, "Module ids look like FR-A1-03, FR-AUDIT-2 or FR-EXAM-B1");
+  .regex(/^(EN|FR|DE)-((A1|A2|B1|B2|C1)-\d{2,3}|AUDIT-\d{1,2}|EXAM-(A1|A2|B1|B2|C1|\d))$/, "Module ids look like FR-A1-03, FR-AUDIT-2 or FR-EXAM-B1");
 
 export const ModuleState = z.object({
   steps: z.number().int().min(0).max(ALL_STEPS),
@@ -360,8 +382,11 @@ export function trackStatuses(track: LangTrack, progress: LanguageProgress): Map
   let frontier = false;
   for (const m of track.modules) {
     const st = progress[m.id];
+    const started = Boolean(st && (st.steps > 0 || st.score != null));
     if (isDone(st)) out.set(m.id, "completed");
-    else if (frontier) out.set(m.id, "locked");
+    // A module added to the syllabus before one already started becomes the
+    // frontier; the started one stays open instead of locking mid-way.
+    else if (frontier) out.set(m.id, started ? "in-progress" : "locked");
     else {
       frontier = true;
       out.set(m.id, st && (st.steps > 0 || st.score != null) ? "in-progress" : "available");
