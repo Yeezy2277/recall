@@ -4,4 +4,6 @@
 //
 // One file per level (de/<level>.mjs), imported here in syllabus order.
 
-export const deLessons = [];
+import { a1 } from "./de/a1.mjs";
+
+export const deLessons = [...a1];
