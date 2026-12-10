@@ -305,7 +305,7 @@ export const frLessons = [
   // ------------------------------------------------------------------ FR-A1-03
   {
     moduleId: "FR-A1-03",
-    goal: "Понимать на слух число, цену, дату и время в коротком объявлении.",
+    goal: "Понимать на слух и в тексте число, цену, дату, день недели и время: в объявлении, расписании, табличке с часами работы.",
     body: `## Числа 0–20
 
 | | | | |
@@ -347,6 +347,45 @@ export const frLessons = [
 - Время: *Il est huit heures* [ilɛɥitœʁ] — «Сейчас восемь часов». *à dix heures* — «в десять часов». *et demie* — «с половиной», *et quart* — «с четвертью».
 - Дата: *le quinze mai*, *le premier juin* (1-е — *premier*, остальные — обычные числа). Месяцы: *janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre* — латинские, как в испанском.
 
+## Дни недели — латинские боги и планеты
+
+| День | Откуда | ES |
+|---|---|---|
+| lundi | *Lūnae diēs* — день Луны | lunes |
+| mardi | *Mārtis diēs* — Марса | martes |
+| mercredi | *Mercuriī diēs* — Меркурия | miércoles |
+| jeudi | *Iovis diēs* — Юпитера | jueves |
+| vendredi | *Veneris diēs* — Венеры | viernes |
+| samedi | из *sambati diēs*, от греч. *sabbaton* «суббота» | sábado |
+| dimanche | *diēs dominicus* — день Господень | domingo |
+
+Дни и месяцы пишутся **со строчной буквы**. Без артикля — ближайший: *lundi* «в (этот) понедельник»; с *le* — каждый: *le lundi* «по понедельникам».
+
+**du … au …** — «с … по …»: *du lundi au vendredi*, *du 1er septembre au 30 juin*. Так пишут часы работы: *Horaires : du lundi au vendredi, 8 h – 12 h.* В табличках время пишут через **h**: *8 h 30* = 8:30, и счёт идёт до 24: *19 h* = 7 вечера.
+
+На табличках: *ouvert* — открыто, *fermé* — закрыто.
+
+## Части дня и еда
+
+| Слово | Значение |
+|---|---|
+| le matin | утро; утром |
+| le midi | полдень, обеденное время |
+| l'après-midi | после полудня, днём |
+| le soir | вечер; вечером |
+| la nuit | ночь |
+| le petit-déjeuner | завтрак |
+| le déjeuner | обед |
+| le dîner | ужин |
+
+*déjeuner* — из народной латыни *\\*disieiūnāre* «прервать пост» (как EN *breakfast*, «break fast»). Сначала это был утренний приём пищи; в Бельгии и Швейцарии *déjeuner* до сих пор завтрак, а *dîner* — обед.
+
+## По порядку: premier, deuxième
+
+Порядковые числительные — число + **-ième**: *deuxième, troisième, quatrième* (без немой e), *cinquième* (с u). Первый — *premier, première*. *au premier étage* — на втором этаже по-русски: французы считают этажи над первым, *le rez-de-chaussée*.
+
+Времена года: *le printemps* (весна), *l'été* (лето), *l'automne* (осень), *l'hiver* (зима); «летом» — *en été*, но *au printemps*.
+
 ## Слова урока
 
 | Слово | Значение |
@@ -357,12 +396,22 @@ export const frLessons = [
 | il est … heures | сейчас … часов |
 | à … heures | в … часов |
 | et demie | с половиной |
-| le premier | первое (число) |`,
+| le premier | первое (число) |
+| lundi … dimanche | дни недели |
+| du … au … | с … по … |
+| ouvert, fermé | открыто, закрыто |
+| le matin, l'après-midi, le soir | утром, днём, вечером |
+| le petit-déjeuner, le déjeuner, le dîner | завтрак, обед, ужин |
+| deuxième, troisième | второй, третий |
+| l'étage | этаж |`,
     traps: `- **70, 80, 90** не переводятся напрямую: 75 — *soixante-quinze* (60 + 15), 92 — *quatre-vingt-douze*. Слушайте до конца.
 - *quatre-vingts* пишется с **s**, но *quatre-vingt-un* — без (s только в круглом числе).
 - *cent* [sɑ̃] легко спутать с *cinq* [sɛ̃k] и *sans* «без». В цене *cinq* перед согласной часто звучит [sɛ̃]: *cinq pains*.
 - *huit* без liaison перед ним: *les huit* [leɥit]. *h* в *heures* немая, поэтому *deux heures* [døzœʁ].
-- Даты: «первое мая» — *le premier mai*, а «второе» — уже *le deux mai*, не *deuxième*.`,
+- Даты: «первое мая» — *le premier mai*, а «второе» — уже *le deux mai*, не *deuxième*.
+- **au premier étage** — это русский «второй этаж»: первый французский — *le rez-de-chaussée*.
+- *lundi* — «в понедельник» (этот), *le lundi* — «по понедельникам».
+- Дни и месяцы **со строчной**: *lundi*, *mai*.`,
     tasks: [
       {
         kind: "recognize",
@@ -378,15 +427,15 @@ export const frLessons = [
       },
       {
         kind: "produce",
-        prompt: "Напишите по-французски: цену 6,50 €; время 10:30; дату 1 мая. Используйте конструкции урока (*… euros …*, *il est … heures …*, *le … mai*).",
-        reference: "*six euros cinquante* ; *il est dix heures et demie* ; *le premier mai*.",
-        points: ["six euros cinquante", "dix heures et demie", "le premier mai"],
+        prompt: "Напишите по-французски: цену 6,50 €; «в понедельник в 10:30»; дату 1 мая; табличку «Открыто с понедельника по пятницу, с 8 до 12».",
+        reference: "*six euros cinquante* ; *lundi à dix heures et demie* ; *le premier mai* ; *Ouvert du lundi au vendredi, de 8 h à 12 h.*",
+        points: ["six euros cinquante", "lundi à dix heures et demie", "le premier mai", "du lundi au vendredi", "ouvert"],
       },
       {
         kind: "translate",
-        prompt: "DELF A1, Compréhension de l'oral в миниатюре: переведите объявление на французский, как его сказали бы на вокзале — «Сейчас восемь часов. Поезд в девять часов». Слово «поезд» — *le train*.",
-        reference: "*Il est huit heures. Le train à neuf heures.* (полностью: *Le train part à neuf heures* — глагол *partir* будет позже)",
-        points: ["il est huit heures", "à neuf heures", "le train"],
+        prompt: "DELF A1, Compréhension des écrits в миниатюре: прочитайте табличку библиотеки и ответьте по-русски — когда она открывается утром и в какой день открыта после обеда? *Horaires d'ouverture : du lundi au vendredi : 8 h – 12 h ; le samedi : 8 h – 19 h. Fermé le dimanche.*",
+        reference: "Утром открывается в 8 часов; после обеда открыта только в субботу (до 19 часов). В воскресенье закрыта.",
+        points: ["в 8 часов", "суббота", "воскресенье закрыто"],
       },
       {
         kind: "speak",
@@ -441,6 +490,47 @@ export const frLessons = [
 Месяцы латинские, как в испанском: *mai* — *mayo*, *juin* — *junio*.`,
         say: "le premier mai, le deux mai",
         tags: ["dates"],
+      },
+      {
+        slug: "fr-a1-03-days",
+        cardType: "etymology",
+        prompt: "Откуда названия «lundi», «mardi», «mercredi»?",
+        shortAnswer: "От латинских богов-планет: *Lūnae diēs* (Луна), *Mārtis* (Марс), *Mercuriī* (Меркурий). ES *lunes, martes, miércoles*.",
+        answer: `| | Откуда |
+|---|---|
+| lundi | Луна |
+| mardi | Марс |
+| mercredi | Меркурий |
+| jeudi | Юпитер (*Iovis*) |
+| vendredi | Венера |
+| samedi | греч. *sabbaton* |
+| dimanche | *diēs dominicus* «день Господень» |
+
+Пишутся со строчной. *le lundi* — по понедельникам.`,
+        etymologyBridge: { root: "лат. Lūnae / Mārtis / Mercuriī diēs", es_pt: "lunes, martes, miércoles (PT считает: segunda-feira…)", en: "Monday — тоже Луна (Moon), но германское" },
+        say: "lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche",
+        tags: ["dates"],
+      },
+      {
+        slug: "fr-a1-03-du-au",
+        cardType: "grammar",
+        prompt: "Как прочитать табличку «Ouvert du lundi au vendredi, 8 h – 12 h»?",
+        shortAnswer: "«Открыто с понедельника по пятницу, с 8 до 12». *du … au …* = с … по …; *h* = часы, счёт до 24.",
+        answer: `*du* = de + le, *au* = à + le. С датами: *du 1er juin au 30 septembre*.
+
+*19 h* — семь вечера; *8 h 30* — половина девятого. *fermé* — закрыто.`,
+        say: "Ouvert du lundi au vendredi, de huit heures à midi.",
+        tags: ["dates", "time"],
+      },
+      {
+        slug: "fr-a1-03-meals",
+        cardType: "etymology",
+        prompt: "«petit-déjeuner», «déjeuner», «dîner» — что когда и откуда «déjeuner»?",
+        shortAnswer: "Завтрак, обед, ужин. *déjeuner* — из *\\*disieiūnāre* «прервать пост», как EN *breakfast*.",
+        answer: `Во Франции: *le petit-déjeuner* утром, *le déjeuner* в полдень, *le dîner* вечером. В Бельгии и Швейцарии сохранился старый порядок: *déjeuner* — завтрак, *dîner* — обед, *souper* — ужин.`,
+        etymologyBridge: { root: "нар.-лат. *disieiūnāre", en: "breakfast (break + fast) — та же идея", es_pt: "desayunar (тот же корень)" },
+        say: "le petit-déjeuner, le déjeuner, le dîner",
+        tags: ["time"],
       },
       {
         slug: "fr-a1-03-ca-fait",
@@ -630,7 +720,7 @@ export const frLessons = [
   // ------------------------------------------------------------------ FR-A1-05
   {
     moduleId: "FR-A1-05",
-    goal: "Рассказать о семье и о том, где вы живёте, простыми фразами: глаголы на -er, отрицание ne … pas, предлоги со странами и городами.",
+    goal: "Рассказать о семье, о том, где вы живёте, и о том, что любите делать: глаголы на -er, ne … pas, предлоги со странами, aimer + инфинитив.",
     body: `## Глаголы на -er — самая большая группа
 
 Почти все глаголы на **-er** спрягаются одинаково. Они идут от латинских глаголов на **-āre**, как испанские на **-ar**: *habitāre* → *habiter* (ES *habitar*), *amāre* → *aimer* (ES *amar*).
@@ -684,13 +774,36 @@ export const frLessons = [
 | j'aime… | я люблю… | |
 | je travaille | я работаю | |
 
+## Что вы любите
+
+На устном экзамене DELF A1 в первой части (*entretien dirigé*) спрашивают о вас, семье, **вкусах и занятиях**: *Qu'est-ce que vous aimez ?* — «Что вы любите?»
+
+- **aimer / adorer / détester + существительное с артиклем le, la, les**: *J'aime le sport. J'adore la musique. Je déteste la télévision.* Вкусы — о вещи вообще, поэтому определённый артикль, а не *du*.
+- **+ инфинитив**: *J'aime voyager. J'adore danser. Je n'aime pas cuisiner.*
+- *aimer bien* — «нравится» (мягче, чем *aimer*): *J'aime bien le cinéma.*
+
+| Слово | Значение |
+|---|---|
+| le sport, la musique, la télévision | спорт, музыка, телевизор |
+| voyager, danser, nager, cuisiner | путешествовать, танцевать, плавать, готовить |
+| regarder des films | смотреть фильмы |
+| écouter de la musique | слушать музыку |
+| jouer au football, au tennis | играть в футбол, в теннис |
+| adorer, détester | обожать, ненавидеть |
+| mais | но |
+| aussi | тоже |
+
+*jouer au football* — *à + le* = *au* (как *au Portugal*). Все глаголы здесь на -er, спрягаются как *parler*.
+
 *sœur* сохранило латинский именительный падеж (*soror*), а не винительный, как большинство слов: поэтому оно не похоже на ES *hermana* (та — от другого слова, *germāna*).`,
     traps: `- **-e, -es, -ent молчат**: *ils parlent* — [ilpaʁl], не «парлент».
 - **ne перед гласной → n'**: *Je n'aime pas*, а не *Je ne aime pas*.
 - **en France, но au Portugal**: предлог выбирается по роду страны. *Le Mexique* — *au Mexique* (мужской, хотя на -e).
 - **femme** [fam] — читается «фам», не «фем». И это и «жена», и «женщина».
 - **mon/ma по роду предмета**: «мой брат» и «моя сестра» скажет одинаково и мужчина, и женщина: *mon frère*, *ma sœur*.
-- **sœur** [sœʁ]: œ — как [ø] из FR-A1-01, но открытее; не «сёр».`,
+- **sœur** [sœʁ]: œ — как [ø] из FR-A1-01, но открытее; не «сёр».
+- **J'aime le café**, а не *du café*: о вкусах говорят с *le / la / les*. *du* — «сколько-то» (FR-A1-06).
+- *J'aime voyager* — инфинитив сразу, без предлога (не «aimer à», не «aimer de»).`,
     tasks: [
       {
         kind: "recognize",
@@ -712,15 +825,15 @@ export const frLessons = [
       },
       {
         kind: "translate",
-        prompt: "Переведите: «У меня есть брат и сестра. Мой брат живёт в Испании. Я не живу в Париже. Я живу в Лионе с женой».",
-        reference: "*J'ai un frère et une sœur. Mon frère habite en Espagne. Je n'habite pas à Paris. J'habite à Lyon avec ma femme.*",
-        points: ["j'ai un frère et une sœur", "mon frère habite en Espagne", "je n'habite pas à Paris", "à Lyon avec ma femme"],
+        prompt: "Переведите: «У меня есть брат и сестра. Мой брат живёт в Испании. Я живу в Лионе с женой. Я люблю путешествовать, но не люблю телевизор».",
+        reference: "*J'ai un frère et une sœur. Mon frère habite en Espagne. J'habite à Lyon avec ma femme. J'aime voyager, mais je n'aime pas la télévision.*",
+        points: ["j'ai un frère et une sœur", "mon frère habite en Espagne", "à Lyon avec ma femme", "j'aime voyager — без предлога", "je n'aime pas la télévision — с артиклем la"],
       },
       {
         kind: "speak",
-        prompt: "DELF A1, Production orale, часть 1: экзаменатор просит *Parlez de votre famille.* Нажмите «Диктовать» и за 20–30 секунд скажите 4–5 фраз: кто есть в семье, где они живут, кто где работает, одно «не».",
-        reference: "*J'ai une sœur et un frère. Ma sœur habite en Espagne. Mon frère travaille à Moscou. Mes parents n'habitent pas en France. J'aime ma famille.*",
-        points: ["mon/ma/mes верно по роду", "глаголы на -er в правильной форме", "предлог со страной или городом", "ne … pas"],
+        prompt: "DELF A1, Production orale, часть 1 (около минуты): экзаменатор спрашивает *Parlez de votre famille. Qu'est-ce que vous aimez ?* Нажмите «Диктовать» и за 30–40 секунд скажите 5–6 фраз: кто есть в семье, где они живут, что вы любите и чего не любите.",
+        reference: "*J'ai une sœur et un frère. Ma sœur habite en Espagne. Mon frère travaille à Moscou. J'aime le sport et j'adore voyager. Je n'aime pas la télévision.*",
+        points: ["mon/ma/mes верно по роду", "глаголы на -er в правильной форме", "предлог со страной или городом", "aimer + le/la или инфинитив", "ne … pas"],
       },
     ],
     cards: [
@@ -781,6 +894,17 @@ export const frLessons = [
         tags: ["family"],
       },
       {
+        slug: "fr-a1-05-aimer",
+        cardType: "grammar",
+        prompt: "«Я люблю кофе», «Я люблю путешествовать» — как по-французски?",
+        shortAnswer: "*J'aime le café. J'aime voyager.* Вкусы — с *le / la / les*; действие — инфинитив без предлога.",
+        answer: `О вкусах говорят о вещи вообще: *J'aime **le** sport, j'adore **la** musique, je déteste **les** films*. Не *du*: это «сколько-то» (*Je voudrais du café*).
+
+С глаголом: *J'aime voyager, je n'aime pas cuisiner.* *aimer bien* — «нравится».`,
+        say: "J'aime le café. J'aime voyager. Je n'aime pas la télévision.",
+        tags: ["likes"],
+      },
+      {
         slug: "fr-a1-05-femme",
         cardType: "pronunciation",
         prompt: "Как читается «femme» и что оно значит?",
@@ -797,7 +921,7 @@ export const frLessons = [
   // ------------------------------------------------------------------ FR-A1-06
   {
     moduleId: "FR-A1-06",
-    goal: "Заказать в кафе, купить билет и задать простой вопрос: du / de la, je voudrais, est-ce que.",
+    goal: "Заказать в кафе, купить нужное количество, взять билет и расспросить человека о нём самом: du / de la, je voudrais, est-ce que, вопросительные слова.",
     body: `## «Хочу» вежливо: je voudrais
 
 *Je voudrais un café.* — «Я бы хотел(а) кофе». Это условное наклонение глагола *vouloir* «хотеть» (из народной латыни *\\*volēre*, классическая *velle*). Как испанское *quisiera*: прямое *je veux* звучит грубо.
@@ -827,7 +951,36 @@ export const frLessons = [
 2. С **est-ce que** [ɛskə] в начале: *Est-ce que vous avez du pain ?* — буквально «есть ли это, что…». Нейтрально, удобно на экзамене.
 3. Инверсией: *Avez-vous du pain ?* — глагол перед местоимением, через дефис. Вежливо, письменно.
 
-Вопросительные слова: *combien ?* (сколько — из FR-A1-03), *où ?* (где), *quand ?* (когда), *à quelle heure ?* (во сколько).
+## Вопросительные слова
+
+| Слово | Значение | Пример |
+|---|---|---|
+| comment ? | как? | *Comment vous vous appelez ?* (готовая фраза) |
+| où ? | где? куда? | *Vous habitez où ?* / *Où habitez-vous ?* |
+| quand ? | когда? | *Vous travaillez quand ?* |
+| à quelle heure ? | во сколько? | *Le train est à quelle heure ?* |
+| combien ? | сколько? | *Vous avez combien d'enfants ?* |
+| qu'est-ce que ? | что? | *Qu'est-ce que vous aimez ?* |
+| pourquoi ? — parce que | почему? — потому что | *Pourquoi vous habitez à Lyon ? — Parce que je travaille à Lyon.* |
+| qui ? | кто? | *Qui est-ce ?* |
+
+**quel, quelle, quels, quelles** — «какой», согласуется с существительным: *Quel âge avez-vous ?* / *Vous avez quel âge ?*, *Quelle est votre nationalité ?*, *Quel sport vous aimez ?* Все четыре формы звучат одинаково [kɛl]. *quel* — из лат. *quālis* «какой» (ES *cuál*).
+
+В разговоре вопросительное слово часто ставят в конец: *Vous habitez où ?* — так проще, и порядок слов не меняется.
+
+## Как это спрашивают на экзамене
+
+Устная часть DELF A1 идёт 5–7 минут, перед ней 10 минут подготовки, три части подряд:
+
+1. *Entretien dirigé* (около минуты, без подготовки): экзаменатор спрашивает о вас — FR-A1-04, FR-A1-05.
+2. *Échange d'informations* (около 2 минут): вы тянете **шесть карточек со словами** (*Âge*, *Nationalité*, *Sport*, *Famille*…) и по каждой задаёте экзаменатору вопрос, чтобы узнать его. Слово можно не повторять, главное — тема: карточка *Date de naissance* → *Vous avez quel âge ?*
+3. *Dialogue simulé* (около 2 минут): покупка или заказ — цены, количества, оплата, вежливые формулы (этот урок и FR-A1-08).
+
+На ответ экзаменатора реагируйте: *Ah oui ? D'accord ! Moi aussi.* («Правда? Понятно! Я тоже.»)
+
+## Сколько именно: количества
+
+После слова количества — просто **de**, без артикля: *un kilo **de** pommes*, *une bouteille **d'**eau*, *un paquet **de** café*, *deux cents grammes **de** fromage*, *beaucoup **de** pain*. Ср. *du pain* (сколько-то) — *un kilo de pain* (точно).
 
 ## В кафе, в магазине, на вокзале
 
@@ -844,6 +997,11 @@ export const frLessons = [
 | Où est la gare ? | Где вокзал? |
 | Voilà. | Вот, пожалуйста. |
 | Au revoir ! | До свидания! |
+| un kilo de, une bouteille de, un paquet de | килограмм, бутылка, пачка (чего-то) |
+| des pommes, du fromage | яблоки, сыр |
+| une baguette | багет |
+| beaucoup de | много |
+| Qu'est-ce que vous voulez ? | Что вы хотите? (вопрос продавца) |
 
 *l'eau* — из лат. *aqua*: за тысячу лет звуки стёрлись почти до одного [o]. Испанский сохранил больше: *agua*.`,
     traps: `- **du pain, а не «de le pain»**: de + le всегда сливается в *du*.
@@ -851,7 +1009,10 @@ export const frLessons = [
 - **est-ce que** читается [ɛskə] одним словом, без «эст».
 - **l'addition** в кафе — это счёт, а не «сложение» (хотя и это тоже).
 - **un billet** — билет и банкнота. *un ticket* — тоже билет (в метро).
-- Не говорите **je veux** официанту: это звучит как требование. Только *je voudrais*.`,
+- Не говорите **je veux** официанту: это звучит как требование. Только *je voudrais*.
+- **un kilo de pommes**, не *un kilo des pommes*: после количества артикль пропадает.
+- **Quel âge avez-vous ?** — возраст и здесь через *avoir*. «Сколько вам лет» по-русски — не *combien*.
+- **quel / quelle** по роду: *quel sport*, *quelle nationalité*.`,
     tasks: [
       {
         kind: "recognize",
@@ -861,15 +1022,15 @@ export const frLessons = [
       },
       {
         kind: "transform",
-        prompt: "Задайте каждый вопрос с est-ce que: *Vous avez du pain ? Le train est à dix heures ? Vous parlez anglais ?*",
-        reference: "*Est-ce que vous avez du pain ? Est-ce que le train est à dix heures ? Est-ce que vous parlez anglais ?*",
-        points: ["est-ce que в начале", "порядок слов не меняется"],
+        prompt: "DELF A1, Production orale, часть 2: вам выпали шесть карточек. По каждой задайте экзаменатору один вопрос на «вы»: *Âge — Nationalité — Ville — Profession — Enfants — Sport*.",
+        reference: "*Vous avez quel âge ? Quelle est votre nationalité ? Vous habitez où ? Quelle est votre profession ? / Vous êtes professeur ? Vous avez des enfants ? / Vous avez combien d'enfants ? Quel sport vous aimez ? / Vous aimez le sport ?* Принимается любой правильный вопрос по теме карточки, в том числе с est-ce que.",
+        points: ["вопрос по каждой из шести карточек", "quel / quelle по роду", "возраст через avoir", "порядок слов правильный (est-ce que, интонация или инверсия)"],
       },
       {
         kind: "produce",
-        prompt: "Вставьте du, de la, de l' или de: *Je voudrais ___ pain et ___ eau. Elle voudrait ___ bière. Je ne voudrais pas ___ vin.*",
-        reference: "*du pain, de l'eau, de la bière, pas de vin.*",
-        points: ["du pain", "de l'eau", "de la bière", "pas de vin"],
+        prompt: "Вставьте du, de la, de l' или de: *Je voudrais ___ pain et ___ eau. Elle voudrait ___ bière. Je ne voudrais pas ___ vin. Je voudrais un kilo ___ pommes et une bouteille ___ eau.*",
+        reference: "*du pain, de l'eau, de la bière, pas de vin, un kilo de pommes, une bouteille d'eau.*",
+        points: ["du pain", "de l'eau", "de la bière", "pas de vin", "un kilo de / une bouteille d' — без артикля"],
       },
       {
         kind: "translate",
@@ -919,6 +1080,39 @@ export const frLessons = [
         tags: ["questions"],
       },
       {
+        slug: "fr-a1-06-question-words",
+        cardType: "grammar",
+        prompt: "Как спросить «Где вы живёте?», «Сколько вам лет?», «Что вы любите?»",
+        shortAnswer: "*Vous habitez où ? Vous avez quel âge ? Qu'est-ce que vous aimez ?*",
+        answer: `*comment* — как, *où* — где, *quand* — когда, *combien* — сколько, *qu'est-ce que* — что, *pourquoi* — почему (*parce que* — потому что), *qui* — кто.
+
+В разговоре вопросительное слово ставят в конец: *Vous habitez où ?* Возраст — через *avoir*: *Vous avez quel âge ?*`,
+        say: "Vous habitez où ? Vous avez quel âge ? Qu'est-ce que vous aimez ?",
+        tags: ["questions", "delf"],
+      },
+      {
+        slug: "fr-a1-06-quel",
+        cardType: "grammar",
+        prompt: "«quel» или «quelle»: «Какая у вас национальность?», «Какой спорт вы любите?»",
+        shortAnswer: "*Quelle est votre nationalité ? Quel sport vous aimez ?* — по роду существительного; звучат одинаково [kɛl].",
+        answer: `*quel* (м. р.), *quelle* (ж. р.), *quels*, *quelles* — из лат. *quālis* (ES *cuál*).
+
+*Quel âge avez-vous ? Quelle heure est-il ? Quels sports vous aimez ?*`,
+        say: "Quelle est votre nationalité ? Quel sport vous aimez ?",
+        tags: ["questions"],
+      },
+      {
+        slug: "fr-a1-06-quantities",
+        cardType: "grammar",
+        prompt: "«килограмм яблок», «бутылка воды» — с артиклем или без?",
+        shortAnswer: "Без: *un kilo de pommes*, *une bouteille d'eau*. После количества — просто *de*.",
+        answer: `*du pain* — сколько-то хлеба; *un kilo de pain* — точное количество, артикль пропадает. Так же *beaucoup de*, *un paquet de*, *deux cents grammes de*.
+
+Ошибка: *un kilo des pommes*.`,
+        say: "un kilo de pommes, une bouteille d'eau, beaucoup de pain",
+        tags: ["shopping", "articles"],
+      },
+      {
         slug: "fr-a1-06-eau",
         cardType: "etymology",
         prompt: "Как латинское «aqua» превратилось во французское «eau»?",
@@ -947,7 +1141,7 @@ export const frLessons = [
   // ------------------------------------------------------------------ FR-A1-07
   {
     moduleId: "FR-A1-07",
-    goal: "Заполнить анкету о себе и понять короткое практическое сообщение; aller / faire / venir и ближайшее будущее.",
+    goal: "Заполнить анкету, понять сообщение о встрече или программе дня, понять, как пройти; aller / faire / venir, ближайшее будущее, повелительное наклонение.",
     body: `## Три частых неправильных глагола
 
 | | aller — идти, ехать | faire — делать | venir — приходить |
@@ -973,7 +1167,7 @@ export const frLessons = [
 
 ## Анкета DELF A1
 
-В части Production écrite A1 первое задание — заполнить формуляр. Поля:
+В части Production écrite A1 первое задание — заполнить формуляр (например, в гостинице), 10 полей по баллу. Поля:
 
 | Поле | Значение | Пример |
 |---|---|---|
@@ -984,7 +1178,10 @@ export const frLessons = [
 | Adresse | адрес | 15, rue de la Paix, Lyon |
 | Profession | профессия | développeur |
 | Numéro de téléphone | телефон | 06 12 34 56 78 |
-| Adresse e-mail | эл. почта | |
+| Adresse e-mail / Courriel | эл. почта | ivan.petrov@mail.com |
+| Code postal | индекс | 69001 |
+| Pays | страна | Russie |
+| Date | дата заполнения | le 10 décembre 2026 |
 | Langues parlées | языки | russe, anglais |
 
 *Nom* — именно фамилия, а не имя: это ловушка. Номера телефонов читают парами: *zéro six, douze, trente-quatre…*
@@ -1002,13 +1199,62 @@ export const frLessons = [
 | Tu viens ? | Ты придёшь? |
 | rendez-vous à… | встречаемся в… |
 | devant | перед |
-| visiter | посещать (место) |`,
+| visiter | посещать (место) |
+
+## Программа дня
+
+Сообщения на автоответчике и в DELF часто — чей-то день: *Lundi, à neuf heures, vous avez une réunion au bureau. À onze heures, vous avez rendez-vous chez le dentiste. Vous déjeunez avec Madame Seguin à midi.*
+
+| Слово | Значение |
+|---|---|
+| une réunion | совещание |
+| le bureau | офис; письменный стол |
+| avoir rendez-vous | иметь встречу, быть записанным |
+| chez le dentiste, chez moi | у зубного, у меня дома |
+| déjeuner, dîner | обедать, ужинать (глаголы на -er) |
+| rentrer | возвращаться домой |
+| apporter | принести (с собой) |
+| je me lève à… | я встаю в… (готовая фраза) |
+
+*chez* — из латинского *casa* «хижина, дом» (ES, PT *casa*): *chez moi* — буквально «в доме меня».
+
+## Делайте так: повелительное наклонение
+
+Инструкции, таблички и объявления говорят повелительным наклонением. Берётся форма настоящего времени **без местоимения**:
+
+| vous | tu | nous |
+|---|---|---|
+| Tournez ! | Tourne ! | Tournons ! |
+| Allez ! | Va ! | Allons ! |
+| Faites ! | Fais ! | Faisons ! |
+| Venez ! | Viens ! | Venons ! |
+
+У глаголов на -er и у *aller* в форме на «ты» отпадает **-s**: *tu tournes → Tourne !*, *tu vas → Va !*. С местоимением — через дефис: *Appelez-moi ! Excusez-moi !*
+
+## Как пройти
+
+| Фраза | Значение |
+|---|---|
+| Allez tout droit. | Идите прямо. |
+| Tournez à gauche / à droite. | Поверните налево / направо. |
+| Prenez la première rue à droite. | Первая улица направо (*prenez* — готовая форма). |
+| à côté de, en face de | рядом с, напротив |
+| devant, derrière | перед, за |
+| près de, loin de | близко от, далеко от |
+| jusqu'à | до |
+| l'accueil, les toilettes, l'escalier | стойка регистрации, туалет, лестница |
+| la rue, la place, le musée, le parc | улица, площадь, музей, парк |
+
+*à côté de + le* → *à côté du musée*; *en face de la gare*.`,
     traps: `- **Nom ≠ имя**: *nom* — фамилия, *prénom* — имя.
 - **aller à + le → au**: *je vais au cinéma*, *au restaurant*; но *à la gare*, *à Paris* (FR-A1-05).
 - **Ближайшее будущее без «à»**: *je vais travailler*, не «je vais à travailler» (испанская привычка *voy a*).
 - **vous faites, а не «vous faisez»**: *faire* неправильный (как *vous êtes*, *vous dites*).
 - **visiter** — только места. Навестить человека — *rendre visite à*.
-- **faisons** читается [fəzɔ̃], не «фезон».`,
+- **faisons** читается [fəzɔ̃], не «фезон».
+- **Tourne !** без -s у глаголов на -er (*tu tournes → Tourne !*), но *Viens !*, *Fais !* с -s.
+- **à gauche / à droite** — налево / направо; *tout droit* — прямо (не «направо»!): *droit* — «прямой», от лат. *dīrēctum*.
+- **chez** только с людьми: *chez le dentiste*, *chez Marie*; с местами — *à*: *au bureau*, *à la gare*.`,
     tasks: [
       {
         kind: "recognize",
@@ -1024,21 +1270,21 @@ export const frLessons = [
       },
       {
         kind: "produce",
-        prompt: "DELF A1, Production écrite, задание 1: заполните анкету о себе по-французски — Nom, Prénom, Date de naissance, Nationalité, Profession, Langues parlées. Можно вымышленные данные.",
-        reference: "Например: *Nom : Petrov. Prénom : Ivan. Date de naissance : le 12 mars 1993. Nationalité : russe. Profession : développeur. Langues parlées : russe, anglais.*",
-        points: ["Nom — фамилия, Prénom — имя", "дата в формате le + число + месяц + год", "национальность со строчной", "профессия без артикля"],
+        prompt: "DELF A1, Production écrite, задание 1: вы в гостинице во Франции. Заполните анкету по-французски — Prénom, Date de naissance, Nationalité, Courriel, Adresse, Code postal, Pays, Téléphone, Profession, Date. Можно вымышленные данные.",
+        reference: "Например: *Prénom : Ivan. Date de naissance : le 12 mars 1993. Nationalité : russe. Courriel : ivan.petrov@mail.com. Adresse : 15, rue Lénine, Moscou. Code postal : 101000. Pays : Russie. Téléphone : +7 912 345 67 89. Profession : développeur. Date : le 10 décembre 2026.*",
+        points: ["все 10 полей заполнены по смыслу", "Prénom — имя, не фамилия", "даты в формате le + число + месяц + год", "национальность со строчной, страна с заглавной", "профессия без артикля"],
       },
       {
         kind: "translate",
-        prompt: "Переведите сообщение: «Привет, Поль! Завтра я иду в ресторан с Анной. Ты придёшь? Встречаемся в семь часов».",
-        reference: "*Salut Paul ! Demain, je vais au restaurant avec Anna. Tu viens ? Rendez-vous à sept heures.*",
-        points: ["salut", "demain je vais au restaurant", "avec Anna", "tu viens ?", "rendez-vous à sept heures"],
+        prompt: "Переведите, как объяснить дорогу в библиотеке: «Идите прямо до стойки регистрации, потом поверните налево. Интернет-зал — рядом с туалетом, на втором этаже». (*la salle internet* — интернет-зал)",
+        reference: "*Allez tout droit jusqu'à l'accueil, puis tournez à gauche. La salle internet est à côté des toilettes, au premier étage.*",
+        points: ["allez tout droit jusqu'à l'accueil", "tournez à gauche", "à côté des toilettes (de + les)", "au premier étage = русский второй"],
       },
       {
         kind: "speak",
-        prompt: "Нажмите «Диктовать» и за 20–30 секунд скажите, откуда вы и что будете делать завтра и в выходные: *Je viens de…*, *Demain, je vais…*, *Ce soir, je vais…* — 3–4 фразы.",
-        reference: "*Je viens de Russie. J'habite à Lyon. Demain, je vais travailler. Ce soir, je vais au cinéma avec ma sœur.*",
-        points: ["je viens de + страна", "aller + инфинитив", "au / à la верно"],
+        prompt: "DELF A1, Production orale, часть 1: экзаменатор спрашивает о вашем дне. Нажмите «Диктовать» и за 30–40 секунд скажите 4–5 фраз: откуда вы, во сколько встаёте, где работаете и обедаете, что будете делать вечером.",
+        reference: "*Je viens de Russie. Je me lève à sept heures. Je travaille au bureau. Je déjeune à midi avec Anna. Ce soir, je vais dîner chez moi.*",
+        points: ["je viens de + страна", "время через à … heures", "глаголы на -er в правильной форме", "aller + инфинитив", "au / chez верно"],
       },
     ],
     cards: [
@@ -1088,6 +1334,40 @@ export const frLessons = [
         tags: ["verbs", "introductions"],
       },
       {
+        slug: "fr-a1-07-imperative",
+        cardType: "grammar",
+        prompt: "Как сказать «Поверните налево!» на «вы» и на «ты»?",
+        shortAnswer: "*Tournez à gauche !* / *Tourne à gauche !* — форма настоящего времени без местоимения; у -er на «ты» без -s.",
+        answer: `*vous tournez → Tournez !*, *tu tournes → Tourne !*, *tu vas → Va !*; *Viens !*, *Fais !* сохраняют -s.
+
+С местоимением — через дефис: *Appelez-moi !*`,
+        say: "Tournez à gauche ! Allez tout droit ! Appelez-moi !",
+        tags: ["imperative", "directions"],
+      },
+      {
+        slug: "fr-a1-07-directions",
+        cardType: "dialogue",
+        prompt: "«прямо», «налево», «направо», «рядом с», «напротив» — по-французски?",
+        shortAnswer: "*tout droit*, *à gauche*, *à droite*, *à côté de*, *en face de*.",
+        answer: `*Allez tout droit jusqu'à la place, puis tournez à droite. Le musée est en face de la gare, à côté du parc.*
+
+Ловушка: *tout droit* — прямо, *à droite* — направо (*droit* «прямой», от лат. *dīrēctum*).`,
+        say: "Allez tout droit, puis tournez à droite. Le musée est à côté du parc.",
+        tags: ["directions"],
+      },
+      {
+        slug: "fr-a1-07-chez",
+        cardType: "etymology",
+        prompt: "Откуда «chez» и когда его ставить?",
+        shortAnswer: "Из лат. *casa* «дом» (ES *casa*): *chez le dentiste*, *chez moi* — у кого-то, у человека.",
+        answer: `*chez* + человек или профессия: *chez Marie*, *chez le médecin*, *chez moi*. С местом — *à*: *au bureau*, *à la gare*.
+
+Из *casa* через старофранцузское *chiés*: *ca-* → *cha-/che-*, тот же сдвиг, что в *cantāre* → *chanter*.`,
+        etymologyBridge: { root: "лат. casa «хижина, дом»", es_pt: "casa / en casa de", phoneticRule: "ca- → ch-: casa → chez, cantāre → chanter" },
+        say: "J'ai rendez-vous chez le dentiste. Je dîne chez moi.",
+        tags: ["places"],
+      },
+      {
         slug: "fr-a1-07-faire",
         cardType: "grammar",
         prompt: "«Что вы делаете?» — «Vous faisez» или «Vous faites»?",
@@ -1104,11 +1384,11 @@ export const frLessons = [
   // ------------------------------------------------------------------ FR-A1-08
   {
     moduleId: "FR-A1-08",
-    goal: "Написать короткую записку или открытку (40–50 слов) и провести простой диалог в магазине или у стойки — как на DELF A1.",
+    goal: "Написать открытку или письмо-приглашение (от 40 слов) и провести диалог в магазине: цена, цвет, размер, оплата — как на DELF A1.",
     body: `## Что проверяет DELF A1 в этих заданиях
 
-- **Production écrite, задание 2**: короткий текст 40–50 слов — открытка, записка, сообщение другу. Оценивают: выполнено ли задание (все пункты), связность, слова, грамматика.
-- **Production orale, часть 3**: диалог-симуляция 2 минуты — вы покупаете, заказываете, спрашиваете информацию. Экзаменатор играет продавца.
+- **Production écrite, задание 2** (15 баллов из 25): текст **не меньше 40 слов** — открытка, сообщение, письмо другу. В официальном демо-варианте — письмо французскому другу с приглашением приехать в вашу страну на каникулы и рассказом, чем вы можете заняться вместе. Оценивают: выполнено ли задание (все пункты), связность, слова, грамматика. Пишите 50–60 слов: запас на случай ошибки.
+- **Production orale, часть 3** (около 2 минут): диалог-симуляция — вы покупаете или заказываете, спрашиваете цену, количество, цвет, размер и платите. Для оплаты дают фотографии монет и купюр. Экзаменатор играет продавца; не забудьте поздороваться и вежливые формулы.
 
 Этот модуль — сборка всего, что было в A1: числа и цены (03), представление (04), семья и место (05), заказ и вопросы (06), будущее и сообщения (07). Новых слов немного.
 
@@ -1120,7 +1400,30 @@ export const frLessons = [
 4. Что делаете / будете делать: *Nous visitons la ville. Demain, nous allons à la plage.*
 5. Прощание: *À bientôt !* (до скорого) / *Bisous,* (целую — другу) / *Amitiés,* (с дружеским приветом) + имя.
 
-Считайте слова: 40–50 — это 5–7 коротких фраз.
+Считайте слова: 40 слов — это 5–7 коротких фраз.
+
+## Письмо-приглашение: могу и хочу
+
+Два глагола для приглашения, оба неправильные:
+
+| | pouvoir — мочь | vouloir — хотеть |
+|---|---|---|
+| je | peux | veux |
+| tu | peux | veux |
+| il, elle, on | peut | veut |
+| nous | pouvons | voulons |
+| vous | pouvez | voulez |
+| ils, elles | peuvent | veulent |
+
+После них — инфинитив: *Tu veux venir en Russie ? Nous pouvons visiter Moscou.* *pouvoir* — из народной латыни *\\*potēre* (классическое *posse*; ES *poder*). *je voudrais* из FR-A1-06 — вежливая форма того же *vouloir*.
+
+**on** в разговоре значит «мы»: *On peut aller à la plage* = *Nous pouvons aller à la plage*. Глагол — как у *il*. Слово из лат. *homo* «человек»: «человек может…».
+
+Схема письма: *Cher Paul, tu veux venir en Russie en juillet ? Il fait chaud et on peut visiter Moscou. Nous pouvons aller au musée, nager et faire du sport. Le soir, on peut dîner au restaurant. Viens ! Appelle-moi ! Bisous, Ivan*
+
+## Погода
+
+*Il fait beau / chaud / froid.* — хорошо / жарко / холодно. *Il pleut* — идёт дождь; *il neige* — идёт снег; *il y a du soleil* — солнечно. С «если»: *S'il fait beau, on va au parc. S'il pleut, on va au musée.* (*si + il* → *s'il*)
 
 ## Новые слова
 
@@ -1135,6 +1438,16 @@ export const frLessons = [
 | je cherche… | я ищу… |
 | C'est combien ? | Сколько стоит? |
 | Je prends… | Я возьму… |
+| il pleut, il fait froid | идёт дождь, холодно |
+| on peut… | можно, мы можем… |
+| ensemble | вместе |
+| les vacances | каникулы, отпуск |
+| la couleur, la taille | цвет, размер |
+| un pull, une robe, un sac | свитер, платье, сумка |
+| noir, blanc, rouge, bleu, vert | чёрный, белый, красный, синий, зелёный |
+| grand, petit | большой, маленький |
+| un billet de 20 euros, une pièce de 2 euros | купюра в 20 евро, монета в 2 евро |
+| la monnaie | сдача; мелочь |
 
 *cher* — из лат. *cārum* «дорогой» (ES *caro*): то же слово значит и «дорогой по цене» — *C'est cher !* «Это дорого!»
 
@@ -1148,13 +1461,24 @@ export const frLessons = [
 - **Вы**: *C'est cher ! Vous avez un petit sac ?* / *D'accord, je prends.*
 - **Вы**: *Merci, au revoir !*
 
-*D'accord* — «хорошо, согласен».`,
+*D'accord* — «хорошо, согласен».
+
+## Цвет, размер, оплата
+
+- Цвет — **после** существительного и согласуется: *un sac noir*, *une robe noire*, *des sacs noirs*. А *petit, grand, beau, bon* — перед: *un petit sac noir*.
+- *Vous avez ce sac en bleu ?* — «У вас есть эта сумка в синем?»
+- Размер: *Quelle taille ? — Je fais du 40.* (одежда), *Je fais du 42* (обувь — тоже *faire du*).
+- Оплата: *Voilà vingt euros.* — *Voilà votre monnaie.* («Вот ваша сдача.») *Je paie par carte* — картой; *en espèces* — наличными.`,
     traps: `- **Cher / Chère** по роду адресата: *Cher Paul*, *Chère Anna*. Читаются одинаково [ʃɛʁ].
 - **Il fait beau** — не «он делает красиво»: погода всегда через безличное *il fait*.
 - **beau / belle**: *un beau sac*, *une belle ville*.
 - **Bisous** — только близким. Официально — *Cordialement*.
 - **Ответ по заданию**: если в задании три пункта (где вы, что делаете, когда вернётесь), каждый должен быть в тексте — иначе теряете баллы.
-- **C'est cher** — «дорого», а не «дорогой» в смысле «милый».`,
+- **C'est cher** — «дорого», а не «дорогой» в смысле «милый».
+- **Цвет после существительного**: *un sac noir*, не *un noir sac*.
+- **pouvoir / vouloir + инфинитив** без предлога: *Tu veux venir ?*, *On peut nager.*
+- **on + форма il**: *on peut*, *on va* — не *on pouvons*.
+- **Меньше 40 слов** — штраф: считайте слова, задание это требует.`,
     tasks: [
       {
         kind: "recognize",
@@ -1170,9 +1494,9 @@ export const frLessons = [
       },
       {
         kind: "produce",
-        prompt: "DELF A1, Production écrite, задание 2: вы в отпуске. Напишите открытку другу (40–50 слов): где вы и с кем, какая погода, что делаете сегодня, что будете делать завтра. Обращение и прощание обязательны.",
-        reference: "Например: *Cher Paul, je suis à Lyon avec ma sœur. Il fait beau. Aujourd'hui, nous visitons la ville avec Anna, une amie. Demain, nous allons à la plage. La ville est belle et la mer est belle ! À bientôt ! Bisous, Ivan* (≈45 слов)",
-        points: ["обращение и прощание", "где и с кем", "погода", "сегодня и завтра (aller + инфинитив)", "40–50 слов"],
+        prompt: "DELF A1, Production écrite, задание 2 (как в официальном демо-варианте): напишите письмо французскому другу или подруге — пригласите приехать в вашу страну на каникулы и расскажите, чем вы можете заняться вместе. Не меньше 40 слов, обращение и прощание обязательны.",
+        reference: "Например: *Chère Julie, tu veux venir en Russie pendant les vacances, en juillet ? Il fait chaud et la ville est belle. Nous pouvons visiter Moscou ensemble, aller au musée et nager. Le soir, on peut dîner au restaurant avec ma famille. S'il pleut, on va au cinéma. Appelle-moi ! Bisous, Ivan* (≈55 слов; *pendant* — во время)",
+        points: ["обращение и прощание", "приглашение: tu veux venir … ?", "2–3 занятия вместе: nous pouvons / on peut + инфинитив", "когда (месяц или каникулы)", "не меньше 40 слов"],
       },
       {
         kind: "translate",
@@ -1182,16 +1506,16 @@ export const frLessons = [
       },
       {
         kind: "speak",
-        prompt: "DELF A1, Production orale, часть 3: вы в магазине и хотите купить хлеб и воду. Нажмите «Диктовать» и сыграйте свою роль за 30–45 секунд: поздоровайтесь, попросите, спросите цену, отреагируйте, заплатите, попрощайтесь.",
-        reference: "*Bonjour madame ! Je voudrais du pain et de l'eau, s'il vous plaît. C'est combien ? Trois euros ? D'accord. Voilà. Merci, au revoir !*",
-        points: ["приветствие и прощание", "je voudrais + du / de l'", "вопрос о цене", "реакция (d'accord / c'est cher)"],
+        prompt: "DELF A1, Production orale, часть 3: вы в магазине одежды и хотите купить свитер (*un pull*). Нажмите «Диктовать» и сыграйте свою роль за 40–60 секунд: поздоровайтесь, скажите, что ищете, назовите цвет и размер, спросите цену, отреагируйте, заплатите купюрой, попрощайтесь.",
+        reference: "*Bonjour madame ! Je cherche un pull. Vous avez ce pull en bleu ? Je fais du 40. C'est combien ? Quarante euros ? C'est cher ! … D'accord, je prends. Voilà cinquante euros. Merci, au revoir !*",
+        points: ["приветствие, вежливость, прощание", "цвет после существительного", "размер: je fais du …", "вопрос о цене и реакция", "оплата: voilà … euros"],
       },
     ],
     cards: [
       {
         slug: "fr-a1-08-postcard",
         cardType: "dialogue",
-        prompt: "Схема открытки для DELF A1 (40–50 слов)?",
+        prompt: "Схема открытки или письма для DELF A1 (не меньше 40 слов)?",
         shortAnswer: "Обращение → где и с кем → погода → что делаете → что будете делать → прощание.",
         answer: `*Cher Paul, je suis à Nice avec ma famille. Il fait beau. Aujourd'hui, nous visitons la ville. Demain, nous allons à la plage. À bientôt ! Ivan*
 
@@ -1230,6 +1554,39 @@ ES *caro* (по цене), *querido* (милый); EN *charity* — от тог�
         answer: `Минимальный сценарий части 3 устного экзамена. Добавьте реакцию на цену (*C'est cher !*) и вопрос (*Vous avez un petit sac ?*) — это показывает, что вы ведёте диалог, а не только отвечаете.`,
         say: "Bonjour ! Je cherche un sac. C'est combien ? D'accord, je prends. Merci, au revoir !",
         tags: ["shopping", "delf"],
+      },
+      {
+        slug: "fr-a1-08-pouvoir-vouloir",
+        cardType: "grammar",
+        prompt: "Проспрягайте «pouvoir» и «vouloir» и пригласите друга: «Хочешь приехать? Мы можем посетить Париж».",
+        shortAnswer: "je peux, tu peux, il peut, nous pouvons, vous pouvez, ils peuvent; je veux, tu veux, il veut, nous voulons, vous voulez, ils veulent. *Tu veux venir ? Nous pouvons visiter Paris.*",
+        answer: `После обоих — инфинитив без предлога. *pouvoir* — из нар.-лат. *\\*potēre* (ES *poder*); *vouloir* — из *\\*volēre* (*je voudrais* — его вежливая форма).
+
+Разговорно: *On peut visiter Paris* — «мы можем».`,
+        etymologyBridge: { root: "нар.-лат. *potēre, *volēre (класс. posse, velle)", es_pt: "poder / querer (другой корень)" },
+        say: "Tu veux venir ? Nous pouvons visiter Paris. On peut nager.",
+        tags: ["verbs", "writing"],
+      },
+      {
+        slug: "fr-a1-08-on",
+        cardType: "grammar",
+        prompt: "Что значит «on» в «On peut aller à la plage»?",
+        shortAnswer: "«Мы» (разговорно) или «люди вообще». Глагол — как у *il*: *on peut*, *on va*.",
+        answer: `*on* — из лат. *homo* «человек». *On peut aller à la plage* = *Nous pouvons aller à la plage*. В объявлениях — «вообще»: *Ici, on parle anglais* — «Здесь говорят по-английски».`,
+        etymologyBridge: { root: "лат. homo «человек»", en: "ср. one в one can…" },
+        say: "On peut aller à la plage. Ici, on parle anglais.",
+        tags: ["pronouns"],
+      },
+      {
+        slug: "fr-a1-08-colours",
+        cardType: "grammar",
+        prompt: "«чёрная сумка», «маленькая синяя сумка» — порядок слов?",
+        shortAnswer: "*un sac noir*, *un petit sac bleu*: цвет после существительного, *petit / grand / beau / bon* — перед.",
+        answer: `Цвет согласуется: *un sac noir*, *une robe noire*, *des sacs noirs*. *Vous avez ce sac en bleu ?* — «есть ли в синем?»
+
+Размер: *Je fais du 40.*`,
+        say: "un sac noir, un petit sac bleu. Je fais du quarante.",
+        tags: ["shopping", "adjectives"],
       },
       {
         slug: "fr-a1-08-beau-belle",
