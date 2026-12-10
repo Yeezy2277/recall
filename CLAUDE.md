@@ -18,7 +18,8 @@ progress in Neon through an API route, cards through validate → seed → Conte
 | `src/core/content.ts` | card schema incl. the optional language fields; `domain` absent = interview |
 | `src/core/languages.ts` | syllabus validation, statuses (locked → available → in-progress → completed), checkpoints, exam scoring (`scoreExam`: total + per-part floor), schedule |
 | `language_modules` table, `/api/languages` | progress: step ticks, completion, checkpoint and exam scores (later change wins) |
-| `src/core/tutor.ts`, `language_lessons` / `language_practice`, `/api/languages/lesson` and `/practice` | in-app lessons: Claude writes a module's lesson once (prompt carries the rules below), the page renders it from Neon; Claude grades the five practice tasks, or the learner self-marks without a key |
+| `scripts/data/languages/lessons/{en,fr,de}.mjs` | pre-written lessons, one per module, a level ahead; their cards join the dataset. A module without one falls back to Claude writing it |
+| `src/core/tutor.ts`, `language_lessons` / `language_practice`, `/api/languages/lesson` and `/practice` | the fallback: Claude writes a module's lesson once (prompt carries the rules below), stored in Neon; Claude grades the five practice tasks of any lesson, or the learner self-marks without a key |
 | `scripts/languages.mjs` (`npm run lang -- …`) | the skills' way to read and record progress, through the API |
 | `/lang`, `/lang/<en/fr/de>`, `/lang/<track>/<module>` | Roadmap & Schedule, each track's path, a module's steps and cards |
 | `/review?domain=fr` | a language's own review queue and daily new-card budget |
@@ -60,6 +61,29 @@ checks the module exists on that track and the metadata is complete):
 New cards show locally at once (`npm run dev`); production gets them after
 `npm run seed` (Contentful; the language fields need `npm run migrate:languages`
 once) and the data file goes through a PR like any card.
+
+### Writing a lesson
+
+Append to `scripts/data/languages/lessons/<lang>.mjs`, then `npm run validate`
+(one per module; five tasks in the order recognize, transform, produce,
+translate, speak; 4–10 cards; checked by the `Lesson` schema in
+`src/core/tutor.ts` at build):
+
+```js
+{
+  moduleId: "FR-A1-05",
+  goal: "…",                  // one line, markdown
+  body: `…`,                  // the lesson: the why, tables, a "words of the lesson" table
+  traps: `…`,                 // false friends and Russian-speaker sound traps
+  tasks: [{ kind: "recognize", prompt: "…", reference: "…", points: ["…"] }, …],
+  cards: [{ slug: "fr-a1-05-…", cardType, prompt, shortAnswer, answer, say?, phoneticsHint?, etymologyBridge?, tags? }],
+}
+```
+
+Cards get `topic`, `domain`, `cefrLevel`, `moduleId`, `difficulty` from the
+module. **Build only on what was taught**: every word a task needs is in this
+lesson's body or an earlier module's; at A1-01 the learner knows nothing.
+The exam-format task is scaled to what the learner can do now.
 
 ### Rules for every language session
 

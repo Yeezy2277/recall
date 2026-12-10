@@ -149,13 +149,17 @@ its own in the header: **English C1+** (B1+ → C1+, 36 modules), **Français** 
   so the next level opens only after its mock passes. Each module page has its steps to
   tick (lesson, practice, ears, mouth, cards), its cards and two media picks for its
   level.
-- **In-app lessons**: on a module's page Recall asks Claude (`ANTHROPIC_API_KEY`) to
-  write the lesson once: the why behind the rules, a core table, traps, five practice
-  tasks (recognize → transform → produce → translate → speak) and the module's cards.
-  It's stored in Neon (`language_lessons`), so it is written once and reread for free.
-  Claude checks the practice answers and explains each mistake; without a key you
-  mark yourself against the key. The speak task takes dictation through the browser's
-  speech recognition. Lesson and practice tick their steps themselves.
+- **Lessons**: each module's lesson is pre-written in `scripts/data/languages/lessons/<lang>.mjs`
+  and reviewed in a PR like any card: the why behind the rules, a word table, traps,
+  five practice tasks (recognize → transform → produce → translate → speak) and the
+  module's cards, which join the dataset and go through validate → seed → Review.
+  Every task uses only words taught in that lesson or an earlier module. Lessons are
+  written a level ahead (French A1 is done). A module without one falls back to
+  Claude (`ANTHROPIC_API_KEY`) writing it on request, stored once in Neon
+  (`language_lessons`). Either way Claude checks the practice answers and explains
+  each mistake; without a key you mark yourself against the key. The speak task
+  takes dictation through the browser's speech recognition. Lesson and practice
+  tick their steps themselves.
 - **Language cards** are ordinary Recall cards with optional metadata (`domain`,
   `cefrLevel`, `moduleId`, `cardType`, an etymology bridge, a phonetics hint, a
   B2 → C1+ upgrade). Review renders the bridge, false-friend warnings, the upgrade
@@ -169,5 +173,4 @@ its own in the header: **English C1+** (B1+ → C1+, 36 modules), **Français** 
   `npm run lang` (a small client of the same API). Pronunciation checks run
   Whisper locally: `python3 scripts/transcribe.py <file> --lang fr`.
 
-The first lesson: `npm run dev`, open `/lang`, pick the track's current module and
-press "Write the lesson".
+The first lesson: `npm run dev`, open `/lang/fr` and start FR-A1-01.

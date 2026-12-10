@@ -4,14 +4,16 @@ import { useEffect, useId, useRef, useState, useTransition, type FormEvent, type
 import { useRouter } from "next/navigation";
 import type { LangDomain } from "@/core/content";
 import { hasStep, trackStatuses, type LangTrack } from "@/core/languages";
-import type { PracticeResult, TaskKind, Verdict } from "@/core/tutor";
+import type { LessonSource, PracticeResult, TaskKind, Verdict } from "@/core/tutor";
 import { ensureStep, useLanguageProgress } from "@/lib/languageProgress";
 import { useLocale, useT } from "@/i18n/client";
 import { Dictate } from "./Dictate";
 
 /** The lesson with its markdown already rendered on the server (react-markdown stays there). */
 export type LessonView = {
-  createdAt: number;
+  /** "course": pre-written and reviewed, its cards already in Review; "claude": written on request. */
+  source: LessonSource;
+  createdAt: number | null;
   goal: ReactNode;
   body: ReactNode;
   traps: ReactNode;
@@ -122,13 +124,14 @@ export function LessonPanel({ moduleId, track: trackData, claude, database, fail
     );
   }
 
-  const date = new Date(lesson.createdAt).toLocaleDateString(locale === "ru" ? "ru-RU" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const fromClaude = lesson.source === "claude";
+  const date = lesson.createdAt === null ? "" : new Date(lesson.createdAt).toLocaleDateString(locale === "ru" ? "ru-RU" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
   return (
     <section className="section lesson" aria-labelledby="lesson-title">
       <div className="section__head">
         <h2 id="lesson-title">{L.title}</h2>
-        <span className="eyebrow">{L.written(date)}</span>
+        <span className="eyebrow">{fromClaude ? L.written(date) : L.fromCourse}</span>
       </div>
       <div className="lesson__goal">
         <span className="eyebrow">{L.goal}</span>
@@ -153,23 +156,25 @@ export function LessonPanel({ moduleId, track: trackData, claude, database, fail
         )}
       </div>
 
-      <Practice key={lesson.createdAt} moduleId={moduleId} track={track} lesson={lesson} claude={claude} previous={practice} locked={locked} />
+      <Practice key={`${lesson.source}-${lesson.createdAt}`} moduleId={moduleId} track={track} lesson={lesson} claude={claude} previous={practice} locked={locked} />
 
-      <div className="lesson__cards">
-        <h3>{L.cards}</h3>
-        <ul className="rows">
-          {lesson.cards.map((c) => (
-            <li key={c.prompt} className="rows__item lesson__card">
-              <details>
-                <summary>{c.prompt}</summary>
-                {c.shortAnswer}
-              </details>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {fromClaude && (
+        <div className="lesson__cards">
+          <h3>{L.cards}</h3>
+          <ul className="rows">
+            {lesson.cards.map((c) => (
+              <li key={c.prompt} className="rows__item lesson__card">
+                <details>
+                  <summary>{c.prompt}</summary>
+                  {c.shortAnswer}
+                </details>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
-      {claude && database && (
+      {fromClaude && claude && database && (
         <div className="lesson__rewrite">
           {confirmRewrite ? (
             <>

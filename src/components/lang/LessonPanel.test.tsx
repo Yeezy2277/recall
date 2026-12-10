@@ -27,6 +27,7 @@ const syllabus = buildSyllabus({
 
 const kinds = ["recognize", "transform", "produce", "translate", "speak"] as const;
 const lesson: LessonView = {
+  source: "claude",
   createdAt: Date.UTC(2026, 11, 10),
   goal: <p>Read French aloud.</p>,
   body: <h2>Why</h2>,
@@ -98,6 +99,17 @@ describe("LessonPanel", () => {
     await userEvent.click(screen.getByRole("button", { name: "I've worked through the lesson" }));
     expect(readLanguageProgress()["FR-A1-01"]?.steps).toBe(3);
     expect(screen.getByRole("status").textContent).toContain("Lesson step ticked");
+  });
+
+  it("shows a course lesson without the rewrite link or its own card list (its cards are in Review)", () => {
+    render(<LessonPanel {...base} lesson={{ ...lesson, source: "course", createdAt: null }} />);
+    expect(screen.getByText("Recall course lesson")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Rewrite the lesson" })).toBeNull();
+    expect(screen.queryByText("Cards from this lesson")).toBeNull();
+    cleanup();
+    render(<LessonPanel {...base} lesson={lesson} />);
+    expect(screen.getByRole("button", { name: "Rewrite the lesson" })).toBeTruthy();
+    expect(screen.getByText("Cards from this lesson")).toBeTruthy();
   });
 
   it("without Claude shows the key for self-marking and saves the marks", async () => {

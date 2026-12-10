@@ -46,8 +46,8 @@ async function run() {
   // before touching Contentful — the same check CI runs. Dynamic import keeps
   // the seed ⇄ validator module graph acyclic.
   const { validateContent } = await import("./validate-content.mjs");
-  const { syllabus } = await import("./data/languages/index.mjs");
-  validateContent({ topics, questions, syllabus });
+  const { syllabus, lessons } = await import("./data/languages/index.mjs");
+  validateContent({ topics, questions, syllabus, lessons });
 
   const env = await getEnvironment(cfg);
   const topicCache = await loadBySlug(env, "prepTopic", LOCALE);
