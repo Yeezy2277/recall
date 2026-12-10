@@ -32,7 +32,7 @@ describe("syllabus", () => {
   it("aligns each track to its exam family, with a mock closing every level", () => {
     const shape = syllabus.tracks.map((t) => [t.id, t.family, ...(["module", "audit", "exam"] as const).map((k) => t.modules.filter((m) => m.kind === k).length)]);
     expect(shape).toEqual([
-      ["en", "Cambridge English (B2 First → C1 Advanced)", 36, 1, 6],
+      ["en", "Cambridge English (B2 First → C1 Advanced)", 71, 3, 6],
       ["fr", "DELF / DALF", 142, 13, 5],
       ["de", "Goethe-Zertifikat / TestDaF", 145, 13, 5],
     ]);
@@ -64,10 +64,10 @@ describe("syllabus", () => {
     expect(findModule(syllabus, "DE-EXAM-A2")?.exam).toMatchObject({ pass: 60, partMin: 0 });
     expect(findModule(syllabus, "DE-EXAM-B1")?.exam).toMatchObject({ pass: 60, partMin: 15 });
     expect(findModule(syllabus, "EN-EXAM-1")).toMatchObject({ covers: expect.arrayContaining(["EN-C1-01", "EN-C1-06"]), exam: { partMax: 50, certifies: null } });
-    expect(findModule(syllabus, "EN-AUDIT-1")).toMatchObject({ level: "B2", covers: ["EN-B2-01", "EN-B2-02", "EN-B2-03", "EN-B2-04", "EN-B2-05", "EN-B2-06"] });
+    expect(findModule(syllabus, "EN-AUDIT-1")).toMatchObject({ level: "B2", covers: ["EN-B2-01", "EN-B2-28", "EN-B2-02", "EN-B2-27", "EN-B2-03", "EN-B2-04", "EN-B2-26", "EN-B2-05", "EN-B2-06"] });
     expect(findModule(syllabus, "EN-EXAM-B2")).toMatchObject({ covers: expect.arrayContaining(["EN-B2-01", "EN-B2-12"]), exam: { partMax: 20, certifies: "B2" } });
-    expect(findModule(syllabus, "EN-EXAM-B2")?.covers).toHaveLength(12);
-    expect(findModule(syllabus, "EN-EXAM-C1")?.covers).toHaveLength(36);
+    expect(findModule(syllabus, "EN-EXAM-B2")?.covers).toHaveLength(24);
+    expect(findModule(syllabus, "EN-EXAM-C1")?.covers).toHaveLength(71);
     expect(siblings(track("de"), "DE-A1-43").next?.id).toBe("DE-AUDIT-1");
   });
 

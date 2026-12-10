@@ -3,13 +3,16 @@
 // - French follows DELF A1–B2 and DALF C1 (France Éducation International):
 //   20–36 modules a level, sized from guided learning hours and mapped to the
 //   exam's inventory (languages/coverage/fr.md), a checkpoint every ~10
-//   modules, and a mock exam that closes the level (50/100 overall and at least 5/25 in each of CO, CE, PE, PO).
+//   modules, and a mock exam that closes the level (50/100 overall and at
+//   least 5/25 in each of CO, CE, PE, PO).
 // - German follows Goethe-Zertifikat A1–B2 and Goethe C1 / TestDaF: 22–36
 //   modules a level mapped in languages/coverage/de.md, a checkpoint every ~10
 //   modules, a mock that closes each level at 60/100. A1 and A2 count the total;
 //   B1–C1 are modular, so every module has to reach 60% on its own.
-// - English follows Cambridge C1 Advanced, with IELTS 8.0 and the engineer's
-//   interview and async work alongside: four blocks, a part mock after each,
+// - English follows Cambridge B2 First, then C1 Advanced, with IELTS
+//   Academic (6.5 at B2, 8.0 at C1) and the engineer's interview and async
+//   work alongside (languages/coverage/en.md): a B2 stage closed by a B2
+//   First mock, four C1 blocks with a part mock after each, an IELTS block,
 //   and a full mock (all five papers, 60% ≈ Grade C / 180) to close the track.
 //
 // Every module names the skills it trains (the exam's own vocabulary) and a
@@ -52,18 +55,31 @@ export const syllabus = {
           title: "B2 First · Grammar control & Use of English",
           items: [
             { id: "EN-B2-01", title: "Articles: a / the / zero article, the error Russian never prepares you for", skills: ["Use of English", "Writing"], standards: ["B2 First"], canDo: "I can choose a, the or no article in my own sentences, and say why." },
+            { id: "EN-B2-28", title: "Nouns and quantity: countable or not, much / many / few / little, each / every, both / either / neither", skills: ["Use of English", "Writing"], standards: ["B2 First"], canDo: "I can use quantifiers and countable and uncountable nouns accurately." },
             { id: "EN-B2-02", title: "Tenses for a work story: past simple vs present perfect vs past perfect, and the dates that decide", skills: ["Use of English", "Speaking"], standards: ["B2 First", "Executive Tech"], canDo: "I can tell what I did, what I have done and what had happened before, without mixing them." },
+            { id: "EN-B2-27", title: "Habits: used to, would, be / get used to", skills: ["Use of English", "Speaking"], standards: ["B2 First"], canDo: "I can talk about past habits and things I am getting used to." },
             { id: "EN-B2-03", title: "Future and plans: will, going to, present continuous, future perfect for roadmaps and deadlines", skills: ["Use of English", "Speaking"], standards: ["B2 First"], canDo: "I can talk about plans, predictions and deadlines with the right future form." },
             { id: "EN-B2-04", title: "Conditionals 0–3 and mixed, for trade-offs and what-ifs", skills: ["Use of English", "Speaking"], standards: ["B2 First", "Executive Tech"], canDo: "I can explain a trade-off and a past decision with real and unreal conditionals." },
+            { id: "EN-B2-26", title: "Wishes and regrets: wish / if only, would rather, it's time", skills: ["Use of English", "Speaking"], standards: ["B2 First"], canDo: "I can express wishes, regrets and preferences about the present and the past." },
             { id: "EN-B2-05", title: "Questions: word order, indirect questions, tags, asking to clarify", skills: ["Speaking", "Listening"], standards: ["B2 First", "Executive Tech"], canDo: "I can ask a clear, polite question in a meeting or an interview, and check I understood." },
             { id: "EN-B2-06", title: "Modals: obligation, advice, possibility and deduction (must, have to, should, might, can't have)", skills: ["Use of English", "Writing"], standards: ["B2 First"], canDo: "I can say how necessary, likely or advisable something is." },
             { id: "EN-AUDIT-1", audit: true },
             { id: "EN-B2-07", title: "Passive and causative for systems: the job is retried, we had the certificate renewed", skills: ["Use of English", "Writing"], standards: ["B2 First"], canDo: "I can describe what a system does and what was done, without a person as subject." },
             { id: "EN-B2-08", title: "Relative clauses and linking: which / that / whose, although, whereas, despite, however", skills: ["Writing", "Reading"], standards: ["B2 First", "IELTS 6.5"], canDo: "I can join ideas into longer sentences that stay clear." },
+            { id: "EN-B2-30", title: "Participle clauses and reduced relatives: Having deployed the fix, …; the service running on …", skills: ["Writing", "Reading"], standards: ["B2 First", "IELTS 6.5"], canDo: "I can write compact sentences with participle clauses." },
             { id: "EN-B2-09", title: "Gerund or infinitive, and dependent prepositions: responsible for, depend on, used to doing", skills: ["Use of English", "Writing"], standards: ["B2 First"], canDo: "I can pick the verb pattern and the preposition that follow a word." },
+            { id: "EN-B2-29", title: "Comparison in depth: the more … the more, far / slightly / nowhere near as, so / such, too / enough", skills: ["Use of English", "Writing"], standards: ["B2 First", "IELTS 6.5"], canDo: "I can compare with precision and degree." },
+            { id: "EN-B2-31", title: "B2 phrasal verbs for everyday and work English: carry out, set up, put off, come up with", skills: ["Use of English", "Speaking"], standards: ["B2 First", "Executive Tech"], canDo: "I can use the common phrasal verbs of work and daily life." },
+            { id: "EN-B2-25", title: "Reported speech and reporting verbs: backshift, suggest / deny / admit / insist and their patterns", skills: ["Use of English", "Writing"], standards: ["B2 First"], canDo: "I can report what people said and choose a reporting verb with the right pattern." },
+            { id: "EN-AUDIT-2", audit: true },
             { id: "EN-B2-10", title: "B2 First Use of English Parts 1–4: multiple-choice cloze, open cloze, word formation, key word transformations", skills: ["Use of English", "Reading"], standards: ["B2 First"], canDo: "I can do each Use of English task type in the exam's time." },
+            { id: "EN-B2-32", title: "B2 First Reading Parts 5–7: long text with multiple choice, gapped text, multiple matching", skills: ["Reading"], standards: ["B2 First"], canDo: "I can handle the three B2 First reading tasks on time." },
             { id: "EN-B2-11", title: "B2 First Writing: an essay and an email or report in 140–190 words", skills: ["Writing"], standards: ["B2 First", "IELTS 6.5"], canDo: "I can write a clear, organised essay and email for a given reader." },
+            { id: "EN-B2-33", title: "B2 First Writing Part 2: an article, a review, an email or letter, a report", skills: ["Writing"], standards: ["B2 First"], canDo: "I can write each B2 First Part 2 genre in its own register." },
+            { id: "EN-B2-34", title: "B2 First Listening Parts 1–4: short extracts, sentence completion, multiple matching, an interview", skills: ["Listening"], standards: ["B2 First"], canDo: "I can handle the four B2 First listening tasks." },
             { id: "EN-B2-12", title: "B2 listening and speaking: following a call, describing my job and projects, B2 First Speaking Parts 1–4", skills: ["Listening", "Speaking"], standards: ["B2 First", "IELTS 6.5", "Executive Tech"], canDo: "I can follow a work call and talk about my projects for two minutes with few long pauses." },
+            { id: "EN-B2-35", title: "B2 First Speaking Parts 1–4: interview, long turn with photos, collaborative task, discussion", skills: ["Speaking"], standards: ["B2 First"], canDo: "I can handle the four B2 First speaking tasks." },
+            { id: "EN-B2-36", title: "IELTS at 6.5: the four papers, the band descriptors and how 6.5 maps to B2", skills: ["Reading", "Writing", "Listening", "Speaking"], standards: ["IELTS 6.5"], canDo: "I know what IELTS Academic asks for and what a 6.5 needs in each paper." },
             { id: "EN-EXAM-B2", exam: { title: "Cambridge B2 First mock", parts: ["Use of English", "Reading", "Writing", "Listening", "Speaking"], pass: 60, certifies: "B2" } },
           ],
         },
@@ -74,8 +90,13 @@ export const syllabus = {
             { id: "EN-C1-02", title: "Collocations, academic and engineering: tight coupling, sustained load, pose a risk, draw a conclusion (CAE Part 1)", skills: ["Use of English", "Writing"], standards: ["CAE C1", "IELTS 8.0"], canDo: "I can choose the word that collocates, not just the one that means the right thing." },
             { id: "EN-C1-03", title: "High-register phrasal verbs: roll out, phase out, iron out, account for, bear out (CAE Part 2 open cloze)", skills: ["Use of English", "Speaking"], standards: ["CAE C1", "Executive Tech"], canDo: "I can use phrasal verbs that suit a design review as well as a chat." },
             { id: "EN-C1-04", title: "Word formation: Latinate prefixes and suffixes, nominalisations (CAE Part 3)", skills: ["Use of English", "Reading"], standards: ["CAE C1"], canDo: "I can build the right form of a word from its root in context." },
+            { id: "EN-C1-37", title: "Open cloze at C1: the grammar words that carry a text — prepositions, determiners, linkers (CAE Part 2)", skills: ["Use of English"], standards: ["CAE C1"], canDo: "I can fill grammar gaps in a C1 text reliably." },
             { id: "EN-C1-05", title: "Key word transformations: saying it another way without losing the meaning (CAE Part 4)", skills: ["Use of English", "Speaking"], standards: ["CAE C1", "Executive Tech"], canDo: "I can rephrase a sentence on the spot, which is how I recover mid-answer in an interview." },
+            { id: "EN-C1-38", title: "Advanced passive and reporting: it is thought that, is said to have, there is believed to be", skills: ["Use of English", "Writing"], standards: ["CAE C1", "IELTS 8.0"], canDo: "I can report claims impersonally, as formal and academic English does." },
+            { id: "EN-C1-39", title: "Ellipsis and substitution: so, not, do so, one(s)", skills: ["Use of English", "Speaking"], standards: ["CAE C1"], canDo: "I can avoid repetition the way fluent speakers do." },
+            { id: "EN-C1-40", title: "Advanced modals: needn't have vs didn't need to, might well, should have, be bound to", skills: ["Use of English", "Speaking"], standards: ["CAE C1", "Executive Tech"], canDo: "I can express fine shades of necessity, probability and criticism." },
             { id: "EN-C1-06", title: "Idioms that land in a tech room, and the dated ones to drop", skills: ["Use of English", "Reading"], standards: ["CAE C1", "Executive Tech"], canDo: "I can recognise idiomatic meaning in a text and use a few idioms naturally." },
+            { id: "EN-C1-41", title: "CAE Reading Parts 5–8: long text, cross-text matching, gapped text, multiple matching", skills: ["Reading"], standards: ["CAE C1"], canDo: "I can handle the four C1 Advanced reading tasks on time." },
             { id: "EN-EXAM-1", exam: { title: "CAE Reading & Use of English mock", parts: ["Use of English", "Reading"], pass: 60 } },
           ],
         },
@@ -84,9 +105,12 @@ export const syllabus = {
           items: [
             { id: "EN-C1-07", title: "Essay architecture: thesis, two points, a balanced evaluation in 220–260 words (CAE Writing Part 1)", skills: ["Writing"], standards: ["CAE C1"], canDo: "I can plan and write an essay that weighs two points and reaches a justified view." },
             { id: "EN-C1-08", title: "Concession and counter-argument: admittedly, while it is true that, granted … yet", skills: ["Writing", "Speaking"], standards: ["CAE C1", "IELTS 8.0", "Executive Tech"], canDo: "I can concede a point without giving up my position." },
+            { id: "EN-C1-42", title: "The subjunctive and formal structures: insist that he be, were it not for, should you need", skills: ["Writing"], standards: ["CAE C1"], canDo: "I can use the formal structures of written English." },
             { id: "EN-C1-09", title: "Emphasis: inversion (Not only did we cut latency…), cleft sentences, fronting", skills: ["Writing", "Speaking"], standards: ["CAE C1", "Executive Tech"], canDo: "I can put the weight of a sentence where I want it." },
             { id: "EN-C1-10", title: "Hedging and modality: certainty scales, softening without sounding unsure", skills: ["Writing", "Speaking"], standards: ["CAE C1", "IELTS 8.0", "Executive Tech"], canDo: "I can say exactly how sure I am." },
             { id: "EN-C1-11", title: "Cohesion: discourse markers, reference, signposting across paragraphs", skills: ["Writing", "Reading"], standards: ["CAE C1", "IELTS 8.0"], canDo: "I can make a long text easy to follow, and follow the logic of one." },
+            { id: "EN-C1-43", title: "Complex noun phrases and the nominal style of academic writing", skills: ["Writing", "Reading"], standards: ["CAE C1", "IELTS 8.0"], canDo: "I can read and write dense academic noun phrases." },
+            { id: "EN-C1-44", title: "Academic vocabulary: undermine, constitute, derive, implication — the academic word list in use", skills: ["Writing", "Reading"], standards: ["CAE C1", "IELTS 8.0"], canDo: "I can use academic vocabulary precisely in essays." },
             { id: "EN-C1-12", title: "IELTS Writing Task 2 at band 8: 250+ words in 40 minutes against the band descriptors", skills: ["Writing"], standards: ["IELTS 8.0"], canDo: "I can write a full argued essay under time and check it against the band 8 descriptors." },
             { id: "EN-EXAM-2", exam: { title: "CAE Writing Part 1 essay mock", parts: ["Writing"], pass: 60 } },
           ],
@@ -96,6 +120,8 @@ export const syllabus = {
           items: [
             { id: "EN-C1-13", title: "Proposals: an RFC or ADR written as a CAE proposal (context, options, recommendation)", skills: ["Writing"], standards: ["CAE C1", "Executive Tech"], canDo: "I can propose an architecture change and recommend one option with reasons." },
             { id: "EN-C1-14", title: "Reports: incident postmortems with blameless language, timeline and remediation", skills: ["Writing"], standards: ["CAE C1", "Executive Tech"], canDo: "I can report what happened, why, and what changes, without blame." },
+            { id: "EN-C1-45", title: "CAE Writing Part 2: the review and the formal letter or email", skills: ["Writing"], standards: ["CAE C1"], canDo: "I can write a C1 review and a formal letter in the right register." },
+            { id: "EN-C1-46", title: "Register control: the same message formal, neutral and informal", skills: ["Writing", "Use of English"], standards: ["CAE C1", "Executive Tech"], canDo: "I can shift register to suit the reader." },
             { id: "EN-C1-15", title: "Slack and PR descriptions: bottom line first, async-friendly, no filler", skills: ["Writing"], standards: ["Executive Tech"], canDo: "I can write a message that a busy reader acts on without a follow-up question." },
             { id: "EN-C1-16", title: "Code review and feedback tone: nits, blocking concerns, praise that isn't empty", skills: ["Writing"], standards: ["Executive Tech"], canDo: "I can give critical feedback in writing that keeps the relationship." },
             { id: "EN-C1-17", title: "Executive summaries and reviews: BLUF, three-sentence updates, numbers that carry the point", skills: ["Writing", "Reading"], standards: ["CAE C1", "Executive Tech"], canDo: "I can summarise a long document in three sentences for an executive." },
@@ -107,12 +133,31 @@ export const syllabus = {
           title: "Block 4 · Spontaneous speaking & interviews",
           items: [
             { id: "EN-C1-19", title: "Long turn: compare and evaluate trade-offs for one minute without pausing (CAE Speaking Part 2)", skills: ["Speaking"], standards: ["CAE C1", "Executive Tech"], canDo: "I can compare two options and judge them for a full minute, fluently." },
+            { id: "EN-C1-48", title: "CAE Speaking Parts 1–2: the interview and the long turn with three pictures", skills: ["Speaking"], standards: ["CAE C1"], canDo: "I can handle the C1 Advanced interview and long turn." },
             { id: "EN-C1-20", title: "Thinking aloud in system design: framing, assumptions, back-of-envelope, trade-offs", skills: ["Speaking", "Listening"], standards: ["Executive Tech"], canDo: "I can reason out loud so the interviewer follows every step." },
             { id: "EN-C1-21", title: "Collaborative task and discussion: defending a position, disagreeing politely (CAE Parts 3–4)", skills: ["Speaking", "Listening"], standards: ["CAE C1", "IELTS 8.0", "Executive Tech"], canDo: "I can build on what the other person said, disagree, and move the discussion to a decision." },
             { id: "EN-C1-22", title: "Behavioral STAR → Staff-level STAR: scope, trade-off, measurable result, what I'd change", skills: ["Speaking"], standards: ["Executive Tech"], canDo: "I can tell a project story that shows Staff-level scope in two minutes." },
+            { id: "EN-C1-47", title: "CAE Listening Parts 1–4: short extracts, sentence completion, a long interview, multiple matching", skills: ["Listening"], standards: ["CAE C1"], canDo: "I can handle the four C1 Advanced listening tasks." },
+            { id: "EN-C1-49", title: "Accents and fast speech: British, American and international English at speed", skills: ["Listening"], standards: ["CAE C1", "IELTS 8.0", "Executive Tech"], canDo: "I can follow fast speech in different accents." },
             { id: "EN-C1-23", title: "Connected speech: linking, weak forms, stress, fillers → strategic pauses", skills: ["Listening", "Speaking"], standards: ["CAE C1", "IELTS 8.0"], canDo: "I can follow fast natural speech and sound natural myself." },
             { id: "EN-C1-24", title: "The 60-second pitch and rate talk without Russian syntax", skills: ["Speaking"], standards: ["Executive Tech"], canDo: "I can open an interview and close a rate conversation with confidence." },
             { id: "EN-EXAM-4", exam: { title: "CAE Listening & Speaking mock + one interview round", parts: ["Listening", "Speaking"], pass: 60 } },
+          ],
+        },
+        {
+          title: "Block 5 · IELTS Academic band 8.0",
+          items: [
+            { id: "EN-C1-52", title: "The language of data: trends, proportions, approximations (rose sharply, roughly a third)", skills: ["Writing", "Speaking"], standards: ["IELTS 8.0", "Executive Tech"], canDo: "I can describe numbers and trends accurately and with variety." },
+            { id: "EN-C1-50", title: "IELTS Writing Task 1: line and bar charts, tables — overview, key features, comparisons in 150+ words", skills: ["Writing"], standards: ["IELTS 8.0"], canDo: "I can describe a chart or table at band 8 in 20 minutes." },
+            { id: "EN-C1-51", title: "IELTS Writing Task 1: processes and maps", skills: ["Writing"], standards: ["IELTS 8.0"], canDo: "I can describe a process or a change on a map clearly." },
+            { id: "EN-C1-53", title: "IELTS Reading I: True / False / Not Given and Yes / No / Not Given", skills: ["Reading"], standards: ["IELTS 8.0"], canDo: "I can tell a statement that is false from one that is not given." },
+            { id: "EN-C1-54", title: "IELTS Reading II: matching headings, information and features; sentence and summary completion", skills: ["Reading"], standards: ["IELTS 8.0"], canDo: "I can handle the main IELTS reading question types." },
+            { id: "EN-C1-55", title: "IELTS Reading III: three passages in 60 minutes — skimming, scanning and time control", skills: ["Reading"], standards: ["IELTS 8.0"], canDo: "I can finish IELTS Reading in time with high accuracy." },
+            { id: "EN-C1-56", title: "IELTS Listening: the four sections; spelling, number and distractor traps; form, map and diagram completion", skills: ["Listening"], standards: ["IELTS 8.0"], canDo: "I can handle all four IELTS listening sections without losing marks to traps." },
+            { id: "EN-C1-57", title: "IELTS Speaking Parts 1–2: short answers that develop, the cue card in two minutes", skills: ["Speaking"], standards: ["IELTS 8.0"], canDo: "I can answer Part 1 naturally and speak for two minutes on a cue card." },
+            { id: "EN-C1-58", title: "IELTS Speaking Part 3: abstract discussion at band 8 — fluency, lexical resource, range", skills: ["Speaking"], standards: ["IELTS 8.0"], canDo: "I can discuss abstract questions at band 8." },
+            { id: "EN-C1-59", title: "IELTS band 8: what separates 7 from 8 in each criterion, and the test-day plan", skills: ["Reading", "Writing", "Listening", "Speaking"], standards: ["IELTS 8.0"], canDo: "I know what band 8 needs in each paper and criterion." },
+            { id: "EN-AUDIT-3", audit: true },
             { id: "EN-EXAM-C1", exam: { title: "Cambridge C1 Advanced (CAE) & Executive Mock", parts: ["Use of English", "Reading", "Writing", "Listening", "Speaking"], pass: 60, certifies: "C1", final: true } },
           ],
         },
