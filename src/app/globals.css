@@ -728,3 +728,32 @@ p.node__status { font-size: 0.74rem; margin: 6px 0 0; }
 .exam-form__max { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 400; color: var(--text-3); }
 .exam-form__part input { width: 86px; min-height: 40px; padding: 6px 10px; font: inherit; font-weight: 400; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--raised); color: var(--text); }
 .exam-form__part input[aria-invalid="true"] { border-color: var(--again); }
+
+/* In-app lesson: Claude's lesson, the practice and the dictation button. */
+.lesson__empty { border: 1px dashed var(--line-strong); border-radius: var(--radius); padding: 16px 18px; margin-top: 12px; background: var(--surface); }
+.lesson__empty p { margin: 0 0 6px; max-width: 62ch; }
+.lesson__meta { color: var(--text-3); font-size: 0.86rem; min-height: 1em; }
+.lesson__goal { border-left: 3px solid var(--rule-red); padding: 4px 0 4px 14px; margin-top: 14px; }
+.lesson__goal .prose { margin-top: 4px; font-size: 1.08rem; }
+.lesson__traps { margin-top: 26px; padding: 14px 18px 4px; border-radius: var(--radius); background: var(--accent-soft); }
+.lesson__traps h3, .lesson__practice h3, .lesson__cards h3 { margin: 0; font-size: 1.05rem; }
+.lesson__traps .prose { margin-top: 6px; }
+.lesson__practice, .lesson__cards { margin-top: 30px; }
+.lesson__fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.lesson__score { margin: 10px 0 0; }
+.lesson__ticked { color: var(--good); font-weight: 650; font-size: 0.94rem; }
+.lesson__card { display: block; }
+.lesson__card details { padding: 2px 0; }
+.lesson__card summary { cursor: pointer; }
+.lesson__card .prose { margin-top: 4px; font-size: 0.94rem; }
+.lesson__rewrite { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 0.9rem; color: var(--text-2); }
+.quiz__q .prose { margin: 0; font-size: 1rem; }
+.quiz__q .prose p:first-child { margin-top: 0; }
+.dictate { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
+.dictate__note { color: var(--text-3); font-size: 0.84rem; }
+.btn--small { padding: 5px 10px; font-size: 0.86rem; }
+.dictate__on { border-color: var(--again); color: var(--again); }
+@media (prefers-reduced-motion: no-preference) {
+  .dictate__on span { animation: dictate-pulse 1.2s ease-in-out infinite; }
+}
+@keyframes dictate-pulse { 50% { opacity: 0.3; } }

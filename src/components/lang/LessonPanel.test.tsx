@@ -1,0 +1,117 @@
+// @vitest-environment jsdom
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { cleanup, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { buildSyllabus } from "@/core/languages";
+import { clearLanguageProgress, readLanguageProgress, setLanguagesTransport } from "@/lib/languageProgress";
+import { LessonPanel, type LessonView } from "./LessonPanel";
+
+const refresh = vi.fn();
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
+
+const skills = [
+  { id: "CO", label: "Compréhension de l'oral" },
+  { id: "PO", label: "Production orale" },
+];
+const syllabus = buildSyllabus({
+  started: "2026-12-07",
+  tracks: ["en", "de", "fr"].map((id) => ({
+    id,
+    title: id,
+    subtitle: "x",
+    span: "x",
+    exam: { family: "Test exam", skills },
+    groups: [{ title: "g", items: [{ id: `${id.toUpperCase()}-A1-01`, title: "Sounds", skills: ["CO"], canDo: "I can do the thing." }] }],
+  })),
+});
+
+const kinds = ["recognize", "transform", "produce", "translate", "speak"] as const;
+const lesson: LessonView = {
+  createdAt: Date.UTC(2026, 11, 10),
+  goal: <p>Read French aloud.</p>,
+  body: <h2>Why</h2>,
+  traps: <p>librairie</p>,
+  tasks: kinds.map((kind, i) => ({ kind, prompt: <p>Task {i + 1}</p>, reference: <p>Key {i + 1}</p> })),
+  cards: [{ prompt: "être?", shortAnswer: <p>to be</p> }],
+};
+const base = { moduleId: "FR-A1-01", track: syllabus.tracks.find((t) => t.id === "fr")!, claude: true, database: true, failed: false, lesson: null, practice: null };
+
+const reply = (body: unknown, status = 200) => Promise.resolve(new Response(JSON.stringify(body), { status }));
+
+beforeEach(() => {
+  localStorage.clear();
+  setLanguagesTransport(null);
+  clearLanguageProgress();
+});
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+describe("LessonPanel", () => {
+  it("asks for the lesson to be written and re-renders the page", async () => {
+    const fetch = vi.fn().mockReturnValueOnce(reply({ lesson: {}, stored: true }));
+    vi.stubGlobal("fetch", fetch);
+    render(<LessonPanel {...base} />);
+    await userEvent.click(screen.getByRole("button", { name: "Write the lesson" }));
+    expect(JSON.parse(fetch.mock.calls[0]![1].body)).toEqual({ module: "FR-A1-01", fresh: false });
+    expect(refresh).toHaveBeenCalled();
+  });
+
+  it("shows why it can't write one: Claude off, no database, a read failure, or Claude's own error", async () => {
+    render(<LessonPanel {...base} claude={false} />);
+    expect(screen.getByText(/ANTHROPIC_API_KEY/)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Write the lesson" })).toBeNull();
+    cleanup();
+    render(<LessonPanel {...base} database={false} />);
+    expect(screen.getByText(/No database/)).toBeTruthy();
+    cleanup();
+    render(<LessonPanel {...base} failed />);
+    expect(screen.getByRole("alert").textContent).toContain("Couldn't load the lesson.");
+    await userEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(refresh).toHaveBeenCalled();
+    cleanup();
+    vi.stubGlobal("fetch", vi.fn().mockReturnValueOnce(reply({ message: "Claude is rate-limiting right now." }, 429)));
+    render(<LessonPanel {...base} />);
+    await userEvent.click(screen.getByRole("button", { name: "Write the lesson" }));
+    expect((await screen.findByRole("alert")).textContent).toContain("rate-limiting");
+  });
+
+  it("checks the practice with Claude, shows the key after, and ticks the steps", async () => {
+    const fetch = vi.fn().mockReturnValueOnce(reply({ practice: { answers: ["a", "", "", "", ""], results: kinds.map((_, i) => ({ correct: i === 0, feedback: i === 0 ? "" : "Use être." })), score: 1, graded: "claude", at: 1 } }));
+    vi.stubGlobal("fetch", fetch);
+    render(<LessonPanel {...base} lesson={lesson} />);
+    expect(screen.getByRole("heading", { name: "Why" })).toBeTruthy();
+
+    // Practice starts without the key, and the check needs at least one answer.
+    expect(screen.queryByText("Key 1")).toBeNull();
+    const check = screen.getByRole("button", { name: "Check my answers" });
+    expect(check.matches(":disabled")).toBe(true);
+    await userEvent.type(screen.getByRole("textbox", { name: "Task 1" }), "a");
+    await userEvent.click(check);
+
+    expect(await screen.findByText(/1 of 5/)).toBeTruthy();
+    expect(screen.getAllByText("Use être.")).toHaveLength(4);
+    expect(screen.getByText("Key 1")).toBeTruthy();
+    expect(readLanguageProgress()["FR-A1-01"]?.steps).toBe(2);
+
+    await userEvent.click(screen.getByRole("button", { name: "I've worked through the lesson" }));
+    expect(readLanguageProgress()["FR-A1-01"]?.steps).toBe(3);
+    expect(screen.getByRole("status").textContent).toContain("Lesson step ticked");
+  });
+
+  it("without Claude shows the key for self-marking and saves the marks", async () => {
+    const fetch = vi.fn().mockReturnValueOnce(reply({ practice: { answers: ["a", "", "", "", ""], results: kinds.map((_, i) => ({ correct: i === 0, feedback: "" })), score: 1, graded: "self", at: 1 } }));
+    vi.stubGlobal("fetch", fetch);
+    render(<LessonPanel {...base} claude={false} lesson={lesson} />);
+
+    await userEvent.type(screen.getByRole("textbox", { name: "Task 1" }), "a");
+    await userEvent.click(screen.getByRole("button", { name: "Show the key and mark them myself" }));
+    expect(screen.getByText("Key 1")).toBeTruthy();
+    await userEvent.click(screen.getAllByRole("checkbox", { name: "I got this one" })[0]!);
+    await userEvent.click(screen.getByRole("button", { name: "Save my marks" }));
+
+    expect(JSON.parse(fetch.mock.calls[0]![1].body).marks).toEqual([true, false, false, false, false]);
+    expect(await screen.findByText(/Marked by you/)).toBeTruthy();
+  });
+});

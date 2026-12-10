@@ -4,18 +4,20 @@ import { notFound } from "next/navigation";
 import { domainOf } from "@/core/content";
 import { commandFor, fromSlug, mediaFor, siblings, skillLabel, toSlug } from "@/core/languages";
 import { getLibrary } from "@/lib/library";
-import { cheatsheet, media, mediaProtocol, syllabus, trackById } from "@/lib/languages";
+import { cheatsheet, media, mediaProtocol, trackById } from "@/lib/languages";
 import { ModulePanel } from "@/components/lang/ModulePanel";
 import { CopyCommand } from "@/components/lang/CopyCommand";
+import { LessonPanel, type LessonView } from "@/components/lang/LessonPanel";
+import { Markdown } from "@/components/Markdown";
+import type { StoredLesson } from "@/core/tutor";
+import { serverEnv } from "@/lib/env";
+import { lessonState } from "@/lib/tutor";
 import { i18n } from "@/i18n";
 
-export const revalidate = 300;
+// The lesson and the last practice live in the database and change as you study.
+export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ locale: string; track: string; module: string }> };
-
-export function generateStaticParams() {
-  return syllabus.tracks.flatMap((t) => t.modules.map((m) => ({ track: t.id, module: toSlug(m.id) })));
-}
 
 async function resolve(params: Params["params"]) {
   const p = await params;
@@ -27,6 +29,19 @@ async function resolve(params: Params["params"]) {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const r = await resolve(params);
   return { title: r ? `${r.m.id} · ${r.m.title}` : (await i18n(params)).t.meta.notFound };
+}
+
+/** Claude's markdown rendered here, on the server; react-markdown escapes any HTML in it. */
+function lessonView(s: StoredLesson): LessonView {
+  const l = s.lesson;
+  return {
+    createdAt: s.createdAt,
+    goal: <Markdown>{l.goal}</Markdown>,
+    body: <Markdown>{l.body}</Markdown>,
+    traps: <Markdown>{l.traps}</Markdown>,
+    tasks: l.tasks.map((t) => ({ kind: t.kind, prompt: <Markdown>{t.prompt}</Markdown>, reference: <Markdown>{t.reference}</Markdown> })),
+    cards: l.cards.map((c) => ({ prompt: c.prompt, shortAnswer: <Markdown>{c.shortAnswer}</Markdown> })),
+  };
 }
 
 export default async function ModulePage({ params }: Params) {
@@ -43,6 +58,7 @@ export default async function ModulePage({ params }: Params) {
   const sections = cheatsheet.filter((s) => s.tracks.includes(track.id));
   const { prev, next } = siblings(track, m.id);
   const cmd = commandFor(m);
+  const ls = m.kind === "module" ? await lessonState(m.id) : null;
 
   return (
     <div className={`page page--narrow band--${track.id}`}>
@@ -91,9 +107,21 @@ export default async function ModulePage({ params }: Params) {
 
       <ModulePanel module={m} track={track} />
 
-      <div className="section">
-        <CopyCommand command={cmd} label={m.kind === "exam" ? L.runExam : m.kind === "audit" ? L.runCheckpoint : L.runLesson} />
-      </div>
+      {m.kind === "module" ? (
+        <LessonPanel
+          moduleId={m.id}
+          track={track}
+          claude={Boolean(serverEnv().anthropicKey)}
+          database={ls?.database ?? false}
+          failed={Boolean(ls?.error)}
+          lesson={ls?.lesson ? lessonView(ls.lesson) : null}
+          practice={ls?.practice ?? null}
+        />
+      ) : (
+        <div className="section">
+          <CopyCommand command={cmd} label={m.kind === "exam" ? L.runExam : L.runCheckpoint} />
+        </div>
+      )}
 
       {m.kind === "module" && (
         <section className="section" aria-labelledby="cards-title">

@@ -18,6 +18,7 @@ progress in Neon through an API route, cards through validate → seed → Conte
 | `src/core/content.ts` | card schema incl. the optional language fields; `domain` absent = interview |
 | `src/core/languages.ts` | syllabus validation, statuses (locked → available → in-progress → completed), checkpoints, exam scoring (`scoreExam`: total + per-part floor), schedule |
 | `language_modules` table, `/api/languages` | progress: step ticks, completion, checkpoint and exam scores (later change wins) |
+| `src/core/tutor.ts`, `language_lessons` / `language_practice`, `/api/languages/lesson` and `/practice` | in-app lessons: Claude writes a module's lesson once (prompt carries the rules below), the page renders it from Neon; Claude grades the five practice tasks, or the learner self-marks without a key |
 | `scripts/languages.mjs` (`npm run lang -- …`) | the skills' way to read and record progress, through the API |
 | `/lang`, `/lang/<en/fr/de>`, `/lang/<track>/<module>` | Roadmap & Schedule, each track's path, a module's steps and cards |
 | `/review?domain=fr` | a language's own review queue and daily new-card budget |
