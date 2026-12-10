@@ -10,7 +10,7 @@ type Recognition = {
   continuous: boolean;
   interimResults: boolean;
   onresult: ((e: { resultIndex: number; results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }) => void) | null;
-  onerror: (() => void) | null;
+  onerror: ((e: { error: string }) => void) | null;
   onend: (() => void) | null;
   start(): void;
   stop(): void;
@@ -34,7 +34,7 @@ const noop = () => () => {};
 export function Dictate({ lang, onText }: { lang: LangDomain; onText: (text: string) => void }) {
   const supported = useSyncExternalStore(noop, () => ctor() !== null, () => false);
   const [on, setOn] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<string | null>(null);
   const rec = useRef<Recognition | null>(null);
   const L = useT().lang.lesson;
 
@@ -59,15 +59,18 @@ export function Dictate({ lang, onText }: { lang: LangDomain; onText: (text: str
         if (res?.isFinal && res[0]) onText(res[0].transcript.trim());
       }
     };
-    r.onerror = () => setFailed(true);
+    // "aborted" is our own stop; the rest say why it didn't work.
+    r.onerror = (e) => {
+      if (e.error !== "aborted") setFailed(e.error === "not-allowed" || e.error === "service-not-allowed" ? L.micDenied : e.error === "no-speech" ? L.noSpeech : e.error === "network" ? L.recognitionOffline : L.dictateFailed);
+    };
     r.onend = () => setOn(false);
     rec.current = r;
-    setFailed(false);
+    setFailed(null);
     try {
       r.start();
       setOn(true);
     } catch {
-      setFailed(true);
+      setFailed(L.dictateFailed);
     }
   }
 
@@ -77,7 +80,7 @@ export function Dictate({ lang, onText }: { lang: LangDomain; onText: (text: str
         <span aria-hidden="true">{on ? "■" : "●"}</span> {on ? L.stop : L.dictate}
       </button>
       <span className="dictate__note" aria-live="polite">
-        {on ? L.listening : failed ? L.dictateFailed : L.dictateNote}
+        {on ? L.listening : (failed ?? L.dictateNote)}
       </span>
     </div>
   );

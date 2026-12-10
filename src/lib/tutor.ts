@@ -16,6 +16,7 @@ export function lessonContext(m: LangModule): LessonContext {
     track,
     module: m,
     skills: (m.align?.skills ?? []).map((s) => `${s} (${skillLabel(track, s)})`),
+    studied: track.modules.slice(0, track.modules.findIndex((x) => x.id === m.id)).filter((x) => x.kind === "module").map((x) => `${x.id} · ${x.title}`),
     cheatsheet: cheatsheet.filter((s) => s.tracks.includes(m.track)).map((s) => `${s.id}: ${s.title}`),
   };
 }
