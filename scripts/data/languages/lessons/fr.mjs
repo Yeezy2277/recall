@@ -2048,6 +2048,354 @@ EN *gentle* — «мягкий, нежный», *gentleman* — «благоро
     ],
   },
 
+  // ------------------------------------------------------------------ FR-A1-45
+  {
+    moduleId: "FR-A1-45",
+    goal: "Прочитать меню, купить продукты на рынке и рассказать, что вы едите и пьёте: *prendre, boire, manger*, количества.",
+    body: `## Три глагола еды
+
+| | prendre (брать) | boire (пить) | manger (есть) |
+|---|---|---|---|
+| je | prends | bois | mange |
+| tu | prends | bois | manges |
+| il, elle | prend | boit | mange |
+| nous | prenons | buvons | mang**e**ons |
+| vous | prenez | buvez | mangez |
+| ils, elles | pre**nn**ent | boivent | mangent |
+
+- **prendre** — «брать», а в кафе и за столом «взять, заказать, съесть, выпить»: *Je prends un café.* В *ils prennent* двойная n и звук [ɛ]: [pʁɛn]. Лат. *prehendere* «хватать» (EN *comprehend*, *apprehend*).
+- **boire** < лат. *bibere* (ES *beber*, EN *beverage*). Корень меняется: *bois / buvons / boivent* — следы разных ударных и безударных форм латинского слова.
+- **manger** — правильный на -er, но в *nous mangeons* стоит e, чтобы g осталась мягкой [ʒ] перед o. Лат. *mandūcāre* «жевать» (ES *comer* — другое слово, от *comedere*).
+
+## Сколько: общее и конкретное
+
+Из модуля про кафе вы знаете *du, de la, des* («сколько-то») и *un kilo de*. Три правила:
+
+1. **Вкус — определённый артикль**: *J'aime **le** fromage* (сыр вообще).
+2. **Едим порцию — частичный артикль**: *Je mange **du** fromage* (какое-то количество сыра).
+3. **После количества и после отрицания — просто de**: *un kilo **de** pommes*, *beaucoup **de** pain*, *Je ne mange **pas de** viande*.
+
+| Количество | Значение |
+|---|---|
+| un peu de | немного |
+| beaucoup de | много |
+| un kilo de, 500 grammes de | килограмм, 500 граммов |
+| une bouteille de, un verre de | бутылка, стакан |
+| une tranche de | ломтик |
+| une boîte de | банка, коробка |
+| trop de | слишком много |
+
+Русскому это знакомо: «немного хлеба», «бутылка воды» — тоже родительный падеж после количества.
+
+## Меню в ресторане
+
+Французский обед из трёх частей: **l'entrée** (закуска — не «вход» и не EN *entrée*, которая в США значит основное блюдо), **le plat** (основное блюдо), **le dessert**. *La formule* или *le menu* — набор по фиксированной цене; *à la carte* — по отдельности.
+
+- *Je voudrais la formule à 18 euros.* — Я бы хотел комплексный обед за 18 евро.
+- *Comme plat, je prends le poulet.* — На основное беру курицу.
+- *Et comme boisson ?* — А из напитков?
+- *L'addition, s'il vous plaît.*
+
+*Service compris* — чаевые включены.
+
+## На рынке
+
+- *Je voudrais un kilo de tomates, s'il vous plaît.*
+- *Et avec ça ?* — Что-нибудь ещё? *C'est tout, merci.* — Это всё.
+- *Ça fait combien ?* — Сколько с меня?
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| la viande, le poulet, le poisson | мясо, курица, рыба |
+| les légumes, les fruits | овощи, фрукты |
+| les tomates, les pommes de terre | помидоры, картофель |
+| le riz, les pâtes | рис, макароны |
+| le fromage, le beurre, les œufs | сыр, масло, яйца |
+| le lait, le jus d'orange, le vin | молоко, апельсиновый сок, вино |
+| l'entrée, le plat, le dessert | закуска, основное, десерт |
+| la boisson | напиток |
+| le petit-déjeuner, le déjeuner, le dîner | завтрак, обед, ужин |
+| un peu de, trop de, une tranche de | немного, слишком много, ломтик |
+| Et avec ça ? C'est tout. | Что-то ещё? Это всё. |
+| végétarien, végétarienne | вегетарианец |`,
+    traps: `- **l'entrée** — закуска, а не «вход» в ресторане и не главное блюдо, как в американском меню.
+- **после pas — de**: *Je ne bois pas **de** vin*, не ~~pas du vin~~.
+- **ils prennent** [pʁɛn] — двойная n, гласная меняется; не ~~ils prendent~~.
+- **les pommes de terre** — картофель (букв. «земляные яблоки»); *les pommes* — яблоки.
+- **le raisin** — виноград, а не изюм (изюм — *les raisins secs*).
+- **œufs** во множественном [ø]: f не читается, а в *un œuf* [œf] читается.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Прочитайте меню и ответьте по-русски: сколько стоит обед, что можно взять на закуску и включены ли чаевые? *Formule midi 16 € : entrée + plat ou plat + dessert. Entrées : salade de tomates, soupe du jour. Plats : poulet et riz, poisson et légumes. Desserts : tarte aux pommes, fromage. Boisson non comprise. Service compris.*",
+        reference: "Обед стоит 16 евро: закуска и основное или основное и десерт (три блюда нельзя). На закуску — салат из помидоров или суп дня. Напиток не входит. Чаевые включены (*service compris*).",
+        points: ["16 €, два блюда, а не три", "салат из помидоров или суп дня", "напиток не входит", "чаевые включены"],
+      },
+      {
+        kind: "transform",
+        prompt: "Вставьте du, de la, des, le, la, les или de: 1) J'aime ___ poisson. 2) Je mange ___ poisson le vendredi. 3) Je ne mange pas ___ viande. 4) Un kilo ___ tomates. 5) Je bois ___ lait le matin. 6) Il y a beaucoup ___ fromages en France.",
+        reference: "1) *le* (вкус); 2) *du* (порция); 3) *de* (после pas); 4) *de* (после количества); 5) *du*; 6) *de* (после beaucoup).",
+        points: ["вкус — le / la / les", "порция — du / de la", "после pas и количества — de"],
+      },
+      {
+        kind: "produce",
+        prompt: "Проспрягайте: 1) nous (manger) 2) ils (prendre) 3) vous (boire) 4) je (boire) 5) elles (boire).",
+        reference: "1) *nous mangeons*; 2) *ils prennent*; 3) *vous buvez*; 4) *je bois*; 5) *elles boivent*.",
+        points: ["mangeons с e", "prennent — двойная n", "buvez, bois, boivent — меняющийся корень"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите диалог на рынке: «— Здравствуйте, мадам. Я бы хотел килограмм помидоров и немного сыра, пожалуйста. — Что-нибудь ещё? — Бутылку молока. Это всё. Сколько с меня?»",
+        reference: "*— Bonjour, madame. Je voudrais un kilo de tomates et un peu de fromage, s'il vous plaît. — Et avec ça ? — Une bouteille de lait. C'est tout. Ça fait combien ?*",
+        points: ["un kilo de tomates, un peu de fromage", "Et avec ça ?", "une bouteille de lait", "Ça fait combien ?"],
+      },
+      {
+        kind: "speak",
+        prompt: "DELF A1, Production orale, часть 1: экзаменатор спрашивает *Qu'est-ce que vous mangez le matin ? Et le soir ?* Ответьте 5–6 фразами: что вы едите и пьёте, что любите и чего не едите. Нажмите «Диктовать».",
+        reference: "Например: *Le matin, je bois du café et je mange du pain avec du beurre. À midi, je prends un plat au restaurant. Le soir, je mange des légumes et du poisson. J'aime beaucoup le fromage, mais je ne mange pas de viande. Je ne bois pas de lait.*",
+        points: ["du / de la для порции", "le / la для вкуса", "pas de после отрицания", "prendre или boire в правильной форме"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-a1-45-pas-de",
+        cardType: "grammar",
+        prompt: "«Я не пью вина»: pas du vin или pas de vin?",
+        shortAnswer: "*Je ne bois pas de vin.* После отрицания и после количества (*beaucoup de, un kilo de*) — просто *de*.",
+        answer: `| | |
+|---|---|
+| вкус | *J'aime le vin.* |
+| порция | *Je bois du vin.* |
+| отрицание | *Je ne bois pas de vin.* |
+| количество | *un verre de vin, beaucoup de vin* |
+
+Русский делает то же: «не пью вина», «стакан вина» — родительный падеж.`,
+        say: "J'aime le vin. Je bois du vin. Je ne bois pas de vin. Un verre de vin.",
+        tags: ["partitive"],
+      },
+      {
+        slug: "fr-a1-45-boire",
+        cardType: "grammar",
+        prompt: "Проспрягайте «boire».",
+        shortAnswer: "*je bois, tu bois, il boit, nous buvons, vous buvez, ils boivent*.",
+        answer: `Корень меняется: *boi-* под ударением в ед. числе и в *boivent*, *buv-* в *nous, vous*. Это следы латинского *bibere*, где ударение падало на разные слоги.
+
+Родня: ES *beber*, EN *beverage*, *imbibe*.`,
+        etymologyBridge: { root: "лат. bibere «пить»", en: "beverage, imbibe", es_pt: "ES beber, PT beber" },
+        say: "je bois, nous buvons, ils boivent",
+        tags: ["verbs"],
+      },
+      {
+        slug: "fr-a1-45-prendre",
+        cardType: "grammar",
+        prompt: "Как сказать в кафе «я возьму курицу» и как спрягается «prendre» во мн. числе?",
+        shortAnswer: "*Je prends le poulet.* Мн. число: *nous prenons, vous prenez, ils prennent* [pʁɛn].",
+        answer: `*prendre* в кафе и ресторане — «заказать, взять»: *Je prends un café. Comme plat, je prends le poisson.*
+
+*ils prennent* — двойная n и звук [ɛ]. Лат. *prehendere* «хватать» (EN *comprehend*).`,
+        say: "Je prends le poulet. Nous prenons, vous prenez, ils prennent.",
+        tags: ["verbs", "restaurant"],
+      },
+      {
+        slug: "fr-a1-45-entree",
+        cardType: "false-friend",
+        prompt: "Что во французском меню значит «l'entrée»?",
+        shortAnswer: "Закуска, первое блюдо из трёх. Не «вход» и не американское *entrée* (основное блюдо).",
+        answer: `Французский обед: *l'entrée* (закуска) → *le plat* (основное) → *le dessert*.
+
+*entrée* — буквально «вход» в обед. В американском английском слово сместилось к основному блюду, в британском значит закуску, как во французском.`,
+        say: "l'entrée, le plat, le dessert",
+        tags: ["false-friends", "restaurant"],
+      },
+      {
+        slug: "fr-a1-45-market",
+        cardType: "dialogue",
+        prompt: "Как на рынке спросить «что-нибудь ещё?» и ответить «это всё»?",
+        shortAnswer: "*Et avec ça ? — C'est tout, merci.*",
+        answer: `- *Je voudrais un kilo de tomates, s'il vous plaît.*
+- *Et avec ça ?* — Что-нибудь ещё?
+- *Un peu de fromage. C'est tout, merci.*
+- *Ça fait combien ?* — Сколько с меня?`,
+        say: "Et avec ça ? C'est tout, merci. Ça fait combien ?",
+        tags: ["shopping"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-A1-46
+  {
+    moduleId: "FR-A1-46",
+    goal: "Описать квартиру и город и сказать, где что находится: *il y a*, комнаты и мебель, предлоги места, объявление о квартире.",
+    body: `## Il y a — «есть, имеется»
+
+*il y a* + существительное = «там есть»: *Il y a une cuisine et deux chambres.* Форма не меняется по числу: *il y a un lit*, *il y a trois lits*. Буквально «оно там имеет» (*y* — «там», *a* — от *avoir*), как ES *hay* (от *haber*).
+
+- Отрицание — **pas de**: *Il n'y a pas de balcon.*
+- Вопрос: *Est-ce qu'il y a un ascenseur ?*
+
+## Комнаты и мебель
+
+| Комната | Мебель |
+|---|---|
+| la cuisine — кухня | la table, la chaise — стол, стул |
+| le salon — гостиная | le canapé, la télé — диван, телевизор |
+| la chambre — спальня | le lit, l'armoire — кровать, шкаф |
+| la salle de bains — ванная | la douche, la baignoire — душ, ванна |
+| les toilettes — туалет | |
+| le bureau — кабинет | l'ordinateur, la lampe — компьютер, лампа |
+
+*la chambre* — «спальня», а не «камера» и не «палата» вообще (лат. *camera* «свод, комната»; ES *cámara*, рус. «камера» — то же слово). «Комната» вообще — *la pièce*: *un appartement de trois pièces*.
+
+## Где: предлоги места
+
+| Предлог | Значение |
+|---|---|
+| sur | на |
+| sous | под |
+| dans | в |
+| devant / derrière | перед / за |
+| à côté de | рядом с |
+| en face de | напротив |
+| entre … et … | между |
+| près de / loin de | близко от / далеко от |
+| à gauche de / à droite de | слева от / справа от |
+
+С *de* сливается артикль: *à côté **du** lit* (de + le), *en face **des** magasins* (de + les), но *à côté **de la** table*.
+
+*sur* < лат. *super*, *sous* < *subtus* (ES *sobre*, EN *super-*, *sub-*).
+
+## Город
+
+- *Dans mon quartier, il y a une boulangerie, une pharmacie et un supermarché.*
+- *La gare est en face du parc. La banque est entre la poste et le café.*
+
+## Объявление о квартире
+
+На DELF A1 в чтении бывают такие объявления. Сокращения: *appt* (appartement), *ch.* (chambre), *m²* (mètres carrés), *ét.* (étage), *cc* (charges comprises — коммунальные включены).
+
+> *À louer : appt 2 pièces, 45 m², 3e ét. avec ascenseur. Cuisine équipée, 1 ch., salle de bains. Près du métro. 850 €/mois cc.*
+
+*à louer* — «сдаётся» (*louer* — «сдавать / снимать», лат. *locāre*).
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| il y a, il n'y a pas de | есть, нет |
+| l'appartement, la maison, la pièce | квартира, дом, комната |
+| la cuisine, le salon, la chambre | кухня, гостиная, спальня |
+| la salle de bains, les toilettes | ванная, туалет |
+| le lit, la table, la chaise, le canapé, l'armoire | кровать, стол, стул, диван, шкаф |
+| le balcon, l'ascenseur, l'étage | балкон, лифт, этаж |
+| sur, sous, dans, devant, derrière | на, под, в, перед, за |
+| à côté de, en face de, entre, près de, loin de | рядом, напротив, между, близко, далеко |
+| le quartier | район |
+| la boulangerie, la pharmacie, la banque, la poste | булочная, аптека, банк, почта |
+| le supermarché, le magasin | супермаркет, магазин |
+| à louer, le loyer | сдаётся, арендная плата |`,
+    traps: `- **la chambre** — спальня; любая комната — *la pièce*. Не путать с «камерой».
+- **le magasin** — магазин, а **le magazine** — журнал.
+- **à côté du lit** — de + le = du; не ~~à côté de le lit~~.
+- **il y a** не меняется: *il y a deux chambres*, не ~~ils y ont~~.
+- **le premier étage** — это второй этаж по-русски: первый французский — *le rez-de-chaussée*.
+- **loyer ≠ lawyer**: *le loyer* — арендная плата.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Прочитайте объявление и ответьте по-русски: сколько комнат и спален, какой этаж, есть ли лифт, что рядом и сколько платить в месяц. *À louer : appt 3 pièces, 62 m², 2e ét. sans ascenseur. Cuisine, 2 ch., salle de bains, balcon. En face du parc, près de la gare. 1 100 €/mois cc.*",
+        reference: "Три комнаты, из них две спальни; третий этаж по-русски (*2e étage*); лифта нет (*sans ascenseur*); напротив парка, рядом с вокзалом; 1 100 евро в месяц с коммунальными (*cc*).",
+        points: ["3 комнаты, 2 спальни", "2e étage — третий по-русски", "без лифта", "напротив парка, рядом с вокзалом", "1 100 € с коммунальными"],
+      },
+      {
+        kind: "transform",
+        prompt: "Вставьте du, de la, de l' или des: 1) La lampe est à côté ___ lit. 2) La banque est en face ___ poste. 3) Le café est près ___ hôtel. 4) Le parc est loin ___ magasins.",
+        reference: "1) *du* (de + le); 2) *de la*; 3) *de l'* (перед гласной/немой h); 4) *des* (de + les).",
+        points: ["du = de + le", "de la", "de l' перед гласной", "des = de + les"],
+      },
+      {
+        kind: "produce",
+        prompt: "Опишите по-французски, где что стоит: кровать между шкафом и окном (*la fenêtre*), лампа на столе, кошка (*le chat*) под кроватью, диван напротив телевизора.",
+        reference: "*Le lit est entre l'armoire et la fenêtre. La lampe est sur la table. Le chat est sous le lit. Le canapé est en face de la télé.*",
+        points: ["entre … et …", "sur, sous", "en face de la télé"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «В моей квартире есть кухня, гостиная и две спальни. Балкона нет. В моём районе есть булочная и аптека. Метро недалеко.»",
+        reference: "*Dans mon appartement, il y a une cuisine, un salon et deux chambres. Il n'y a pas de balcon. Dans mon quartier, il y a une boulangerie et une pharmacie. Le métro n'est pas loin.*",
+        points: ["il y a", "il n'y a pas de balcon", "dans mon quartier", "pas loin"],
+      },
+      {
+        kind: "speak",
+        prompt: "DELF A1, Production orale, часть 1: *Décrivez votre logement.* Опишите вслух свою квартиру или дом (5–6 фраз): комнаты, где что стоит, что рядом. Нажмите «Диктовать».",
+        reference: "Например: *J'habite dans un appartement de trois pièces. Il y a un salon, une cuisine et deux chambres. Dans le salon, il y a un canapé en face de la télé. Il n'y a pas de balcon. Le supermarché est à côté et la gare est près de mon appartement.*",
+        points: ["il y a / il n'y a pas de", "комнаты и мебель", "хотя бы два предлога места"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-a1-46-il-y-a",
+        cardType: "grammar",
+        prompt: "Как сказать «в квартире есть две спальни, но нет балкона»?",
+        shortAnswer: "*Dans l'appartement, il y a deux chambres, mais il n'y a pas de balcon.*",
+        answer: `*il y a* не меняется по числу: *il y a un lit / trois lits*. Как ES *hay* (от *haber*).
+
+Отрицание — *il n'y a pas **de***. Вопрос — *Est-ce qu'il y a…?*`,
+        say: "Il y a deux chambres, mais il n'y a pas de balcon.",
+        tags: ["il y a"],
+      },
+      {
+        slug: "fr-a1-46-places",
+        cardType: "grammar",
+        prompt: "«рядом с кроватью», «напротив почты», «между банком и кафе» — по-французски?",
+        shortAnswer: "*à côté du lit, en face de la poste, entre la banque et le café.*",
+        answer: `*de* сливается с артиклем: *de + le = du*, *de + les = des*; *de la* и *de l'* остаются.
+
+| | |
+|---|---|
+| sur / sous | на / под |
+| devant / derrière | перед / за |
+| à côté de | рядом с |
+| en face de | напротив |
+| près de / loin de | близко / далеко от |`,
+        say: "à côté du lit, en face de la poste, entre la banque et le café",
+        tags: ["prepositions"],
+      },
+      {
+        slug: "fr-a1-46-chambre-piece",
+        cardType: "false-friend",
+        prompt: "Чем отличаются «la chambre» и «la pièce»?",
+        shortAnswer: "*la chambre* — спальня, *la pièce* — любая комната: *un appartement de trois pièces*.",
+        answer: `*chambre* < лат. *camera* «свод, комната со сводом» — отсюда же рус. «камера» и ES *cámara*. Во французском сузилось до спальни (*chambre d'hôtel* — номер).
+
+В объявлениях считают *pièces*: *un deux-pièces* — квартира из двух комнат (гостиная + спальня).`,
+        etymologyBridge: { root: "лат. camera «свод»", ru: "камера", en: "chamber, camera", es_pt: "ES cámara" },
+        say: "la chambre, la pièce, un appartement de trois pièces",
+        tags: ["false-friends", "home"],
+      },
+      {
+        slug: "fr-a1-46-etage",
+        cardType: "false-friend",
+        prompt: "На каком этаже по-русски «le premier étage»?",
+        shortAnswer: "На втором. Первый этаж по-русски — *le rez-de-chaussée*; счёт этажей начинается над ним.",
+        answer: `*le rez-de-chaussée* — «вровень с мостовой». *le premier étage* — первый над ним, т. е. второй по-русски.
+
+В объявлении *3e ét.* — четвёртый этаж по-русски.`,
+        say: "le rez-de-chaussée, le premier étage",
+        tags: ["home"],
+      },
+      {
+        slug: "fr-a1-46-a-louer",
+        cardType: "grammar",
+        prompt: "Что значит в объявлении «À louer : appt 2 pièces, 45 m², 850 €/mois cc»?",
+        shortAnswer: "Сдаётся квартира из двух комнат, 45 м², 850 евро в месяц с коммунальными (*charges comprises*).",
+        answer: `Сокращения объявлений: *appt* — appartement, *ch.* — chambre, *ét.* — étage, *cc* — charges comprises.
+
+*louer* — и «сдавать», и «снимать» (лат. *locāre*); *le loyer* — арендная плата.`,
+        tags: ["reading", "home"],
+      },
+    ],
+  },
   // ------------------------------------------------------------------ FR-A1-07
   {
     moduleId: "FR-A1-07",
@@ -2296,6 +2644,710 @@ EN *gentle* — «мягкий, нежный», *gentleman* — «благоро
     ],
   },
 
+  // ------------------------------------------------------------------ FR-A1-47
+  {
+    moduleId: "FR-A1-47",
+    goal: "Рассказать, чем вы занимаетесь в свободное время и как часто: *faire du / de la*, *jouer à / de*, *souvent, parfois, jamais*, планы на неделю.",
+    body: `## Faire du sport, jouer au tennis
+
+Из модуля 07 вы знаете *faire*. Для занятий у французского две конструкции:
+
+| | | |
+|---|---|---|
+| **faire + du / de la / de l'** | любой спорт и занятие | *faire du vélo, faire de la natation, faire de l'escalade, faire du yoga* |
+| **jouer à + au / à la / aux** | игра (часто с мячом) | *jouer au football, jouer au tennis, jouer aux cartes* |
+| **jouer de + du / de la** | музыкальный инструмент | *jouer du piano, jouer de la guitare* |
+
+*à* и *de* сливаются с артиклем, как в прошлых уроках: *à + le = au*, *de + le = du*.
+
+Логика *faire du sport* та же, что у *manger du pain*: частичный артикль — «заниматься каким-то количеством спорта». *jouer à* — «играть во что», *jouer de* — «играть на чём»: как в русском, только предлоги другие.
+
+В отрицании — **pas de**: *Je ne fais pas de sport.*
+
+## Как часто
+
+| Слово | Значение |
+|---|---|
+| toujours | всегда |
+| souvent | часто |
+| parfois, de temps en temps | иногда, время от времени |
+| rarement | редко |
+| ne … jamais | никогда |
+| tous les jours | каждый день |
+| une fois par semaine | раз в неделю |
+| le samedi | по субботам |
+
+- Наречие стоит **после глагола**: *Je fais **souvent** du vélo.*
+- *ne … jamais* обнимает глагол, как *ne … pas*: *Je **ne** joue **jamais** au football.* После *jamais* тоже *de*: *Je ne fais jamais de sport.*
+- *le samedi* (с артиклем) — «по субботам»; *samedi* (без) — «в эту субботу».
+
+*jamais* < лат. *iam magis* «уже больше»; ES *jamás*. *souvent* < лат. *subinde* «вслед за тем».
+
+## Планы на неделю
+
+Ближайшее будущее из модуля 07 — *aller + инфинитив*:
+
+- *Samedi, je vais faire du vélo avec mes amis.*
+- *Dimanche, nous allons jouer au tennis.*
+- *Ce week-end, je vais aller au cinéma.*
+
+## Занятия
+
+| Слово | Значение |
+|---|---|
+| le loisir, le temps libre | досуг, свободное время |
+| faire du vélo, de la natation, de la course | кататься на велосипеде, плавать, бегать |
+| faire du yoga, de la danse | заниматься йогой, танцами |
+| faire de la randonnée | ходить в походы |
+| jouer au football, au tennis, aux échecs, aux jeux vidéo | играть в футбол, теннис, шахматы, видеоигры |
+| jouer du piano, de la guitare | играть на пианино, гитаре |
+| lire, aller au cinéma, aller au musée | читать, ходить в кино, в музей |
+| la piscine, le stade, la salle de sport | бассейн, стадион, спортзал |
+
+*lire* (читать): *je lis, tu lis, il lit, nous lisons, vous lisez, ils lisent*. Лат. *legere* (EN *legible*, *lecture*).
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| le temps libre | свободное время |
+| pendant | во время (*pendant mon temps libre*) |
+| faire du / de la… | заниматься (спортом, занятием) |
+| jouer à / jouer de | играть во что / на чём |
+| toujours, souvent, parfois, rarement | всегда, часто, иногда, редко |
+| ne … jamais | никогда |
+| tous les jours, une fois par semaine | каждый день, раз в неделю |
+| le samedi | по субботам |
+| lire | читать |
+| la piscine, la salle de sport | бассейн, спортзал |
+| les échecs | шахматы |`,
+    traps: `- **jouer au tennis, но jouer du piano**: игра — *à*, инструмент — *de*.
+- **ne … jamais** заменяет *pas*: не ~~je ne fais pas jamais~~.
+- **pas de / jamais de**: *Je ne fais pas de sport*, не ~~pas du sport~~.
+- **le samedi ≠ samedi**: с артиклем — каждую субботу, без — ближайшую.
+- **la course** — бег (и «покупки» во мн. ч. *les courses*), не «курс» (*le cours*).
+- **la salle de sport** — спортзал; *le gymnase* тоже, но *le gymnasium* по-русски — другое.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Как часто? Отметьте по-русски частоту в каждой фразе: 1) *Je fais du yoga tous les jours.* 2) *Il ne joue jamais au football.* 3) *Nous allons parfois à la piscine.* 4) *Elle joue du piano le mardi.* 5) *Je vais rarement au cinéma.*",
+        reference: "1) каждый день; 2) никогда; 3) иногда; 4) каждый вторник; 5) редко.",
+        points: ["tous les jours — каждый день", "ne … jamais — никогда", "parfois — иногда", "le mardi — по вторникам", "rarement — редко"],
+      },
+      {
+        kind: "transform",
+        prompt: "Вставьте du, de la, de l', au, à la, aux: 1) faire ___ vélo 2) jouer ___ tennis 3) jouer ___ guitare 4) faire ___ natation 5) jouer ___ cartes 6) faire ___ escalade.",
+        reference: "1) *du*; 2) *au*; 3) *de la*; 4) *de la*; 5) *aux*; 6) *de l'*.",
+        points: ["faire du / de la / de l'", "jouer au / aux — игры", "jouer de la — инструмент"],
+      },
+      {
+        kind: "produce",
+        prompt: "Сделайте отрицание с *ne … jamais*: 1) Je fais du sport. 2) Il joue au tennis. 3) Nous allons à la piscine.",
+        reference: "1) *Je ne fais jamais de sport.* 2) *Il ne joue jamais au tennis.* 3) *Nous n'allons jamais à la piscine.*",
+        points: ["ne … jamais вокруг глагола", "jamais de вместо du", "au и à la не меняются — это не артикль количества"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «В свободное время я часто катаюсь на велосипеде. По субботам я играю в теннис. Я никогда не играю в футбол. В воскресенье я пойду в кино.»",
+        reference: "*Pendant mon temps libre, je fais souvent du vélo. Le samedi, je joue au tennis. Je ne joue jamais au football. Dimanche, je vais aller au cinéma.*",
+        points: ["fais souvent du vélo", "le samedi", "ne joue jamais au football", "dimanche, je vais aller"],
+      },
+      {
+        kind: "speak",
+        prompt: "DELF A1, Production orale, часть 1: *Qu'est-ce que vous faites pendant votre temps libre ?* Ответьте 5–6 фразами: что, как часто, с кем и что вы будете делать в эти выходные. Нажмите «Диктовать».",
+        reference: "Например: *Pendant mon temps libre, je fais du sport. Je fais de la course trois fois par semaine et je joue au tennis le samedi. Je lis souvent le soir. Je ne joue jamais aux jeux vidéo. Ce week-end, je vais faire de la randonnée avec ma femme.*",
+        points: ["faire du / jouer à", "хотя бы два слова частоты", "ne … jamais", "aller + инфинитив для плана"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-a1-47-jouer-a-de",
+        cardType: "grammar",
+        prompt: "«играть в теннис» и «играть на гитаре» — какие предлоги?",
+        shortAnswer: "*jouer **au** tennis* (игра — à), *jouer **de la** guitare* (инструмент — de).",
+        answer: `| игра | инструмент |
+|---|---|
+| jouer au football | jouer du piano |
+| jouer aux cartes | jouer de la guitare |
+
+Остальной спорт и занятия — *faire du / de la*: *faire du vélo, faire de la natation*.`,
+        say: "jouer au tennis, jouer de la guitare, faire du vélo",
+        tags: ["leisure"],
+      },
+      {
+        slug: "fr-a1-47-faire-du",
+        cardType: "grammar",
+        prompt: "Почему «faire du sport», а в отрицании «je ne fais pas de sport»?",
+        shortAnswer: "*du* — частичный артикль («сколько-то спорта»), как *manger du pain*; после отрицания он становится *de*.",
+        answer: `*faire du vélo, de la natation, de l'escalade*.
+
+Отрицание: *Je ne fais pas de vélo. Je ne fais jamais de sport.*
+
+Но *jouer au tennis* → *Je ne joue pas au tennis*: *au* = *à + le*, это не частичный артикль, он не меняется.`,
+        say: "Je fais du sport. Je ne fais pas de sport.",
+        tags: ["leisure", "partitive"],
+      },
+      {
+        slug: "fr-a1-47-jamais",
+        cardType: "grammar",
+        prompt: "Как сказать «я никогда не хожу в бассейн»?",
+        shortAnswer: "*Je ne vais jamais à la piscine.* — *ne … jamais* обнимает глагол, как *ne … pas*.",
+        answer: `*jamais* занимает место *pas*: не ~~ne … pas jamais~~.
+
+*jamais* < лат. *iam magis* «уже больше», ES *jamás*.
+
+Шкала: *toujours → souvent → parfois → rarement → ne … jamais*.`,
+        say: "Je ne vais jamais à la piscine.",
+        tags: ["frequency"],
+      },
+      {
+        slug: "fr-a1-47-le-samedi",
+        cardType: "grammar",
+        prompt: "Чем «samedi» отличается от «le samedi»?",
+        shortAnswer: "*samedi* — в эту (ближайшую) субботу; *le samedi* — по субботам, каждую субботу.",
+        answer: `- *Samedi, je vais au cinéma.* — В субботу пойду в кино.
+- *Le samedi, je joue au tennis.* — По субботам я играю в теннис.
+
+Так же *le matin* — «по утрам».`,
+        say: "Samedi, je vais au cinéma. Le samedi, je joue au tennis.",
+        tags: ["frequency", "time"],
+      },
+      {
+        slug: "fr-a1-47-lire",
+        cardType: "etymology",
+        prompt: "Откуда «lire» и как оно спрягается?",
+        shortAnswer: "Лат. *legere* «собирать, читать» (EN *legible*, *lecture*). *je lis, il lit, nous lisons, ils lisent*.",
+        answer: `*legere* — «собирать» → «собирать буквы» → «читать». Отсюда EN *legible*, *lecture*, *lesson* (через фр. *leçon*), ES *leer*.
+
+Спряжение: *je lis, tu lis, il lit, nous lisons, vous lisez, ils lisent*.`,
+        etymologyBridge: { root: "лат. legere «собирать, читать»", en: "legible, lecture, lesson", es_pt: "ES leer, PT ler" },
+        say: "je lis, nous lisons, ils lisent",
+        tags: ["verbs"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-A1-48
+  {
+    moduleId: "FR-A1-48",
+    goal: "Сказать, где болит, и получить простую помощь в аптеке и у врача: *j'ai mal à*, *avoir faim / soif / froid*.",
+    body: `## Тело
+
+| Слово | Значение |
+|---|---|
+| la tête | голова |
+| les yeux (un œil) | глаза (глаз) |
+| l'oreille | ухо |
+| la gorge | горло |
+| le dos | спина |
+| le ventre | живот |
+| le bras, la main | рука (вся), кисть |
+| la jambe, le pied | нога, ступня |
+| la dent | зуб |
+
+*la tête* < лат. *testa* «черепок, горшок» — разговорное латинское слово, вытеснившее *caput* (которое осталось в *chef* и EN *capital*). *la dent* < *dentem*, рус. «дантист» — оттуда же.
+
+## Где болит: j'ai mal à
+
+*avoir mal à* + часть тела, с артиклем:
+
+| | |
+|---|---|
+| à + le = **au** | *J'ai mal au ventre, au dos.* |
+| à + la | *J'ai mal à la tête, à la gorge.* |
+| à + l' | *J'ai mal à l'oreille.* |
+| à + les = **aux** | *J'ai mal aux yeux, aux dents.* |
+
+Буквально «я имею боль в…». Притяжательное не нужно: не ~~ma tête~~, а *à la tête* — и так ясно, чья.
+
+## Avoir там, где в русском «мне …»
+
+Как с возрастом (*j'ai trente ans*), французский описывает состояния через *avoir*. ES устроен так же: *tengo hambre*.
+
+| Французский | Испанский | Русский |
+|---|---|---|
+| j'ai faim | tengo hambre | я голоден |
+| j'ai soif | tengo sed | хочу пить |
+| j'ai froid / chaud | tengo frío / calor | мне холодно / жарко |
+| j'ai sommeil | tengo sueño | хочу спать |
+| j'ai peur | tengo miedo | мне страшно |
+
+**j'ai chaud ≠ il fait chaud**: *il fait chaud* (модуль 08) — о погоде, *j'ai chaud* — о вас.
+
+## В аптеке и у врача
+
+- *Je suis malade.* — Я болен. *Je suis fatigué(e).* — Я устал(а).
+- *J'ai de la fièvre.* — У меня температура. *J'ai un rhume.* — У меня насморк. *Je tousse.* — Я кашляю.
+- *Vous avez quelque chose pour la gorge ?* — У вас есть что-нибудь от горла?
+- *Depuis quand ?* — С какого времени? — *Depuis deux jours.* — Два дня.
+- Врач: *Prenez ce médicament trois fois par jour.* (повелительное из модуля 07) *Reposez-vous.* — Отдыхайте.
+- *Il faut un rendez-vous ?* — Нужно записаться?
+
+Номер скорой во Франции — **15** (SAMU), общеевропейский — **112**.
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| части тела | из таблицы выше |
+| avoir mal à / au / aux | болеть (о части тела) |
+| avoir faim, soif, froid, chaud, sommeil, peur | быть голодным, хотеть пить, мёрзнуть, жарко, хотеть спать, бояться |
+| malade, fatigué(e) | больной, уставший |
+| la fièvre, un rhume, tousser | температура, насморк, кашлять |
+| le médicament, la pharmacie | лекарство, аптека |
+| le médecin, le docteur | врач |
+| depuis | с (какого времени), уже |
+| Ça va mieux. | Уже лучше. |`,
+    traps: `- **j'ai froid** — «мне холодно», не ~~je suis froid~~ (это «я холодный человек»).
+- **j'ai chaud / il fait chaud**: о себе — *avoir*, о погоде — *faire*.
+- **mal à la tête**, не ~~mal à ma tête~~: притяжательное с частями тела не нужно.
+- **au ventre, aux dents**: à + le = au, à + les = aux.
+- **le médecin** — врач, *la médecine* — медицина (наука), *le médicament* — лекарство.
+- **la gorge** — горло (не «ущелье» в первую очередь, хотя и это тоже).
+- **un œil — des yeux**: множественное от совсем другой основы.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Что у человека болит или какое у него состояние? 1) *J'ai mal aux dents.* 2) *J'ai soif.* 3) *J'ai mal au dos.* 4) *J'ai de la fièvre depuis hier.* 5) *J'ai froid.*",
+        reference: "1) болят зубы; 2) хочет пить; 3) болит спина; 4) температура со вчерашнего дня; 5) ему холодно.",
+        points: ["mal aux dents — зубы", "soif — жажда", "mal au dos — спина", "fièvre depuis hier", "froid — холодно"],
+      },
+      {
+        kind: "transform",
+        prompt: "Вставьте au, à la, à l' или aux: J'ai mal ___ tête, ___ ventre, ___ oreille, ___ jambes, ___ gorge, ___ pied.",
+        reference: "*à la tête, au ventre, à l'oreille, aux jambes, à la gorge, au pied.*",
+        points: ["au — муж. род", "à la — жен. род", "à l' — гласная", "aux — множественное"],
+      },
+      {
+        kind: "produce",
+        prompt: "Скажите по-французски через avoir или faire: 1) мне жарко; 2) на улице жарко; 3) я голоден; 4) мне страшно; 5) сегодня холодно.",
+        reference: "1) *J'ai chaud.* 2) *Il fait chaud.* 3) *J'ai faim.* 4) *J'ai peur.* 5) *Aujourd'hui, il fait froid.*",
+        points: ["о себе — avoir", "о погоде — il fait"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите диалог в аптеке: «— Здравствуйте. У меня болит горло и температура. — С какого времени? — Два дня. — Вот лекарство: три раза в день. Отдыхайте!»",
+        reference: "*— Bonjour. J'ai mal à la gorge et j'ai de la fièvre. — Depuis quand ? — Depuis deux jours. — Voilà un médicament : trois fois par jour. Reposez-vous !*",
+        points: ["j'ai mal à la gorge", "j'ai de la fièvre", "Depuis quand ? — Depuis deux jours", "trois fois par jour", "Reposez-vous"],
+      },
+      {
+        kind: "speak",
+        prompt: "DELF A1, Production orale, часть 3 (диалог): вы в аптеке. Нажмите «Диктовать» и скажите свою часть: поздоровайтесь, скажите, что болит и с какого времени, спросите лекарство и цену, поблагодарите.",
+        reference: "Например: *Bonjour, madame. Je suis malade. J'ai mal à la tête et à la gorge depuis trois jours. Vous avez quelque chose pour la gorge, s'il vous plaît ? C'est combien ? Merci beaucoup. Au revoir !*",
+        points: ["приветствие и прощание", "j'ai mal à + часть тела", "depuis + время", "просьба и цена"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-a1-48-mal-a",
+        cardType: "grammar",
+        prompt: "«У меня болит голова / живот / уши» по-французски?",
+        shortAnswer: "*J'ai mal à la tête, au ventre, aux oreilles.*",
+        answer: `*avoir mal à* + артикль: *à la*, *au* (à + le), *à l'*, *aux* (à + les).
+
+Притяжательное не нужно: не ~~mal à ma tête~~.`,
+        say: "J'ai mal à la tête. J'ai mal au ventre. J'ai mal aux oreilles.",
+        tags: ["health"],
+      },
+      {
+        slug: "fr-a1-48-avoir-faim",
+        cardType: "grammar",
+        prompt: "«Я голоден», «хочу пить», «мне холодно» — через какой глагол?",
+        shortAnswer: "Через *avoir*: *j'ai faim, j'ai soif, j'ai froid* — как ES *tengo hambre, tengo sed, tengo frío*.",
+        answer: `Состояние — то, что «имеешь»: *avoir faim, soif, froid, chaud, sommeil, peur*.
+
+*je suis froid* значит «я холодный (по характеру)». О погоде — *il fait froid*.`,
+        etymologyBridge: { root: "лат. habēre «иметь» + существительное", es_pt: "ES tener hambre / sed / frío" },
+        say: "J'ai faim. J'ai soif. J'ai froid.",
+        tags: ["health", "avoir"],
+      },
+      {
+        slug: "fr-a1-48-depuis",
+        cardType: "dialogue",
+        prompt: "Врач спрашивает «Depuis quand ?». Что ответить, если болит два дня?",
+        shortAnswer: "*Depuis deux jours.* — «Уже два дня»; глагол в настоящем: *J'ai mal à la tête depuis deux jours.*",
+        answer: `*depuis* + время = «уже столько-то и продолжается». Поэтому глагол в настоящем времени, как в русском «болит два дня».
+
+*depuis hier* — со вчерашнего дня, *depuis lundi* — с понедельника.`,
+        say: "Depuis quand ? Depuis deux jours.",
+        tags: ["health"],
+      },
+      {
+        slug: "fr-a1-48-medecin",
+        cardType: "false-friend",
+        prompt: "Чем отличаются «le médecin», «la médecine» и «le médicament»?",
+        shortAnswer: "*le médecin* — врач, *la médecine* — медицина, *le médicament* — лекарство.",
+        answer: `Все от лат. *medērī* «лечить». Русскому уху *médecin* кажется «медициной», а это человек.
+
+*Je vais chez le médecin* — иду к врачу. *Prenez ce médicament* — принимайте это лекарство.`,
+        etymologyBridge: { root: "лат. medērī «лечить»", en: "medicine, medic", es_pt: "ES médico, medicina, medicamento" },
+        say: "le médecin, la médecine, le médicament",
+        tags: ["false-friends", "health"],
+      },
+      {
+        slug: "fr-a1-48-tete",
+        cardType: "etymology",
+        prompt: "Почему «голова» по-французски «la tête», а не что-то от латинского «caput»?",
+        shortAnswer: "Народная латынь шутливо называла голову *testa* «черепок, горшок»; слово вытеснило *caput*, которое осталось в *chef* и EN *capital*.",
+        answer: `*testa* «глиняный черепок» → *teste* → *tête*; крышечка над ê — пропавшая s.
+
+*caput* дожило в *le chef* «глава, шеф», *le chapitre*, EN *capital*, *captain*. ES *cabeza* — от *capitia*, производного от *caput*.`,
+        etymologyBridge: { root: "лат. testa «черепок» (вытеснило caput)", en: "head (герм.), но capital, chief от caput", es_pt: "ES cabeza < capitia" },
+        say: "la tête",
+        tags: ["body"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-A1-49
+  {
+    moduleId: "FR-A1-49",
+    goal: "Понять таблички, часы работы, короткие объявления и частные объявления — так, как это проверяет DELF A1, Compréhension des écrits.",
+    body: `## Что проверяет DELF A1 в чтении
+
+Compréhension des écrits — 30 минут, 25 баллов, четыре-пять коротких текстов: табличка, расписание, объявление, письмо или сообщение. Вопросы — выбор из вариантов, картинки или короткий ответ (часто цифра, день, место).
+
+**Стратегия:** сначала прочитайте вопросы, потом ищите в тексте только ответ. Каждое слово понимать не нужно. Числа, дни и время из модуля 03 — половина ответов.
+
+## Таблички: запрет и разрешение
+
+| Табличка | Значение |
+|---|---|
+| Interdit de fumer / Défense de fumer | Курить запрещено |
+| Il est interdit de… | Запрещено… |
+| Ne pas toucher | Не трогать |
+| Entrée / Sortie | Вход / Выход |
+| Sortie de secours | Запасной выход |
+| Poussez / Tirez | От себя / На себя |
+| Accès réservé au personnel | Только для персонала |
+| Hors service / En panne | Не работает |
+| Complet | Мест нет |
+| Libre / Occupé | Свободно / Занято |
+| Attention ! | Внимание! |
+| Fermé pour travaux | Закрыто на ремонт |
+
+*interdit* < лат. *interdictum* «запрещённое» (EN *interdict*). *Défense de* — «запрет на» (не «оборона»).
+
+## Часы работы
+
+> *Horaires d'ouverture : du lundi au vendredi de 9 h à 18 h 30, le samedi de 10 h à 13 h. Fermé le dimanche et les jours fériés.*
+
+- *horaires* — часы работы; *ouverture* — открытие.
+- *9 h* — так пишут время: «9 heures»; *18 h 30* — 18:30.
+- *de … à …* — с … до …; *du … au …* — с (дня) по (день).
+- *les jours fériés* — праздничные дни.
+- *sauf* — кроме: *tous les jours sauf le lundi*.
+- *Fermeture exceptionnelle le 14 juillet* — закрыто в виде исключения 14 июля.
+
+## Короткие объявления
+
+> *Cours de yoga pour débutants. Le mardi à 19 h, salle 3. 10 € la séance. Inscription à l'accueil.*
+
+| Слово | Значение |
+|---|---|
+| le cours, la séance | занятие, сеанс |
+| pour débutants | для начинающих |
+| l'inscription, s'inscrire | запись, записаться |
+| gratuit | бесплатно |
+| le tarif, le prix | тариф, цена |
+| à partir de | начиная с |
+| réduit, la réduction | сниженный, скидка |
+
+## Частные объявления (petites annonces)
+
+> *Vends vélo bleu, très bon état, 80 €. Tél. : 06 12 34 56 78 (le soir).*
+> *Cherche baby-sitter le mercredi après-midi. Contactez Marie au 07…*
+
+- *Vends* — «продаю» (*vendre*, как *attendre*: *je vends*). *Cherche* — «ищу».
+- *très bon état* — в отличном состоянии; *neuf* — новый.
+- В объявлениях опускают *je*: телеграфный стиль.
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| interdit de, défense de | запрещено |
+| l'entrée, la sortie | вход, выход |
+| poussez, tirez | от себя, на себя |
+| hors service, en panne | не работает |
+| complet, libre, occupé | мест нет, свободно, занято |
+| les horaires, l'ouverture, la fermeture | часы работы, открытие, закрытие |
+| les jours fériés | праздничные дни |
+| sauf | кроме |
+| le cours, la séance, l'inscription | занятие, сеанс, запись |
+| gratuit, le tarif, la réduction | бесплатно, тариф, скидка |
+| vendre, chercher | продавать, искать |
+| l'état, neuf | состояние, новый |`,
+    traps: `- **Tirez = на себя**, *Poussez* = от себя. Русскому глазу *tirez* хочется прочитать как «толкайте».
+- **Défense de fumer** — не «оборона», а «запрещено курить».
+- **Complet** — «мест нет», не «полный комплект».
+- **libre** — «свободно», а не «книга» (*le livre*).
+- **sauf** — «кроме», легко принять за *sous* или *sur*.
+- **gratuit** — бесплатно, не «благодарный».
+- **9 h** пишется с пробелом и без двоеточия: *9 h 30*.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Где вы увидите каждую табличку и что она значит? 1) *Poussez* 2) *Hors service* 3) *Complet* 4) *Accès réservé au personnel* 5) *Sortie de secours*",
+        reference: "1) на двери: толкайте от себя; 2) на лифте или автомате: не работает; 3) у гостиницы, парковки, зала: мест нет; 4) на служебной двери: только для персонала; 5) запасной выход.",
+        points: ["poussez — от себя", "hors service — не работает", "complet — мест нет", "réservé au personnel — для персонала", "sortie de secours — запасной выход"],
+      },
+      {
+        kind: "transform",
+        prompt: "Прочитайте часы работы и ответьте цифрами: *Pharmacie du Centre. Du lundi au samedi de 8 h 30 à 19 h 30. Le dimanche de 9 h à 12 h. Fermée les jours fériés.* 1) Можно ли прийти в субботу в 19:00? 2) А в воскресенье в 14:00? 3) А 1 мая?",
+        reference: "1) Да: в субботу открыто до 19:30. 2) Нет: в воскресенье только с 9 до 12. 3) Нет: 1 мая — праздник (*jour férié*), закрыто.",
+        points: ["суббота — до 19:30", "воскресенье — только утром", "праздник — закрыто"],
+      },
+      {
+        kind: "produce",
+        prompt: "DELF A1, Compréhension des écrits: прочитайте объявление и ответьте по-русски. *Cours de français gratuits pour adultes. Débutants : le lundi et le jeudi de 18 h à 19 h 30. Inscription à la mairie, du lundi au vendredi, sauf le mercredi. Apportez une photo.* 1) Сколько стоит? 2) Когда занятия? 3) Где и когда записаться? 4) Что принести?",
+        reference: "1) Бесплатно. 2) По понедельникам и четвергам с 18:00 до 19:30. 3) В мэрии (*la mairie*), с понедельника по пятницу, кроме среды. 4) Фотографию.",
+        points: ["gratuits — бесплатно", "lundi et jeudi, 18 h–19 h 30", "mairie, sauf le mercredi", "une photo"],
+      },
+      {
+        kind: "translate",
+        prompt: "Напишите по-французски объявление в телеграфном стиле: «Продаю красный диван, отличное состояние, 150 €. Звонить вечером. Ищу шкаф.»",
+        reference: "*Vends canapé rouge, très bon état, 150 €. Appelez le soir. Cherche armoire.* (или *Tél. le soir*)",
+        points: ["vends без je", "très bon état", "cherche", "прилагательное цвета после существительного"],
+      },
+      {
+        kind: "speak",
+        prompt: "Прочитайте вслух, как читают таблички и время: *Ouvert du lundi au vendredi de 9 h à 18 h 30. Fermé le dimanche. Entrée gratuite.* Нажмите «Диктовать».",
+        reference: "*Ouvert du lundi au vendredi de neuf heures à dix-huit heures trente. Fermé le dimanche. Entrée gratuite.* — *h* читается как *heures*, 18 h 30 — *dix-huit heures trente*.",
+        points: ["9 h — neuf heures", "18 h 30 — dix-huit heures trente", "du … au …, de … à …"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-a1-49-poussez-tirez",
+        cardType: "false-friend",
+        prompt: "На двери написано «Tirez». Толкать или тянуть?",
+        shortAnswer: "Тянуть на себя. *Poussez* — толкать от себя.",
+        answer: `*tirer* — тянуть (и «стрелять»: *tirer* из лука — натягивать тетиву). *pousser* — толкать (лат. *pulsāre*, EN *push*, *pulse*).
+
+Русскому глазу *tirez* похоже на «толкайте» — ловушка.`,
+        say: "Poussez. Tirez.",
+        tags: ["signs", "false-friends"],
+      },
+      {
+        slug: "fr-a1-49-interdit",
+        cardType: "grammar",
+        prompt: "Как читаются таблички «Interdit de fumer» и «Défense de stationner»?",
+        shortAnswer: "«Курить запрещено», «Стоянка запрещена». *interdit de / défense de* + инфинитив = запрещено.",
+        answer: `Оба оборота — запрет: *Il est interdit de…*, *Défense de…*. *défense* здесь «запрет», не «оборона».
+
+Мягче: *Merci de ne pas fumer* — «Просьба не курить».`,
+        say: "Interdit de fumer. Défense de stationner.",
+        tags: ["signs"],
+      },
+      {
+        slug: "fr-a1-49-horaires",
+        cardType: "grammar",
+        prompt: "Что значит «Du lundi au samedi de 9 h à 19 h, sauf jours fériés»?",
+        shortAnswer: "С понедельника по субботу с 9 до 19, кроме праздников.",
+        answer: `- *du … au …* — с (дня) по (день)
+- *de … à …* — с (часа) до (часа)
+- *sauf* — кроме
+- *les jours fériés* — праздники
+
+Время пишут *9 h*, *18 h 30*, читают *neuf heures*, *dix-huit heures trente*.`,
+        say: "Du lundi au samedi de neuf heures à dix-neuf heures, sauf les jours fériés.",
+        tags: ["reading", "time"],
+      },
+      {
+        slug: "fr-a1-49-complet",
+        cardType: "false-friend",
+        prompt: "Что значит «Complet» на табличке гостиницы?",
+        shortAnswer: "«Мест нет». Не «комплект».",
+        answer: `*complet* — «полный, заполненный»: всё занято. Обратное — *Chambres libres* или *Il reste des places*.
+
+*libre* — свободно; *occupé* — занято (на туалете).`,
+        say: "Complet. Libre. Occupé.",
+        tags: ["signs", "false-friends"],
+      },
+      {
+        slug: "fr-a1-49-annonce",
+        cardType: "grammar",
+        prompt: "Почему в объявлении «Vends vélo, très bon état» нет «je» и артикля?",
+        shortAnswer: "Частные объявления пишут телеграфным стилем: *Vends* = «продаю», *Cherche* = «ищу», без *je* и часто без артикля.",
+        answer: `*Vends vélo bleu, très bon état, 80 €.* = «Продаю синий велосипед в отличном состоянии».
+
+*vendre* спрягается как *attendre*: *je vends, il vend, nous vendons*.`,
+        say: "Vends vélo bleu, très bon état, quatre-vingts euros.",
+        tags: ["reading"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-A1-50
+  {
+    moduleId: "FR-A1-50",
+    goal: "Выхватить главное из короткого объявления или голосового сообщения: где, когда, сколько — так, как это проверяет DELF A1, Compréhension de l'oral.",
+    body: `## Что проверяет DELF A1 в аудировании
+
+Compréhension de l'oral — около 20 минут, 25 баллов. Четыре-пять коротких записей: объявление на вокзале или в магазине, сообщение на автоответчике, короткий диалог. **Каждую запись дают прослушать два раза.** Перед прослушиванием есть время прочитать вопросы.
+
+**Стратегия:**
+1. Прочитайте вопросы и подчеркните, что ищете: **время, место, число, цена, день**.
+2. При первом прослушивании ловите только это.
+3. При втором — проверьте и дополните.
+
+Как и в чтении, понимать всё не нужно.
+
+## Числа на слух
+
+Главная сложность — числа. Повторите модуль 03 и слушайте внимательно:
+- **70–99**: *soixante-dix* (70), *quatre-vingts* (80), *quatre-vingt-dix* (90) — первое слово может обмануть: *soixante-quinze* — это 75, а не 60.
+- **Номер телефона** читают парами: *06 12 34 56 78* — «zéro six, douze, trente-quatre, cinquante-six, soixante-dix-huit».
+- **Время по-вокзальному**: *le train de 17 h 42* — «dix-sept heures quarante-deux».
+
+## Объявление на вокзале
+
+> *Mesdames et messieurs, le train TER à destination de Lyon, départ prévu à 14 h 25, partira avec un retard de 20 minutes, voie 7. Nous vous prions de nous excuser.*
+
+| Слово | Значение |
+|---|---|
+| à destination de | следующий в |
+| en provenance de | прибывающий из |
+| le départ, l'arrivée | отправление, прибытие |
+| prévu | запланированный |
+| le retard, en retard | опоздание, с опозданием |
+| la voie, le quai | путь, платформа |
+| annulé | отменён |
+| la porte (в аэропорту) | выход |
+| l'embarquement | посадка |
+
+*partira* — будущее время от *partir* («отправится»); на A1 его достаточно узнавать.
+
+## Объявление в магазине
+
+> *Chers clients, profitez de nos promotions : moins 30 % sur tous les vêtements au premier étage. Le magasin fermera dans 15 minutes.*
+
+*les promotions, les soldes* — скидки, распродажа; *moins 30 %* — минус 30 %; *fermera* — закроется (будущее от *fermer*).
+
+## Сообщение на автоответчике
+
+> *Bonjour Paul, c'est Julie. Nous allons au restaurant samedi soir avec Marc. Rendez-vous à 20 h devant le cinéma. Rappelle-moi au 06 45 22 18 90. À bientôt !*
+
+Схема почти всегда одна: **кто звонит → зачем → когда и где → что сделать (перезвонить, принести)**.
+
+- *C'est Julie.* — Это Жюли.
+- *Rappelle-moi / Rappelez-moi.* — Перезвони(те) мне.
+- *Je t'appelle pour…* — Звоню тебе, чтобы…
+- *Vous êtes bien sur le répondeur de…* — Вы позвонили на автоответчик…
+- *Laissez un message après le bip.* — Оставьте сообщение после сигнала.
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| à destination de, en provenance de | в (направлении), из |
+| le départ, l'arrivée | отправление, прибытие |
+| le retard, annulé | опоздание, отменён |
+| la voie, le quai | путь, платформа |
+| la porte, l'embarquement | выход, посадка (в аэропорту) |
+| les soldes, les promotions | распродажа, скидки |
+| le répondeur, le message, le bip | автоответчик, сообщение, сигнал |
+| rappeler, laisser | перезвонить, оставить |
+| Mesdames et messieurs | Дамы и господа |`,
+    traps: `- **soixante-quinze** — 75, а не 60 + что-то: дослушивайте число до конца.
+- **quatre-vingts** — 80, а не «4 и 20».
+- **la voie** — путь (номер платформы на табло), **le quai** — сама платформа.
+- **en provenance de** — «прибывает **из**», а *à destination de* — «едет **в**». Их легко перепутать.
+- **la porte** в аэропорту — выход на посадку, не «дверь».
+- **retard** — опоздание; *en retard* — опаздывает. Не «ретардация».
+- **Le magasin fermera** — будущее: «закроется», а не «закрыт».`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Прочитайте расшифровку объявления, как будто слышите его, и ответьте: куда поезд, во сколько отправление, на сколько опаздывает и с какого пути? *Le train à destination de Marseille, départ prévu à 16 h 50, partira avec un retard de 15 minutes, voie 4.*",
+        reference: "В Марсель; отправление по расписанию в 16:50; опаздывает на 15 минут (уйдёт в 17:05); путь 4.",
+        points: ["à destination de Marseille", "16 h 50", "15 минут → 17:05", "voie 4"],
+      },
+      {
+        kind: "transform",
+        prompt: "Запишите цифрами, как на слух: 1) *soixante-dix-sept* 2) *quatre-vingt-quatorze* 3) телефон *zéro six, quinze, quatre-vingts, soixante-douze, onze* 4) *dix-neuf heures quarante-cinq*.",
+        reference: "1) 77; 2) 94; 3) 06 15 80 72 11; 4) 19:45.",
+        points: ["77", "94", "06 15 80 72 11", "19:45"],
+      },
+      {
+        kind: "produce",
+        prompt: "DELF A1, Compréhension de l'oral: прочитайте сообщение и заполните по-русски: кто звонит, куда приглашают, когда, где встреча, что сделать. *Salut Anna, c'est Thomas. Je t'appelle pour dimanche : nous allons faire une randonnée avec Léa. Rendez-vous à la gare à 9 h 15. Apporte de l'eau ! Rappelle-moi ce soir. À plus !*",
+        reference: "Звонит Тома; приглашает в поход с Леа; в воскресенье; встреча на вокзале в 9:15; взять воду и перезвонить вечером.",
+        points: ["Thomas", "randonnée, dimanche", "gare, 9 h 15", "apporter de l'eau, rappeler ce soir"],
+      },
+      {
+        kind: "translate",
+        prompt: "Оставьте сообщение на автоответчике по-французски (4–5 фраз): вы — Иван, звоните Софи, приглашаете в кино в пятницу, встреча в 19:30 перед кинотеатром, попросите перезвонить.",
+        reference: "*Bonjour Sophie, c'est Ivan. Je t'appelle pour vendredi : tu viens au cinéma ? Rendez-vous à 19 h 30 devant le cinéma. Rappelle-moi, s'il te plaît. À bientôt !*",
+        points: ["c'est Ivan", "je t'appelle pour…", "rendez-vous à … devant…", "rappelle-moi"],
+      },
+      {
+        kind: "speak",
+        prompt: "Прочитайте вслух, как диктор: *Mesdames et messieurs, le train en provenance de Paris arrive voie 3. Le train de 18 h 42 à destination de Bordeaux est annulé.* Нажмите «Диктовать».",
+        reference: "*Mesdames et messieurs, le train en provenance de Paris arrive voie trois. Le train de dix-huit heures quarante-deux à destination de Bordeaux est annulé.*",
+        points: ["en provenance de / à destination de", "18 h 42 — dix-huit heures quarante-deux", "annulé"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-a1-50-provenance-destination",
+        cardType: "grammar",
+        prompt: "«Le train en provenance de Lyon» и «le train à destination de Lyon» — в чём разница?",
+        shortAnswer: "*en provenance de* — прибывает **из** Лиона, *à destination de* — едет **в** Лион.",
+        answer: `Это главная пара вокзальных объявлений. *provenance* — «происхождение» (EN *provenance*), *destination* — «пункт назначения».
+
+Рядом: *le départ* (отправление), *l'arrivée* (прибытие), *la voie* (путь).`,
+        say: "le train en provenance de Lyon, le train à destination de Lyon",
+        tags: ["listening", "travel"],
+      },
+      {
+        slug: "fr-a1-50-retard",
+        cardType: "dialogue",
+        prompt: "Что значит «partira avec un retard de 20 minutes, voie 7»?",
+        shortAnswer: "«Отправится с опозданием на 20 минут, путь 7».",
+        answer: `*partira* — будущее от *partir*; *le retard* — опоздание; *la voie* — путь.
+
+Ещё: *annulé* — отменён, *le quai* — платформа, *Nous vous prions de nous excuser* — «приносим извинения».`,
+        say: "Le train partira avec un retard de vingt minutes, voie sept.",
+        tags: ["listening", "travel"],
+      },
+      {
+        slug: "fr-a1-50-phone-numbers",
+        cardType: "pronunciation",
+        prompt: "Как по-французски продиктовать номер 06 78 91 15 70?",
+        shortAnswer: "Парами: *zéro six, soixante-dix-huit, quatre-vingt-onze, quinze, soixante-dix*.",
+        answer: `Французы читают номер по две цифры. Поэтому на слух нужны все числа до 99.
+
+Ловушки: *soixante-dix* = 70, *quatre-vingts* = 80, *quatre-vingt-onze* = 91.`,
+        say: "zéro six, soixante-dix-huit, quatre-vingt-onze, quinze, soixante-dix",
+        tags: ["listening", "numbers"],
+      },
+      {
+        slug: "fr-a1-50-voicemail",
+        cardType: "dialogue",
+        prompt: "Как построить сообщение на автоответчике?",
+        shortAnswer: "Кто → зачем → когда и где → что сделать: *Bonjour, c'est Ivan. Je t'appelle pour samedi. Rendez-vous à 20 h devant le cinéma. Rappelle-moi !*",
+        answer: `- *C'est …* — это …
+- *Je t'appelle / Je vous appelle pour…* — звоню насчёт…
+- *Rendez-vous à … devant / à …*
+- *Rappelle-moi / Rappelez-moi au 06…*
+
+Та же схема в заданиях DELF A1 на аудирование: вопросы спрашивают именно эти четыре вещи.`,
+        say: "Bonjour, c'est Ivan. Je t'appelle pour samedi. Rendez-vous à vingt heures devant le cinéma. Rappelle-moi !",
+        tags: ["listening", "phone"],
+      },
+      {
+        slug: "fr-a1-50-voie-quai",
+        cardType: "false-friend",
+        prompt: "Чем «la voie» отличается от «le quai»?",
+        shortAnswer: "*la voie* — путь (номер на табло: *voie 7*), *le quai* — платформа, на которой стоят.",
+        answer: `*voie* < лат. *via* «дорога» (EN *via*, рус. «виадук»). *quai* — набережная, причал, платформа.
+
+На табло ищите *voie*; *quai* звучит в «*Éloignez-vous de la bordure du quai*» — «отойдите от края платформы».`,
+        etymologyBridge: { root: "лат. via «дорога»", ru: "виадук", en: "via", es_pt: "ES vía" },
+        say: "la voie, le quai",
+        tags: ["travel", "false-friends"],
+      },
+    ],
+  },
   // ------------------------------------------------------------------ FR-A1-08
   {
     moduleId: "FR-A1-08",
@@ -2518,6 +3570,341 @@ ES *caro* (по цене), *querido* (милый); EN *charity* — от тог�
 Не путать с *bon* «хороший»: *un bon vin* — хорошее вино.`,
         say: "une belle ville, un beau sac",
         tags: ["adjectives"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-A1-51
+  {
+    moduleId: "FR-A1-51",
+    goal: "Забронировать номер в гостинице по email и понять ответ: даты, цены, завтрак, заезд.",
+    body: `## Письмо в гостиницу: схема
+
+Формальное письмо на A1 короткое, но со своими формулами. Из модуля 08 вы знаете *je voudrais*, *pouvoir*, *vouloir*.
+
+| Часть | Формула |
+|---|---|
+| Обращение | *Madame, Monsieur,* (если не знаете имени) |
+| Цель | *Je voudrais réserver une chambre pour deux personnes.* |
+| Даты | *du 12 au 15 juin* (с 12 по 15 июня), *pour trois nuits* |
+| Детали | *avec salle de bains*, *avec vue sur la mer* |
+| Вопросы | *Quel est le prix ? Est-ce que le petit-déjeuner est compris ?* |
+| Вежливый конец | *Merci d'avance.* / *Cordialement,* |
+| Подпись | *Ivan Petrov* |
+
+*Cordialement* — стандартная подпись в деловом письме («с уважением»), букв. «сердечно» (лат. *cor, cordis* «сердце»; EN *cordial*). Не путать с открыткой другу: там *Bisous !* или *À bientôt !*.
+
+## Номер и условия
+
+| Слово | Значение |
+|---|---|
+| une chambre simple / double | одноместный / двухместный номер |
+| une chambre pour deux personnes | номер на двоих |
+| un grand lit / deux lits | одна большая кровать / две кровати |
+| la nuit, la nuitée | ночь (в гостинице) |
+| le petit-déjeuner compris / en supplément | завтрак включён / за доплату |
+| le parking, le wifi gratuit | парковка, бесплатный wifi |
+| l'arrivée, le départ | заезд, выезд |
+| la réservation, réserver | бронь, бронировать |
+| annuler, l'annulation | отменить, отмена |
+| la réception | стойка регистрации |
+
+## Вопросы, которые задают
+
+- *Est-ce que vous avez une chambre libre du 3 au 5 mai ?*
+- *Quel est le prix par nuit ?*
+- *Est-ce que le petit-déjeuner est compris ?*
+- *À quelle heure est l'arrivée ?* — Во сколько заезд?
+- *Est-ce qu'on peut annuler ?*
+- *Est-ce qu'il y a un parking ?*
+
+## Ответ гостиницы
+
+> *Madame, Monsieur,*
+> *Merci pour votre message. Nous avons une chambre double libre du 12 au 15 juin. Le prix est de 95 € par nuit, petit-déjeuner compris (de 7 h à 10 h). L'arrivée est possible à partir de 15 h, le départ avant 11 h. Le parking coûte 12 € par jour.*
+> *Cordialement,*
+> *Hôtel du Port*
+
+*à partir de 15 h* — начиная с 15:00; *avant 11 h* — до 11:00; *coûter* — стоить.
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| Madame, Monsieur, | Уважаемые господа (обращение) |
+| réserver, la réservation | бронировать, бронь |
+| une chambre simple / double | одно- / двухместный номер |
+| pour … nuits, par nuit | на … ночей, за ночь |
+| compris, en supplément | включено, за доплату |
+| l'arrivée, le départ | заезд, выезд |
+| à partir de, avant | начиная с, до |
+| coûter | стоить |
+| annuler | отменить |
+| Merci d'avance. Cordialement, | Заранее спасибо. С уважением, |`,
+    traps: `- **Cordialement** — подпись в формальном письме, а не «сердечный привет» другу.
+- **du 12 au 15 juin** — без *de … à …*: с датами *du … au …*.
+- **la nuit** в гостинице — «ночь проживания»; *pour trois nuits*, не ~~trois soirs~~.
+- **compris** — включено; *non compris* или *en supplément* — нет.
+- **une chambre double** — двухместный номер, не обязательно с одной кроватью (*un grand lit* — да).
+- **la réception** — стойка регистрации, не «приём» в смысле вечеринки.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Прочитайте ответ гостиницы и ответьте по-русски: какой номер свободен, на какие даты, сколько стоит, включён ли завтрак, когда заезд и выезд, сколько стоит парковка. (Текст — в уроке, раздел «Ответ гостиницы».)",
+        reference: "Двухместный номер, с 12 по 15 июня, 95 € за ночь, завтрак включён (с 7 до 10), заезд с 15:00, выезд до 11:00, парковка 12 € в день.",
+        points: ["chambre double, 12–15 июня", "95 € за ночь", "завтрак включён", "заезд с 15:00, выезд до 11:00", "парковка 12 € в день"],
+      },
+      {
+        kind: "transform",
+        prompt: "Сделайте вежливые вопросы с *Est-ce que*: 1) у вас есть свободный номер; 2) завтрак включён; 3) можно отменить; 4) есть парковка.",
+        reference: "1) *Est-ce que vous avez une chambre libre ?* 2) *Est-ce que le petit-déjeuner est compris ?* 3) *Est-ce qu'on peut annuler ?* 4) *Est-ce qu'il y a un parking ?*",
+        points: ["Est-ce que / Est-ce qu' перед гласной", "compris", "on peut annuler", "il y a un parking"],
+      },
+      {
+        kind: "produce",
+        prompt: "Вставьте подходящее: *du, au, par, pour, à partir de, avant*. 1) Une chambre ___ 10 ___ 14 juillet. 2) 80 € ___ nuit. 3) ___ deux personnes. 4) L'arrivée ___ 14 h. 5) Le départ ___ midi.",
+        reference: "1) *du* 10 *au* 14 juillet; 2) *par* nuit; 3) *pour* deux personnes; 4) *à partir de* 14 h; 5) *avant* midi.",
+        points: ["du … au …", "par nuit", "pour deux personnes", "à partir de, avant"],
+      },
+      {
+        kind: "translate",
+        prompt: "DELF A1, Production écrite: напишите письмо в гостиницу (40–50 слов). Вы хотите номер на двоих с 3 по 6 августа, спрашиваете цену, включён ли завтрак и есть ли парковка.",
+        reference: "*Madame, Monsieur,\nJe voudrais réserver une chambre double pour deux personnes du 3 au 6 août (trois nuits). Quel est le prix par nuit ? Est-ce que le petit-déjeuner est compris ? Est-ce qu'il y a un parking ?\nMerci d'avance.\nCordialement,\nIvan Petrov*",
+        points: ["Madame, Monsieur,", "je voudrais réserver + даты du … au …", "три вопроса", "Merci d'avance. Cordialement + подпись", "40–50 слов"],
+      },
+      {
+        kind: "speak",
+        prompt: "DELF A1, Production orale, часть 3: вы звоните в гостиницу. Нажмите «Диктовать» и скажите свою часть: поздоровайтесь, попросите номер на две ночи, спросите цену и время заезда, поблагодарите.",
+        reference: "Например: *Bonjour, monsieur. Je voudrais réserver une chambre pour une personne, pour deux nuits, du vendredi au dimanche. Quel est le prix par nuit ? Est-ce que le petit-déjeuner est compris ? À quelle heure est l'arrivée ? Merci beaucoup. Au revoir !*",
+        points: ["je voudrais réserver", "даты и число ночей", "вопрос о цене и заезде", "вежливые приветствие и прощание"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-a1-51-reserver",
+        cardType: "dialogue",
+        prompt: "Как попросить номер на двоих с 12 по 15 июня?",
+        shortAnswer: "*Je voudrais réserver une chambre pour deux personnes du 12 au 15 juin.*",
+        answer: `Даты — *du … au …*; число ночей — *pour trois nuits*; цена — *par nuit*.
+
+*une chambre double* — двухместный; *un grand lit* — одна большая кровать; *deux lits* — две кровати.`,
+        say: "Je voudrais réserver une chambre pour deux personnes du douze au quinze juin.",
+        tags: ["travel", "hotel"],
+      },
+      {
+        slug: "fr-a1-51-compris",
+        cardType: "dialogue",
+        prompt: "Как спросить, включён ли завтрак, и понять ответ?",
+        shortAnswer: "*Est-ce que le petit-déjeuner est compris ?* — *Oui, il est compris* или *Non, il est en supplément (10 €)*.",
+        answer: `*compris* — включено (причастие от *comprendre*: «охваченный»). *en supplément* — за доплату.
+
+Так же *service compris* в ресторане и *charges comprises* в объявлении о квартире.`,
+        say: "Est-ce que le petit-déjeuner est compris ?",
+        tags: ["hotel"],
+      },
+      {
+        slug: "fr-a1-51-cordialement",
+        cardType: "grammar",
+        prompt: "Как начать и закончить письмо в гостиницу?",
+        shortAnswer: "*Madame, Monsieur,* … *Merci d'avance. Cordialement,* + имя.",
+        answer: `| | формально | другу |
+|---|---|---|
+| начало | *Madame, Monsieur,* | *Cher Paul, / Chère Anna,* |
+| конец | *Cordialement,* | *Bisous ! À bientôt !* |
+
+*cordialement* < лат. *cor, cordis* «сердце» (EN *cordial*).`,
+        etymologyBridge: { root: "лат. cor, cordis «сердце»", en: "cordial", es_pt: "ES cordialmente" },
+        say: "Madame, Monsieur. Merci d'avance. Cordialement.",
+        tags: ["writing"],
+      },
+      {
+        slug: "fr-a1-51-a-partir-de",
+        cardType: "grammar",
+        prompt: "«L'arrivée est possible à partir de 15 h, le départ avant 11 h» — что значит?",
+        shortAnswer: "Заезд начиная с 15:00, выезд до 11:00.",
+        answer: `*à partir de* — начиная с (времени, даты, цены: *à partir de 50 €*). *avant* — до, раньше. *après* — после.
+
+*l'arrivée* — заезд, *le départ* — выезд (те же слова, что на вокзале).`,
+        say: "L'arrivée est possible à partir de quinze heures, le départ avant onze heures.",
+        tags: ["hotel", "time"],
+      },
+      {
+        slug: "fr-a1-51-reception",
+        cardType: "false-friend",
+        prompt: "Что такое «la réception» в гостинице?",
+        shortAnswer: "Стойка регистрации (ресепшен). Вечеринка-приём — тоже *une réception*, но в гостинице это стойка.",
+        answer: `*Adressez-vous à la réception.* — Обратитесь на стойку регистрации.
+
+В учреждении то же место называют *l'accueil* (модуль 07).`,
+        say: "Adressez-vous à la réception.",
+        tags: ["hotel"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-A1-52
+  {
+    moduleId: "FR-A1-52",
+    goal: "Знать, из чего состоит DELF A1: четыре части, время, задания и как их оценивают, — и подойти к пробному экзамену с планом.",
+    body: `## Экзамен целиком
+
+DELF A1 — экзамен France Éducation International (бывший CIEP). Четыре части по 25 баллов, всего 100.
+
+| Часть | Время | Что внутри |
+|---|---|---|
+| Compréhension de l'oral (CO) | ~20 мин | 4–5 коротких записей (объявления, сообщения, диалоги), каждую дают дважды |
+| Compréhension des écrits (CE) | 30 мин | 4–5 коротких текстов: табличка, объявление, письмо, расписание |
+| Production écrite (PE) | 30 мин | анкета + короткий текст 40–50 слов (открытка, письмо, сообщение) |
+| Production orale (PO) | 5–7 мин + 10 мин подготовки | три части: беседа, обмен вопросами, диалог-ситуация |
+
+Первые три части пишут вместе в аудитории (около 1 ч 20 мин). Устная — отдельно, один на один с экзаменатором.
+
+**Порог:** 50 из 100 в сумме **и** не меньше 5 из 25 в каждой части. Провал одной части (4,5 балла) — провал всего экзамена, даже с 80 в сумме. Поэтому слабую часть подтягивают до безопасных 12–15, а не гонятся за максимумом в сильной.
+
+Диплом DELF бессрочный.
+
+## Production écrite: как оценивают
+
+**Анкета** (*fiche*): фамилия, имя, национальность, адрес, дата рождения, причина поездки — модуль 07. Каждое поле — балл; ошибки в написании цифр и дат теряют баллы.
+
+**Короткий текст** оценивают по:
+- **выполнению задания**: все пункты из условия есть, 40–50 слов, формат (открытка, письмо) соблюдён;
+- **лексике и орфографии**: слова верные и записаны правильно;
+- **грамматике**: *être / avoir*, согласование, простые времена;
+- **связности**: *et, mais, parce que, d'abord, ensuite*.
+
+Совет: перечитайте условие и отметьте каждый пункт галочкой в своём тексте.
+
+## Production orale: три части
+
+**1. Entretien dirigé (~1 мин).** Экзаменатор спрашивает о вас: имя, возраст, работа, семья, увлечения, где живёте (модули 04, 05, 43, 44, 47). Ответ — 2–3 фразы, не одно слово.
+
+**2. Échange d'informations (~2 мин).** Вам дают карточки со словами (*famille ? travail ? sport ? week-end ?*), и вы **задаёте** экзаменатору вопросы с каждым словом. Здесь проверяют вопросы из модуля 06: *Est-ce que vous avez des enfants ? Qu'est-ce que vous faites le week-end ? Quel sport vous aimez ?*
+
+**3. Dialogue simulé (~2 мин).** Ситуация с картинками предметов и ценами: магазин, кафе, вокзал, гостиница (модули 06, 08, 45, 51). Вы покупаете или заказываете, спрашиваете цену и «платите» картинками денег.
+
+Оценивают: выполнение каждой части, лексику, грамматику и произношение. Ошибки допустимы, если смысл понятен.
+
+**Можно и нужно** переспрашивать: *Pardon ? Vous pouvez répéter, s'il vous plaît ?* (модуль 41). Это не снижает балл.
+
+## Стратегии по частям
+
+| Часть | Главное |
+|---|---|
+| CO | прочитать вопросы до записи; ловить числа, время, место; первое прослушивание — ответы, второе — проверка |
+| CE | вопросы сначала; искать ответ, не переводить всё; цифры и дни |
+| PE | анкета без ошибок в цифрах; в тексте — каждый пункт условия, 40–50 слов, приветствие и подпись |
+| PO | 10 минут подготовки — набросать вопросы ко всем карточкам части 2; говорить полными фразами; *vous* с экзаменатором |
+
+## Что дальше
+
+После этого модуля — **пробный экзамен FR-EXAM-A1** (команда \`/delf-mock A1\`). Он проходит в формате настоящего, с баллами по каждой части, и только он подтверждает уровень A1 в Recall.
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| la compréhension de l'oral / des écrits | понимание на слух / письменного текста |
+| la production écrite / orale | письменная / устная речь |
+| l'entretien dirigé | беседа по вопросам экзаменатора |
+| l'échange d'informations | обмен информацией |
+| le dialogue simulé | диалог-ситуация |
+| la fiche, remplir | анкета, заполнить |
+| la consigne | задание, инструкция |
+| la note, le seuil | оценка, порог |
+| réussir, être admis(e) | сдать, быть принятым |
+| l'épreuve | часть экзамена, испытание |`,
+    traps: `- **5 из 25 в каждой части** — обязательный минимум. 80 в сумме с 4 баллами за одну часть — провал.
+- **Часть 2 устного**: вопросы задаёте **вы**, а не экзаменатор. Многие начинают отвечать на карточки вместо того, чтобы спрашивать.
+- **Слишком коротко в PE**: меньше 40 слов теряет баллы за выполнение задания; лишние 10–15 слов не штрафуют.
+- **tu с экзаменатором** — ошибка регистра; только *vous*.
+- **la consigne** — «задание, инструкция», не «камера хранения» (это тоже *consigne*, но на экзамене — задание).
+- **la note** — оценка, а не «нота» или «записка» в первую очередь.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Сдан ли экзамен? 1) CO 18, CE 20, PE 15, PO 12. 2) CO 4,5, CE 25, PE 24, PO 25. 3) CO 12, CE 13, PE 12, PO 12,5.",
+        reference: "1) Сдан: 65 из 100, все части выше 5. 2) Не сдан: CO 4,5 < 5, хотя в сумме 78,5. 3) Не сдан: 12 + 13 + 12 + 12,5 = 49,5, до 50 не хватает полбалла, хотя каждая часть выше 5.",
+        points: ["1 — сдан, 65", "2 — не сдан из-за CO < 5", "3 — 49,5 < 50, не сдан"],
+      },
+      {
+        kind: "transform",
+        prompt: "Часть 2 устного: превратите карточки в вопросы экзаменатору (на *vous*): *famille ?*, *sport ?*, *habiter ?*, *week-end ?*, *profession ?*",
+        reference: "*Est-ce que vous avez des enfants ? / Vous avez une grande famille ?*; *Quel sport vous aimez ? / Est-ce que vous faites du sport ?*; *Où est-ce que vous habitez ?*; *Qu'est-ce que vous faites le week-end ?*; *Quelle est votre profession ?*",
+        points: ["вопрос на каждую карточку", "vous, а не tu", "est-ce que / quel / où / qu'est-ce que"],
+      },
+      {
+        kind: "produce",
+        prompt: "DELF A1, Production écrite: напишите открытку другу (40–50 слов) из отпуска: где вы, какая погода, что вы делаете, когда вернётесь. Затем посчитайте слова и проверьте, все ли четыре пункта есть.",
+        reference: "Например: *Cher Paul,\nJe suis à Nice avec ma femme. Il fait beau et chaud. Le matin, nous allons à la plage et l'après-midi, nous visitons la ville. Le soir, nous mangeons du poisson au restaurant. Je rentre samedi.\nÀ bientôt !\nIvan* (≈ 45 слов)",
+        points: ["обращение и подпись", "где, погода, занятия, возвращение — все четыре", "40–50 слов", "форма открытки"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите и выучите фразы для устной части: «Простите, можете повторить?», «Я не понимаю слово…», «Можно я начну?», «Помедленнее, пожалуйста».",
+        reference: "*Pardon, vous pouvez répéter, s'il vous plaît ?*; *Je ne comprends pas le mot…*; *Je peux commencer ?*; *Plus lentement, s'il vous plaît.*",
+        points: ["vous pouvez répéter", "je ne comprends pas le mot", "je peux commencer", "plus lentement"],
+      },
+      {
+        kind: "speak",
+        prompt: "Пробная часть 1 устного (1 минута): нажмите «Диктовать» и ответьте на *Présentez-vous, s'il vous plaît.* — имя, возраст, страна и город, работа, семья, увлечения, 6–8 фраз.",
+        reference: "Например: *Bonjour. Je m'appelle Ivan Petrov. J'ai trente-deux ans. Je suis russe et j'habite à Lyon. Je suis développeur. Je suis marié et j'ai un fils. Pendant mon temps libre, je fais du vélo et je lis. J'aime beaucoup la cuisine française.*",
+        points: ["vous-регистр, приветствие", "6–8 полных фраз", "être / avoir без ошибок", "увлечения с faire du / jouer à"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-a1-52-pass-mark",
+        cardType: "grammar",
+        prompt: "Сколько нужно набрать, чтобы сдать DELF A1?",
+        shortAnswer: "50 из 100 в сумме **и** не меньше 5 из 25 в каждой из четырёх частей.",
+        answer: `Четыре части по 25 баллов: CO, CE, PE, PO. Меньше 5 в любой части — провал, даже с высокой суммой.
+
+Поэтому выгоднее поднять слабую часть до 12–15, чем добирать сильную до 25.`,
+        tags: ["exam"],
+      },
+      {
+        slug: "fr-a1-52-oral-parts",
+        cardType: "dialogue",
+        prompt: "Из каких трёх частей состоит устный DELF A1?",
+        shortAnswer: "1) *entretien dirigé* — рассказ о себе; 2) *échange d'informations* — вы задаёте вопросы по карточкам; 3) *dialogue simulé* — ситуация в магазине, кафе или гостинице.",
+        answer: `5–7 минут разговора и 10 минут подготовки (для частей 2 и 3).
+
+Часть 2 — ловушка: вопросы задаёте **вы**: *famille ?* → *Est-ce que vous avez des enfants ?*`,
+        say: "Est-ce que vous avez des enfants ? Qu'est-ce que vous faites le week-end ?",
+        tags: ["exam", "oral"],
+      },
+      {
+        slug: "fr-a1-52-timing",
+        cardType: "grammar",
+        prompt: "Сколько длится каждая письменная часть DELF A1?",
+        shortAnswer: "CO ~20 мин (записи дважды), CE 30 мин, PE 30 мин; вместе около 1 ч 20 мин. PO — отдельно, 5–7 мин + 10 мин подготовки.",
+        answer: `| Часть | Время |
+|---|---|
+| Compréhension de l'oral | ~20 мин |
+| Compréhension des écrits | 30 мин |
+| Production écrite | 30 мин |
+| Production orale | 5–7 мин + 10 мин подготовки |`,
+        tags: ["exam"],
+      },
+      {
+        slug: "fr-a1-52-pe-checklist",
+        cardType: "grammar",
+        prompt: "Что проверить в открытке или письме на DELF A1 перед сдачей?",
+        shortAnswer: "Все пункты задания есть; 40–50 слов; обращение и подпись; согласование и *être / avoir*; связки *et, mais, parce que*.",
+        answer: `Баллы за выполнение задания теряют чаще всего из-за пропущенного пункта условия.
+
+Метод: подчеркните каждый пункт в *consigne* и отметьте его в своём тексте.`,
+        tags: ["exam", "writing"],
+      },
+      {
+        slug: "fr-a1-52-consigne",
+        cardType: "false-friend",
+        prompt: "Что значит «Lisez la consigne» на экзамене?",
+        shortAnswer: "«Прочитайте задание (инструкцию)». *la consigne* — задание; на вокзале то же слово значит «камера хранения».",
+        answer: `*consigne* < лат. *consignāre* «отмечать печатью». На экзамене — формулировка задания, в школе — инструкция учителя, на вокзале — камера хранения.
+
+Рядом: *l'épreuve* — часть экзамена, *la note* — оценка.`,
+        say: "Lisez la consigne.",
+        tags: ["exam", "false-friends"],
       },
     ],
   },
