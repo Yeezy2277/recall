@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { explainIn, lessonBody, parseLesson, parsePractice, practiceBody, score, selfResults, TUTOR_MODEL, type LessonContext } from "./tutor";
+import { explainIn, lessonBody, LessonVideo, pickVideo, RepoLesson, parseLesson, parsePractice, practiceBody, score, selfResults, TUTOR_MODEL, type LessonContext } from "./tutor";
 import { LESSON } from "./tutor.fixture";
 import { markStep } from "./languages";
 
@@ -99,5 +99,24 @@ describe("markStep", () => {
     const ticked = markStep(undefined, "practice", 5)!;
     expect(ticked.steps).toBe(2);
     expect(markStep(ticked, "practice", 9)).toBe(ticked);
+  });
+});
+
+describe("lesson videos", () => {
+  const v = (id: string) => ({ id, title: id, channel: "c" });
+  const videos = [v("aaaaaaaaaaa"), v("bbbbbbbbbbb")];
+
+  it("plays the first candidate not marked unfit, and none when all are", () => {
+    expect(pickVideo(videos, [])?.id).toBe("aaaaaaaaaaa");
+    expect(pickVideo(videos, ["aaaaaaaaaaa"])?.id).toBe("bbbbbbbbbbb");
+    expect(pickVideo(videos, ["aaaaaaaaaaa", "bbbbbbbbbbb"])).toBeNull();
+  });
+
+  it("accepts only YouTube ids, at most three per lesson, and 3-digit module numbers", () => {
+    expect(LessonVideo.safeParse(v("not-an-id")).success).toBe(false);
+    const base = { ...LESSON, moduleId: "FR-A1-101" };
+    expect(RepoLesson.safeParse(base).success).toBe(true);
+    expect(RepoLesson.safeParse({ ...base, videos: [v("a1"), ...videos] }).success).toBe(false);
+    expect(RepoLesson.safeParse({ ...base, videos: [...videos, v("ccccccccccc"), v("ddddddddddd")] }).success).toBe(false);
   });
 });

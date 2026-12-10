@@ -9,6 +9,11 @@ export const frLessons = [
   // ------------------------------------------------------------------ FR-A1-01
   {
     moduleId: "FR-A1-01",
+    videos: [
+      { id: "81_IUit_LLA", title: "Master the 4 French Nasal Vowels: AN IN ON (UN) | Complete Pronunciation Guide 🇫🇷", channel: "The perfect French with Dylane" },
+      { id: "xsfdNAPfwoU", title: "🇫🇷 voyelles nasales, liaisons et syllabes complexes", channel: "French School TV" },
+      { id: "fhP860SDsgE", title: "Learn French Nasal Vowels The Easy Way | French Pronunciation Basics", channel: "Learn French with Lexie" },
+    ],
     goal: "Читать французское слово по написанию: где буквы молчат, где гласный уходит в нос, где слова сцепляются.",
     body: `## Почему пишут одно, а говорят другое
 
@@ -164,6 +169,10 @@ export const frLessons = [
   // ------------------------------------------------------------------ FR-A1-02
   {
     moduleId: "FR-A1-02",
+    videos: [
+      { id: "6Nf1t1U9EYo", title: "12 French Cognates - Words we use in English and French", channel: "Learn Canadian French with Nat" },
+      { id: "CzpvKy6Ub7s", title: "🚀 French Cognates & Faux Amis: Boost Your Vocabulary Fast! 🇫🇷", channel: "Monsieur Martin - French Teacher" },
+    ],
     goal: "Узнавать сотни французских слов по их латинскому семейству: -ción/-ção → -tion, -dad/-dade → -té, -mente → -ment.",
     body: `## Почему это работает
 
@@ -305,6 +314,11 @@ export const frLessons = [
   // ------------------------------------------------------------------ FR-A1-03
   {
     moduleId: "FR-A1-03",
+    videos: [
+      { id: "sZ2txUAIv8Q", title: "FRENCH NUMBERS 1-100 - Count in French! | French lesson for beginners", channel: "French avec Ingrid" },
+      { id: "PNjhgOgAwCE", title: "Master French Numbers 1-100 in Just 10 Minutes | Beginner French Lesson #frenchgem #learnfrench", channel: "French Gem" },
+      { id: "gZN_7KIisTo", title: "Master French Numbers 1-100 Fast (5-Minute Practice)", channel: "Learn French with Lexie" },
+    ],
     goal: "Понимать на слух и в тексте число, цену, дату, день недели и время: в объявлении, расписании, табличке с часами работы.",
     body: `## Числа 0–20
 
@@ -549,6 +563,11 @@ export const frLessons = [
   // ------------------------------------------------------------------ FR-A1-04
   {
     moduleId: "FR-A1-04",
+    videos: [
+      { id: "H6JeFsRUbnU", title: "Leçon n°1 de français pour débutant : se présenter – communication 1", channel: "Flemotion : apprendre le français" },
+      { id: "lq2VoLlt19o", title: "DELF A1 : Production orale - Entretien dirigé", channel: "Français Facile - Easy French" },
+      { id: "-jeO3JCr9x4", title: "How to Introduce Yourself in French | Se Présenter en Français | DELF A1, A2 Production Orale |", channel: "Learn French" },
+    ],
     goal: "Представиться: имя, возраст, национальность, профессия, где живёте.",
     body: `## Два главных глагола
 
@@ -720,6 +739,11 @@ export const frLessons = [
   // ------------------------------------------------------------------ FR-A1-05
   {
     moduleId: "FR-A1-05",
+    videos: [
+      { id: "FvgEU4_Y_hU", title: "French -ER Verbs in the Present Tense | 6-Minute Lesson", channel: "Learn French with Paul" },
+      { id: "njpq5Dooz3E", title: "Parler de la famille en français. Niveau A1 de FLE - Delf A1. English subtitles available !😉", channel: "La prof Elisabeth" },
+      { id: "Iyiy7nKnQ4Y", title: "The complete guide of French negation - Part 1 - How to use Ne pas", channel: "The perfect French with Dylane" },
+    ],
     goal: "Рассказать о семье, о том, где вы живёте, и о том, что любите делать: глаголы на -er, ne … pas, предлоги со странами, aimer + инфинитив.",
     body: `## Глаголы на -er — самая большая группа
 
@@ -921,6 +945,11 @@ export const frLessons = [
   // ------------------------------------------------------------------ FR-A1-06
   {
     moduleId: "FR-A1-06",
+    videos: [
+      { id: "aFpY1SzikNM", title: "French Basics: How to Use 'Du,' 'De La,' & 'Des' for ‘Some’ in Everyday Phrases - A1", channel: "lingoni FRENCH" },
+      { id: "6W5orqDqz18", title: "Du, de la, de l', des. Learn French Partitive Articles + De for Quantity + the Negative", channel: "A Green Mouse" },
+      { id: "v5vUrZULxdU", title: "Everyday French - du, de la, des - when to use the partitive de", channel: "Little Language School Saint-Junien" },
+    ],
     goal: "Заказать в кафе, купить нужное количество, взять билет и расспросить человека о нём самом: du / de la, je voudrais, est-ce que, вопросительные слова.",
     body: `## «Хочу» вежливо: je voudrais
 
@@ -1141,6 +1170,11 @@ export const frLessons = [
   // ------------------------------------------------------------------ FR-A1-07
   {
     moduleId: "FR-A1-07",
+    videos: [
+      { id: "4s60l2_eQXw", title: "Indiquer le chemin en français. Niveau A1 de FLE - 😉 English subtitles available!", channel: "La prof Elisabeth" },
+      { id: "aya2J5Lb2QI", title: "DEMANDER SON CHEMIN en français - A1+ - Comp. orale", channel: "French with Clémence" },
+      { id: "g1lC5xTOfMU", title: "Apprendre le français : Demander son chemin - Vocabulaire et dialogue", channel: "Francisation - FLE" },
+    ],
     goal: "Заполнить анкету, понять сообщение о встрече или программе дня, понять, как пройти; aller / faire / venir, ближайшее будущее, повелительное наклонение.",
     body: `## Три частых неправильных глагола
 
@@ -1384,6 +1418,11 @@ export const frLessons = [
   // ------------------------------------------------------------------ FR-A1-08
   {
     moduleId: "FR-A1-08",
+    videos: [
+      { id: "okH_2NU8Qb4", title: "Ecrire une carte postale- DELF A1", channel: "HoLa French : Français pour tous" },
+      { id: "QiPspAW_k0Y", title: "How to write a postcard in French: DELF A1, with Jenny at your fingertips", channel: "French Action" },
+      { id: "iUFE_05QA4w", title: "DELF A1 *** PRODUCTION ÉCRITE--- un FORMULAIRE à remplir et une CARTE POSTALE à écrire", channel: "La France TCF-DELF-DALF" },
+    ],
     goal: "Написать открытку или письмо-приглашение (от 40 слов) и провести диалог в магазине: цена, цвет, размер, оплата — как на DELF A1.",
     body: `## Что проверяет DELF A1 в этих заданиях
 

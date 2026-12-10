@@ -49,8 +49,31 @@ export type Lesson = z.infer<typeof Lesson>;
 /** A stored lesson: what Claude wrote plus when and with which model. */
 export type StoredLesson = { moduleId: string; lesson: Lesson; model: string; createdAt: number };
 
+/** A YouTube video shown with a lesson; the first one not skipped is played. */
+export const LessonVideo = z.object({
+  id: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
+  title: z.string().min(1),
+  channel: z.string().min(1),
+  /** Second to start at, when the topic begins partway in. */
+  start: z.number().int().nonnegative().optional(),
+});
+export type LessonVideo = z.infer<typeof LessonVideo>;
+
 /** A lesson pre-written in scripts/data/languages/lessons, reviewed in a PR. */
-export const RepoLesson = Lesson.extend({ moduleId: z.string().regex(/^(EN|FR|DE)-(A1|A2|B1|B2|C1)-\d{2}$/) });
+export const RepoLesson = Lesson.extend({
+  moduleId: z.string().regex(/^(EN|FR|DE)-(A1|A2|B1|B2|C1)-\d{2,3}$/),
+  videos: z.array(LessonVideo).max(3).default([]),
+});
+
+/** The video to play: the first candidate the learner hasn't marked as unfit, or none left. */
+export function pickVideo(videos: readonly LessonVideo[], skipped: readonly string[]): LessonVideo | null {
+  return videos.find((v) => !skipped.includes(v.id)) ?? null;
+}
+
+export const VideoRequest = z.union([
+  z.object({ module: z.string().min(1).max(20), skip: LessonVideo.shape.id }),
+  z.object({ module: z.string().min(1).max(20), reset: z.literal(true) }),
+]);
 
 /** Where the lesson a learner sees comes from: the course files, or written by Claude on request. */
 export type LessonSource = "course" | "claude";

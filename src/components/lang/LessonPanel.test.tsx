@@ -127,3 +127,36 @@ describe("LessonPanel", () => {
     expect(await screen.findByText(/Marked by you/)).toBeTruthy();
   });
 });
+
+describe("LessonPanel video", () => {
+  const videos = [
+    { id: "aaaaaaaaaaa", title: "Nasal vowels", channel: "Chan A" },
+    { id: "bbbbbbbbbbb", title: "Liaison", channel: "Chan B" },
+  ];
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+  });
+
+  it("loads the player only on click and moves to the next video when one doesn't fit", async () => {
+    const fetch = vi.fn().mockReturnValueOnce(reply({ skipped: ["aaaaaaaaaaa"] }));
+    vi.stubGlobal("fetch", fetch);
+    const { container } = render(<LessonPanel {...base} lesson={{ ...lesson, source: "course", createdAt: null }} videos={videos} skipped={[]} videoTopic="Sounds A1" />);
+
+    expect(container.querySelector("iframe")).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: /Nasal vowels/ }));
+    const frame = container.querySelector("iframe")!;
+    expect(frame.src).toContain("youtube-nocookie.com/embed/aaaaaaaaaaa");
+    expect(frame.getAttribute("referrerpolicy")).toBe("strict-origin-when-cross-origin");
+
+    await userEvent.click(screen.getByRole("button", { name: /Doesn't fit/ }));
+    expect(JSON.parse(fetch.mock.calls[0]![1].body)).toEqual({ module: "FR-A1-01", skip: "aaaaaaaaaaa" });
+    expect(await screen.findByText("Liaison")).toBeTruthy();
+    expect(container.querySelector("iframe")).toBeNull();
+  });
+
+  it("offers a YouTube search when every video was marked unfit", () => {
+    render(<LessonPanel {...base} lesson={lesson} videos={videos} skipped={["aaaaaaaaaaa", "bbbbbbbbbbb"]} videoTopic="Sounds A1" />);
+    expect(screen.getByRole("link", { name: "Search YouTube" }).getAttribute("href")).toContain("search_query=Sounds%20A1");
+  });
+});

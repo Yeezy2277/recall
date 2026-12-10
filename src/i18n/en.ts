@@ -248,6 +248,16 @@ export const en = {
     },
   },
   lang: {
+    video: {
+      title: "Video on the topic",
+      play: (title: string) => `Play the video: ${title}`,
+      unfit: "Doesn't fit, show another",
+      openOnYoutube: "Open on YouTube",
+      noneLeft: "No more videos picked for this lesson.",
+      search: "Search YouTube",
+      startOver: "show the first one again",
+      saveFailed: "Couldn't save the choice. Check the connection and try again.",
+    },
     eyebrow: "Languages",
     planTitle: "Roadmap & Schedule",
     planLede:

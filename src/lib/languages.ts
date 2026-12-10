@@ -2,7 +2,7 @@ import { cheatsheet as rawCheatsheet, lessons as rawLessons, media as rawMedia, 
 import { z } from "zod";
 import { LANG_DOMAINS } from "@/core/content";
 import { buildMedia, buildSyllabus } from "@/core/languages";
-import { RepoLesson, type Lesson } from "@/core/tutor";
+import { RepoLesson, type Lesson, type LessonVideo } from "@/core/tutor";
 
 /** Validated once per server process: a broken data file fails the build, not a page. */
 export const syllabus = buildSyllabus(rawSyllabus);
@@ -22,10 +22,12 @@ export function trackById(id: string) {
   return syllabus.tracks.find((t) => t.id === id);
 }
 
+const parsedLessons = rawLessons.map((raw) => RepoLesson.parse(raw));
+
 /** Pre-written lessons by module id; a malformed file fails the build. */
 export const courseLessons: ReadonlyMap<string, Lesson> = new Map(
-  rawLessons.map((raw) => {
-    const { moduleId, ...lesson } = RepoLesson.parse(raw);
-    return [moduleId, lesson];
-  }),
+  parsedLessons.map(({ moduleId, videos: _videos, ...lesson }) => [moduleId, lesson]),
 );
+
+/** Each course lesson's video candidates, best first. */
+export const courseVideos: ReadonlyMap<string, readonly LessonVideo[]> = new Map(parsedLessons.map((l) => [l.moduleId, l.videos]));
