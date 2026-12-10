@@ -1,0 +1,1531 @@
+// DE A1 lessons (Goethe-Zertifikat A1 / Start Deutsch 1), in syllabus order.
+// Format and rules: CLAUDE.md, "Writing a lesson". A1 starts from zero: every
+// German word a task needs is taught in that lesson or an earlier one.
+// Explanations in Russian through B1, examples in German; bridges through
+// English (the shared Germanic layer) and Russian cases.
+
+export const a1 = [
+  // ------------------------------------------------------------------ DE-A1-01
+  {
+    moduleId: "DE-A1-01",
+    goal: "Читать немецкое слово по написанию: долгие и краткие гласные, умлауты, *ich*- и *ach*-Laut, оглушение на конце — как в русском.",
+    body: `## Хорошая новость: немецкий читается почти как пишется
+
+В отличие от английского и французского, немецкая орфография близка к произношению. Правил немного, и почти все исключения — заимствования. Выучив их, вы прочитаете любое слово, даже не зная его значения.
+
+## Ударение
+
+Ударение в исконно немецких словах — **на первом слоге корня**: *Vater, Mutter, arbeiten*. Приставки *be-, ge-, er-, ver-, zer-* ударения не берут: *bezahlen, Geschenk, verstehen*. Это наследие прагерманского: ударение «прилипло» к началу корня ещё две тысячи лет назад, поэтому безударные окончания со временем ослабли до [ə].
+
+## Долгий или краткий гласный
+
+Долгота в немецком различает слова (*Staat* «государство» — *Stadt* «город»). Правило читается по письму:
+
+| Гласный долгий, если… | Пример |
+|---|---|
+| удвоен | *Tee, Boot, Saal* |
+| после него h (немая) | *fahren, Uhr, sehr* |
+| ie | *Liebe, viel, Bier* [iː] |
+| за ним одна согласная (в открытом слоге) | *Name, Tag, gut* |
+
+| Гласный краткий, если… | Пример |
+|---|---|
+| за ним две согласные или удвоенная | *Mutter, kommen, Bett, Mann* |
+| перед ck, tz | *Zucker, Katze* |
+
+Немое **h** после гласного — только знак долготы, оно не звучит: *Uhr* [uːɐ̯], *sehr* [zeːɐ̯]. В начале слова h звучит: *Haus*.
+
+## Умлауты
+
+Две точки над гласным — след древнего «умляута»: гласный в корне сдвигался вперёд под влиянием *i* в следующем слоге. Та же история дала в английском *man — men, foot — feet, mouse — mice*.
+
+| Буква | Звук | Как произнести | Пример |
+|---|---|---|---|
+| ä | [ɛ], [ɛː] | как русское «э» | *Männer, Käse* |
+| ö | [ø], [œ] | губы для «о», язык для «э» | *schön, können* |
+| ü | [y] | губы для «у», язык для «и» | *über, müde* |
+
+**ö** и **ü** — те же звуки, что французские *eu* и *u*.
+
+## Буквосочетания
+
+| Пишется | Звук | Пример |
+|---|---|---|
+| ei | [aɪ] «ай» | *mein, drei, Bein* |
+| ie | [iː] «и» долгое | *Liebe, vier* |
+| eu, äu | [ɔʏ] «ой» | *neu, Häuser* |
+| au | [aʊ] «ау» | *Haus, Frau* |
+| sch | [ʃ] «ш» | *Schule, schön* |
+| sp, st в начале | [ʃp], [ʃt] | *sprechen, Straße* |
+| tsch | [tʃ] «ч» | *Deutsch* |
+| z | [ts] «ц» | *Zeit, zehn* |
+| v | [f] «ф» | *Vater, viel* |
+| w | [v] «в» | *Wasser, wer* |
+| s перед гласной | [z] «з» | *Sonne, sie* |
+| ß | [s] «с» после долгого гласного | *Straße, groß* |
+| j | [j] «й» | *ja, Jahr* |
+
+**ei** и **ie** — главная ловушка: читайте **вторую** букву. *ei* → «ай» (как EN *eye*), *ie* → «и».
+
+## ich-Laut и ach-Laut
+
+Буквы **ch** дают два звука, и выбор зависит от предыдущего гласного:
+
+- после **a, o, u, au** — **ach-Laut** [x], как русское «х»: *ach, Buch, auch, Nacht*;
+- после **e, i, ä, ö, ü, ei, eu**, после согласной и в *-chen* — **ich-Laut** [ç], мягкое «хь», как в начале русского «хитрый»: *ich, nicht, Milch, Mädchen*.
+
+Русскому уху [ç] легко: скажите «хи» и уберите «и».
+
+Окончание **-ig** на конце читается как [ɪç]: *zwanzig, richtig*.
+
+## Оглушение на конце — как в русском
+
+Звонкие **b, d, g** на конце слова и перед согласной оглушаются: *Hund* [hʊnt], *Tag* [taːk], *gelb* [gɛlp]. Это знакомо по русскому «дуб» [дуп], «год» [гот]. Во множественном, где появляется гласный, звонкость возвращается: *Hunde* [hʊndə], *Tage* [taːgə].
+
+## Слова урока
+
+| Слово | Звук | Значение |
+|---|---|---|
+| ja / nein | [jaː] / [naɪn] | да / нет |
+| der Vater, die Mutter | [ˈfaːtɐ], [ˈmʊtɐ] | отец, мать |
+| das Haus | [haʊs] | дом |
+| die Frau, der Mann | [fʁaʊ], [man] | женщина, мужчина |
+| das Wasser | [ˈvasɐ] | вода |
+| das Buch | [buːx] | книга |
+| ich | [ɪç] | я |
+| neu | [nɔʏ] | новый |
+| schön | [ʃøːn] | красивый |
+| die Liebe | [ˈliːbə] | любовь |
+| der Tag | [taːk] | день |
+| der Hund | [hʊnt] | собака |
+| sehr | [zeːɐ̯] | очень |`,
+    traps: `- **ei — «ай», ie — «и»**: *mein* [maɪn], *Liebe* [ˈliːbə]. Читайте вторую букву.
+- **v — [f], w — [v]**: *Vater* [ˈfaːtɐ], *Wasser* [ˈvasɐ]. Русскому глазу хочется наоборот.
+- **z — [ts]**, а не «з»: *Zeit* [tsaɪt].
+- **s перед гласной — [z]**: *sie* [ziː], *Sonne* [ˈzɔnə].
+- **st, sp в начале — «шт», «шп»**: *Straße* [ˈʃtʁaːsə], не «страссе».
+- **ü не «ю»**: *über* [ˈyːbɐ] — губы трубочкой, язык для «и», без «й» впереди.
+- **ich-Laut не «ихь» с твёрдым х**: *ich* [ɪç], *nicht* [nɪçt]. Твёрдое «х» только после a, o, u, au.
+- **-er на конце — [ɐ]**, почти «а»: *Vater* [ˈfaːtɐ], *Mutter* [ˈmʊtɐ]. Не раскатывать r.
+- **Немое h**: *sehr* [zeːɐ̯], *Uhr* [uːɐ̯] — h только удлиняет гласный.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Какой гласный долгий, какой краткий? *Staat — Stadt, Bett — Tee, Mann — Name, Uhr — Mutter*",
+        reference: "Долгий: *Staat* (удвоение), *Tee* (удвоение), *Name* (одна согласная после), *Uhr* (немое h). Краткий: *Stadt* (две согласные), *Bett* (удвоенная t), *Mann* (удвоенная n), *Mutter* (удвоенная t).",
+        points: ["Staat, Tee, Name, Uhr — долгие", "Stadt, Bett, Mann, Mutter — краткие", "причина: удвоение / h / число согласных"],
+      },
+      {
+        kind: "transform",
+        prompt: "Какой звук у ch: [x] (как «х») или [ç] (мягкое «хь»)? *Buch, ich, Nacht, Milch, auch, nicht, Mädchen, acht*",
+        reference: "[x]: *Buch, Nacht, auch, acht* (после u, a, au). [ç]: *ich, Milch, nicht, Mädchen* (после i, согласной, в -chen).",
+        points: ["после a, o, u, au — [x]", "после e, i, умлаутов, согласных и в -chen — [ç]"],
+      },
+      {
+        kind: "produce",
+        prompt: "Запишите, как читаются (русскими буквами или IPA): *mein, Liebe, neu, Zeit, Vater, Wasser, Straße, Tag*.",
+        reference: "*mein* «майн», *Liebe* «либэ» [ˈliːbə], *neu* «ной», *Zeit* «цайт», *Vater* «фатер» [ˈfaːtɐ], *Wasser* «васер», *Straße* «штрасэ», *Tag* «так» (оглушение).",
+        points: ["ei — ай, ie — и, eu — ой", "z — ц, v — ф, w — в", "st — шт", "g на конце — к"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите на немецкий (слова из таблицы урока): «да», «нет», «дом», «вода», «книга», «отец и мать», «очень красивый».",
+        reference: "*ja, nein, das Haus, das Wasser, das Buch, der Vater und die Mutter, sehr schön.*",
+        points: ["ja, nein", "das Haus, das Wasser, das Buch", "Vater, Mutter", "sehr schön"],
+      },
+      {
+        kind: "speak",
+        prompt: "Нажмите «Диктовать» и прочитайте вслух: *Ja, das Haus ist sehr schön. Ich liebe Wasser. Der Hund und das Buch.* Следите за *ei / ie*, за [ç] в *ich*, за [ʃ] в *schön* и за оглушением в *Hund*.",
+        reference: "*Ja, das Haus ist sehr schön. Ich liebe Wasser. Der Hund und das Buch.* [jaː das haʊs ɪst zeːɐ̯ ʃøːn | ɪç ˈliːbə ˈvasɐ | deːɐ̯ hʊnt ʊnt das buːx]",
+        points: ["все слова распознаны", "ich с мягким [ç], Buch с твёрдым [x]", "Hund — [t] на конце"],
+      },
+    ],
+    cards: [
+      {
+        slug: "de-a1-01-ei-ie",
+        cardType: "pronunciation",
+        prompt: "Как читаются «ei» и «ie»?",
+        shortAnswer: "*ei* — [aɪ] «ай» (*mein, drei*), *ie* — [iː] долгое «и» (*Liebe, vier*). Читайте вторую букву.",
+        answer: `Немецкая пара, которую путают все начинающие:
+
+| | звук | пример |
+|---|---|---|
+| ei | [aɪ] | *mein, Zeit, drei* |
+| ie | [iː] | *Liebe, viel, vier* |
+
+Подсказка: звучит название **второй** буквы по-английски: *e-i* → «ай» (как EN *I*), *i-e* → «и» (как EN *E*).`,
+        say: "mein, drei, Zeit. Liebe, vier, viel.",
+        tags: ["sounds"],
+      },
+      {
+        slug: "de-a1-01-umlaut",
+        cardType: "etymology",
+        prompt: "Откуда в немецком умлауты и при чём тут английское «man — men»?",
+        shortAnswer: "Древний сдвиг: гласный корня сдвигался вперёд под влиянием *i* в следующем слоге. Тот же процесс дал EN *man — men, foot — feet*.",
+        answer: `В прагерманском множественное *\\*manniz* имело *i* в окончании; оно «перекрасило» гласный корня, а потом окончание отпало. Результат: DE *Mann — Männer*, EN *man — men*.
+
+В немецком изменённый гласный отмечают точками: ä, ö, ü. В английском написание тоже изменилось, но без знака.`,
+        etymologyBridge: { root: "прагерм. i-умляут", en: "man — men, foot — feet, mouse — mice", phoneticRule: "a → ä, o → ö, u → ü перед i в следующем слоге" },
+        say: "Mann, Männer. Fuß, Füße.",
+        tags: ["sounds", "etymology"],
+      },
+      {
+        slug: "de-a1-01-final-devoicing",
+        cardType: "pronunciation",
+        prompt: "Как читаются «Tag», «Hund», «gelb» и почему?",
+        shortAnswer: "[taːk], [hʊnt], [gɛlp]: b, d, g на конце оглушаются — как в русском «дуб» [дуп].",
+        answer: `Оглушение на конце (*Auslautverhärtung*) у немецкого и русского общее. Во множественном, где после согласной появляется гласный, звонкость возвращается: *Tage* [ˈtaːgə], *Hunde* [ˈhʊndə].
+
+Английский оглушения не знает: *dog* [dɒg].`,
+        say: "Tag, Tage. Hund, Hunde.",
+        tags: ["sounds"],
+      },
+      {
+        slug: "de-a1-01-v-w-z",
+        cardType: "pronunciation",
+        prompt: "Как читаются буквы v, w и z в «Vater», «Wasser», «Zeit»?",
+        shortAnswer: "v — [f] (*Vater*), w — [v] (*Wasser*), z — [ts] (*Zeit*).",
+        answer: `| буква | звук | пример |
+|---|---|---|
+| v | [f] | *Vater, viel* |
+| w | [v] | *Wasser, wer* |
+| z | [ts] | *Zeit, zehn* |
+
+*Vater* родственно EN *father* и лат. *pater* (закон Гримма: p → f).`,
+        say: "Vater, Wasser, Zeit",
+        tags: ["sounds"],
+      },
+      {
+        slug: "de-a1-01-long-short",
+        cardType: "pronunciation",
+        prompt: "Как по написанию понять, что гласный долгий?",
+        shortAnswer: "Удвоен (*Tee*), после него немое h (*Uhr, sehr*), ie (*Liebe*) или одна согласная в открытом слоге (*Name*). Перед двумя согласными — краткий (*Mutter, Bett*).",
+        answer: `Долгота различает слова: *Staat* [ʃtaːt] «государство» — *Stadt* [ʃtat] «город»; *Bett* «кровать» — *Beet* «грядка».
+
+Немое h после гласного не произносится, оно только знак долготы.`,
+        say: "Staat, Stadt. Bett, Tee. Uhr, Mutter.",
+        tags: ["sounds"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ DE-A1-41
+  {
+    moduleId: "DE-A1-41",
+    goal: "Поздороваться в нужном регистре (*du* или *Sie*), продиктовать по буквам имя, сказать, откуда вы и на каких языках говорите.",
+    body: `## Du или Sie
+
+Немецкий различает «ты» и «вы», как русский:
+
+- **du** — друзьям, семье, детям, коллегам, которые предложили (*Wir können uns duzen*).
+- **Sie** (с большой буквы) — незнакомым, старшим, на работе, в магазине, на экзамене.
+
+**Sie** — это форма 3-го лица множественного «они» (*sie*), которую стали использовать для вежливости в XVII–XVIII веках, и пишут её с заглавной, чтобы отличать. Поэтому глагол с *Sie* такой же, как с «они»: *Sie kommen* — «вы приходите / они приходят».
+
+На экзамене Goethe и с незнакомыми — всегда **Sie**.
+
+## Приветствия и прощания
+
+| С Sie (нейтрально) | С du (по-дружески) | Значение |
+|---|---|---|
+| Guten Morgen! | Morgen! | Доброе утро (до ~11) |
+| Guten Tag! | Hallo! Hi! | Добрый день |
+| Guten Abend! | Hallo! | Добрый вечер (после ~18) |
+| Wie geht es Ihnen? | Wie geht's? | Как дела? |
+| Gut, danke. Und Ihnen? | Gut, danke. Und dir? | Хорошо, спасибо. А вам / тебе? |
+| Auf Wiedersehen! | Tschüss! | До свидания / пока |
+| Gute Nacht! | | Спокойной ночи (перед сном) |
+
+- **Guten Tag** — «доброго дня» в винительном падеже (*ich wünsche Ihnen einen guten Tag*), поэтому окончание *-en*. Так же *Guten Morgen, Guten Abend*.
+- **Auf Wiedersehen** — «до нового свидания»: *wieder* «снова» + *sehen* «видеть». Почти дословно как русское «до свидания».
+- **Tschüss** — из нижненемецкого *adjüs* < исп. *adiós* / фр. *adieu*.
+- На юге Германии и в Австрии говорят **Grüß Gott!** и **Servus!**.
+
+## Вежливые слова
+
+| Слово | Значение |
+|---|---|
+| bitte | пожалуйста; не за что |
+| danke, danke schön | спасибо, большое спасибо |
+| Entschuldigung! | Извините! |
+| Wie bitte? | Простите? (переспросить) |
+| Ich verstehe nicht. | Я не понимаю. |
+| Noch einmal, bitte. | Ещё раз, пожалуйста. |
+| Langsam, bitte. | Медленнее, пожалуйста. |
+
+*danke* родственно EN *thank* (прагерм. *\\*þankōn*): немецкое d на месте английского th — закон второго сдвига, о нём в модуле 02.
+
+## Алфавит: ловушки при диктовке
+
+Большинство букв читаются как звук + «э»: B [beː], D [deː], F [ɛf], L [ɛl], M [ɛm], N [ɛn], O [oː], P [peː], S [ɛs], T [teː], W [veː]. Ловушки:
+
+| Буква | Название | Ловушка |
+|---|---|---|
+| A | [aː] | |
+| E | [eː] | «э», не «е» |
+| I | [iː] | |
+| H | [haː] | «ха» |
+| J | [jɔt] | «йот» |
+| Q | [kuː] | |
+| R | [ɛʁ] | |
+| U | [uː] | |
+| V | [faʊ] | «фау» |
+| W | [veː] | «вэ» |
+| Y | [ˈʏpsilɔn] | |
+| Z | [tsɛt] | «цэт» |
+| ä, ö, ü | a-Umlaut, o-Umlaut, u-Umlaut | |
+| ß | [ɛsˈtsɛt] | «эсцэт» |
+
+- Две одинаковые буквы: *doppel-l*, *doppel-n*.
+- Вопрос: *Wie schreibt man das?* — Как это пишется? *Können Sie das buchstabieren?* — Можете продиктовать по буквам?
+
+## Откуда вы, на каком языке говорите
+
+- *Ich heiße Ivan.* — Меня зовут Иван. *Wie heißen Sie? / Wie heißt du?*
+- *Ich komme aus Russland.* — Я из России. *Woher kommen Sie?* — Откуда вы?
+- *Ich wohne in Berlin.* — Я живу в Берлине.
+- *Ich spreche Russisch und Englisch.* — Я говорю по-русски и по-английски.
+
+| Страна | Язык |
+|---|---|
+| Deutschland | Deutsch |
+| Russland | Russisch |
+| England, die USA | Englisch |
+| Frankreich | Französisch |
+| Spanien | Spanisch |
+| Österreich, die Schweiz | Deutsch |
+
+С большинством стран — *aus* без артикля. Исключения с артиклем: *aus der Schweiz, aus den USA, aus der Türkei*.
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| Guten Morgen / Tag / Abend | доброе утро / день / вечер |
+| Hallo! Tschüss! | привет, пока |
+| Auf Wiedersehen! | до свидания |
+| Wie geht es Ihnen? / Wie geht's? | как дела? |
+| gut, danke; und Ihnen? und dir? | хорошо, спасибо; а вам? а тебе? |
+| bitte, danke, Entschuldigung | пожалуйста, спасибо, извините |
+| Wie bitte? Ich verstehe nicht. | Простите? Я не понимаю. |
+| Ich heiße … / Wie heißen Sie? | меня зовут … / как вас зовут? |
+| Ich komme aus … / Woher kommen Sie? | я из … / откуда вы? |
+| Ich wohne in … | я живу в … |
+| Ich spreche … | я говорю на … |
+| buchstabieren | диктовать по буквам |
+| ein bisschen | немного |`,
+    traps: `- **Sie / sie**: с заглавной — вежливое «вы», со строчной — «она» или «они». В устной речи различает только глагол и контекст.
+- **Hallo и Tschüss — неформальные**; на экзамене и с незнакомыми — *Guten Tag* и *Auf Wiedersehen*.
+- **bitte** — и «пожалуйста» (просьба), и «не за что» (ответ на *danke*), и «вот, возьмите».
+- **V — «фау», W — «вэ»** при диктовке. Русскому уху хочется наоборот.
+- **E — [eː]**, звучит как «э», а не «е».
+- **Ich komme aus Russland** — без артикля; но *aus der Schweiz*.
+- **heißen**, а не «hassen» (ненавидеть) и не *heiß* (жарко).`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Кому вы скажете du, а кому Sie? 1) другу; 2) врачу; 3) экзаменатору Goethe; 4) ребёнку; 5) продавцу в магазине.",
+        reference: "1) *du*; 2) *Sie*; 3) *Sie*; 4) *du*; 5) *Sie*.",
+        points: ["друг и ребёнок — du", "врач, экзаменатор, продавец — Sie"],
+      },
+      {
+        kind: "transform",
+        prompt: "Переведите разговор с du на Sie (вы говорите с незнакомым мужчиной вечером): *Hallo! Wie geht's? — Gut, danke. Und dir? — Tschüss!*",
+        reference: "*Guten Abend! Wie geht es Ihnen? — Gut, danke. Und Ihnen? — Auf Wiedersehen!*",
+        points: ["Hallo → Guten Abend", "Wie geht's? → Wie geht es Ihnen?", "und dir → und Ihnen", "Tschüss → Auf Wiedersehen"],
+      },
+      {
+        kind: "produce",
+        prompt: "Запишите, как продиктовать по-немецки по буквам: *Jürgen*, *Weiß*, *Volkov*.",
+        reference: "*Jürgen*: J [jɔt], U-Umlaut, R [ɛʁ], G [geː], E [eː], N [ɛn]. *Weiß*: W [veː], E [eː], I [iː], Eszett. *Volkov*: V [faʊ], O [oː], L [ɛl], K [kaː], O, V [faʊ].",
+        points: ["J — jot", "ü — u-Umlaut, ß — Eszett", "W — we, V — fau", "E — [eː]"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите (с Sie): «Добрый день! Меня зовут Иван. Я из России, живу в Берлине. Я говорю по-русски и по-английски. Простите? Я не понимаю. Медленнее, пожалуйста.»",
+        reference: "*Guten Tag! Ich heiße Ivan. Ich komme aus Russland und wohne in Berlin. Ich spreche Russisch und Englisch. Wie bitte? Ich verstehe nicht. Langsam, bitte.*",
+        points: ["Guten Tag", "ich heiße / komme aus / wohne in", "ich spreche Russisch und Englisch", "Wie bitte? Ich verstehe nicht."],
+      },
+      {
+        kind: "speak",
+        prompt: "Goethe A1, Sprechen, Teil 1 (sich vorstellen) в миниатюре: нажмите «Диктовать» и скажите: приветствие, имя и как оно пишется по буквам, откуда вы, где живёте, какие языки знаете, прощание.",
+        reference: "Например: *Guten Tag! Ich heiße Ivan, I-V-A-N. Ich komme aus Russland. Ich wohne in Berlin. Ich spreche Russisch, Englisch und ein bisschen Deutsch. Auf Wiedersehen!*",
+        points: ["приветствие с Sie", "имя и диктовка по буквам", "komme aus / wohne in / spreche", "прощание"],
+      },
+    ],
+    cards: [
+      {
+        slug: "de-a1-41-du-sie",
+        cardType: "grammar",
+        prompt: "Когда говорить «du», а когда «Sie»? Почему «Sie» с большой буквы?",
+        shortAnswer: "*du* — друзьям, семье, детям; *Sie* — незнакомым, на работе, на экзамене. *Sie* — это «они», взятое для вежливости, заглавная отличает его от *sie*.",
+        answer: `Глагол с *Sie* — как с «они»: *Sie kommen, Sie heißen, Sie sind*.
+
+С незнакомыми и на Goethe — всегда *Sie*. Переход на «ты»: *Wollen wir uns duzen?*`,
+        say: "Wie heißt du? Wie heißen Sie?",
+        tags: ["greetings", "register"],
+      },
+      {
+        slug: "de-a1-41-greetings",
+        cardType: "dialogue",
+        prompt: "Как поздороваться и попрощаться утром, днём и вечером — вежливо и по-дружески?",
+        shortAnswer: "Вежливо: *Guten Morgen / Guten Tag / Guten Abend*, прощание *Auf Wiedersehen*. По-дружески: *Hallo*, *Tschüss*.",
+        answer: `*Guten Tag* — винительный падеж (*einen guten Tag* «желаю доброго дня»), отсюда *-en*.
+
+*Gute Nacht* — только перед сном. На юге: *Grüß Gott, Servus*.`,
+        say: "Guten Morgen! Guten Tag! Guten Abend! Auf Wiedersehen! Tschüss!",
+        tags: ["greetings"],
+      },
+      {
+        slug: "de-a1-41-alphabet",
+        cardType: "pronunciation",
+        prompt: "Как по-немецки называются буквы J, V, W, Z и ß?",
+        shortAnswer: "J — *jot*, V — *fau*, W — *we*, Z — *zett*, ß — *Eszett*.",
+        answer: `| буква | название |
+|---|---|
+| J | [jɔt] |
+| V | [faʊ] |
+| W | [veː] |
+| Z | [tsɛt] |
+| ß | [ɛsˈtsɛt] |
+| ä, ö, ü | a-, o-, u-Umlaut |
+
+Двойные буквы: *doppel-n, doppel-l*.`,
+        say: "J, V, W, Z, Eszett",
+        tags: ["alphabet"],
+      },
+      {
+        slug: "de-a1-41-woher",
+        cardType: "dialogue",
+        prompt: "Как спросить «Откуда вы?» и ответить «Я из России, живу в Берлине»?",
+        shortAnswer: "*Woher kommen Sie? — Ich komme aus Russland und wohne in Berlin.*",
+        answer: `- *Woher?* — откуда? (*wo* «где» + *her* «сюда»)
+- *Ich komme aus …* — без артикля для большинства стран; *aus der Schweiz, aus den USA*.
+- *Ich wohne in …* — живу в (городе, стране).`,
+        say: "Woher kommen Sie? Ich komme aus Russland und wohne in Berlin.",
+        tags: ["introductions"],
+      },
+      {
+        slug: "de-a1-41-wie-bitte",
+        cardType: "dialogue",
+        prompt: "Как переспросить экзаменатора, если вы не поняли?",
+        shortAnswer: "*Wie bitte? Ich verstehe nicht. Noch einmal, bitte. Langsam, bitte.*",
+        answer: `На Goethe эти фразы не снижают балл.
+
+- *Wie bitte?* — Простите?
+- *Ich verstehe nicht.* — Я не понимаю.
+- *Noch einmal, bitte.* — Ещё раз, пожалуйста.
+- *Langsam, bitte.* — Медленнее, пожалуйста.
+- *Wie schreibt man das?* — Как это пишется?`,
+        say: "Wie bitte? Ich verstehe nicht. Noch einmal, bitte.",
+        tags: ["survival", "exam"],
+      },
+      {
+        slug: "de-a1-41-danke",
+        cardType: "etymology",
+        prompt: "Почему «danke» похоже на английское «thank»?",
+        shortAnswer: "Общий прагерманский корень *\\*þankōn*. В немецком th ([θ]) перешло в d — как *the → der, three → drei*.",
+        answer: `Немецкое **d** часто стоит на месте английского **th**:
+
+| EN | DE |
+|---|---|
+| thank | danken |
+| the | der, die, das |
+| three | drei |
+| thing | Ding |
+
+Это сдвиг þ → d в немецком и нидерландском (*drie, ding*); английский сохранил древнее þ.`,
+        etymologyBridge: { root: "прагерм. *þankōn", en: "thank, think", phoneticRule: "þ (th) → d: three → drei, thing → Ding" },
+        say: "danke, drei, das Ding",
+        tags: ["etymology"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ DE-A1-02
+  {
+    moduleId: "DE-A1-02",
+    goal: "Узнавать сотни немецких слов через английский по двум законам: закону Гримма (общему для всех германских) и второму сдвигу согласных (только немецкому).",
+    body: `## Немецкий и английский — родные братья
+
+Оба языка происходят из прагерманского, на котором говорили около 500 г. до н. э. Английский ушёл со своими носителями в Британию в V веке, немецкий остался на континенте. Поэтому базовые слова — семья, тело, числа, еда — у них общие, только звучат по-разному. Различия не случайны: они подчиняются законам.
+
+## Закон 1: закон Гримма (германский против остальных)
+
+Ещё в прагерманском согласные индоевропейского сдвинулись. Русский и латынь сохранили старое, германские языки — новое:
+
+| Индоевропейское | → германское | Латынь / русский | EN | DE |
+|---|---|---|---|---|
+| *p | f | *pater*, лат. | father | Vater |
+| *t | þ (th) → в DE d | *trēs*, три | three | drei |
+| *k | h | *cor* «сердце», *centum* | heart, hundred | Herz, hundert |
+| *d | t | *duo*, два | two | zwei (через сдвиг 2) |
+| *g | k | *genu* «колено» | knee | Knie |
+| *bʰ | b | брат | brother | Bruder |
+| *dʰ | d | дочь (*дъчи*) | daughter | Tochter (через сдвиг 2) |
+
+Отсюда пары, которые русскому видны сразу: **брат — Bruder, сестра — Schwester, мать — Mutter, сын — Sohn, нос — Nase, новый — neu, три — drei, вода — Wasser**. Это не заимствования, а общие индоевропейские слова.
+
+## Закон 2: второй сдвиг согласных (немецкий против английского)
+
+Около VI–VIII веков на юге германского мира согласные сдвинулись ещё раз. Английский и нидерландский в этом не участвовали, поэтому английский — ключ к немецкому:
+
+| EN | DE | Примеры |
+|---|---|---|
+| p | **pf** в начале, **f / ff** после гласного | *apple → Apfel, pound → Pfund; ship → Schiff, open → offen* |
+| t | **z** [ts] в начале, **ss / ß** после гласного | *ten → zehn, tongue → Zunge; water → Wasser, eat → essen, that → dass* |
+| k | **ch** после гласного | *make → machen, book → Buch, week → Woche* |
+| d | **t** | *day → Tag, drink → trinken, daughter → Tochter* |
+| th | **d** | *three → drei, thank → danken, the → der* |
+| v / f | **b** (иногда) | *give → geben, have → haben* |
+
+Правило работает в обе стороны: видите немецкое *z*, *pf*, *ch* — подставьте английские *t*, *p*, *k*.
+
+## Тренировка на словах
+
+| DE | Подставьте EN | Значение |
+|---|---|---|
+| Zeit | t-ime (z→t) | время (*tide*, *time*) |
+| Herz | heart | сердце |
+| Pfeffer | pepper | перец |
+| Salz | salt | соль |
+| Katze | cat | кошка |
+| Wasser | water | вода |
+| Schiff | ship | корабль |
+| machen | make | делать |
+| trinken | drink | пить |
+| Tag | day | день |
+| Tür | door | дверь (и рус. «дверь» — родня!) |
+| Garten | garden | сад |
+| gut | good | хороший |
+
+**Где закон обманывает:** значения иногда разошлись. *Zeit* — «время», а EN *tide* — «прилив». *Tier* — «животное», EN *deer* — «олень». Подробнее о ложных друзьях — в отдельных модулях.
+
+## Слова урока
+
+| DE | EN | Значение |
+|---|---|---|
+| der Apfel | apple | яблоко |
+| das Wasser | water | вода |
+| die Zeit | time / tide | время |
+| zehn | ten | десять |
+| das Herz | heart | сердце |
+| das Salz, der Pfeffer | salt, pepper | соль, перец |
+| die Katze | cat | кошка |
+| machen | make | делать |
+| trinken | drink | пить |
+| essen | eat | есть |
+| der Bruder, die Schwester | brother, sister | брат, сестра |
+| der Sohn, die Tochter | son, daughter | сын, дочь |
+| die Tür | door | дверь |
+| gut | good | хороший |`,
+    traps: `- **Значения могли разойтись**: *Zeit* — время (не «прилив»), *Tier* — животное (не «олень»), *bekommen* — получать (не «становиться»).
+- **z читается [ts]**: *zehn* [tseːn], *Zeit* [tsaɪt] — не «зейн».
+- **pf — два звука сразу** [pf]: *Apfel*, *Pfund*. Не глотать p.
+- **Не каждое английское t → z**: правило действует в начале слова и после согласной (*Herz*), после гласного — ss/ß (*Wasser, essen*).
+- **Сдвиг не тронул заимствования**: *Party, Computer, Team* — без изменений.
+- **Буква в слове ≠ буква закона**: в *Tag* немецкая t из английского d (*day*), а не из t.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Угадайте значение по английскому: *Pfanne, Zunge, Schiff, Buch, trinken, Salz, offen, Tag*.",
+        reference: "*Pfanne* — pan, сковорода; *Zunge* — tongue, язык; *Schiff* — ship, корабль; *Buch* — book, книга; *trinken* — drink, пить; *Salz* — salt, соль; *offen* — open, открытый; *Tag* — day, день.",
+        points: ["pf ← p", "z ← t", "ff ← p", "ch ← k", "t ← d"],
+      },
+      {
+        kind: "transform",
+        prompt: "Восстановите немецкое слово из английского по второму сдвигу: *ten, apple, water, make, drink, three, heart*.",
+        reference: "*zehn, Apfel, Wasser, machen, trinken, drei, Herz*.",
+        points: ["t → z (zehn, Herz)", "p → pf (Apfel)", "t → ss (Wasser)", "k → ch (machen)", "d → t (trinken)", "th → d (drei)"],
+      },
+      {
+        kind: "produce",
+        prompt: "Найдите русское слово того же индоевропейского корня (закон Гримма): *Bruder, Schwester, Mutter, Sohn, Nase, neu, drei*.",
+        reference: "*Bruder* — брат; *Schwester* — сестра; *Mutter* — мать; *Sohn* — сын; *Nase* — нос; *neu* — новый; *drei* — три.",
+        points: ["все пары — общие индоевропейские слова, не заимствования"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите на немецкий (только слова урока): «вода и соль», «десять яблок» (во мн. ч. *Äpfel*), «брат и сестра», «пить и есть», «день и время».",
+        reference: "*Wasser und Salz, zehn Äpfel, Bruder und Schwester, trinken und essen, Tag und Zeit*.",
+        points: ["Wasser, Salz", "zehn Äpfel", "Bruder, Schwester", "trinken, essen"],
+      },
+      {
+        kind: "speak",
+        prompt: "Нажмите «Диктовать» и прочитайте пары, следя за [ts] и [pf]: *ten — zehn, apple — Apfel, water — Wasser, heart — Herz, salt — Salz, drink — trinken.*",
+        reference: "*zehn* [tseːn], *Apfel* [ˈapfl̩], *Wasser* [ˈvasɐ], *Herz* [hɛʁts], *Salz* [zalts], *trinken* [ˈtʁɪŋkn̩].",
+        points: ["z — [ts]", "pf — оба звука", "s перед гласной — [z] в Salz"],
+      },
+    ],
+    cards: [
+      {
+        slug: "de-a1-02-second-shift",
+        cardType: "etymology",
+        prompt: "Как английские p, t, k превращаются в немецкие? Примеры.",
+        shortAnswer: "Второй сдвиг согласных: p → pf / ff (*apple → Apfel, ship → Schiff*), t → z / ss (*ten → zehn, water → Wasser*), k → ch (*make → machen*).",
+        answer: `Около VI–VIII веков в южных германских диалектах согласные сдвинулись ещё раз. Английский и нидерландский в этом не участвовали.
+
+| EN | DE |
+|---|---|
+| p | pf, ff |
+| t | z, ss, ß |
+| k | ch |
+| d | t |
+| th | d |`,
+        etymologyBridge: { root: "второй (верхненемецкий) сдвиг согласных", en: "apple, ten, water, make, day", phoneticRule: "p→pf/ff, t→z/ss, k→ch, d→t, þ→d" },
+        say: "Apfel, zehn, Wasser, machen, Tag, drei",
+        tags: ["etymology", "cognates"],
+      },
+      {
+        slug: "de-a1-02-grimm",
+        cardType: "etymology",
+        prompt: "Почему «Vater» начинается с f-звука, а латинское «pater» с p?",
+        shortAnswer: "Закон Гримма: индоевропейское *p в германских языках стало f. Латынь сохранила p: *pater* — EN *father*, DE *Vater*.",
+        answer: `Закон Гримма — сдвиг согласных в прагерманском:
+
+| ПИЕ | германское | пример |
+|---|---|---|
+| *p | f | *pater* → *Vater* |
+| *t | þ | *trēs* → *three*, *drei* |
+| *k | h | *centum* → *hundert* |
+| *bʰ | b | брат → *Bruder* |
+
+Поэтому русские и немецкие слова одного корня выглядят по-разному, но узнаваемо.`,
+        etymologyBridge: { root: "ПИЕ *ph₂tḗr «отец»", ru: "— (рус. «отец» — другой корень)", en: "father", es_pt: "ES padre, PT pai", phoneticRule: "закон Гримма: *p → f" },
+        say: "Vater, Bruder, hundert",
+        tags: ["etymology"],
+      },
+      {
+        slug: "de-a1-02-family-cognates",
+        cardType: "etymology",
+        prompt: "Какие немецкие слова семьи родственны русским?",
+        shortAnswer: "*Bruder* — брат, *Schwester* — сестра, *Mutter* — мать, *Sohn* — сын, *Tochter* — дочь: общие индоевропейские корни.",
+        answer: `| DE | RU | EN |
+|---|---|---|
+| Bruder | брат | brother |
+| Schwester | сестра | sister |
+| Mutter | мать | mother |
+| Sohn | сын | son |
+| Tochter | дочь | daughter |
+
+Это не заимствования: слова унаследованы обоими языками от праиндоевропейского.`,
+        etymologyBridge: { root: "ПИЕ *bʰréh₂tēr, *swésōr, *méh₂tēr, *suHnús, *dʰugh₂tḗr", ru: "брат, сестра, мать, сын, дочь", en: "brother, sister, mother, son, daughter" },
+        say: "der Bruder, die Schwester, die Mutter, der Sohn, die Tochter",
+        tags: ["etymology", "family"],
+      },
+      {
+        slug: "de-a1-02-zeit-tide",
+        cardType: "false-friend",
+        prompt: "«Zeit» родственно английскому «tide». Что значат оба слова?",
+        shortAnswer: "*die Zeit* — время; EN *tide* — прилив (раньше тоже «время»: *Christmastide*, *Time and tide wait for no man*).",
+        answer: `Звуковое соответствие точное: t → z. Но значения разошлись: в английском *tide* сузилось до прилива, а «время» взяло другое слово — *time* (того же корня).
+
+Ещё пары с разными значениями: *Tier* (животное) — *deer* (олень); *bekommen* (получать) — *become* (становиться).`,
+        say: "die Zeit",
+        tags: ["false-friends", "etymology"],
+      },
+      {
+        slug: "de-a1-02-tur",
+        cardType: "etymology",
+        prompt: "Что общего у «Tür», английского «door» и русского «дверь»?",
+        shortAnswer: "Один индоевропейский корень *dʰwer- «дверь». В немецком d → t по второму сдвигу.",
+        answer: `ПИЕ *dʰwer- → рус. «дверь», EN *door*, DE *Tür*, лат. *forēs* «двери» (отсюда EN *forest* — «то, что за воротами», связь обсуждается).
+
+Немецкое t из германского d: *door → Tür*, как *day → Tag*.`,
+        etymologyBridge: { root: "ПИЕ *dʰwer- «дверь»", ru: "дверь", en: "door", phoneticRule: "d → t (второй сдвиг)" },
+        say: "die Tür",
+        tags: ["etymology"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ DE-A1-03
+  {
+    moduleId: "DE-A1-03",
+    goal: "Понимать на слух числа, цены и время в объявлениях; говорить числа в немецком порядке «один-и-двадцать».",
+    body: `## Числа 0–20
+
+| | | | |
+|---|---|---|---|
+| 0 null | 1 eins | 2 zwei | 3 drei |
+| 4 vier | 5 fünf | 6 sechs | 7 sieben |
+| 8 acht | 9 neun | 10 zehn | 11 elf |
+| 12 zwölf | 13 dreizehn | 14 vierzehn | 15 fünfzehn |
+| 16 sechzehn | 17 siebzehn | 18 achtzehn | 19 neunzehn |
+| 20 zwanzig | | | |
+
+- *elf, zwölf* — как EN *eleven, twelve*: «один остался», «два осталось» (прагерм. *\\*ainlif, \\*twalif*, *-lif* «остаток», ПИЕ *\\*leikʷ-* «оставлять»).
+- **16 sech-zehn** и **17 sieb-zehn** теряют часть: не *sechszehn*, не *siebenzehn*.
+- **zwei** по телефону и в объявлениях часто заменяют на **zwo**, чтобы не спутать с *drei*.
+
+## 21–99: сначала единицы
+
+Немецкий называет двузначные числа **с конца**: 21 = *einundzwanzig* «один-и-двадцать». Так говорили и в старом английском: *four and twenty blackbirds* в детском стишке.
+
+| | |
+|---|---|
+| 21 einundzwanzig | 30 dreißig |
+| 22 zweiundzwanzig | 40 vierzig |
+| 35 fünfunddreißig | 50 fünfzig |
+| 47 siebenundvierzig | 60 sechzig |
+| 58 achtundfünfzig | 70 siebzig |
+| 99 neunundneunzig | 80 achtzig, 90 neunzig |
+
+- **30 — dreißig** (с ß, не *dreizig*); **60 — sechzig, 70 — siebzig** теряют буквы, как 16 и 17.
+- В 21, 31 … **eins → ein**: *einundzwanzig*, не *einsundzwanzig*.
+
+**На слух:** число записывайте так, как слышите: сначала вторую цифру, потом первую. *sechsundachtzig* → «6 … 80» → 86.
+
+## Сотни и тысячи
+
+- 100 *hundert* (или *einhundert*), 200 *zweihundert*.
+- 1000 *tausend*, 2024 *zweitausendvierundzwanzig*.
+- 365 *dreihundertfünfundsechzig* — одним словом.
+- Год: 1990 — *neunzehnhundertneunzig*; с 2000 — *zweitausend…*.
+
+## Цены
+
+- 3,50 € — *drei Euro fünfzig*; 0,99 € — *neunundneunzig Cent*.
+- В немецком дробь отделяется **запятой**, а тысячи — точкой: *1.200,00 €*.
+- *Was kostet das?* — Сколько это стоит? *Das kostet …* — Это стоит … *Wie viel kostet …?*
+
+## Время (официальное)
+
+В объявлениях, на вокзале, в расписаниях время говорят по 24-часовой шкале:
+
+- 14:30 — *vierzehn Uhr dreißig*;
+- 8:05 — *acht Uhr fünf*;
+- 21:15 — *einundzwanzig Uhr fünfzehn*.
+
+*Wie spät ist es? / Wie viel Uhr ist es?* — Который час? *Es ist zehn Uhr.* — Десять часов. *um 9 Uhr* — в 9 часов.
+
+Разговорное время (*halb drei, Viertel nach*) — в модуле про время и встречи.
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| числа 0–100 | из таблиц выше |
+| hundert, tausend | сто, тысяча |
+| der Euro, der Cent | евро, цент |
+| Was kostet das? / Das kostet … | Сколько стоит? / Стоит … |
+| Wie viel? | Сколько? |
+| die Uhr | час (время), часы |
+| Wie spät ist es? | Который час? |
+| um … Uhr | в … часов |
+| die Telefonnummer | номер телефона |
+| zwo | два (по телефону) |
+| der Zug, das Gleis | поезд, путь (на вокзале) |
+| die Fahrkarte | билет |
+| heute | сегодня |
+| nach München | в Мюнхен (город) |
+| fährt | едет, отправляется |`,
+    traps: `- **Порядок**: *achtundsechzig* = 68, а не 86. Пишите вторую цифру первой.
+- **dreißig** — с ß; *sechzig, siebzig, sechzehn, siebzehn* теряют буквы.
+- **einundzwanzig**, не *einsundzwanzig*; но отдельно — *eins*.
+- **Запятая и точка наоборот**: *2,50 €* — два евро пятьдесят; *1.000* — тысяча.
+- **zwo** = *zwei* — не новое число.
+- **Uhr** — и «час» во времени (*zehn Uhr*), и «часы» (*die Uhr*); «один час» по длительности — *eine Stunde*.
+- **neun [nɔʏn]** и **neu [nɔʏ]** звучат похоже: дослушивайте n.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Запишите цифрами: *dreiundvierzig, siebenundachtzig, sechzehn, neunundneunzig, dreißig, zweihundertfünfzig*.",
+        reference: "43, 87, 16, 99, 30, 250.",
+        points: ["43 и 87 — единицы первыми", "16, 30", "250"],
+      },
+      {
+        kind: "transform",
+        prompt: "Запишите словами: 21, 34, 67, 78, 92, 1990.",
+        reference: "*einundzwanzig, vierunddreißig, siebenundsechzig, achtundsiebzig, zweiundneunzig, neunzehnhundertneunzig*.",
+        points: ["единицы + und + десятки", "ein в 21", "siebzig без en", "год — neunzehnhundert…"],
+      },
+      {
+        kind: "produce",
+        prompt: "Скажите по-немецки цену и время: 4,80 €; 0,60 €; 12,99 €; 7:45; 18:20; 23:05.",
+        reference: "*vier Euro achtzig; sechzig Cent; zwölf Euro neunundneunzig; sieben Uhr fünfundvierzig; achtzehn Uhr zwanzig; dreiundzwanzig Uhr fünf.*",
+        points: ["Euro + центы без слова Cent", "под 1 € — только Cent", "Uhr между часами и минутами"],
+      },
+      {
+        kind: "translate",
+        prompt: "Goethe A1, Hören в миниатюре: прочитайте объявление, как будто слышите, и ответьте по-русски: какой поезд, во сколько и с какого пути, сколько стоит билет? *Der ICE nach München fährt heute um vierzehn Uhr achtundvierzig von Gleis zwo. Eine Fahrkarte kostet neunundsiebzig Euro.*",
+        reference: "Поезд ICE в Мюнхен, сегодня в 14:48, путь 2 (*zwo*), билет 79 евро.",
+        points: ["14:48", "Gleis 2 (zwo)", "79 €"],
+      },
+      {
+        kind: "speak",
+        prompt: "Нажмите «Диктовать» и продиктуйте по-немецки номер телефона парами: 0176 23 45 88, а затем скажите: *Das kostet 34,50 Euro. Der Zug kommt um 16:15 Uhr.*",
+        reference: "*null eins sieben sechs, dreiundzwanzig, fünfundvierzig, achtundachtzig. Das kostet vierunddreißig Euro fünfzig. Der Zug kommt um sechzehn Uhr fünfzehn.*",
+        points: ["пары с единицами первыми", "Euro + центы", "sechzehn Uhr fünfzehn"],
+      },
+    ],
+    cards: [
+      {
+        slug: "de-a1-03-einundzwanzig",
+        cardType: "grammar",
+        prompt: "Как сказать 21, 46, 98 по-немецки?",
+        shortAnswer: "*einundzwanzig, sechsundvierzig, achtundneunzig* — сначала единицы, потом десятки, через *und*.",
+        answer: `«Один-и-двадцать» — древний германский порядок; в английском он остался в старых текстах (*four and twenty*).
+
+На слух записывайте вторую цифру первой.
+
+В 21, 31 … — *ein*, не *eins*.`,
+        say: "einundzwanzig, sechsundvierzig, achtundneunzig",
+        tags: ["numbers"],
+      },
+      {
+        slug: "de-a1-03-irregular-tens",
+        cardType: "grammar",
+        prompt: "Как пишутся 16, 17, 30, 60, 70?",
+        shortAnswer: "*sechzehn, siebzehn, dreißig, sechzig, siebzig* — без s в *sechs* и без -en в *sieben*; 30 с ß.",
+        answer: `| | |
+|---|---|
+| 16 | sechzehn (не sechszehn) |
+| 17 | siebzehn (не siebenzehn) |
+| 30 | dreißig |
+| 60 | sechzig |
+| 70 | siebzig |`,
+        say: "sechzehn, siebzehn, dreißig, sechzig, siebzig",
+        tags: ["numbers"],
+      },
+      {
+        slug: "de-a1-03-elf-zwolf",
+        cardType: "etymology",
+        prompt: "Почему «elf» и «zwölf» не похожи на «zehn»?",
+        shortAnswer: "Прагерм. *\\*ainlif, \\*twalif* — «один остался, два осталось» (после десяти). EN *eleven, twelve* — то же.",
+        answer: `*-lif* — от ПИЕ *\\*leikʷ-* «оставлять» (лат. *linquere*, EN *relinquish*). То есть 11 — «один сверх (десяти)».
+
+С 13 начинается обычное *-zehn*: *dreizehn*.`,
+        etymologyBridge: { root: "прагерм. *ainlif, *twalif «один / два остаётся»; ПИЕ *leikʷ-", en: "eleven, twelve; relinquish (через латынь)" },
+        say: "elf, zwölf, dreizehn",
+        tags: ["numbers", "etymology"],
+      },
+      {
+        slug: "de-a1-03-prices",
+        cardType: "dialogue",
+        prompt: "Как спросить цену и сказать «3,50 €»?",
+        shortAnswer: "*Was kostet das? — Das kostet drei Euro fünfzig.*",
+        answer: `Центы называют без слова *Cent*: *drei Euro fünfzig*. Меньше евро — *neunundneunzig Cent*.
+
+На письме дробь через запятую: *3,50 €*, тысячи через точку: *1.200 €*.`,
+        say: "Was kostet das? Das kostet drei Euro fünfzig.",
+        tags: ["numbers", "shopping"],
+      },
+      {
+        slug: "de-a1-03-zwo",
+        cardType: "pronunciation",
+        prompt: "Почему на вокзале говорят «Gleis zwo», а не «zwei»?",
+        shortAnswer: "*zwo* — разговорный вариант *zwei*, чтобы на слух не спутать с *drei*.",
+        answer: `*zwei* и *drei* отличаются одним звуком, а по громкой связи или телефону это легко потерять. *zwo* — старая форма (средневерхненемецкое женского рода), её оставили для ясности.
+
+На экзамене Goethe её стоит узнавать.`,
+        say: "zwei, zwo, drei",
+        tags: ["numbers", "listening"],
+      },
+      {
+        slug: "de-a1-03-time",
+        cardType: "grammar",
+        prompt: "Как прочитать время в объявлении: 14:30, 8:05, 21:15?",
+        shortAnswer: "*vierzehn Uhr dreißig, acht Uhr fünf, einundzwanzig Uhr fünfzehn* — часы, *Uhr*, минуты.",
+        answer: `Официальное время — по 24 часам: часы + *Uhr* + минуты.
+
+*um* — «в» с временем: *um acht Uhr*. Вопрос: *Wie spät ist es?*`,
+        say: "vierzehn Uhr dreißig, acht Uhr fünf, einundzwanzig Uhr fünfzehn",
+        tags: ["time"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ DE-A1-04
+  {
+    moduleId: "DE-A1-04",
+    goal: "Представиться полностью: *sein* и *haben*, личные местоимения, род существительных (*der, die, das*) и неопределённый артикль.",
+    body: `## Два главных глагола
+
+| | sein (быть) | haben (иметь) |
+|---|---|---|
+| ich | **bin** | **habe** |
+| du | **bist** | **hast** |
+| er, sie, es | **ist** | **hat** |
+| wir | **sind** | **haben** |
+| ihr | **seid** | **habt** |
+| sie / Sie | **sind** | **haben** |
+
+- **sein** — самый неправильный глагол в индоевропейских языках, и неправильный одинаково: *ist* — EN *is*, лат. *est*, рус. «есть». *bin* — от другого корня (ср. EN *be*). Сшитые из разных корней формы есть и в русском: «быть — есть».
+- **haben** — EN *have* (v → b, как *give → geben*). Не родственно латинскому *habēre*, хотя похоже: это совпадение, которое этимологи разбирают давно.
+- **ihr** — «вы» множественное, когда вы на «ты» с каждым: *Ihr seid Freunde*. **Sie** — вежливое «вы» одному или многим.
+
+В отличие от русского, **глагол-связка не опускается**: «Я — инженер» = *Ich **bin** Ingenieur.*
+
+## Возраст и профессия
+
+- *Ich bin dreißig Jahre alt.* — Мне тридцать лет. (Через *sein*, как EN *I am thirty*, а не через «иметь», как во французском.)
+- *Ich bin Ingenieur / Entwickler.* — Я инженер / разработчик. С профессией **артикля нет**, как в русском.
+- Женская профессия часто через **-in**: *Entwickler → Entwicklerin, Lehrer → Lehrerin, Student → Studentin*.
+
+## Три рода, как в русском
+
+В немецком три рода, и это главная опора для русского: *der* — мужской, *die* — женский, *das* — средний.
+
+| | мужской | женский | средний | мн. число |
+|---|---|---|---|---|
+| определённый | **der** | **die** | **das** | **die** |
+| неопределённый | **ein** | **eine** | **ein** | — |
+| местоимение | er | sie | es | sie |
+
+Роды часто **совпадают с русскими**: *der Vater* — отец, *die Mutter* — мать, *der Tisch* — стол, *die Lampe* — лампа. Но не всегда: *das Mädchen* (девочка) — средний (все слова на *-chen* среднего рода), *der Löffel* — ложка, *die Sonne* — солнце, *das Buch* — книга.
+
+**Учите существительное всегда с артиклем**: не *Tisch*, а *der Tisch*. Род по слову обычно не угадать.
+
+Подсказки, которые работают почти всегда:
+- **-chen, -lein** → *das*: *das Mädchen, das Brötchen*.
+- **-ung, -heit, -keit, -schaft, -ion** → *die*: *die Zeitung, die Freiheit, die Nation*.
+- **-er** (кто делает) → *der*: *der Lehrer, der Computer*.
+- **Существительные пишутся с заглавной** — все, а не только имена.
+
+## Как представиться полностью
+
+- *Ich heiße Anna Petrova.* — Меня зовут Анна Петрова.
+- *Ich bin dreißig Jahre alt.*
+- *Ich komme aus Russland.* *Ich wohne in Berlin.*
+- *Ich bin Entwicklerin.*
+- *Ich habe einen Bruder.* — У меня есть брат. (Почему *einen* — в следующем модуле.)
+- *Ich bin verheiratet / ledig.* — Я женат (замужем) / холост (не замужем).
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| sein, haben | быть, иметь |
+| ich, du, er, sie, es, wir, ihr, Sie | я, ты, он, она, оно, мы, вы (мн.), Вы |
+| alt, … Jahre alt | старый, … лет |
+| der Ingenieur, der Entwickler / die Entwicklerin | инженер, разработчик / -ца |
+| der Lehrer / die Lehrerin | учитель / -ница |
+| der Student / die Studentin | студент / -ка |
+| der Tisch, die Lampe, das Auto | стол, лампа, машина |
+| der Freund / die Freundin | друг / подруга |
+| das Mädchen, das Kind | девочка, ребёнок |
+| verheiratet, ledig | женат / замужем, холост / не замужем |
+| ein, eine | неопределённый артикль |`,
+    traps: `- **Связку не пропускать**: *Ich bin Ingenieur*, не ~~Ich Ingenieur~~.
+- **Возраст через sein**: *Ich bin 30 Jahre alt*, не ~~Ich habe 30 Jahre~~ (это французская и испанская модель).
+- **Род не по русскому**: *das Mädchen* (оно!), *die Sonne*, *der Löffel*, *das Buch*. Учите с артиклем.
+- **sie / Sie / sie**: «она», «они», «Вы» — различают глагол (*sie ist / sie sind*) и заглавная буква.
+- **ihr — это «вы» множественное**, а *Ihr* с заглавной — «Ваш». Не путать с *ihr* «её» (модуль про притяжательные).
+- **Существительные с заглавной**: *der Tisch*, *die Lampe*.
+- **ist [ɪst] не «ист» с мягким с**: s здесь глухая, потому что перед t.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Какой глагол и какая форма? *Ich bin 30. Du hast ein Auto. Wir sind Freunde. Sie hat eine Tochter. Ihr seid in Berlin.*",
+        reference: "*bin* — sein, ich; *hast* — haben, du; *sind* — sein, wir; *hat* — haben, sie (она); *seid* — sein, ihr.",
+        points: ["bin, sind, seid — sein", "hast, hat — haben", "лицо по местоимению"],
+      },
+      {
+        kind: "transform",
+        prompt: "Поставьте der, die или das, а затем ein или eine: Tisch, Lampe, Mädchen, Vater, Buch, Zeitung, Lehrer, Kind.",
+        reference: "*der / ein Tisch, die / eine Lampe, das / ein Mädchen, der / ein Vater, das / ein Buch, die / eine Zeitung, der / ein Lehrer, das / ein Kind.*",
+        points: ["-chen → das", "-ung → die", "-er (профессия) → der", "ein для der и das, eine для die"],
+      },
+      {
+        kind: "produce",
+        prompt: "Вставьте форму sein или haben: 1) Ich ___ Entwickler. 2) Er ___ 25 Jahre alt. 3) Wir ___ ein Kind. 4) ___ du verheiratet? 5) Sie (Вы) ___ ein Auto?",
+        reference: "1) *bin*; 2) *ist*; 3) *haben*; 4) *Bist*; 5) *Haben*.",
+        points: ["возраст — sein", "иметь — haben", "в вопросе глагол первым"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Меня зовут Анна. Мне тридцать два года. Я из России, живу в Гамбурге. Я разработчица. Я замужем, у меня есть ребёнок (*ein Kind*).»",
+        reference: "*Ich heiße Anna. Ich bin zweiunddreißig Jahre alt. Ich komme aus Russland und wohne in Hamburg. Ich bin Entwicklerin. Ich bin verheiratet und habe ein Kind.*",
+        points: ["ich bin … Jahre alt", "Entwicklerin без артикля", "verheiratet", "habe ein Kind"],
+      },
+      {
+        kind: "speak",
+        prompt: "Goethe A1, Sprechen, Teil 1: экзаменатор даёт карточки *Name? Alter? Land? Wohnort? Sprachen? Beruf?* Нажмите «Диктовать» и ответьте полными фразами на каждую.",
+        reference: "Например: *Ich heiße Ivan. Ich bin vierunddreißig Jahre alt. Ich komme aus Russland. Ich wohne in Berlin. Ich spreche Russisch und Englisch. Ich bin Entwickler.*",
+        points: ["шесть полных фраз", "sein в возрасте и профессии", "профессия без артикля"],
+      },
+    ],
+    cards: [
+      {
+        slug: "de-a1-04-sein",
+        cardType: "grammar",
+        prompt: "Проспрягайте «sein» в настоящем времени.",
+        shortAnswer: "*ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind*.",
+        answer: `Самый неправильный глагол — и родственный во всех индоевропейских: *ist* — EN *is*, лат. *est*, рус. «есть».
+
+Связку нельзя пропустить: *Ich bin Ingenieur.* Возраст — тоже через *sein*: *Ich bin 30 Jahre alt.*`,
+        etymologyBridge: { root: "ПИЕ *h₁es- «быть»", ru: "есть", en: "is", es_pt: "ES es, PT é" },
+        say: "ich bin, du bist, er ist, wir sind, ihr seid, sie sind",
+        tags: ["verbs"],
+      },
+      {
+        slug: "de-a1-04-haben",
+        cardType: "grammar",
+        prompt: "Проспрягайте «haben».",
+        shortAnswer: "*ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben*.",
+        answer: `*haben* — EN *have* (v ↔ b, как *give — geben*).
+
+Похожесть на лат. *habēre* — по общему мнению, случайная: *haben* от ПИЕ *\\*keh₂p-* «хватать» (лат. *capere*), а *habēre* от другого корня.`,
+        etymologyBridge: { root: "ПИЕ *keh₂p- «хватать»", en: "have", es_pt: "не родственно ES haber (лат. habēre)" },
+        say: "ich habe, du hast, er hat, wir haben, ihr habt",
+        tags: ["verbs"],
+      },
+      {
+        slug: "de-a1-04-gender",
+        cardType: "grammar",
+        prompt: "Какого рода «Mädchen», «Zeitung», «Lehrer» и почему?",
+        shortAnswer: "*das Mädchen* (-chen → das), *die Zeitung* (-ung → die), *der Lehrer* (-er, кто делает → der).",
+        answer: `Три рода, как в русском, но совпадают не всегда: *das Mädchen* — средний, хотя «девочка».
+
+Надёжные окончания:
+- -chen, -lein → *das*
+- -ung, -heit, -keit, -schaft, -ion → *die*
+- -er (профессия, прибор) → *der*
+
+Остальное — учить с артиклем.`,
+        say: "das Mädchen, die Zeitung, der Lehrer",
+        tags: ["gender"],
+      },
+      {
+        slug: "de-a1-04-age",
+        cardType: "grammar",
+        prompt: "«Мне тридцать лет» — через sein или haben?",
+        shortAnswer: "*Ich bin dreißig Jahre alt.* — через *sein*, как EN *I am thirty*.",
+        answer: `Французский и испанский говорят «имею лет» (*j'ai trente ans, tengo treinta años*), немецкий — «я тридцать лет старый».
+
+Вопрос: *Wie alt sind Sie? / Wie alt bist du?*`,
+        say: "Wie alt sind Sie? Ich bin dreißig Jahre alt.",
+        tags: ["introductions"],
+      },
+      {
+        slug: "de-a1-04-beruf",
+        cardType: "grammar",
+        prompt: "«Я разработчица» — с артиклем или без? Как образуется женская форма?",
+        shortAnswer: "*Ich bin Entwicklerin.* — профессия без артикля; женская форма через *-in*.",
+        answer: `*der Entwickler → die Entwicklerin, der Lehrer → die Lehrerin, der Student → die Studentin*.
+
+Без артикля, как в русском «я инженер». С артиклем — только с прилагательным (*Ich bin ein guter Lehrer*), это позже.`,
+        say: "Ich bin Entwicklerin. Er ist Lehrer.",
+        tags: ["introductions"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ DE-A1-42
+  {
+    moduleId: "DE-A1-42",
+    goal: "Сказать, что у вас есть, что нужно и что хотите, с правильным артиклем в винительном падеже (*den, einen*), и образовать множественное число.",
+    body: `## Винительный падеж — тот же, что в русском
+
+В русском «вижу стол», «вижу маму» — винительный падеж (кого? что?). В немецком он называется **Akkusativ** и работает так же: это прямое дополнение после большинства глаголов.
+
+Немецкий меняет не столько слово, сколько **артикль**. И меняется только **мужской род**:
+
+| | мужской | женский | средний | мн. |
+|---|---|---|---|---|
+| Nominativ (кто? что?) | der / ein | die / eine | das / ein | die / — |
+| Akkusativ (кого? что?) | **den / einen** | die / eine | das / ein | die / — |
+
+Русскому это знакомо: «стол» в винительном не меняется (*вижу стол*), а «мама» меняется (*вижу маму*). В немецком наоборот: меняется только мужской род, но меняется всегда.
+
+Окончание **-n** в *den, einen* — остаток древнего винительного падежа на *-m / -n*, того же, что в латинском *-um* (*dominum*).
+
+## Глаголы, которые требуют Akkusativ
+
+| Глагол | Значение | Пример |
+|---|---|---|
+| haben | иметь | *Ich habe **einen** Bruder.* |
+| brauchen | нуждаться | *Ich brauche **einen** Computer.* |
+| möchten | хотел бы | *Ich möchte **einen** Kaffee.* |
+| kaufen | покупать | *Ich kaufe **den** Tisch.* |
+| suchen | искать | *Ich suche **eine** Wohnung.* |
+| es gibt | есть, имеется | *Es gibt **einen** Park.* |
+
+**möchten** — вежливое «хотел бы» (как EN *would like*): *ich möchte, du möchtest, er möchte, wir möchten*. В кафе и магазине используйте его, а не прямое *ich will*.
+
+**Отрицание — kein:** *Ich habe **keinen** Bruder* (не «nicht einen»). *kein* склоняется как *ein*: *keinen, keine, kein*, во мн. *keine*.
+
+## Множественное число
+
+У немецкого пять главных способов образовать множественное. Учите его вместе со словом: *der Tisch, die Tische*.
+
+| Окончание | Пример | Когда часто |
+|---|---|---|
+| **-e** (часто с умлаутом) | *der Tisch → die Tische, der Stuhl → die Stühle* | мужской род |
+| **-(e)n** | *die Lampe → die Lampen, die Frau → die Frauen* | почти весь женский род |
+| **-er** (с умлаутом) | *das Kind → die Kinder, das Buch → die Bücher* | средний род |
+| **—** (без окончания, иногда умлаут) | *der Lehrer → die Lehrer, der Vater → die Väter* | на -er, -el, -en |
+| **-s** | *das Auto → die Autos, das Handy → die Handys* | заимствования |
+
+Артикль во множественном — всегда **die** (в Akkusativ тоже *die*).
+
+Умлаут во множественном — тот же древний процесс, что в EN *foot — feet*: *Buch — Bücher*.
+
+## Слова урока
+
+| Слово | Мн. ч. | Значение |
+|---|---|---|
+| der Computer | die Computer | компьютер |
+| der Kaffee | — | кофе |
+| der Tee | — | чай |
+| der Stuhl | die Stühle | стул |
+| der Bruder | die Brüder | брат |
+| die Schwester | die Schwestern | сестра |
+| die Wohnung | die Wohnungen | квартира |
+| das Handy | die Handys | мобильный телефон |
+| das Kind | die Kinder | ребёнок |
+| brauchen, kaufen, suchen | | нуждаться, покупать, искать |
+| möchten | | хотел бы |
+| es gibt | | есть, имеется |
+| kein, keine | | никакой, нет |
+| aber | | но |
+| der Park | die Parks | парк |`,
+    traps: `- **Меняется только мужской род**: *Ich habe eine Schwester* (без изменений), но *Ich habe einen Bruder*.
+- **kein, не nicht ein**: *Ich habe keinen Computer*, не ~~nicht einen~~.
+- **das Handy** — мобильный телефон; в английском так не говорят (EN *handy* — «удобный»).
+- **Множественное не по-английски**: не ~~Tischs~~, а *Tische*; -s только у заимствований.
+- **die во множественном** даже у мужских и средних: *der Tisch → die Tische*.
+- **möchte без -t**: *er möchte*, не ~~er möchtet~~.
+- **es gibt + Akkusativ**: *Es gibt einen Park*, не ~~ein Park~~.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "В каком падеже выделенное слово, Nominativ или Akkusativ? 1) *Der Tisch* ist neu. 2) Ich kaufe *den Tisch*. 3) *Eine Frau* kommt. 4) Ich suche *eine Wohnung*. 5) Ich habe *einen Bruder*.",
+        reference: "1) Nominativ (кто/что? подлежащее); 2) Akkusativ (что покупаю?); 3) Nominativ; 4) Akkusativ (женский — форма та же); 5) Akkusativ (*einen*).",
+        points: ["подлежащее — Nominativ", "после kaufen, suchen, haben — Akkusativ", "женский род не меняется"],
+      },
+      {
+        kind: "transform",
+        prompt: "Поставьте артикль в Akkusativ: Ich brauche ___ Computer (ein). Ich möchte ___ Kaffee (ein). Ich suche ___ Wohnung (eine). Ich habe ___ Kind (ein). Ich kaufe ___ Stuhl (der).",
+        reference: "*einen Computer, einen Kaffee, eine Wohnung, ein Kind, den Stuhl.*",
+        points: ["мужской: einen, den", "женский и средний не меняются"],
+      },
+      {
+        kind: "produce",
+        prompt: "Образуйте множественное число с артиклем: der Tisch, die Lampe, das Kind, der Lehrer, das Auto, das Buch, die Frau, der Stuhl.",
+        reference: "*die Tische, die Lampen, die Kinder, die Lehrer, die Autos, die Bücher, die Frauen, die Stühle.*",
+        points: ["-e (Tische, Stühle с умлаутом)", "-n (Lampen, Frauen)", "-er (Kinder, Bücher)", "без окончания (Lehrer)", "-s (Autos)"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «У меня есть брат, но нет сестры. Мне нужен новый компьютер (*einen neuen Computer*). Я бы хотел кофе. Я ищу квартиру.»",
+        reference: "*Ich habe einen Bruder, aber keine Schwester. Ich brauche einen neuen Computer. Ich möchte einen Kaffee. Ich suche eine Wohnung.*",
+        points: ["einen Bruder, keine Schwester", "brauche einen … Computer", "möchte einen Kaffee", "suche eine Wohnung"],
+      },
+      {
+        kind: "speak",
+        prompt: "Goethe A1, Sprechen, Teil 2 в миниатюре: на карточке тема *Einkaufen* и слова *Computer? Handy? Wohnung?* Нажмите «Диктовать» и скажите про каждое, есть ли у вас, нужно ли вам или хотите ли вы.",
+        reference: "Например: *Ich habe einen Computer, aber ich brauche einen neuen. Ich habe ein Handy. Ich habe keine Wohnung, ich suche eine Wohnung in Berlin.*",
+        points: ["Akkusativ мужского рода — einen", "kein / keine для отрицания", "haben / brauchen / suchen / möchten"],
+      },
+    ],
+    cards: [
+      {
+        slug: "de-a1-42-akkusativ",
+        cardType: "grammar",
+        prompt: "Что происходит с артиклем в винительном падеже (Akkusativ)?",
+        shortAnswer: "Меняется только мужской род: *der → den, ein → einen*. Женский, средний и множественное — как в Nominativ.",
+        answer: `| | м. | ж. | ср. | мн. |
+|---|---|---|---|---|
+| Nom. | der / ein | die / eine | das / ein | die |
+| Akk. | den / einen | die / eine | das / ein | die |
+
+*Ich habe einen Bruder und eine Schwester.*
+
+Русский тоже меняет в винительном лишь часть слов: «вижу стол» — «вижу маму».`,
+        etymologyBridge: { root: "ПИЕ винительный на *-m", ru: "в.п. (вижу маму)", es_pt: "лат. -um (dominum)" },
+        say: "Ich habe einen Bruder und eine Schwester.",
+        tags: ["cases"],
+      },
+      {
+        slug: "de-a1-42-kein",
+        cardType: "grammar",
+        prompt: "«У меня нет брата» — nicht или kein?",
+        shortAnswer: "*Ich habe keinen Bruder.* — отрицание существительного с *ein* → *kein* (склоняется как *ein*).",
+        answer: `*kein* = «никакой»: *keinen* (м., Akk.), *keine* (ж. и мн.), *kein* (ср.).
+
+*nicht* — для глагола и прилагательного: *Ich komme nicht. Das ist nicht gut.* (подробно — в модуле про вопросы и отрицание).`,
+        say: "Ich habe keinen Bruder und keine Schwester.",
+        tags: ["negation"],
+      },
+      {
+        slug: "de-a1-42-moechten",
+        cardType: "dialogue",
+        prompt: "Как вежливо попросить кофе в кафе?",
+        shortAnswer: "*Ich möchte einen Kaffee, bitte.*",
+        answer: `*möchten* — «хотел бы», вежливее, чем *wollen* («хочу»): *ich möchte, du möchtest, er möchte, wir möchten*.
+
+*Kaffee* мужского рода → *einen Kaffee*. *Tee* тоже: *einen Tee*.`,
+        say: "Ich möchte einen Kaffee, bitte.",
+        tags: ["requests"],
+      },
+      {
+        slug: "de-a1-42-plural",
+        cardType: "grammar",
+        prompt: "Множественное число: der Tisch, die Lampe, das Kind, der Lehrer, das Auto?",
+        shortAnswer: "*die Tische, die Lampen, die Kinder, die Lehrer, die Autos*.",
+        answer: `Пять типов:
+- -e: *Tische, Stühle*
+- -(e)n: *Lampen, Frauen* (почти весь женский род)
+- -er: *Kinder, Bücher*
+- без окончания: *Lehrer, Väter*
+- -s: *Autos, Handys* (заимствования)
+
+Артикль во мн. ч. — всегда *die*. Учите слово сразу с мн. ч.`,
+        say: "die Tische, die Lampen, die Kinder, die Lehrer, die Autos",
+        tags: ["plural"],
+      },
+      {
+        slug: "de-a1-42-handy",
+        cardType: "false-friend",
+        prompt: "Что значит «das Handy»?",
+        shortAnswer: "Мобильный телефон. По-английски так не говорят: EN *handy* — «удобный», телефон — *mobile / cell phone*.",
+        answer: `*Handy* — псевдоанглицизм: слово выглядит английским, но в таком значении есть только в немецком.
+
+Ещё: *der Beamer* (проектор), *das Home-Office* (удалённая работа).`,
+        say: "Das ist ein Handy. Ich brauche ein Handy.",
+        tags: ["false-friends"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ DE-A1-43
+  {
+    moduleId: "DE-A1-43",
+    goal: "Сказать, чьё это, и рассказать о членах семьи: *mein, dein, sein, ihr, unser, euer, Ihr* в Nominativ и Akkusativ.",
+    body: `## Притяжательные: склоняются как ein
+
+Притяжательное слово ведёт себя ровно как **ein / kein**: те же окончания, и в Akkusativ меняется только мужской род.
+
+| | я | ты | он, оно | она | мы | вы (мн.) | они | Вы |
+|---|---|---|---|---|---|---|---|---|
+| основа | **mein** | **dein** | **sein** | **ihr** | **unser** | **euer** | **ihr** | **Ihr** |
+
+| | мужской | женский | средний | мн. |
+|---|---|---|---|---|
+| Nominativ | mein Vater | mein**e** Mutter | mein Kind | mein**e** Eltern |
+| Akkusativ | mein**en** Vater | mein**e** Mutter | mein Kind | mein**e** Eltern |
+
+Окончание берётся от **предмета** (рода и падежа), а основа — от **владельца**:
+
+- *sein Bruder* — его брат; *ihr Bruder* — её брат.
+- *seine Schwester* — его сестра; *ihre Schwester* — её сестра.
+
+В отличие от французского, где *son / sa* не различают «его» и «её», немецкий различает их так же чётко, как русский: **sein** — его, **ihr** — её.
+
+- *mein, dein, sein* — как EN *mine, thine*, лат. *meus, tuus, suus*, рус. «мой, твой, свой».
+- *unser* — EN *our*, *euer* — устаревшее EN *your* (*ye*). В *euer* с окончанием выпадает e: *eure Kinder*.
+- **ihr** многозначно: «её», «их», «вы» (мн.), а **Ihr** с заглавной — «Ваш».
+
+Русского «свой» отдельно нет: *Er liebt seine Frau* — «он любит свою жену».
+
+## Семья
+
+| Слово | Значение |
+|---|---|
+| die Eltern | родители (только мн. ч.) |
+| der Vater, die Mutter | отец, мать |
+| der Sohn, die Tochter | сын, дочь |
+| der Bruder, die Schwester | брат, сестра |
+| die Geschwister | братья и сёстры (мн. ч.) |
+| der Großvater, die Großmutter | дедушка, бабушка |
+| die Großeltern | бабушка и дедушка |
+| der Onkel, die Tante | дядя, тётя |
+| der Mann, die Frau | муж, жена (и мужчина, женщина) |
+| der Partner, die Partnerin | партнёр, партнёрша |
+| das Kind, die Kinder | ребёнок, дети |
+
+*die Geschwister* — от *Schwester*: изначально «сёстры», потом «братья и сёстры». В русском такого общего слова нет.
+
+*Groß-* «большой»: *Großvater* — буквально «большой отец», как EN *grandfather* (через французское *grand*).
+
+## Как рассказать о семье
+
+- *Das ist meine Familie.* — Это моя семья.
+- *Ich habe zwei Geschwister: einen Bruder und eine Schwester.*
+- *Mein Bruder heißt Max. Er ist 25 Jahre alt.*
+- *Meine Schwester wohnt in Wien. Ihr Mann ist Lehrer.*
+- *Wie heißt Ihre Frau?* — Как зовут Вашу жену?
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| mein, dein, sein, ihr | мой, твой, его, её |
+| unser, euer, ihr, Ihr | наш, ваш, их, Ваш |
+| die Familie | семья |
+| die Eltern, die Geschwister, die Großeltern | родители, братья и сёстры, бабушка с дедушкой |
+| der Großvater, die Großmutter | дедушка, бабушка |
+| der Onkel, die Tante | дядя, тётя |
+| der Mann, die Frau | муж, жена |
+| Das ist … | Это … |
+| lieben, besuchen | любить, навещать |`,
+    traps: `- **sein / ihr по владельцу**: «её брат» — *ihr Bruder*, не ~~sein Bruder~~. Немецкий, как русский, различает «его» и «её».
+- **Окончание по предмету**: *ihr Bruder*, но *ihre Schwester*; *seinen Sohn* (Akk.).
+- **ihr — три значения**: её, их, вы (мн.). *Ihr* с заглавной — Ваш.
+- **die Eltern, die Geschwister** — только во множественном числе.
+- **der Mann / die Frau** — и «мужчина / женщина», и «муж / жена»: *mein Mann* — мой муж.
+- **euer → eure**: *eure Kinder*, не ~~euere~~.
+- **mein в Akkusativ**: *Ich liebe meinen Vater* (м.), *meine Mutter* (ж.).`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Чьё? Переведите: *sein Auto, ihr Auto, ihre Tochter, seine Tochter, unser Kind, eure Eltern, Ihr Name*.",
+        reference: "*sein Auto* — его машина; *ihr Auto* — её (или их) машина; *ihre Tochter* — её / их дочь; *seine Tochter* — его дочь; *unser Kind* — наш ребёнок; *eure Eltern* — ваши родители; *Ihr Name* — Ваше имя.",
+        points: ["sein — его, ihr — её / их", "окончание -e по предмету женского рода", "Ihr с заглавной — Ваш"],
+      },
+      {
+        kind: "transform",
+        prompt: "Вставьте притяжательное с правильным окончанием: 1) Anna und ___ (её) Bruder. 2) Max und ___ (его) Schwester. 3) Ich liebe ___ (мой) Vater. 4) Wir besuchen ___ (наш) Großeltern. 5) Wie heißt ___ (Ваш) Sohn?",
+        reference: "1) *ihr Bruder*; 2) *seine Schwester*; 3) *meinen Vater* (Akk., м.); 4) *unsere Großeltern* (мн.); 5) *Ihr Sohn*.",
+        points: ["ihr / sein по владельцу", "-e по предмету ж. р. и мн. ч.", "meinen в Akkusativ м. р."],
+      },
+      {
+        kind: "produce",
+        prompt: "Напишите 4 фразы о семье по образцу *Mein Bruder heißt …, er ist … Jahre alt und wohnt in …* — о матери, отце, брате или сестре и бабушке.",
+        reference: "Например: *Meine Mutter heißt Olga, sie ist 60 Jahre alt und wohnt in Moskau. Mein Vater heißt Sergej. Meine Schwester heißt Anna, sie wohnt in Wien. Meine Großmutter ist 85 Jahre alt.*",
+        points: ["meine / mein по роду", "er / sie по роду", "heißen, sein, wohnen"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Это моя семья. У меня есть брат и сестра. Мою сестру зовут Анна, её муж — инженер. Мой брат живёт в Берлине. Как зовут Ваших детей?»",
+        reference: "*Das ist meine Familie. Ich habe einen Bruder und eine Schwester. Meine Schwester heißt Anna, ihr Mann ist Ingenieur. Mein Bruder wohnt in Berlin. Wie heißen Ihre Kinder?*",
+        points: ["meine Familie, meine Schwester", "ihr Mann — её муж", "Ihre Kinder, heißen во мн."],
+      },
+      {
+        kind: "speak",
+        prompt: "Goethe A1, Sprechen, Teil 2: тема *Familie*, карточки *Geschwister? Eltern? Kinder?* Нажмите «Диктовать»: сначала задайте экзаменатору по вопросу с каждой карточкой (на Sie), потом ответьте на них о себе.",
+        reference: "Вопросы: *Haben Sie Geschwister? Wo wohnen Ihre Eltern? Haben Sie Kinder?* Ответы: *Ich habe einen Bruder. Meine Eltern wohnen in Moskau. Ich habe keine Kinder.*",
+        points: ["вопросы с Sie и Ihre", "ответы с mein / meine", "kein / keine для «нет»"],
+      },
+    ],
+    cards: [
+      {
+        slug: "de-a1-43-sein-ihr",
+        cardType: "grammar",
+        prompt: "«Его сестра» и «её брат» по-немецки?",
+        shortAnswer: "*seine Schwester* (его — sein + окончание ж. р.), *ihr Bruder* (её — ihr + окончание м. р.).",
+        answer: `Основа — от владельца (*sein* — его, *ihr* — её), окончание — от предмета (*Schwester* ж. р. → *-e*).
+
+В отличие от французского *son / sa*, немецкий, как русский, различает «его» и «её».`,
+        say: "seine Schwester, ihr Bruder",
+        tags: ["possessives"],
+      },
+      {
+        slug: "de-a1-43-possessive-endings",
+        cardType: "grammar",
+        prompt: "Как склоняется «mein» в Nominativ и Akkusativ?",
+        shortAnswer: "Как *ein*: *mein / meine / mein / meine*; в Akk. м. р. — *meinen*.",
+        answer: `| | м. | ж. | ср. | мн. |
+|---|---|---|---|---|
+| Nom. | mein | meine | mein | meine |
+| Akk. | meinen | meine | mein | meine |
+
+Так же *dein, sein, ihr, unser, euer (eure), Ihr*.`,
+        say: "mein Vater, meine Mutter, ich liebe meinen Vater",
+        tags: ["possessives"],
+      },
+      {
+        slug: "de-a1-43-geschwister",
+        cardType: "grammar",
+        prompt: "Что значат «die Geschwister» и «die Eltern»?",
+        shortAnswer: "*die Geschwister* — братья и сёстры, *die Eltern* — родители; оба только во мн. ч.",
+        answer: `*Geschwister* — от *Schwester*: собирательное «братья и сёстры». *Haben Sie Geschwister?* — «У вас есть братья или сёстры?»
+
+*Eltern* — от *alt* «старый»: «старшие» (EN *elder*).`,
+        etymologyBridge: { root: "Schwester; alt «старый»", ru: "сестра", en: "sister; elder" },
+        say: "Haben Sie Geschwister? Meine Eltern wohnen in Berlin.",
+        tags: ["family"],
+      },
+      {
+        slug: "de-a1-43-ihr-meanings",
+        cardType: "grammar",
+        prompt: "Сколько значений у «ihr / Ihr»?",
+        shortAnswer: "*ihr* — её; их; вы (мн., на «ты»). *Ihr* с заглавной — Ваш.",
+        answer: `- *ihr Bruder* — её брат / их брат
+- *Ihr seid nett.* — вы (мн.) милые
+- *Ihr Name?* — Ваше имя?
+
+Различают по контексту и по глаголу: *ihr seid* (вы) против *ihr Bruder ist* (её брат).`,
+        say: "ihr Bruder, ihr seid, Ihr Name",
+        tags: ["possessives", "pronouns"],
+      },
+      {
+        slug: "de-a1-43-mann-frau",
+        cardType: "grammar",
+        prompt: "Как сказать «мой муж» и «моя жена»?",
+        shortAnswer: "*mein Mann, meine Frau* — те же слова, что «мужчина, женщина».",
+        answer: `*der Mann* — мужчина и муж, *die Frau* — женщина и жена. Значение даёт притяжательное: *mein Mann* — мой муж.
+
+Вежливое обращение: *Frau Müller, Herr Müller*.`,
+        say: "Das ist mein Mann. Das ist meine Frau.",
+        tags: ["family"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ DE-A1-05
+  {
+    moduleId: "DE-A1-05",
+    goal: "Рассказать о семье и работе простыми фразами: спряжение в настоящем времени и главное правило порядка слов — глагол на втором месте (V2).",
+    body: `## Настоящее время: одна схема для большинства глаголов
+
+Отбросьте **-en** от инфинитива и добавьте окончание:
+
+| | wohnen (жить) | arbeiten (работать) | heißen |
+|---|---|---|---|
+| ich | wohn**e** | arbeit**e** | heiß**e** |
+| du | wohn**st** | arbeit**est** | heiß**t** |
+| er, sie, es | wohn**t** | arbeit**et** | heiß**t** |
+| wir | wohn**en** | arbeit**en** | heiß**en** |
+| ihr | wohn**t** | arbeit**et** | heiß**t** |
+| sie / Sie | wohn**en** | arbeit**en** | heiß**en** |
+
+- Основа на **-t, -d** вставляет **e** для произношения: *du arbeitest, er arbeitet* (иначе «arbeitt»).
+- Основа на **-s, -ß, -z**: в *du* только **-t**: *du heißt, du tanzt*.
+- *wir* и *sie / Sie* — всегда форма инфинитива.
+
+Окончания — потомки общих индоевропейских: *-t* в 3-м лице, как лат. *amat*, рус. «живё-т».
+
+Так же: *kommen, wohnen, spielen, lernen, machen, studieren, kochen, trinken*.
+
+## Глагол на втором месте
+
+Главное правило немецкого предложения: **спрягаемый глагол стоит вторым**. Первым может быть что угодно — подлежащее, время, место, — но глагол всё равно второй, а подлежащее тогда встаёт **после** глагола.
+
+| 1 | 2 (глагол) | дальше |
+|---|---|---|
+| Ich | **arbeite** | in Berlin. |
+| In Berlin | **arbeite** | ich. |
+| Heute | **arbeite** | ich zu Hause. |
+| Mein Bruder | **wohnt** | in Wien. |
+
+Русский порядок свободный, английский жёстко «подлежащее — глагол». Немецкий — третий вариант: «что-то — глагол — подлежащее». Так было и в старом английском; след остался в *Here comes the sun*.
+
+В вопросах без вопросительного слова глагол — первый: *Arbeitest du in Berlin?* (подробно — в модуле про вопросы).
+
+## О работе
+
+- *Was sind Sie von Beruf?* — Кто вы по профессии?
+- *Ich bin Entwickler. Ich arbeite bei Siemens / zu Hause.*
+- *Ich arbeite als Ingenieur.* — Я работаю инженером (*als* — «в качестве»).
+- *Meine Frau ist Ärztin. Sie arbeitet im Krankenhaus.*
+- *Ich lerne Deutsch.* — Я учу немецкий.
+
+*bei* + название фирмы: *bei Google, bei BMW*.
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| arbeiten | работать |
+| lernen, studieren | учить, учиться в университете |
+| spielen, kochen | играть, готовить |
+| der Beruf | профессия |
+| die Firma | фирма |
+| bei (+ фирма) | в (фирме) |
+| als | в качестве, кем |
+| zu Hause | дома |
+| der Arzt, die Ärztin | врач |
+| das Krankenhaus | больница |
+| heute | сегодня |
+| jetzt | сейчас |
+| auch | тоже |
+| der Fußball | футбол |`,
+    traps: `- **Глагол второй, даже после времени и места**: *Heute arbeite ich*, не ~~Heute ich arbeite~~.
+- **du arbeitest, er arbeitet** — вставное e после основ на -t, -d.
+- **du heißt** — без лишнего s: не ~~heißst~~.
+- **studieren ≠ «изучать предмет»**: *studieren* — учиться в вузе; учить язык — *lernen*: *Ich lerne Deutsch*.
+- **bei Siemens**, не ~~in Siemens~~, когда речь о работодателе.
+- **als Ingenieur** — без артикля: «работаю инженером».
+- **die Firma** — фирма, компания; *die Fabrik* — завод (не «фабрика» в русском широком смысле).`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Какое слово стоит на первом месте и где подлежащее? 1) *Heute arbeite ich zu Hause.* 2) *Mein Vater kocht heute.* 3) *In Wien wohnt meine Schwester.* 4) *Jetzt lerne ich Deutsch.*",
+        reference: "1) первое — *Heute*, подлежащее *ich* после глагола; 2) первое — подлежащее *Mein Vater*; 3) первое — *In Wien*, подлежащее *meine Schwester* после глагола; 4) первое — *Jetzt*, подлежащее *ich* после глагола. Глагол во всех — второй.",
+        points: ["глагол всегда второй", "если первым не подлежащее — оно идёт сразу после глагола"],
+      },
+      {
+        kind: "transform",
+        prompt: "Начните предложение с выделенного слова: 1) Ich arbeite *heute* zu Hause. 2) Meine Schwester wohnt *in Wien*. 3) Wir lernen *jetzt* Deutsch. 4) Er spielt *heute* Fußball.",
+        reference: "1) *Heute arbeite ich zu Hause.* 2) *In Wien wohnt meine Schwester.* 3) *Jetzt lernen wir Deutsch.* 4) *Heute spielt er Fußball.*",
+        points: ["выделенное — на первое место", "глагол — второй", "подлежащее — после глагола"],
+      },
+      {
+        kind: "produce",
+        prompt: "Проспрягайте в нужном лице: 1) du (arbeiten) 2) er (heißen) 3) ihr (wohnen) 4) sie, она (lernen) 5) du (kochen) 6) Sie (studieren).",
+        reference: "1) *du arbeitest*; 2) *er heißt*; 3) *ihr wohnt*; 4) *sie lernt*; 5) *du kochst*; 6) *Sie studieren*.",
+        points: ["arbeitest — вставное e", "heißt — без лишнего s", "ihr -t, Sie = инфинитив"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Я работаю разработчиком в Siemens в Берлине. Сегодня я работаю дома. Моя жена — врач, она работает в больнице. Сейчас мы учим немецкий.»",
+        reference: "*Ich arbeite als Entwickler bei Siemens in Berlin. Heute arbeite ich zu Hause. Meine Frau ist Ärztin, sie arbeitet im Krankenhaus. Jetzt lernen wir Deutsch.*",
+        points: ["als Entwickler", "Heute arbeite ich — V2", "Ärztin без артикля", "Jetzt lernen wir"],
+      },
+      {
+        kind: "speak",
+        prompt: "Goethe A1, Sprechen, Teil 1: *Erzählen Sie: Familie und Beruf.* Нажмите «Диктовать» и скажите 6–7 фраз: о себе, работе, семье. Хотя бы две фразы начните не с подлежащего (*Heute…, In Berlin…*).",
+        reference: "Например: *Ich heiße Ivan und bin Entwickler. Ich arbeite bei Siemens in Berlin. Heute arbeite ich zu Hause. Meine Frau heißt Anna, sie ist Lehrerin. Wir haben einen Sohn. In Moskau wohnen meine Eltern. Jetzt lerne ich Deutsch.*",
+        points: ["глагол на втором месте во всех фразах", "минимум две фразы с инверсией", "работа через als / bei", "семья с притяжательными"],
+      },
+    ],
+    cards: [
+      {
+        slug: "de-a1-05-v2",
+        cardType: "grammar",
+        prompt: "«Сегодня я работаю дома» — где глагол и где «я»?",
+        shortAnswer: "*Heute **arbeite** ich zu Hause.* — глагол всегда второй; если первым стоит не подлежащее, подлежащее идёт сразу после глагола.",
+        answer: `Правило V2: спрягаемый глагол — на втором месте в повествовательном предложении.
+
+| 1 | 2 | 3 |
+|---|---|---|
+| Ich | arbeite | heute zu Hause |
+| Heute | arbeite | ich zu Hause |
+
+След в английском: *Here comes the sun.*`,
+        say: "Ich arbeite heute zu Hause. Heute arbeite ich zu Hause.",
+        tags: ["word order"],
+      },
+      {
+        slug: "de-a1-05-present",
+        cardType: "grammar",
+        prompt: "Проспрягайте «arbeiten» в настоящем времени.",
+        shortAnswer: "*ich arbeite, du arbeitest, er arbeitet, wir arbeiten, ihr arbeitet, sie arbeiten*.",
+        answer: `Окончания: -e, -st, -t, -en, -t, -en. После основы на -t / -d вставляется e: *du arbeitest*, *er findet*.
+
+После -s, -ß, -z в *du* — только -t: *du heißt*.`,
+        say: "ich arbeite, du arbeitest, er arbeitet, wir arbeiten",
+        tags: ["verbs"],
+      },
+      {
+        slug: "de-a1-05-als-bei",
+        cardType: "grammar",
+        prompt: "«Я работаю инженером в Siemens» по-немецки?",
+        shortAnswer: "*Ich arbeite als Ingenieur bei Siemens.*",
+        answer: `- *als* + профессия без артикля — «в качестве».
+- *bei* + работодатель — «в (фирме)».
+- *in* + место или город: *in Berlin*, *im Krankenhaus*.`,
+        say: "Ich arbeite als Ingenieur bei Siemens in Berlin.",
+        tags: ["work"],
+      },
+      {
+        slug: "de-a1-05-lernen-studieren",
+        cardType: "false-friend",
+        prompt: "«Ich studiere Deutsch» или «Ich lerne Deutsch»?",
+        shortAnswer: "*Ich lerne Deutsch* — учу язык. *studieren* — учиться в университете (*Ich studiere Informatik*).",
+        answer: `*studieren* = быть студентом, изучать дисциплину в вузе. Язык на курсах или самостоятельно — *lernen*.
+
+*lernen* родственно EN *learn*; *studieren* — из лат. *studēre* «усердствовать».`,
+        say: "Ich lerne Deutsch. Ich studiere Informatik.",
+        tags: ["false-friends"],
+      },
+      {
+        slug: "de-a1-05-beruf",
+        cardType: "dialogue",
+        prompt: "Как спросить «Кто вы по профессии?» и ответить?",
+        shortAnswer: "*Was sind Sie von Beruf? — Ich bin Entwickler.*",
+        answer: `- *Was sind Sie von Beruf?* (вежливо) / *Was machst du beruflich?*
+- *Ich bin Entwickler / Ärztin / Lehrer.*
+- *Ich arbeite als … bei …*`,
+        say: "Was sind Sie von Beruf? Ich bin Entwickler.",
+        tags: ["work"],
+      },
+    ],
+  },
+];
