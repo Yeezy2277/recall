@@ -19,7 +19,7 @@ progress in Neon through an API route, cards through validate → seed → Conte
 | `src/core/content.ts` | card schema incl. the optional language fields; `domain` absent = interview |
 | `src/core/languages.ts` | syllabus validation, statuses (locked → available → in-progress → completed), checkpoints, exam scoring (`scoreExam`: total + per-part floor), schedule |
 | `language_modules` table, `/api/languages` | progress: step ticks, completion, checkpoint and exam scores (later change wins) |
-| `scripts/data/languages/lessons/{en,fr,de}.mjs` | pre-written lessons, one per module, a level ahead; their cards join the dataset. A module without one falls back to Claude writing it |
+| `scripts/data/languages/lessons/{en,fr,de}.mjs`, `lessons/<lang>/<level>.mjs` | pre-written lessons, one per module, one file per level; their cards join the dataset. A module without one falls back to Claude writing it |
 | `src/core/tutor.ts`, `language_lessons` / `language_practice`, `/api/languages/lesson` and `/practice` | the fallback: Claude writes a module's lesson once (prompt carries the rules below), stored in Neon; Claude grades the five practice tasks of any lesson, or the learner self-marks without a key |
 | `scripts/languages.mjs` (`npm run lang -- …`) | the skills' way to read and record progress, through the API |
 | `/lang`, `/lang/<en/fr/de>`, `/lang/<track>/<module>` | Roadmap & Schedule, each track's path, a module's steps and cards |
@@ -65,7 +65,8 @@ once) and the data file goes through a PR like any card.
 
 ### Writing a lesson
 
-Append to `scripts/data/languages/lessons/<lang>.mjs`, then `npm run validate`
+Append to `scripts/data/languages/lessons/<lang>/<level>.mjs` (a new level file
+is imported in `lessons/<lang>.mjs` in syllabus order), then `npm run validate`
 (one per module; five tasks in the order recognize, transform, produce,
 translate, speak; 4–10 cards; checked by the `Lesson` schema in
 `src/core/tutor.ts` at build):

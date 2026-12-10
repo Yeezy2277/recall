@@ -76,7 +76,7 @@ Done when every item has a module and no module is empty of items.
 
 ## 4. Lesson videos
 
-Data, per lesson in `scripts/data/languages/lessons/<lang>.mjs`:
+Data, per lesson in `scripts/data/languages/lessons/<lang>/<level>.mjs`:
 
 ```js
 videos: [
@@ -133,7 +133,7 @@ Order: what the learner is on first.
 
 | Track | Level | Modules | Lessons written | Videos | Checked vs demo paper |
 |---|---|---|---|---|---|
-| FR | A1 | 20 | 8 | 8 | yes (8 of 8) |
+| FR | A1 | 20 | 20 | 8 | yes (20 of 20) |
 | DE | A1 | 22 | 0 | 0 | — |
 | EN | B2 | 24 | 0 | 0 | — |
 | FR | A2 | 21 | 0 | 0 | — |
@@ -149,9 +149,22 @@ Order: what the learner is on first.
 
 Pace: 8–12 checked lessons per session.
 
+Decided 2026-12-10: every lesson is written in advance in Claude Code
+sessions (not generated through the API), one PR per batch, so that Claude
+API is left for checking knowledge (practice, checkpoints, mocks). Lesson
+files are split by level (`lessons/<lang>/<level>.mjs`) to keep them
+reviewable.
+
+### Phase 3b: checkpoints and mocks in the app (decided 2026-12-10)
+- [ ] Checkpoints and mock exams taken in Recall, written and graded by
+      Claude: all four parts, listening read aloud by the browser, speaking
+      answered by dictation, scores saved per part. The Claude Code skills
+      stay as an alternative.
+
 ### Phase 4: videos (last, decided 2026-12-10)
 Videos for every written lesson, picked from trusted channels, after the
-syllabus and lessons. FR A1 already has them.
+syllabus and lessons, through the YouTube Data API (the user's key,
+entered through a hidden-input script). FR A1-01…08 already have them.
 
 ## 6. Definition of done, per lesson
 - Builds only on what earlier modules taught (word table in the body).
