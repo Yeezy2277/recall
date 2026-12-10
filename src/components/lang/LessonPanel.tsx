@@ -4,10 +4,11 @@ import { useEffect, useId, useRef, useState, useTransition, type FormEvent, type
 import { useRouter } from "next/navigation";
 import type { LangDomain } from "@/core/content";
 import { hasStep, trackStatuses, type LangTrack } from "@/core/languages";
-import type { LessonSource, PracticeResult, TaskKind, Verdict } from "@/core/tutor";
+import type { LessonSource, LessonVideo as Video, PracticeResult, TaskKind, Verdict } from "@/core/tutor";
 import { ensureStep, useLanguageProgress } from "@/lib/languageProgress";
 import { useLocale, useT } from "@/i18n/client";
 import { Dictate } from "./Dictate";
+import { LessonVideo } from "./LessonVideo";
 
 /** The lesson with its markdown already rendered on the server (react-markdown stays there). */
 export type LessonView = {
@@ -30,6 +31,11 @@ type Props = {
   failed: boolean;
   lesson: LessonView | null;
   practice: PracticeResult | null;
+  /** The lesson's video candidates and the ones marked unfit. */
+  videos?: readonly Video[];
+  skipped?: string[];
+  /** What to search YouTube for when no candidate is left. */
+  videoTopic?: string;
 };
 
 async function json<T>(res: Response, fallback: string): Promise<T> {
@@ -44,7 +50,7 @@ async function json<T>(res: Response, fallback: string): Promise<T> {
  * the key when Claude isn't connected). Ticks the lesson and practice steps.
  * The page reads the stored lesson; after writing one this asks it to re-render.
  */
-export function LessonPanel({ moduleId, track: trackData, claude, database, failed, lesson, practice }: Props) {
+export function LessonPanel({ moduleId, track: trackData, claude, database, failed, lesson, practice, videos = [], skipped = [], videoTopic = "" }: Props) {
   const router = useRouter();
   const [refreshing, startRefresh] = useTransition();
   const [writing, setWriting] = useState<number | null>(null);
@@ -137,6 +143,7 @@ export function LessonPanel({ moduleId, track: trackData, claude, database, fail
         <span className="eyebrow">{L.goal}</span>
         {lesson.goal}
       </div>
+      <LessonVideo moduleId={moduleId} topic={videoTopic} videos={videos} skipped={skipped} database={database} />
       {lesson.body}
 
       <div className="lesson__traps">

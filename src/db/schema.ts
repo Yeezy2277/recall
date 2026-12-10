@@ -65,6 +65,13 @@ export const languageLessons = pgTable("language_lessons", {
   createdAt: ms("created_at").notNull(),
 });
 
+/** Lesson videos the learner marked as unfit, per module (YouTube ids); the next candidate plays instead. */
+export const languageVideos = pgTable("language_videos", {
+  moduleId: text("module_id").primaryKey(),
+  skipped: jsonb("skipped").notNull(),
+  at: ms("at").notNull(),
+});
+
 /** The latest practice attempt per module: answers and verdicts (core/tutor PracticeResult). */
 export const languagePractice = pgTable("language_practice", {
   moduleId: text("module_id").primaryKey(),

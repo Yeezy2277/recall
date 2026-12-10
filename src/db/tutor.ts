@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import { Lesson, Verdict, type PracticeResult, type StoredLesson } from "@/core/tutor";
 import { z } from "zod";
 import type { Db } from "./client";
-import { languageLessons, languagePractice } from "./schema";
+import { languageLessons, languagePractice, languageVideos } from "./schema";
 
 /** A stored lesson, or null; a row that no longer parses (an older shape) counts as missing and is rewritten. */
 export async function readLesson(db: Db, moduleId: string): Promise<StoredLesson | null> {
@@ -40,4 +40,19 @@ export async function readPractice(db: Db, moduleId: string): Promise<PracticeRe
 export async function savePractice(db: Db, moduleId: string, p: PracticeResult): Promise<void> {
   const values = { answers: p.answers, results: p.results, score: p.score, graded: p.graded, at: p.at };
   await db.insert(languagePractice).values({ moduleId, ...values }).onConflictDoUpdate({ target: languagePractice.moduleId, set: values });
+}
+
+/** The lesson videos marked as unfit for a module. */
+export async function readSkippedVideos(db: Db, moduleId: string): Promise<string[]> {
+  const [row] = await db.select().from(languageVideos).where(eq(languageVideos.moduleId, moduleId));
+  const ids = z.array(z.string()).safeParse(row?.skipped);
+  return ids.success ? ids.data : [];
+}
+
+/** Marks one video unfit, or clears the list (`null`) to start over from the first candidate. */
+export async function saveSkippedVideo(db: Db, moduleId: string, id: string | null): Promise<string[]> {
+  const skipped = id === null ? [] : [...new Set([...(await readSkippedVideos(db, moduleId)), id])];
+  const values = { skipped, at: Date.now() };
+  await db.insert(languageVideos).values({ moduleId, ...values }).onConflictDoUpdate({ target: languageVideos.moduleId, set: values });
+  return skipped;
 }

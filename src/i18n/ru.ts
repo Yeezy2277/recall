@@ -245,6 +245,16 @@ export const ru: Dict = {
     },
   },
   lang: {
+    video: {
+      title: "Видео по теме",
+      play: (title: string) => `Смотреть видео: ${title}`,
+      unfit: "Не подходит, другое",
+      openOnYoutube: "Открыть на YouTube",
+      noneLeft: "Больше подобранных видео к этому уроку нет.",
+      search: "Найти на YouTube",
+      startOver: "показать первое снова",
+      saveFailed: "Не удалось сохранить выбор. Проверьте связь и попробуйте ещё раз.",
+    },
     eyebrow: "Языки",
     planTitle: "План и расписание",
     planLede:

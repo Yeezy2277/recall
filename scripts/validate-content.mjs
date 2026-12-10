@@ -90,6 +90,13 @@ export function validateContent({ topics, questions, syllabus, lessons = [] }, {
     for (const [i, t] of (l.tasks ?? []).entries()) {
       if (!t.prompt || !t.reference || !Array.isArray(t.points) || t.points.length === 0 || t.points.length > 6) errors.push(`lesson ${id} → task ${i + 1} needs prompt, reference and 1-6 points`);
     }
+    const vids = l.videos ?? [];
+    if (vids.length > 3) errors.push(`lesson ${id} → at most 3 videos (has ${vids.length})`);
+    for (const v of vids) {
+      if (!/^[A-Za-z0-9_-]{11}$/.test(v.id ?? "")) errors.push(`lesson ${id} → video id "${v.id}" isn't a YouTube id`);
+      if (!v.title || !v.channel) errors.push(`lesson ${id} → video ${v.id} needs title and channel`);
+    }
+    if (new Set(vids.map((v) => v.id)).size !== vids.length) errors.push(`lesson ${id} → a video is listed twice`);
     const n = l.cards?.length ?? 0;
     if (n < 4 || n > 10) errors.push(`lesson ${id} → needs 4-10 cards (has ${n})`);
     for (const c of l.cards ?? []) {

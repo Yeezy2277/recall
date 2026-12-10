@@ -72,6 +72,7 @@ translate, speak; 4–10 cards; checked by the `Lesson` schema in
 ```js
 {
   moduleId: "FR-A1-05",
+  videos: [{ id, title, channel, start? }],  // 1–3 YouTube candidates, best first; `npm run check:videos`
   goal: "…",                  // one line, markdown
   body: `…`,                  // the lesson: the why, tables, a "words of the lesson" table
   traps: `…`,                 // false friends and Russian-speaker sound traps

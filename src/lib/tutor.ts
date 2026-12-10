@@ -1,9 +1,9 @@
 import { findModule, skillLabel, type LangModule } from "@/core/languages";
-import type { Lesson, LessonContext, LessonSource, PracticeResult, StoredLesson } from "@/core/tutor";
+import type { Lesson, LessonContext, LessonSource, LessonVideo, PracticeResult, StoredLesson } from "@/core/tutor";
 import { databaseAvailable, getDb } from "@/db/client";
-import { readLesson, readPractice } from "@/db/tutor";
+import { readLesson, readPractice, readSkippedVideos } from "@/db/tutor";
 import type { Db } from "@/db/client";
-import { cheatsheet, courseLessons, syllabus, trackById } from "./languages";
+import { cheatsheet, courseLessons, courseVideos, syllabus, trackById } from "./languages";
 
 /** A regular module of the syllabus (not a checkpoint or exam), or undefined. */
 export function lessonModule(id: string): LangModule | undefined {
@@ -35,20 +35,29 @@ export async function findLesson(db: Db | null, moduleId: string): Promise<Shown
   return course(moduleId) ?? (db ? fromDb(await readLesson(db, moduleId)) : null);
 }
 
-export type LessonState = { database: boolean; lesson: ShownLesson | null; practice: PracticeResult | null; error: string | null };
+export type LessonState = {
+  database: boolean;
+  lesson: ShownLesson | null;
+  practice: PracticeResult | null;
+  /** Video candidates for the lesson, and the ones marked unfit. */
+  videos: readonly LessonVideo[];
+  skipped: string[];
+  error: string | null;
+};
 
 /** What the module page shows: the lesson and the last practice; a database failure is reported, not thrown. */
 export async function lessonState(moduleId: string): Promise<LessonState> {
-  if (!databaseAvailable()) return { database: false, lesson: course(moduleId), practice: null, error: null };
+  const videos = courseVideos.get(moduleId) ?? [];
+  if (!databaseAvailable()) return { database: false, lesson: course(moduleId), practice: null, videos, skipped: [], error: null };
   try {
     const db = await getDb();
-    const [stored, practice] = await Promise.all([readLesson(db, moduleId), readPractice(db, moduleId)]);
+    const [stored, practice, skipped] = await Promise.all([readLesson(db, moduleId), readPractice(db, moduleId), readSkippedVideos(db, moduleId)]);
     const shown = course(moduleId) ?? fromDb(stored);
     // A Claude lesson left over from before the course one: its practice answered other tasks.
     const stale = shown?.source === "course" && stored !== null;
-    return { database: true, lesson: shown, practice: stale ? null : practice, error: null };
+    return { database: true, lesson: shown, practice: stale ? null : practice, videos, skipped, error: null };
   } catch (e) {
     console.error(`[recall] lesson ${moduleId}: ${e instanceof Error ? e.message : "read failed"}`);
-    return { database: true, lesson: course(moduleId), practice: null, error: course(moduleId) ? null : "read_failed" };
+    return { database: true, lesson: course(moduleId), practice: null, videos, skipped: [], error: course(moduleId) ? null : "read_failed" };
   }
 }

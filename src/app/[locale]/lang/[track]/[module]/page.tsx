@@ -116,6 +116,9 @@ export default async function ModulePage({ params }: Params) {
           failed={Boolean(ls?.error)}
           lesson={ls?.lesson ? lessonView(ls.lesson) : null}
           practice={ls?.practice ?? null}
+          videos={ls?.videos ?? []}
+          skipped={ls?.skipped ?? []}
+          videoTopic={`${m.title} ${m.level}`}
         />
       ) : (
         <div className="section">
