@@ -4,12 +4,14 @@ import { useEffect, useId, useRef } from "react";
 import Link from "next/link";
 import { search, type SearchDoc } from "@/core/search";
 import { setUrlParam, useUrlParam } from "@/lib/url";
+import { useT } from "@/i18n/client";
 
 export type SearchItem = SearchDoc & { code: string };
 
 export function Search({ items }: { items: SearchItem[] }) {
   // The query lives in the URL so a reload or the back button keeps it.
   const query = useUrlParam("q") ?? "";
+  const t = useT();
   const input = useRef<HTMLInputElement>(null);
   const id = useId();
   const results = search(items, query);
@@ -35,7 +37,7 @@ export function Search({ items }: { items: SearchItem[] }) {
   return (
     <section className="search" aria-labelledby={`${id}-label`}>
       <label id={`${id}-label`} htmlFor={`${id}-input`} className="sr-only">
-        Search all cards
+        {t.search.label}
       </label>
       <div className="search__field">
         <input
@@ -43,7 +45,7 @@ export function Search({ items }: { items: SearchItem[] }) {
           id={`${id}-input`}
           className="search__input"
           type="search"
-          placeholder="Search cards"
+          placeholder={t.search.placeholder}
           value={query}
           onChange={(e) => change(e.target.value)}
           onKeyDown={(e) => e.key === "Escape" && change("")}
@@ -52,12 +54,12 @@ export function Search({ items }: { items: SearchItem[] }) {
         />
         {!active && (
           <span className="search__hint" aria-hidden="true">
-            press <kbd>/</kbd>
+            {t.search.press} <kbd>/</kbd>
           </span>
         )}
       </div>
       <p className="search__status" aria-live="polite">
-        {active ? (results.length ? `${results.length} matching card${results.length === 1 ? "" : "s"}` : `No cards match “${query.trim()}”. Try fewer or shorter words.`) : ""}
+        {active ? (results.length ? t.search.matches(results.length) : t.search.none(query.trim())) : ""}
       </p>
       {active && results.length > 0 && (
         <ul className="rows">

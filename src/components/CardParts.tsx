@@ -2,13 +2,14 @@ import Link from "next/link";
 import { domainOf, type LangDomain, type Question, type Topic } from "@/core/content";
 import { InlineMarkdown, Markdown } from "./Markdown";
 import { LangBlocks, LangMeta } from "./lang/LangCard";
+import type { Dict } from "@/i18n";
 
 const langDomain = (q: Question): LangDomain | null => {
   const d = domainOf(q);
   return d === "interview" ? null : d;
 };
 
-export function CardHead({ q, topic }: { q: Question; topic: Topic | undefined }) {
+export function CardHead({ q, topic, t }: { q: Question; topic: Topic | undefined; t: Dict }) {
   return (
     <>
       <div className="crumbs">
@@ -20,12 +21,12 @@ export function CardHead({ q, topic }: { q: Question; topic: Topic | undefined }
             {topic.title}
           </Link>
         ) : (
-          <Link href="/">Today</Link>
+          <Link href="/">{t.nav.today}</Link>
         )}
       </div>
       <h1 className="prompt">{q.prompt}</h1>
       {q.lang && langDomain(q) ? (
-        <LangMeta lang={q.lang} domain={langDomain(q)!} />
+        <LangMeta lang={q.lang} domain={langDomain(q)!} t={t} />
       ) : (
         <p className="meta">
           <span className="meta__kind">{q.kind}</span>
@@ -36,19 +37,19 @@ export function CardHead({ q, topic }: { q: Question; topic: Topic | undefined }
   );
 }
 
-export function CardAnswer({ q }: { q: Question }) {
+export function CardAnswer({ q, t }: { q: Question; t: Dict }) {
   return (
     <>
       {q.shortAnswer && (
         <div className="index-card">
-          <span className="eyebrow index-card__label">In short</span>
+          <span className="eyebrow index-card__label">{t.card.inShort}</span>
           <InlineMarkdown>{q.shortAnswer}</InlineMarkdown>
         </div>
       )}
-      {q.lang && langDomain(q) && <LangBlocks lang={q.lang} domain={langDomain(q)!} />}
+      {q.lang && langDomain(q) && <LangBlocks lang={q.lang} domain={langDomain(q)!} t={t} />}
       {q.answer && <Markdown>{q.answer}</Markdown>}
       {q.tags.length > 0 && (
-        <ul className="tags" aria-label="Tags" style={{ listStyle: "none", padding: 0 }}>
+        <ul className="tags" aria-label={t.card.tags} style={{ listStyle: "none", padding: 0 }}>
           {q.tags.map((t) => (
             <li key={t} className="tag">
               {t}

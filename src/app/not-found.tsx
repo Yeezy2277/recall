@@ -1,18 +1,16 @@
 import Link from "next/link";
 
+// Reached only by a path the middleware didn't route to a language; it has no
+// [locale] layout around it, so it brings its own document.
 export default function NotFound() {
   return (
-    <div className="page page--narrow">
-      <div className="empty">
-        <p className="eyebrow">404</p>
-        <h1 style={{ fontSize: "1.6rem", marginTop: 6 }}>No card at this address</h1>
-        <p>It may have been renamed or removed from the deck. Search for it from Today.</p>
-        <div className="today__actions">
-          <Link href="/" className="btn btn--primary">
-            Go to Today
-          </Link>
-        </div>
-      </div>
-    </div>
+    <html lang="en">
+      <body style={{ fontFamily: "system-ui, sans-serif", padding: 32 }}>
+        <h1>Not found</h1>
+        <p>
+          <Link href="/">Go to Recall</Link>
+        </p>
+      </body>
+    </html>
   );
 }

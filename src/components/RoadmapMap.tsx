@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { NODE_STATUS_LABEL, nextLesson, nodeProgress, type NodeProgress, type OutlineNode, type Track } from "@/core/roadmap";
+import { nextLesson, nodeProgress, type NodeProgress, type OutlineNode, type Track } from "@/core/roadmap";
 import { useLearning } from "@/lib/learning";
+import { useT } from "@/i18n/client";
 
 export type Lane = { track: Track; placed: { id: string; row: number; col: number }[]; rows: number; cols: number };
 
@@ -13,9 +14,10 @@ const GAP_X = 26;
 const GAP_Y = 46;
 
 function ProgressText({ p }: { p: NodeProgress }) {
+  const t = useT();
   return (
     <span className={`node__status node__status--${p.status}`}>
-      {NODE_STATUS_LABEL[p.status]}
+      {t.roadmap.status[p.status]}
       {p.lessonsTotal > 0 && p.status !== "tested" && (
         <span className="node__count">
           {" "}
@@ -74,6 +76,7 @@ function LaneMap({ lane, byId, progress }: { lane: Lane; byId: Map<string, Outli
 
 export function RoadmapMap({ lanes, nodes }: { lanes: Lane[]; nodes: OutlineNode[] }) {
   const learning = useLearning();
+  const R = useT().roadmap;
   const byId = new Map(nodes.map((n) => [n.id, n]));
   const progress = new Map(nodes.map((n) => [n.id, nodeProgress(n, learning)]));
   const next = nextLesson(nodes, learning);
@@ -85,39 +88,39 @@ export function RoadmapMap({ lanes, nodes }: { lanes: Lane[]; nodes: OutlineNode
     <>
       <section className="today roadmap__head" aria-labelledby="continue-title">
         <div>
-          <p className="eyebrow">Continue</p>
+          <p className="eyebrow">{R.continue}</p>
           {next ? (
             <>
               <h2 id="continue-title" className="roadmap__next">
                 {next.lesson.title}
               </h2>
               <p className="lede" style={{ marginTop: 4 }}>
-                in <strong>{next.node.title}</strong>
+                {R.inNode} <strong>{next.node.title}</strong>
               </p>
               <div className="today__actions">
                 <Link href={`/roadmap/${next.node.id}/${next.lesson.id}`} className="btn btn--primary">
-                  Open the lesson
+                  {R.open}
                 </Link>
                 <Link href={`/roadmap/${next.node.id}/test`} className="btn">
-                  I know this: take the test
+                  {R.takeTest}
                 </Link>
               </div>
             </>
           ) : (
             <>
               <h2 id="continue-title" className="roadmap__next">
-                Every written chapter is done
+                {R.allDone}
               </h2>
-              <p className="lede">New chapters arrive node by node; your cards keep what you&apos;ve learned fresh in Review.</p>
+              <p className="lede">{R.allDoneBody}</p>
             </>
           )}
         </div>
         <dl className="stats">
           {[
-            ["Nodes", nodes.length],
-            ["With lessons", withLessons.length],
-            ["Covered", covered],
-            ["Lessons learned", lessonsDone],
+            [R.stats.nodes, nodes.length],
+            [R.stats.withLessons, withLessons.length],
+            [R.stats.covered, covered],
+            [R.stats.lessons, lessonsDone],
           ].map(([label, n]) => (
             <div className="stat" key={label}>
               <dt className="eyebrow">{label}</dt>
@@ -149,7 +152,7 @@ export function RoadmapMap({ lanes, nodes }: { lanes: Lane[]; nodes: OutlineNode
                       <span className="node__title">{node.title}</span>
                       <ProgressText p={progress.get(p.id)!} />
                     </Link>
-                    {outside.length > 0 && <p className="lane__needs">Also needs: {outside.join(", ")}</p>}
+                    {outside.length > 0 && <p className="lane__needs">{R.alsoNeeds(outside.join(", "))}</p>}
                   </li>
                 );
               })}

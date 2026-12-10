@@ -24,6 +24,16 @@ progress in Neon through an API route, cards through validate → seed → Conte
 | `scripts/transcribe.py`, `languages/audio/` | local Whisper check; recordings are git-ignored |
 | `.claude/skills/*` | `/next /plan /en-upgrade /etymology-map /grammar-drill /decode-text /false-friends /media /voice-prep /pronunciation /audit`, and the mocks that close a level: `/delf-mock /goethe-mock /cae-mock` |
 
+### Interface strings (EN / RU)
+
+The UI is in English and Russian. A new interface string goes into
+`src/i18n/en.ts` and `src/i18n/ru.ts` (same key; the type makes `ru` match
+`en`), and is read with `useT()` in client components or `dict(locale)` /
+`i18n(params)` in server pages under `src/app/[locale]/`. Counts go through a
+function with Russian plurals (`plural()` in `src/core/locale.ts`); intervals
+through `formatInterval(ms, locale)`. Card content, lessons and the syllabus
+are not translated.
+
 ### Writing a language card
 
 Append to `scripts/data/languages/cards/<lang>.mjs`, then `npm run validate` (it

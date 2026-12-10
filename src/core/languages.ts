@@ -344,13 +344,6 @@ export function recordExam(st: ModuleState | undefined, verdict: ExamVerdict, no
 
 export type ModuleStatus = "locked" | "available" | "in-progress" | "completed";
 
-export const MODULE_STATUS_LABEL: Record<ModuleStatus, string> = {
-  locked: "Locked",
-  available: "Up next",
-  "in-progress": "In progress",
-  completed: "Completed",
-};
-
 const isDone = (st: ModuleState | undefined) => st?.doneAt != null;
 
 /**

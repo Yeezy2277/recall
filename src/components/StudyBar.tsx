@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { formatInterval, study, type StudyChoice } from "@/core/schedule";
 import { studyCard } from "@/lib/progress";
+import { useLocale, useT } from "@/i18n/client";
 
 /**
  * The first look at a card: the answer is already open. "Got it" queues the
@@ -10,6 +11,8 @@ import { studyCard } from "@/lib/progress";
  * skips ahead so known material doesn't eat study time.
  */
 export function StudyBar({ slug, shortcuts = false, onDone }: { slug: string; shortcuts?: boolean; onDone?: (c: StudyChoice) => void }) {
+  const t = useT();
+  const locale = useLocale();
   function choose(c: StudyChoice) {
     studyCard(slug, c);
     onDone?.(c);
@@ -32,31 +35,31 @@ export function StudyBar({ slug, shortcuts = false, onDone }: { slug: string; sh
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  const quiz = formatInterval(study("studied", 0).due);
-  const skip = formatInterval(study("knew", 0).due);
+  const quiz = formatInterval(study("studied", 0).due, locale);
+  const skip = formatInterval(study("knew", 0).due, locale);
 
   return (
     <section className="ratebar studybar" aria-labelledby={`study-${slug}`}>
       <div className="ratebar__head">
         <h2 id={`study-${slug}`} style={{ fontSize: "1rem" }}>
-          New card: read it, then say it back in your own words
+          {t.study.title}
         </h2>
-        <span className="status status--new">Studying</span>
+        <span className="status status--new">{t.study.badge}</span>
       </div>
       <div className="studybar__buttons">
         <button type="button" className="rate rate--good" onClick={() => choose("studied")}>
           <span className="rate__name">
-            Got it, quiz me later
+            {t.study.gotIt}
             {shortcuts && <kbd aria-hidden="true">1</kbd>}
           </span>
-          <span className="rate__when">first question in {quiz}</span>
+          <span className="rate__when">{t.study.firstIn(quiz)}</span>
         </button>
         <button type="button" className="rate rate--easy" onClick={() => choose("knew")}>
           <span className="rate__name">
-            I already knew this
+            {t.study.knew}
             {shortcuts && <kbd aria-hidden="true">2</kbd>}
           </span>
-          <span className="rate__when">next in {skip}</span>
+          <span className="rate__when">{t.study.nextIn(skip)}</span>
         </button>
       </div>
     </section>

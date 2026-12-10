@@ -69,6 +69,15 @@ scripts/data/*.mjs ──seed──▶ Contentful (prepTopic, prepQuestion)
   constant time. Env is validated at startup (pairs, placeholders), every
   response carries security headers and `X-Robots-Tag: noindex`.
 - `GET /api/health` reports booleans and the card count, never values.
+- **Interface language**: English and Russian. Every page is prerendered once
+  per language under `src/app/[locale]/`; the middleware rewrites each page
+  request to the language from the `recall-locale` cookie (the EN/RU switch in
+  the header), else `Accept-Language`, else English, so URLs carry no prefix
+  and pages stay static. Strings live in typed dictionaries (`src/i18n/en.ts`
+  is the source, `ru.ts` must match its shape or the typecheck fails), with
+  Russian plurals through `Intl.PluralRules`. Only the interface is
+  translated: cards, lessons and the syllabus stay in the language they were
+  written in.
 
 ### Scheduling
 
@@ -83,7 +92,9 @@ day by default; "Learn more" doubles that for the day.
 ## Design
 
 Index-card catalogue. Hanken Grotesk for text (200 vs 800 weights for
-contrast) and Martian Mono for counters, catalogue codes and keys. Warm card
+contrast) and Martian Mono for counters, catalogue codes and keys. Hanken has
+no Cyrillic, so Russian falls through, glyph by glyph, to Onest, a grotesque
+of the same build. Warm card
 stock in light mode, a graphite desk in dark; vermilion from an index card's
 red rule is the accent. Signature: the TL;DR is a ruled index card, and topics
 carry two-letter catalogue codes.

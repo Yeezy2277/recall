@@ -7,16 +7,17 @@ import { buildQueue } from "@/core/schedule";
 import { localDayStart, NEW_PER_DAY, useNow, useProgress } from "@/lib/progress";
 import { parseDomain } from "@/lib/review";
 import { useUrlParam } from "@/lib/url";
+import { useT } from "@/i18n/client";
 
 export type Decks = Record<Domain, string[]>;
 type Area = Domain | "plan";
 
-const AREAS: { id: Area; href: string; label: string; short: string }[] = [
-  { id: "interview", href: "/", label: "Interview Prep", short: "Interview" },
-  { id: "en", href: "/lang/en", label: "English C1+", short: "EN" },
-  { id: "fr", href: "/lang/fr", label: "Français", short: "FR" },
-  { id: "de", href: "/lang/de", label: "Deutsch", short: "DE" },
-  { id: "plan", href: "/lang", label: "Roadmap & Schedule", short: "Plan" },
+const AREAS: { id: Area; href: string }[] = [
+  { id: "interview", href: "/" },
+  { id: "en", href: "/lang/en" },
+  { id: "fr", href: "/lang/fr" },
+  { id: "de", href: "/lang/de" },
+  { id: "plan", href: "/lang" },
 ];
 
 function areaOf(pathname: string, domainParam: string | null, decks: Decks): Area {
@@ -39,13 +40,14 @@ function useDue(slugs: string[]): number {
 
 function ReviewLink({ href, active, slugs }: { href: string; active: boolean; slugs: string[] }) {
   const due = useDue(slugs);
+  const t = useT();
   return (
     <Link href={href} aria-current={active ? "page" : undefined}>
-      Review
+      {t.nav.review}
       {due > 0 && (
         <span className="badge">
           {due}
-          <span className="sr-only"> cards for today</span>
+          <span className="sr-only">{t.nav.dueSr(due)}</span>
         </span>
       )}
     </Link>
@@ -59,44 +61,45 @@ function ReviewLink({ href, active, slugs }: { href: string; active: boolean; sl
 export function Nav({ decks }: { decks: Decks }) {
   const pathname = usePathname();
   const domainParam = useUrlParam("domain");
+  const t = useT();
   if (pathname === "/login") return null;
   const area = areaOf(pathname, domainParam, decks);
   const reviewing = pathname.startsWith("/review");
 
   return (
     <>
-      <nav className="areas" aria-label="Areas">
+      <nav className="areas" aria-label={t.nav.areas}>
         {AREAS.map((a) => (
-          <Link key={a.id} href={a.href} aria-current={area === a.id ? "true" : undefined} aria-label={a.label} className={`areas__tab areas__tab--${a.id}`}>
+          <Link key={a.id} href={a.href} aria-current={area === a.id ? "true" : undefined} aria-label={t.nav.area[a.id].label} className={`areas__tab areas__tab--${a.id}`}>
             <span className="areas__long" aria-hidden="true">
-              {a.label}
+              {t.nav.area[a.id].label}
             </span>
             <span className="areas__short" aria-hidden="true">
-              {a.short}
+              {t.nav.area[a.id].short}
             </span>
           </Link>
         ))}
       </nav>
       {area !== "plan" && (
-        <nav className="nav" aria-label={area === "interview" ? "Interview prep" : AREAS.find((a) => a.id === area)?.label}>
+        <nav className="nav" aria-label={area === "interview" ? t.nav.interviewNav : t.nav.area[area].label}>
           {area === "interview" ? (
             <>
               <Link href="/" aria-current={pathname === "/" ? "page" : undefined}>
-                Today
+                {t.nav.today}
               </Link>
               <Link href="/roadmap" aria-current={pathname.startsWith("/roadmap") ? "page" : undefined}>
-                Roadmap
+                {t.nav.roadmap}
               </Link>
               <ReviewLink href="/review" active={reviewing} slugs={decks.interview} />
             </>
           ) : (
             <>
               <Link href={`/lang/${area}`} aria-current={pathname === `/lang/${area}` || /^\/lang\/\w\w\/\w\w-/.test(pathname) ? "page" : undefined}>
-                Path
+                {t.nav.path}
               </Link>
               <ReviewLink href={`/review?domain=${area}`} active={reviewing} slugs={decks[area]} />
               <Link href={`/lang/${area}/cheatsheet`} aria-current={pathname === `/lang/${area}/cheatsheet` ? "page" : undefined}>
-                Cheatsheet
+                {t.nav.cheatsheet}
               </Link>
             </>
           )}

@@ -7,7 +7,8 @@
  * two-letter catalogue codes instead of emoji.
  */
 :root {
-  --font-sans: var(--nf-sans, "Hanken Grotesk"), "Helvetica Neue", "Segoe UI", sans-serif;
+  /* Hanken has no Cyrillic: those glyphs fall through to Onest (see [locale]/layout.tsx). */
+  --font-sans: var(--nf-sans, "Hanken Grotesk"), var(--nf-cyr, "Onest"), "Helvetica Neue", "Segoe UI", sans-serif;
   --font-mono: var(--nf-mono, "Martian Mono"), "SFMono-Regular", Menlo, Consolas, monospace;
 
   --bg: #f3eee4;
@@ -444,11 +445,12 @@ kbd {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 @media (max-width: 760px) {
-  .masthead .icon-btn { margin-left: auto; }
+  .masthead__tools { margin-left: auto; }
 }
 
 /* ---------- areas: interview prep, the three languages, the plan ---------- */
-.masthead .icon-btn { order: 2; }
+.masthead__tools { order: 2; display: flex; gap: 6px; }
+.locale-btn { width: auto; min-width: 36px; padding: 0 8px; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; }
 .areas { display: flex; flex-wrap: wrap; gap: 2px; margin-left: auto; order: 1; }
 .areas__tab {
   display: inline-flex; align-items: center; min-height: 36px; padding: 4px 10px; border-radius: var(--radius);

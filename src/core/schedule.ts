@@ -102,13 +102,21 @@ export function preview(prev: CardState | undefined, now: number): Record<Rating
   };
 }
 
-export function formatInterval(ms: number): string {
-  if (ms < 60 * MINUTE) return `${Math.max(1, Math.round(ms / MINUTE))}m`;
+const UNITS = {
+  en: { m: "m", h: "h", d: "d", mo: "mo", sep: "" },
+  ru: { m: "мин", h: "ч", d: "дн", mo: "мес", sep: "\u00a0" },
+} as const;
+
+/** "10m / 3h / 2d / 1mo", or "10 мин / 3 ч / 2 дн / 1 мес" in Russian. */
+export function formatInterval(ms: number, locale: keyof typeof UNITS = "en"): string {
+  const u = UNITS[locale];
+  const f = (n: number, unit: string) => `${n}${u.sep}${unit}`;
+  if (ms < 60 * MINUTE) return f(Math.max(1, Math.round(ms / MINUTE)), u.m);
   // Anything that rounds to 24 hours reads as a day.
-  if (ms < DAY - 30 * MINUTE) return `${Math.round(ms / (60 * MINUTE))}h`;
+  if (ms < DAY - 30 * MINUTE) return f(Math.round(ms / (60 * MINUTE)), u.h);
   const days = Math.round(ms / DAY);
-  if (days < 30) return `${days}d`;
-  return `${Math.round(days / 30)}mo`;
+  if (days < 30) return f(days, u.d);
+  return f(Math.round(days / 30), u.mo);
 }
 
 export type Status = "new" | "due" | "learning" | "learned";

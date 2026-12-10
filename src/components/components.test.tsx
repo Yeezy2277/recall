@@ -125,7 +125,7 @@ describe("ProgressTools", () => {
     const cards = { a: { box: 2, due: 1, last: 1, added: 1, reps: 2, lapses: 0 }, bad: { box: "x" } };
     const file = new File([JSON.stringify({ v: 2, cards })], "p.json", { type: "application/json" });
     await userEvent.upload(screen.getByLabelText("Progress file to import"), file);
-    expect(await screen.findByText(/Imported 1 cards/)).toBeTruthy();
+    expect(await screen.findByText(/Imported 1 card,/)).toBeTruthy();
     expect(Object.keys(stored())).toEqual(["a"]);
   });
 });

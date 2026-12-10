@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/i18n/client";
+
 const KEY = "recall:theme";
 
 function effectiveTheme(): "light" | "dark" {
@@ -9,6 +11,7 @@ function effectiveTheme(): "light" | "dark" {
 }
 
 export function ThemeToggle() {
+  const t = useT();
   function toggle() {
     const next = effectiveTheme() === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
@@ -19,7 +22,7 @@ export function ThemeToggle() {
     }
   }
   return (
-    <button type="button" className="icon-btn" onClick={toggle} aria-label="Switch between light and dark theme">
+    <button type="button" className="icon-btn" onClick={toggle} aria-label={t.shell.theme}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
         <circle cx="12" cy="12" r="8.5" />
         <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none" />
