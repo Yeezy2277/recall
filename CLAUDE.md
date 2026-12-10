@@ -12,17 +12,17 @@ progress in Neon through an API route, cards through validate → seed → Conte
 
 | Where | What |
 |---|---|
-| `scripts/data/languages/syllabus.mjs` | the path: 104 modules + 26 checkpoints, ids like `FR-A1-03`, `DE-AUDIT-2` (never renamed once published) |
+| `scripts/data/languages/syllabus.mjs` | the path, aligned to exams: FR → DELF A1–B2 / DALF C1, DE → Goethe A1–B2 / Goethe C1 + TestDaF, EN → Cambridge C1 Advanced + IELTS 8.0 + interview work. 104 modules (each with `skills` and a `canDo`), 10 mid-level checkpoints, 15 mock exams; ids like `FR-A1-03`, `DE-AUDIT-2`, `FR-EXAM-B1` (never renamed once published) |
 | `scripts/data/languages/cards/{en,fr,de}.mjs` | language cards; part of the main dataset (`scripts/data/index.mjs`) |
 | `scripts/data/languages/cheatsheet.mjs`, `media.mjs` | the comparative cheatsheet (sections by id) and the media ladder |
 | `src/core/content.ts` | card schema incl. the optional language fields; `domain` absent = interview |
-| `src/core/languages.ts` | syllabus validation, statuses (locked → available → in-progress → completed), checkpoints, schedule |
-| `language_modules` table, `/api/languages` | progress: step ticks, completion, checkpoint scores (later change wins) |
+| `src/core/languages.ts` | syllabus validation, statuses (locked → available → in-progress → completed), checkpoints, exam scoring (`scoreExam`: total + per-part floor), schedule |
+| `language_modules` table, `/api/languages` | progress: step ticks, completion, checkpoint and exam scores (later change wins) |
 | `scripts/languages.mjs` (`npm run lang -- …`) | the skills' way to read and record progress, through the API |
 | `/lang`, `/lang/<en/fr/de>`, `/lang/<track>/<module>` | Roadmap & Schedule, each track's path, a module's steps and cards |
 | `/review?domain=fr` | a language's own review queue and daily new-card budget |
 | `scripts/transcribe.py`, `languages/audio/` | local Whisper check; recordings are git-ignored |
-| `.claude/skills/*` | `/next /plan /en-upgrade /etymology-map /grammar-drill /decode-text /false-friends /media /voice-prep /pronunciation /audit` |
+| `.claude/skills/*` | `/next /plan /en-upgrade /etymology-map /grammar-drill /decode-text /false-friends /media /voice-prep /pronunciation /audit`, and the mocks that close a level: `/delf-mock /goethe-mock /cae-mock` |
 
 ### Writing a language card
 

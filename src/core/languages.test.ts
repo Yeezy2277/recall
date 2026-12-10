@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { syllabus as rawSyllabus, media as rawMedia } from "../../scripts/data/languages/index.mjs";
+import { scoreExam as cliScoreExam } from "../../scripts/languages.mjs";
 import {
   ALL_STEPS,
   buildMedia,
@@ -9,7 +10,10 @@ import {
   mediaFor,
   mergeLanguages,
   nextDeload,
+  commandFor,
   recordAudit,
+  recordExam,
+  scoreExam,
   setDone,
   siblings,
   toggleStep,
@@ -24,34 +28,99 @@ const track = (id: "en" | "fr" | "de") => syllabus.tracks.find((t) => t.id === i
 const done = (at = 1): LanguageProgress[string] => ({ steps: ALL_STEPS, doneAt: at, score: null, at });
 
 describe("syllabus", () => {
-  it("has the three tracks with their modules and a checkpoint after every four", () => {
-    const counts = syllabus.tracks.map((t) => [t.id, t.modules.filter((m) => m.kind === "module").length, t.modules.filter((m) => m.kind === "audit").length]);
-    expect(counts).toEqual([
-      ["en", 24, 6],
-      ["fr", 40, 10],
-      ["de", 40, 10],
+  it("aligns each track to its exam family, with a mock closing every level", () => {
+    const shape = syllabus.tracks.map((t) => [t.id, t.family, ...(["module", "audit", "exam"] as const).map((k) => t.modules.filter((m) => m.kind === k).length)]);
+    expect(shape).toEqual([
+      ["en", "Cambridge C1 Advanced (CAE)", 24, 0, 5],
+      ["fr", "DELF / DALF", 40, 5, 5],
+      ["de", "Goethe-Zertifikat / TestDaF", 40, 5, 5],
     ]);
-    for (const t of syllabus.tracks) for (const m of t.modules) if (m.kind === "audit") expect(m.covers).toHaveLength(4);
+    const certified = (id: "en" | "fr" | "de") => track(id).modules.filter((m) => m.exam?.certifies).map((m) => [m.id, m.title]);
+    expect(certified("fr")).toEqual([
+      ["FR-EXAM-A1", "DELF A1 Mock Exam"],
+      ["FR-EXAM-A2", "DELF A2 Mock Exam"],
+      ["FR-EXAM-B1", "DELF B1 Mock Exam"],
+      ["FR-EXAM-B2", "DELF B2 Mock Exam"],
+      ["FR-EXAM-C1", "DALF C1 Mock Exam"],
+    ]);
+    expect(certified("de").map(([, t]) => t)).toEqual(["Goethe A1 Mock Exam", "Goethe A2 Mock Exam", "Goethe B1 Mock Exam", "Goethe B2 Mock Exam", "Goethe C1 / TestDaF Mock Exam"]);
+    expect(certified("en")).toEqual([["EN-EXAM-C1", "Cambridge C1 Advanced (CAE) & Executive Mock"]]);
+    // Every level's last item is its exam, and every module says what it trains and what it unlocks.
+    for (const t of syllabus.tracks) {
+      for (const g of t.groups) expect(t.modules.filter((m) => m.group === g).at(-1)?.kind).toBe("exam");
+      for (const m of t.modules.filter((x) => x.kind === "module")) expect(m.align?.skills.length && m.align.canDo.length).toBeTruthy();
+    }
   });
 
-  it("gives a checkpoint the level of what it covers", () => {
-    expect(findModule(syllabus, "FR-AUDIT-3")).toMatchObject({ level: "A2", covers: ["FR-A2-09", "FR-A2-10", "FR-A2-11", "FR-A2-12"] });
+  it("gives checkpoints and exams the level and the modules they cover", () => {
+    expect(findModule(syllabus, "FR-AUDIT-2")).toMatchObject({ level: "A2", covers: ["FR-A2-09", "FR-A2-10", "FR-A2-11", "FR-A2-12"] });
+    const a1 = findModule(syllabus, "FR-EXAM-A1")!;
+    expect(a1).toMatchObject({ kind: "exam", level: "A1", exam: { parts: ["CO", "CE", "PE", "PO"], partMax: 25, pass: 50, partMin: 5, certifies: "A1" } });
+    expect(a1.covers).toHaveLength(8);
+    expect(findModule(syllabus, "DE-EXAM-A2")?.exam).toMatchObject({ pass: 60, partMin: 0 });
+    expect(findModule(syllabus, "DE-EXAM-B1")?.exam).toMatchObject({ pass: 60, partMin: 15 });
+    expect(findModule(syllabus, "EN-EXAM-1")).toMatchObject({ covers: expect.arrayContaining(["EN-C1-01", "EN-C1-06"]), exam: { partMax: 50, certifies: null } });
+    expect(findModule(syllabus, "EN-EXAM-C1")?.covers).toHaveLength(24);
     expect(siblings(track("de"), "DE-A1-04").next?.id).toBe("DE-AUDIT-1");
   });
 
-  it("refuses duplicates, modules on the wrong track and empty checkpoints", () => {
-    const base = { title: "x", subtitle: "x", span: "x" };
+  it("names the command that runs each item", () => {
+    const cmd = (id: string) => commandFor(findModule(syllabus, id)!);
+    expect([cmd("FR-A1-03"), cmd("FR-AUDIT-1"), cmd("FR-EXAM-B2"), cmd("DE-EXAM-C1")]).toEqual(["/next FR", "/audit FR", "/delf-mock B2 FULL", "/goethe-mock C1 FULL"]);
+    expect([cmd("EN-EXAM-1"), cmd("EN-EXAM-4"), cmd("EN-EXAM-C1")]).toEqual(["/cae-mock UseOfEnglish", "/cae-mock Listening+Speaking", "/cae-mock FULL"]);
+  });
+
+  it("refuses duplicates, unknown skills, empty checkpoints and exams that don't add up", () => {
+    const exam = { family: "Test exam", skills: [{ id: "AA", label: "aa" }, { id: "BB", label: "bb" }, { id: "CC", label: "cc" }] };
+    const base = { title: "x", subtitle: "x", span: "x", exam };
+    const mod = (id: string, skills = ["AA"]) => ({ id, title: "alpha", skills, canDo: "I can do the thing." });
     const make = (fr: unknown[]) => ({
       started: "2026-12-07",
       tracks: [
-        { id: "en", ...base, groups: [{ title: "g", items: [{ id: "EN-C1-01", title: "one" }] }] },
+        { id: "en", ...base, groups: [{ title: "g", items: [mod("EN-C1-01")] }] },
         { id: "fr", ...base, groups: [{ title: "g", items: fr }] },
-        { id: "de", ...base, groups: [{ title: "g", items: [{ id: "DE-A1-01", title: "one" }] }] },
+        { id: "de", ...base, groups: [{ title: "g", items: [mod("DE-A1-01")] }] },
       ],
     });
     expect(() => buildSyllabus(make([{ id: "FR-AUDIT-1", audit: true }]))).toThrow(/no modules before it/);
-    expect(() => buildSyllabus(make([{ id: "DE-A1-02", title: "stray" }]))).toThrow(/sits on the fr track/);
-    expect(() => buildSyllabus(make([{ id: "FR-A1-01", title: "alpha" }, { id: "FR-A1-01", title: "beta" }]))).toThrow(/listed twice/);
+    expect(() => buildSyllabus(make([mod("DE-A1-02")]))).toThrow(/sits on the fr track/);
+    expect(() => buildSyllabus(make([mod("FR-A1-01"), mod("FR-A1-01")]))).toThrow(/listed twice/);
+    expect(() => buildSyllabus(make([mod("FR-A1-01", ["ZZ"])]))).toThrow(/skill "ZZ" isn't a fr skill/);
+    expect(() => buildSyllabus(make([mod("FR-A1-01"), { id: "FR-EXAM-A1", exam: { title: "mock", parts: ["AA", "BB", "CC"], pass: 50, certifies: "A1" } }]))).toThrow(/don't split 100 points evenly/);
+    expect(() => buildSyllabus(make([mod("FR-A1-01"), { id: "FR-EXAM-A2", exam: { title: "mock", parts: ["AA"], pass: 50, certifies: "A1" } }]))).toThrow(/id should end with it/);
+  });
+});
+
+describe("exams", () => {
+  const delf = findModule(syllabus, "FR-EXAM-B1")!.exam!;
+  const goetheA2 = findModule(syllabus, "DE-EXAM-A2")!.exam!;
+  const goetheB2 = findModule(syllabus, "DE-EXAM-B2")!.exam!;
+
+  it("passes DELF at 50/100 only when no part is under 5/25", () => {
+    expect(scoreExam(delf, [15, 15, 15, 5])).toEqual({ score: 50, passed: true, weak: [] });
+    expect(scoreExam(delf, [25, 25, 20, 4])).toEqual({ score: 74, passed: false, weak: ["PO"] });
+    expect(scoreExam(delf, [12, 12, 12, 13]).passed).toBe(false);
+  });
+
+  it("counts the Goethe total at A1–A2 and every module at 60% from B1", () => {
+    expect(scoreExam(goetheA2, [25, 25, 10, 0])).toMatchObject({ score: 60, passed: true });
+    expect(scoreExam(goetheB2, [25, 25, 14, 20])).toMatchObject({ score: 84, passed: false, weak: ["Schreiben"] });
+    expect(scoreExam(goetheB2, [15, 15, 15, 15]).passed).toBe(true);
+  });
+
+  it("keeps a failed mock as a score, so the next level stays locked", () => {
+    const fail = recordExam(undefined, scoreExam(delf, [25, 25, 25, 2]), 9);
+    expect(fail).toMatchObject({ score: 77, doneAt: null });
+    const fr = track("fr");
+    const p: LanguageProgress = Object.fromEntries(fr.modules.filter((m) => m.level === "A1" && m.kind !== "exam").map((m) => [m.id, done()]));
+    p["FR-EXAM-A1"] = recordExam(undefined, scoreExam(findModule(syllabus, "FR-EXAM-A1")!.exam!, [25, 25, 25, 2]), 9);
+    expect(trackStatuses(fr, p).get("FR-A2-09")).toBe("locked");
+    expect(trackSummary(fr, p).reached).toBeNull();
+  });
+
+  it("scores the same way in the CLI the skills use", () => {
+    for (const parts of [[15, 15, 15, 5], [25, 25, 20, 4], [10, 10, 10, 10]]) expect(cliScoreExam(delf, parts)).toEqual(scoreExam(delf, parts));
+    for (const parts of [[25, 25, 14, 20], [15, 15, 15, 15]]) expect(cliScoreExam(goetheB2, parts)).toEqual(scoreExam(goetheB2, parts));
   });
 });
 
@@ -90,24 +159,25 @@ describe("progress", () => {
     expect(trackStatuses(fr, {}).get("FR-A1-01")).toBe("available");
   });
 
-  it("summarises a track: counts, current item, bars, and the band reached", () => {
+  it("summarises a track: counts, current item, bars, and the level its exam confirmed", () => {
     const fr = track("fr");
     const p: LanguageProgress = {};
-    for (const m of fr.modules) if (m.level === "A1") p[m.id] = m.kind === "audit" ? recordAudit(undefined, 90, 2) : done(1);
+    for (const m of fr.modules) if (m.level === "A1" && m.kind !== "exam") p[m.id] = m.kind === "audit" ? recordAudit(undefined, 90, 2) : done(1);
     let s = trackSummary(fr, p);
-    expect(s).toMatchObject({ done: 8, total: 40, reached: "A1", lastAudit: { id: "FR-AUDIT-2", score: 90 } });
-    expect(s.current?.id).toBe("FR-A2-09");
+    // Every A1 module done, but A1 isn't confirmed until the mock passes.
+    expect(s).toMatchObject({ done: 8, total: 40, reached: null, lastScore: { id: "FR-AUDIT-1", score: 90, passed: true } });
+    expect(s.current?.id).toBe("FR-EXAM-A1");
     expect(s.bars[0]).toEqual({ label: "A1", done: 8, total: 8 });
 
-    // A checkpoint that only just passed doesn't close the band.
-    p["FR-AUDIT-2"] = recordAudit(undefined, 70, 3);
+    p["FR-EXAM-A1"] = recordExam(undefined, scoreExam(s.current!.exam!, [20, 18, 15, 16]), 3);
     s = trackSummary(fr, p);
-    expect(s.reached).toBeNull();
+    expect(s).toMatchObject({ reached: "A1", lastScore: { id: "FR-EXAM-A1", score: 69, passed: true } });
+    expect(s.current?.id).toBe("FR-A2-09");
   });
 
   it("bars English by block, since all its modules are C1", () => {
     const s = trackSummary(track("en"), {});
-    expect(s.bars.map((b) => b.label)).toEqual(["Block 1", "Block 2", "Block 3", "Block 4", "Block 5", "Block 6"]);
+    expect(s.bars.map((b) => b.label)).toEqual(["Block 1", "Block 2", "Block 3", "Block 4"]);
   });
 });
 

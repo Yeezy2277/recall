@@ -48,11 +48,11 @@ export function TrackPath({ track, cardCounts, slugs }: { track: LangTrack; card
           {cur ? (
             <>
               <h2 id="continue-title" className="roadmap__next">
-                <span className="mcode">{cur.id}</span> {cur.kind === "audit" ? `${cur.title}: test ${cur.covers[0]}…${cur.covers.at(-1)?.slice(-2)}` : cur.title}
+                <span className="mcode">{cur.id}</span> {cur.kind === "audit" ? `${cur.title}: test ${cur.covers[0]}…${cur.covers.at(-1)?.slice(-2)}` : cur.kind === "exam" ? `[EXAM] ${cur.title}` : cur.title}
               </h2>
               <div className="today__actions">
                 <Link href={`/lang/${domain}/${toSlug(cur.id)}`} className="btn btn--primary">
-                  {cur.kind === "audit" ? "Open the checkpoint" : "Open the module"}
+                  {cur.kind === "exam" ? "Open the mock exam" : cur.kind === "audit" ? "Open the checkpoint" : "Open the module"}
                 </Link>
                 {due !== null && due > 0 && (
                   <Link href={`/review?domain=${domain}`} className="btn">
@@ -71,7 +71,7 @@ export function TrackPath({ track, cardCounts, slugs }: { track: LangTrack; card
           <dl className="stats">
             {[
               ["Modules", `${sum.done}/${sum.total}`],
-              ["Level reached", sum.reached ?? "—"],
+              ["Level confirmed", sum.reached ?? "—"],
               ["Cards", String(slugs.length)],
               ["Due today", due === null ? "–" : String(due)],
             ].map(([label, n]) => (
@@ -91,7 +91,7 @@ export function TrackPath({ track, cardCounts, slugs }: { track: LangTrack; card
         const items = track.modules.filter((m) => m.group === g);
         const gid = `g-${toSlug(g).replace(/[^a-z0-9]+/g, "-")}`;
         return (
-          <section key={g} className="section band" aria-labelledby={gid}>
+          <section key={g} className={`section band band--${domain}`} aria-labelledby={gid}>
             <div className="section__head">
               <h2 id={gid} className="band__title">
                 {g}
@@ -108,7 +108,10 @@ export function TrackPath({ track, cardCounts, slugs }: { track: LangTrack; card
                   <li key={m.id}>
                     <Link href={`/lang/${domain}/${toSlug(m.id)}`} className={`tile tile--${st} tile--${m.kind}`}>
                       <span className="tile__code">{m.id}</span>
-                      <span className="tile__title">{m.title}</span>
+                      <span className="tile__title">
+                        {m.kind === "exam" && <span className="sr-only">Exam: </span>}
+                        {m.title}
+                      </span>
                       <span className="tile__foot">
                         <StatusTag status={st} />
                         {m.kind === "module" && n > 0 && (

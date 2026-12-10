@@ -53,7 +53,7 @@ export function PlanBoard({ tracks, started }: { tracks: LangTrack[]; started: s
                     <span className={`todo__track todo__track--${s.track}`}>{s.track === "all" ? "ALL" : s.track.toUpperCase()}</span>
                     <span>
                       <strong>{s.minutes}</strong> · {m ? <Link href={`/lang/${m.track}/${toSlug(m.id)}`}>{m.id}</Link> : s.what}
-                      {m && <span className="todo__what">{m.kind === "audit" ? "Checkpoint" : m.title}</span>}
+                      {m && <span className="todo__what">{m.kind === "audit" ? "Checkpoint" : m.kind === "exam" ? `[EXAM] ${m.title}` : m.title}</span>}
                     </span>
                   </li>
                 );
@@ -83,12 +83,12 @@ export function PlanBoard({ tracks, started }: { tracks: LangTrack[]; started: s
                       <Link href={`/lang/${t.id}`}>{t.title}</Link>
                     </h3>
                     <p className="trackcard__sub">
-                      {t.span} · {t.subtitle}
+                      {t.span} · {t.family}
                     </p>
                   </div>
                 </div>
                 <p className="trackcard__pct">
-                  <span className="stat__num">{pct}%</span> {sum.done} of {sum.total} modules · level reached {sum.reached ?? "—"}
+                  <span className="stat__num">{pct}%</span> {sum.done} of {sum.total} modules · level confirmed {sum.reached ?? "—"}
                 </p>
                 <span className="lbars__track" aria-hidden="true">
                   <span className="lbars__fill" style={{ width: `${pct}%` }} />
@@ -96,12 +96,12 @@ export function PlanBoard({ tracks, started }: { tracks: LangTrack[]; started: s
                 {sum.current && st && (
                   <p className="trackcard__next">
                     <StatusTag status={st} /> <Link href={`/lang/${t.id}/${toSlug(sum.current.id)}`}>{sum.current.id}</Link>{" "}
-                    {sum.current.kind === "audit" ? "Checkpoint" : sum.current.title}
+                    {sum.current.kind === "audit" ? "Checkpoint" : sum.current.kind === "exam" ? `[EXAM] ${sum.current.title}` : sum.current.title}
                   </p>
                 )}
-                {sum.lastAudit && (
+                {sum.lastScore && (
                   <p className="trackcard__audit">
-                    Last checkpoint {sum.lastAudit.id}: {sum.lastAudit.score}%
+                    Last scored {sum.lastScore.id}: {sum.lastScore.score}/100, {sum.lastScore.passed ? "passed" : "not passed"}
                   </p>
                 )}
               </li>

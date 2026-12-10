@@ -13,12 +13,20 @@ format, and how progress is recorded. One target language per session.
 
 1. Track `$1` (EN, FR or DE). If missing, run `npm run lang -- status` and ask which
    track, suggesting the slot of the day from `/plan today`.
-2. `npm run lang -- status <track>` prints the current item, its steps and the last
-   checkpoint. If the app isn't reachable, say so and ask the user to start
+2. `npm run lang -- status <track>` prints the current item, its steps, the skills it
+   trains with its can-do statement, the last scored checkpoint or exam, and the
+   level confirmed so far. If the app isn't reachable, say so and ask the user to start
    `npm run dev` (or set `RECALL_URL`); don't guess progress.
 3. If the current item is a checkpoint (`*-AUDIT-*`), run `/audit` for that track instead
    (read `.claude/skills/audit/SKILL.md`).
-4. Read the module in `scripts/data/languages/syllabus.mjs` (title, bridge, group) and
+4. If the current item is a mock exam (`*-EXAM-*`), every module of the level or
+   block is closed: run the track's mock now instead of a lesson. Read its skill and
+   follow it: FR → `.claude/skills/delf-mock/SKILL.md` (`/delf-mock <level> FULL`),
+   DE → `.claude/skills/goethe-mock/SKILL.md` (`/goethe-mock <level> FULL`), EN →
+   `.claude/skills/cae-mock/SKILL.md` (the parts for that node; `FULL` for
+   `EN-EXAM-C1`). The next level opens only when the mock passes.
+5. Read the module in `scripts/data/languages/syllabus.mjs` (title, bridge, group,
+   `skills`, `canDo`; EN also `standards`) and
    the cards it already has in `scripts/data/languages/cards/<lang>.mjs`
    (`moduleId`). Existing cards mean the module is in progress: continue, don't repeat.
 
@@ -26,7 +34,9 @@ format, and how progress is recorded. One target language per session.
 
 Short parts; the user works, you don't lecture.
 
-1. **Goal**: one sentence, what the user can say or understand after this module.
+1. **Goal and exam alignment**: the module's `canDo` statement, and which exam
+   parts it trains (FR: DELF/DALF CO, CE, PE, PO; DE: Goethe Lesen, Hören, Schreiben,
+   Sprechen; EN: CAE papers, IELTS 8.0 or interview work, per `standards`).
 2. **Why it works this way**: the etymological or structural reason, citing
    cheatsheet sections by id from `scripts/data/languages/cheatsheet.mjs`
    (`grimm`, `second-shift`, `latin-to-french`, `suffix-map`, …). FR via ES/PT B1 and
@@ -37,7 +47,10 @@ Short parts; the user works, you don't lecture.
 4. **Traps** (mandatory for FR/DE): 3–5 false friends or sound traps for this topic.
    EN: the Russian-speaker traps for this topic.
 5. **Practice**: 5 tasks without answers, graded: recognize → transform → produce →
-   translate from Russian → speak 30–60 s. Wait, then correct each with its reason.
+   translate from Russian → speak 30–60 s. At least one task uses the exam's own
+   format for the skills the module trains (a DELF consigne with its word range, a
+   Goethe card with numbered content points, a CAE Key Word Transformation or
+   Long Turn). Wait, then correct each with its reason.
 6. **Ears and mouth**: the module page in Recall lists two media picks
    (`/lang/<track>/<module-id-lowercase>`); name one and the step of the protocol to
    do today. Offer `/pronunciation` for the recording.
@@ -60,3 +73,7 @@ in the app (or say so and run the command when they report it).
 1. Confirm the module id if the conversation was about a different one.
 2. `npm run lang -- done <ID>`; report the next item from `npm run lang -- status <track>`.
 3. If the next item is a checkpoint, say it's due (Sunday slot).
+4. If the next item is a mock exam, the level or block is complete: start the mock
+   right away if the user has 1–2 hours (the skill in step 1.4), otherwise book it
+   for Sunday. Don't start the next level's modules before it passes; Recall keeps
+   them locked.

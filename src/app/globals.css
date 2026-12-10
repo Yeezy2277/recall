@@ -690,3 +690,39 @@ p.node__status { font-size: 0.74rem; margin: 6px 0 0; }
   .bridge__row { grid-template-columns: 1fr; gap: 2px; }
   .lbars__row { grid-template-columns: 56px minmax(0, 1fr) 44px; }
 }
+
+/* ---------------------------------------------------------------- exam alignment
+   Exam nodes read as an examination slip: a double rule and an EXAM stamp in
+   the track's ink, so the gate between levels is visible on the path. */
+.tile--exam { border: 1px solid var(--line-strong); border-top: 3px double var(--track-ink, var(--accent)); background-image: none; }
+.tile--exam .tile__code::after {
+  content: "EXAM";
+  margin-left: 8px;
+  padding: 1px 6px;
+  border: 1.5px solid var(--track-ink, var(--accent));
+  border-radius: 3px;
+  color: var(--track-ink, var(--accent-ink));
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+}
+.tile--exam .tile__title { font-weight: 700; }
+.band--en, .tiles--en { --track-ink: var(--lang-en); }
+.band--fr, .tiles--fr { --track-ink: var(--lang-fr); }
+.band--de, .tiles--de { --track-ink: var(--lang-de); }
+
+.align { margin: 18px 0 0; padding: 12px 14px; border: 1px solid var(--line); border-left: 3px solid var(--track-ink, var(--accent)); border-radius: var(--radius); background: var(--surface); }
+.align__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 0 0 8px; }
+.align__level { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--track-ink, var(--accent-ink)); }
+.align__skills { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; }
+.align__skill { padding: 2px 8px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 0.8rem; }
+.align__skill abbr { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; text-decoration: none; margin-right: 4px; }
+.align__std { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-3); }
+.align__cando { margin: 0; }
+.align__cando::before { content: "Can do · "; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
+
+.exam-form fieldset { border: 0; margin: 10px 0 0; padding: 0; display: grid; gap: 12px; justify-items: start; }
+.exam-form__parts { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+.exam-form__part { display: grid; gap: 4px; font-size: 0.85rem; font-weight: 600; }
+.exam-form__max { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 400; color: var(--text-3); }
+.exam-form__part input { width: 86px; min-height: 40px; padding: 6px 10px; font: inherit; font-weight: 400; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--raised); color: var(--text); }
+.exam-form__part input[aria-invalid="true"] { border-color: var(--again); }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { domainOf } from "@/core/content";
-import { fromSlug, mediaFor, siblings, toSlug } from "@/core/languages";
+import { commandFor, fromSlug, mediaFor, siblings, skillLabel, toSlug } from "@/core/languages";
 import { getLibrary } from "@/lib/library";
 import { cheatsheet, media, mediaProtocol, syllabus, trackById } from "@/lib/languages";
 import { ModulePanel } from "@/components/lang/ModulePanel";
@@ -35,14 +35,14 @@ export default async function ModulePage({ params }: Params) {
   const { track, m } = r;
   const lib = await getLibrary();
   const cards = lib.questions.filter((q) => domainOf(q) === track.id && q.lang?.moduleId === m.id);
-  const covered = m.kind === "audit" ? lib.questions.filter((q) => q.lang && m.covers.includes(q.lang.moduleId)) : [];
+  const covered = m.kind !== "module" ? lib.questions.filter((q) => q.lang && m.covers.includes(q.lang.moduleId)) : [];
   const picks = m.kind === "module" ? mediaFor(m, media, track) : [];
   const sections = cheatsheet.filter((s) => s.tracks.includes(track.id));
   const { prev, next } = siblings(track, m.id);
-  const cmd = m.kind === "audit" ? `/audit ${track.id.toUpperCase()}` : `/next ${track.id.toUpperCase()}`;
+  const cmd = commandFor(m);
 
   return (
-    <div className="page page--narrow">
+    <div className={`page page--narrow band--${track.id}`}>
       <div className="crumbs">
         <Link href={`/lang/${track.id}`}>{track.title}</Link>
         <span aria-hidden="true">/</span>
@@ -51,17 +51,45 @@ export default async function ModulePage({ params }: Params) {
       <p className="mcode mcode--lg" style={{ marginTop: 14 }}>
         {m.id}
       </p>
-      <h1 className="mtitle">{m.title}</h1>
+      <h1 className="mtitle">
+        {m.kind === "exam" && <span className="sr-only">Exam: </span>}
+        {m.title}
+      </h1>
       {m.bridge && (
         <p className="mbridge">
           <span className="eyebrow">Bridge</span> {m.bridge}
         </p>
       )}
 
+      {m.align && (
+        <section className="align" aria-labelledby="align-title">
+          <p className="align__head">
+            <span id="align-title" className="eyebrow">
+              {track.family} alignment
+            </span>
+            <span className="align__level">{m.align.level}</span>
+            {m.align.standards.length > 0 && <span className="align__std">{m.align.standards.join(" · ")}</span>}
+          </p>
+          <ul className="align__skills" aria-label="Skills this module trains">
+            {m.align.skills.map((s) => (
+              <li key={s} className="align__skill">
+                {skillLabel(track, s).startsWith(s) ? skillLabel(track, s) : (
+                  <>
+                    <abbr title={skillLabel(track, s)}>{s}</abbr>
+                    {skillLabel(track, s)}
+                  </>
+                )}
+              </li>
+            ))}
+          </ul>
+          <p className="align__cando">{m.align.canDo}</p>
+        </section>
+      )}
+
       <ModulePanel module={m} track={track} />
 
       <div className="section">
-        <CopyCommand command={cmd} label={m.kind === "audit" ? "Run the checkpoint in Claude Code" : "Run the lesson in Claude Code"} />
+        <CopyCommand command={cmd} label={m.kind === "exam" ? "Run the mock exam in Claude Code" : m.kind === "audit" ? "Run the checkpoint in Claude Code" : "Run the lesson in Claude Code"} />
       </div>
 
       {m.kind === "module" && (
@@ -91,7 +119,7 @@ export default async function ModulePage({ params }: Params) {
         </section>
       )}
 
-      {m.kind === "audit" && (
+      {m.kind !== "module" && (
         <section className="section" aria-labelledby="covers-title">
           <div className="section__head">
             <h2 id="covers-title">What it covers</h2>

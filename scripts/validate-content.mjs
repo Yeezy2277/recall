@@ -23,7 +23,7 @@ const VALID_CARD_TYPES = new Set(["etymology", "grammar", "false-friend", "en-up
 export function validateContent({ topics, questions, syllabus }, { throwOnError = true } = {}) {
   const errors = [];
   const moduleIds = new Set(
-    (syllabus?.tracks ?? []).flatMap((t) => t.groups.flatMap((g) => g.items.filter((i) => !i.audit).map((i) => i.id))),
+    (syllabus?.tracks ?? []).flatMap((t) => t.groups.flatMap((g) => g.items.filter((i) => !i.audit && !i.exam).map((i) => i.id))),
   );
 
   // Topics: unique slugs, required fields.

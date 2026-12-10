@@ -3,6 +3,8 @@ import {
   LanguagesBody,
   mergeLanguages,
   recordAudit,
+  recordExam,
+  type ExamVerdict,
   setDone,
   toggleStep,
   type LanguageProgress,
@@ -126,6 +128,10 @@ export function completeModule(id: string, done: boolean, now = Date.now()): voi
 
 export function saveAudit(id: string, score: number, now = Date.now()): void {
   update(id, (st) => recordAudit(st, score, now));
+}
+
+export function saveExam(id: string, verdict: ExamVerdict, now = Date.now()): void {
+  update(id, (st) => recordExam(st, verdict, now));
 }
 
 export function clearLanguageProgress(): void {

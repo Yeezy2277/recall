@@ -12,22 +12,40 @@ vi.mock("next/link", () => ({
   default: ({ href, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) => <a href={href} {...rest} />,
 }));
 
+const skills = [
+  { id: "CO", label: "Compréhension de l'oral" },
+  { id: "CE", label: "Compréhension des écrits" },
+  { id: "PE", label: "Production écrite" },
+  { id: "PO", label: "Production orale" },
+];
+const mod = (id: string, title: string) => ({ id, title, skills: ["CO"], canDo: "I can do the thing." });
 const syllabus = buildSyllabus({
   started: "2026-12-07",
   tracks: [
-    { id: "en", title: "English", subtitle: "x", span: "x", groups: [{ title: "g", items: [{ id: "EN-C1-01", title: "one" }] }] },
-    { id: "de", title: "Deutsch", subtitle: "x", span: "x", groups: [{ title: "g", items: [{ id: "DE-A1-01", title: "one" }] }] },
+    { id: "en", title: "English", subtitle: "x", span: "x", exam: { family: "Test exam", skills }, groups: [{ title: "g", items: [mod("EN-C1-01", "one")] }] },
+    { id: "de", title: "Deutsch", subtitle: "x", span: "x", exam: { family: "Test exam", skills }, groups: [{ title: "g", items: [mod("DE-A1-01", "one")] }] },
     {
       id: "fr",
       title: "Français",
       subtitle: "A1 → C1",
       span: "A1 → C1",
-      groups: [{ title: "A1", items: [{ id: "FR-A1-01", title: "Sounds and spelling" }, { id: "FR-A1-02", title: "Être and nations" }, { id: "FR-AUDIT-1", audit: true }] }],
+      exam: { family: "DELF / DALF", skills },
+      groups: [
+        {
+          title: "DELF A1",
+          items: [
+            mod("FR-A1-01", "Sounds and spelling"),
+            mod("FR-A1-02", "Être and nations"),
+            { id: "FR-AUDIT-1", audit: true },
+            { id: "FR-EXAM-A1", exam: { title: "DELF A1 Mock Exam", parts: ["CO", "CE", "PE", "PO"], pass: 50, partMin: 5, certifies: "A1" } },
+          ],
+        },
+      ],
     },
   ],
 });
 const track = syllabus.tracks.find((t) => t.id === "fr")!;
-const mod = (id: string) => findModule(syllabus, id)!;
+const mod_ = (id: string) => findModule(syllabus, id)!;
 
 beforeEach(() => {
   localStorage.clear();
@@ -38,7 +56,7 @@ afterEach(cleanup);
 
 describe("ModulePanel", () => {
   it("ticks a step and completes the module, which unlocks the next one", async () => {
-    render(<ModulePanel module={mod("FR-A1-01")} track={track} />);
+    render(<ModulePanel module={mod_("FR-A1-01")} track={track} />);
     expect(screen.getByText("Up next")).toBeTruthy();
 
     await userEvent.click(screen.getByRole("checkbox", { name: /lesson/i }));
@@ -50,12 +68,12 @@ describe("ModulePanel", () => {
     expect(screen.getByRole("button", { name: "Reopen the module" })).toBeTruthy();
 
     cleanup();
-    render(<ModulePanel module={mod("FR-A1-02")} track={track} />);
+    render(<ModulePanel module={mod_("FR-A1-02")} track={track} />);
     expect(screen.getByRole("checkbox", { name: /lesson/i }).matches(":disabled")).toBe(false);
   });
 
   it("keeps a locked module read-only and points at the current one", () => {
-    render(<ModulePanel module={mod("FR-A1-02")} track={track} />);
+    render(<ModulePanel module={mod_("FR-A1-02")} track={track} />);
     expect(screen.getByText("Locked")).toBeTruthy();
     expect(screen.getByRole("checkbox", { name: /lesson/i }).matches(":disabled")).toBe(true);
     expect((screen.getByRole("button", { name: "Mark the module complete" }) as HTMLButtonElement).disabled).toBe(true);
@@ -63,7 +81,7 @@ describe("ModulePanel", () => {
   });
 
   it("keeps the checkpoint form disabled until its modules are done", () => {
-    render(<ModulePanel module={mod("FR-AUDIT-1")} track={track} />);
+    render(<ModulePanel module={mod_("FR-AUDIT-1")} track={track} />);
     // Locked until both modules are done.
     expect((screen.getByLabelText("Score, %") as HTMLInputElement).disabled).toBe(true);
   });
@@ -74,7 +92,7 @@ describe("Checkpoint form", () => {
     const { completeModule } = await import("@/lib/languageProgress");
     completeModule("FR-A1-01", true);
     completeModule("FR-A1-02", true);
-    render(<ModulePanel module={mod("FR-AUDIT-1")} track={track} />);
+    render(<ModulePanel module={mod_("FR-AUDIT-1")} track={track} />);
 
     const input = screen.getByLabelText("Score, %");
     await userEvent.type(input, "140");
@@ -88,7 +106,45 @@ describe("Checkpoint form", () => {
     await userEvent.click(screen.getByRole("button", { name: "Save the score" }));
     expect(screen.queryByRole("alert")).toBeNull();
     expect(readLanguageProgress()["FR-AUDIT-1"]).toMatchObject({ score: 85 });
-    expect(screen.getByText(/level-up pass/)).toBeTruthy();
+    expect(screen.getByText(/strong pass/)).toBeTruthy();
+  });
+});
+
+describe("Mock exam form", () => {
+  it("scores the parts by the DELF rule and keeps the level open only on a pass", async () => {
+    const { completeModule, saveAudit } = await import("@/lib/languageProgress");
+    completeModule("FR-A1-01", true);
+    completeModule("FR-A1-02", true);
+    saveAudit("FR-AUDIT-1", 80);
+    render(<ModulePanel module={mod_("FR-EXAM-A1")} track={track} />);
+    expect(screen.getByText(/50\/100 overall and at least 5\/25 in every part/)).toBeTruthy();
+
+    const fill = async (scores: number[]) => {
+      for (const [i, label] of ["Compréhension de l'oral", "Compréhension des écrits", "Production écrite", "Production orale"].entries()) {
+        await userEvent.type(screen.getByLabelText(`${label}, out of 25`), String(scores[i]));
+      }
+      await userEvent.click(screen.getByRole("button", { name: "Save the result" }));
+    };
+
+    await fill([25, 25, 20, 3]);
+    expect(readLanguageProgress()["FR-EXAM-A1"]).toMatchObject({ score: 73, doneAt: null });
+    expect(screen.getByText(/not passed/).textContent).toMatch(/Production orale/);
+
+    await fill([15, 15, 12, 10]);
+    expect(readLanguageProgress()["FR-EXAM-A1"]?.doneAt).not.toBeNull();
+    expect(screen.getByText(/passed, A1 confirmed/)).toBeTruthy();
+  });
+
+  it("asks for every part before saving", async () => {
+    const { completeModule, saveAudit } = await import("@/lib/languageProgress");
+    completeModule("FR-A1-01", true);
+    completeModule("FR-A1-02", true);
+    saveAudit("FR-AUDIT-1", 80);
+    render(<ModulePanel module={mod_("FR-EXAM-A1")} track={track} />);
+    await userEvent.type(screen.getByLabelText("Compréhension de l'oral, out of 25"), "30");
+    await userEvent.click(screen.getByRole("button", { name: "Save the result" }));
+    expect(screen.getByRole("alert").textContent).toMatch(/0 to 25/);
+    expect(readLanguageProgress()["FR-EXAM-A1"]).toBeUndefined();
   });
 });
 
