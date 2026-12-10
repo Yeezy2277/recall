@@ -23,7 +23,8 @@ const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "same-origin" },
   { key: "X-Frame-Options", value: "DENY" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  // The microphone is allowed for Recall itself only: the lesson's speak task takes dictation.
+  { key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=()" },
   // Private notes: keep every page out of search engines.
   { key: "X-Robots-Tag", value: "noindex, nofollow" },
 ];

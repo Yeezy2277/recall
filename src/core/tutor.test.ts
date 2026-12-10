@@ -9,6 +9,7 @@ const ctx = (track: "en" | "fr" | "de", level: "A1" | "B1" | "B2"): LessonContex
   track: { id: track, title: "Français", family: "DELF / DALF" },
   module: { id: `${track.toUpperCase()}-${level}-01`, track, level, title: "Se présenter", bridge: "ES ser/estar", group: "A1", align: { level, skills: ["PO"], standards: [], canDo: "Can introduce themselves." } },
   skills: ["PO (Production orale)"],
+  studied: [],
   cheatsheet: ["latin-to-french: Latin to French"],
 });
 
@@ -34,6 +35,15 @@ describe("lessonBody", () => {
     expect(text).toContain("Traps are mandatory");
     expect(text).toContain("latin-to-french");
     expect(text).toContain("Can introduce themselves.");
+  });
+
+  it("tells Claude what the learner already knows, or that they start from zero", () => {
+    expect(lessonBody(ctx("fr", "A1")).messages[0]!.content).toContain("the learner knows no French at all");
+    expect(lessonBody(ctx("en", "B1")).messages[0]!.content).toContain("the learner's English is B1+");
+    const later = lessonBody({ ...ctx("de", "A1"), studied: ["DE-A1-01 · Sounds", "DE-A1-02 · sein"] }).messages[0]!.content;
+    expect(later).toContain("- DE-A1-02 · sein");
+    expect(later).not.toContain("knows no German");
+    expect(lessonBody(ctx("fr", "A1")).system).toContain("Build only on what has been taught");
   });
 
   it("doesn't put array length limits in the JSON schema (structured outputs reject them); Zod checks them", () => {
