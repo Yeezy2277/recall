@@ -30,10 +30,10 @@ export const syllabus = {
     {
       id: "en",
       title: "English C1+",
-      subtitle: "Cambridge C1 Advanced, IELTS 8.0 and the Staff-level interview",
-      span: "B2 → C1+",
+      subtitle: "Cambridge B2 First, then C1 Advanced, IELTS 8.0 and the Staff-level interview",
+      span: "B1+ → C1+",
       exam: {
-        family: "Cambridge C1 Advanced (CAE)",
+        family: "Cambridge English (B2 First → C1 Advanced)",
         skills: [
           { id: "Use of English", label: "Use of English" },
           { id: "Reading", label: "Reading" },
@@ -41,9 +41,30 @@ export const syllabus = {
           { id: "Listening", label: "Listening" },
           { id: "Speaking", label: "Speaking" },
         ],
-        standards: ["CAE C1", "IELTS 8.0", "Executive Tech"],
+        standards: ["B2 First", "IELTS 6.5", "CAE C1", "IELTS 8.0", "Executive Tech"],
       },
       groups: [
+        // The start is B1+ (academic grammar and writing), so the path opens with
+        // a B2 stage that closes on a B2 First mock before the C1 blocks.
+        {
+          title: "B2 First · Grammar control & Use of English",
+          items: [
+            { id: "EN-B2-01", title: "Articles: a / the / zero article, the error Russian never prepares you for", skills: ["Use of English", "Writing"], standards: ["B2 First"], canDo: "I can choose a, the or no article in my own sentences, and say why." },
+            { id: "EN-B2-02", title: "Tenses for a work story: past simple vs present perfect vs past perfect, and the dates that decide", skills: ["Use of English", "Speaking"], standards: ["B2 First", "Executive Tech"], canDo: "I can tell what I did, what I have done and what had happened before, without mixing them." },
+            { id: "EN-B2-03", title: "Future and plans: will, going to, present continuous, future perfect for roadmaps and deadlines", skills: ["Use of English", "Speaking"], standards: ["B2 First"], canDo: "I can talk about plans, predictions and deadlines with the right future form." },
+            { id: "EN-B2-04", title: "Conditionals 0–3 and mixed, for trade-offs and what-ifs", skills: ["Use of English", "Speaking"], standards: ["B2 First", "Executive Tech"], canDo: "I can explain a trade-off and a past decision with real and unreal conditionals." },
+            { id: "EN-B2-05", title: "Questions: word order, indirect questions, tags, asking to clarify", skills: ["Speaking", "Listening"], standards: ["B2 First", "Executive Tech"], canDo: "I can ask a clear, polite question in a meeting or an interview, and check I understood." },
+            { id: "EN-B2-06", title: "Modals: obligation, advice, possibility and deduction (must, have to, should, might, can't have)", skills: ["Use of English", "Writing"], standards: ["B2 First"], canDo: "I can say how necessary, likely or advisable something is." },
+            { id: "EN-AUDIT-1", audit: true },
+            { id: "EN-B2-07", title: "Passive and causative for systems: the job is retried, we had the certificate renewed", skills: ["Use of English", "Writing"], standards: ["B2 First"], canDo: "I can describe what a system does and what was done, without a person as subject." },
+            { id: "EN-B2-08", title: "Relative clauses and linking: which / that / whose, although, whereas, despite, however", skills: ["Writing", "Reading"], standards: ["B2 First", "IELTS 6.5"], canDo: "I can join ideas into longer sentences that stay clear." },
+            { id: "EN-B2-09", title: "Gerund or infinitive, and dependent prepositions: responsible for, depend on, used to doing", skills: ["Use of English", "Writing"], standards: ["B2 First"], canDo: "I can pick the verb pattern and the preposition that follow a word." },
+            { id: "EN-B2-10", title: "B2 First Use of English Parts 1–4: multiple-choice cloze, open cloze, word formation, key word transformations", skills: ["Use of English", "Reading"], standards: ["B2 First"], canDo: "I can do each Use of English task type in the exam's time." },
+            { id: "EN-B2-11", title: "B2 First Writing: an essay and an email or report in 140–190 words", skills: ["Writing"], standards: ["B2 First", "IELTS 6.5"], canDo: "I can write a clear, organised essay and email for a given reader." },
+            { id: "EN-B2-12", title: "B2 listening and speaking: following a call, describing my job and projects, B2 First Speaking Parts 1–4", skills: ["Listening", "Speaking"], standards: ["B2 First", "IELTS 6.5", "Executive Tech"], canDo: "I can follow a work call and talk about my projects for two minutes with few long pauses." },
+            { id: "EN-EXAM-B2", exam: { title: "Cambridge B2 First mock", parts: ["Use of English", "Reading", "Writing", "Listening", "Speaking"], pass: 60, certifies: "B2" } },
+          ],
+        },
         {
           title: "Block 1 · Lexical precision & Use of English",
           items: [

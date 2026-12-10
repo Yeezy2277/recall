@@ -19,7 +19,7 @@ argument-hint: "[week|today]"
 | Slot | Track | Time | Content |
 |---|---|---|---|
 | Morning, Mon–Sat | DE | 90 min | module work: lesson → drills → media |
-| Workday, Mon–Fri | EN | 20–30 min | one `/en-upgrade` on real material (a Slack message, a PR, a STAR story from Recall's interview cards) |
+| Workday, Mon–Fri | EN | 20–30 min | one `/en-upgrade` on real material (a Slack message, a PR, a STAR story from Recall's interview cards); while the current EN item is in the B2 stage (`EN-B2-*`, `EN-AUDIT-1`, `EN-EXAM-B2`), the current module through `/next EN` or a `/grammar-drill` on it instead |
 | Evening, Mon–Sat | FR | 90 min | module work |
 | Sunday | all | 2–3 h | the week's hardest topic, a checkpoint if due, one live conversation |
 

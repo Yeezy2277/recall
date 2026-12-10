@@ -191,8 +191,9 @@ export function commandFor(m: LangModule): string {
   if (m.kind === "audit" || !m.exam) return `/audit ${T}`;
   if (m.track === "fr") return `/delf-mock ${m.level} FULL`;
   if (m.track === "de") return `/goethe-mock ${m.level} FULL`;
-  const final = m.exam.parts.length === Object.keys(CAE_MODE).length;
-  return `/cae-mock ${final ? "FULL" : [...new Set(m.exam.parts.map((p) => CAE_MODE[p] ?? p))].join("+")}`;
+  if (m.exam.certifies === "B2") return "/cae-mock B2 FULL";
+  const full = m.exam.parts.length === Object.keys(CAE_MODE).length;
+  return `/cae-mock ${full ? "FULL" : [...new Set(m.exam.parts.map((p) => CAE_MODE[p] ?? p))].join("+")}`;
 }
 
 /** A skill id spelled out for the page ("CO" → "Compréhension de l'oral"). */
@@ -235,11 +236,9 @@ export function buildMedia(raw: readonly unknown[]): MediaItem[] {
  * the most specific (fewest levels) first. English modules are all C1 on the
  * syllabus, so its first two blocks also take the B2 rungs.
  */
-export function mediaFor(m: LangModule, media: readonly MediaItem[], track: LangTrack, n = 2): MediaItem[] {
-  const levels = new Set<CefrLevel>([m.level]);
-  if (m.track === "en" && track.groups.indexOf(m.group) < 2) levels.add("B2");
+export function mediaFor(m: LangModule, media: readonly MediaItem[], n = 2): MediaItem[] {
   return media
-    .filter((x) => x.track === m.track && x.levels.some((l) => levels.has(l)))
+    .filter((x) => x.track === m.track && x.levels.includes(m.level))
     .sort((a, b) => a.levels.length - b.levels.length)
     .slice(0, n);
 }
@@ -375,7 +374,7 @@ export type TrackSummary = {
   current: LangModule | null;
   /** The highest level whose exam is passed. */
   reached: CefrLevel | null;
-  /** Per CEFR band for FR/DE; per block for English, whose modules are all C1. */
+  /** Per CEFR band; per group on a track whose modules share one level. */
   bars: Bar[];
   /** The latest checkpoint or exam scored. */
   lastScore: { id: string; score: number; passed: boolean } | null;

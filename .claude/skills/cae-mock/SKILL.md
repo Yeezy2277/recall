@@ -1,7 +1,7 @@
 ---
 name: cae-mock
-description: Cambridge C1 Advanced (CAE) mock for Recall's English track, tied to Staff-level interviews — Reading & Use of English (incl. Key Word Transformations), Writing (essay or proposal / report / letter, 220–260 words), Listening, and Speaking (Long Turn plus a real interview question). Marks Writing and Speaking on the Cambridge criteria (Content, Communicative Achievement, Organisation, Language, 0–5 each), converts to an approximate Grade A/B/C, rewrites the weak spots at Grade A (C2 border), records the result in Recall, and saves the best constructions as EN cards. Use for /cae-mock, when /next or /audit reaches an EN-EXAM node, or to confirm C1+.
-argument-hint: "[UseOfEnglish|Writing|Listening|Speaking|FULL] (join parts with +)"
+description: Cambridge B2 First (FCE) and C1 Advanced (CAE) mocks for Recall's English track, tied to Staff-level interviews — Reading & Use of English (incl. Key Word Transformations), Writing (essay or proposal / report / letter, 220–260 words), Listening, and Speaking (Long Turn plus a real interview question). Marks Writing and Speaking on the Cambridge criteria (Content, Communicative Achievement, Organisation, Language, 0–5 each), converts to an approximate Grade A/B/C, rewrites the weak spots at Grade A (C2 border), records the result in Recall, and saves the best constructions as EN cards. With B2 it runs B2 First instead (140–190-word writing, the B2 First scale) to close the B1+ → B2 stage. Use for /cae-mock, when /next or /audit reaches an EN-EXAM node, or to confirm B2 or C1+.
+argument-hint: "[B2] [UseOfEnglish|Writing|Listening|Speaking|FULL] (join parts with +)"
 ---
 
 # /cae-mock — C1 Advanced, measured the way Cambridge measures it
@@ -11,10 +11,13 @@ user's career comes from the interview cards in `scripts/data/*.mjs`: upgrade th
 language, never the claims.
 
 `$1`: `UseOfEnglish` (the Reading & Use of English paper), `Writing`, `Listening`,
-`Speaking`, several joined with `+`, or `FULL` (default). Recall's nodes:
+`Speaking`, several joined with `+`, or `FULL` (default). A leading `B2` switches
+to **B2 First**: see "B2 First mode" below; everything else in this file is CAE.
+Recall's nodes:
 
 | Node | Parts | Run with |
 |---|---|---|
+| `EN-EXAM-B2` Cambridge B2 First mock (closes the B1+ → B2 stage) | all five | `/cae-mock B2 FULL` |
 | `EN-EXAM-1` CAE Reading & Use of English mock | Use of English, Reading | `/cae-mock UseOfEnglish` |
 | `EN-EXAM-2` CAE Writing Part 1 essay mock | Writing | `/cae-mock Writing` (essay) |
 | `EN-EXAM-3` CAE Writing Part 2 mock | Writing | `/cae-mock Writing` (proposal, report, letter or review) |
@@ -98,6 +101,32 @@ Every Grade A rewrite worth reusing becomes an `en-upgrade` card in
 `scripts/data/languages/cards/en.mjs` on the module that teaches it (`upgrade:
 { b2, c1, context }`, with the user's sentence as `b2`). KWT patterns the user
 missed become `grammar` cards. Run `npm run validate`.
+
+## B2 First mode (`/cae-mock B2 …`)
+
+The same steps, with the B2 First format and scale. Explanations in plain English;
+a one-line Russian contrast is fine where the error comes from Russian.
+
+- **Reading & Use of English** (75 min, 7 parts): Part 1 multiple-choice cloze (8),
+  Part 2 open cloze (8), Part 3 word formation (8), Part 4 key word transformations
+  (6, 2–5 words), Part 5 long text with multiple choice, Part 6 gapped text, Part 7
+  multiple matching; in a short mock, one reading part.
+- **Writing** (80 min, two tasks of **140–190 words**): Part 1 a compulsory **essay**
+  with two given notes plus one idea of the user's own; Part 2 one of **article,
+  email/letter, report, review**. Topics from work and everyday life, simpler than CAE.
+- **Listening** (~40 min, four parts) and **Speaking** (~14 min: interview, a one-minute
+  long turn comparing two photos, a collaborative task, a discussion), as above but
+  at B2 speed and topic range. Add a 2-minute "tell me about your current project".
+- **Marking**: the same four writing criteria, 0–5 each, judged against B2, and the
+  same speaking criteria. Five papers at 20% each. Approximate B2 First scale, and say
+  it's approximate: **~80%+ ≈ Grade A (180–190, C1 level)**, **~70–79% ≈ Grade B
+  (173–179)**, **~60–69% ≈ Grade C (160–172)**, below that ≈ B1, not passed.
+- **Rewrite**: the weakest sentences → a correct, natural B2 version → why (article,
+  tense, word order, preposition). The C1 polish comes later in the track.
+- **Record**: `npm run lang -- exam EN-EXAM-B2 "Use of English=<0-20>" Reading=<0-20>
+  Writing=<0-20> Listening=<0-20> Speaking=<0-20>`. 60/100 passes and confirms B2 in
+  Recall, which opens Block 1. Under 60: the two weakest `EN-B2-*` modules again,
+  then a retake. Mistakes become `grammar` cards on the module that teaches the rule.
 
 ## 6. Report
 

@@ -23,8 +23,8 @@ format, and how progress is recorded. One target language per session.
    block is closed: run the track's mock now instead of a lesson. Read its skill and
    follow it: FR → `.claude/skills/delf-mock/SKILL.md` (`/delf-mock <level> FULL`),
    DE → `.claude/skills/goethe-mock/SKILL.md` (`/goethe-mock <level> FULL`), EN →
-   `.claude/skills/cae-mock/SKILL.md` (the parts for that node; `FULL` for
-   `EN-EXAM-C1`). The next level opens only when the mock passes.
+   `.claude/skills/cae-mock/SKILL.md` (the parts for that node; `B2 FULL` for
+   `EN-EXAM-B2`, `FULL` for `EN-EXAM-C1`). The next level opens only when the mock passes.
 5. Read the module in `scripts/data/languages/syllabus.mjs` (title, bridge, group,
    `skills`, `canDo`; EN also `standards`) and
    the cards it already has in `scripts/data/languages/cards/<lang>.mjs`
@@ -36,7 +36,8 @@ Short parts; the user works, you don't lecture.
 
 1. **Goal and exam alignment**: the module's `canDo` statement, and which exam
    parts it trains (FR: DELF/DALF CO, CE, PE, PO; DE: Goethe Lesen, Hören, Schreiben,
-   Sprechen; EN: CAE papers, IELTS 8.0 or interview work, per `standards`).
+   Sprechen; EN: B2 First papers and IELTS 6.5 in the B2 stage, then CAE papers, IELTS 8.0
+   or interview work, per `standards`).
 2. **Why it works this way**: the etymological or structural reason, citing
    cheatsheet sections by id from `scripts/data/languages/cheatsheet.mjs`
    (`grimm`, `second-shift`, `latin-to-french`, `suffix-map`, …). FR via ES/PT B1 and
