@@ -15,7 +15,7 @@ const skills = [
 ];
 const syllabus = buildSyllabus({
   started: "2026-12-07",
-  tracks: ["en", "de", "fr"].map((id) => ({
+  tracks: ["en", "de", "fr", "es", "pt"].map((id) => ({
     id,
     title: id,
     subtitle: "x",

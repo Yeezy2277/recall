@@ -26,6 +26,8 @@ const syllabus = buildSyllabus({
   tracks: [
     { id: "en", title: "English", subtitle: "x", span: "x", exam: { family: "Test exam", skills }, groups: [{ title: "g", items: [mod("EN-C1-01", "one")] }] },
     { id: "de", title: "Deutsch", subtitle: "x", span: "x", exam: { family: "Test exam", skills }, groups: [{ title: "g", items: [mod("DE-A1-01", "one")] }] },
+    { id: "es", title: "Español", subtitle: "x", span: "x", exam: { family: "Test exam", skills }, groups: [{ title: "g", items: [mod("ES-A1-01", "one")] }] },
+    { id: "pt", title: "Português", subtitle: "x", span: "x", exam: { family: "Test exam", skills }, groups: [{ title: "g", items: [mod("PT-A1-01", "one")] }] },
     {
       id: "fr",
       title: "Français",

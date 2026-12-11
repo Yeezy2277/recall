@@ -13,7 +13,7 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
 
 const syllabus = buildSyllabus({
   started: "2026-12-07",
-  tracks: ["en", "de", "fr"].map((id) => {
+  tracks: ["en", "de", "fr", "es", "pt"].map((id) => {
     const T = id.toUpperCase();
     return {
       id,
