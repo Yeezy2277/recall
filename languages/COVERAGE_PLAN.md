@@ -94,16 +94,24 @@ videos: [
   module in Neon. Without candidates left, a link to a YouTube search.
 - `npm run check:videos`: every id through YouTube oEmbed (no key) → title and
   channel match, still public and embeddable. Weekly CI run as a safety net.
-- Picking: only trusted channels, matched on title, description and level; a
-  human check happens through the "doesn't fit" button. Discovery through the
-  YouTube Data API v3 (`search.list`, ~100 searches/day on the free quota),
-  key entered by the user via a hidden-input script, never committed. No
-  scraping of YouTube pages.
-- Trusted channels (extend as found):
+- Picking: `npm run find:videos -- --track fr --level A1` (key entered once
+  with `scripts/set-youtube-key.sh`, hidden input, never committed). It reads
+  each trusted channel's uploads playlist through the YouTube Data API v3
+  (1 quota unit per 50 videos, cached in git-ignored `.cache/youtube/`), not
+  `search.list` (100 units a search, ~100 a day), so every level fits in one
+  day's quota. Ranking: the module title's words (with French equivalents)
+  in the video title, 3–20 minutes, the module's level; at most two per
+  channel, never a video another lesson uses. Then `npm run check:videos`
+  and a human read of the titles: off-topic matches are replaced by hand.
+  No scraping of YouTube pages.
+- Trusted channels (ids in `scripts/find-videos.mjs`; extend as found):
   - DE: DW Deutsch lernen (*Nicos Weg* A1–B1, graded, ideal backbone),
     Easy German, Deutsch mit Marija, Deutsch für Euch (grammar).
-  - FR: Français avec Pierre, Easy French, Learn French with Alexa,
-    innerFrench (B1+), Comme une Française.
+  - FR: Français avec Pierre, Easy French, Learn French With Alexa,
+    innerFrench (B1+), Comme une Française; added 2026-12-10 from the
+    FR-A1-01…08 picks: La prof Elisabeth (short A1/A2 DELF dialogues),
+    The perfect French with Dylane, Learn French with Lexie, French with
+    Clémence, Français Facile - Easy French (DELF practice).
   - EN: BBC Learning English, Cambridge English, IELTS channels (E2 IELTS,
     IELTS Liz), English with Lucy.
 
@@ -164,7 +172,8 @@ reviewable.
 ### Phase 4: videos (last, decided 2026-12-10)
 Videos for every written lesson, picked from trusted channels, after the
 syllabus and lessons, through the YouTube Data API (the user's key,
-entered through a hidden-input script). FR A1-01…08 already have them.
+entered through a hidden-input script). FR A1 has them: 01–08 picked by
+hand, 41–52 through `npm run find:videos` and a read of the titles.
 
 ## 6. Definition of done, per lesson
 - Builds only on what earlier modules taught (word table in the body).
