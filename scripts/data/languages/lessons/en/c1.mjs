@@ -1404,4 +1404,673 @@ weakness in grammar, say, is visible as its own number, not averaged away.`,
       { slug: "en-c1-12-position-early", cardType: "grammar", prompt: "Why does IELTS Task 2 reward stating your position early, unlike some other essay traditions?", shortAnswer: "Task Response is marked on having a clear, consistent position throughout — stating it early makes that consistency easier to demonstrate and easier for the examiner to track.", answer: "Some essay traditions build up to a position only in the conclusion. IELTS Task 2 specifically rewards clarity and consistency of position across the whole essay, which is much easier to achieve, and to demonstrate to an examiner reading quickly, when the position is stated from the introduction onward." },
     ],
   },
+
+  // ------------------------------------------------------------------ EN-C1-13
+  {
+    moduleId: "EN-C1-13",
+    goal: "Write a proposal (RFC or ADR) in the CAE Part 2 proposal format: context, options weighed, one clear recommendation.",
+    body: `## The proposal's fixed shape
+
+A CAE Part 2 proposal and an engineering RFC/ADR share the exact same
+skeleton, which is why this module doubles as both:
+
+1. **Context** (1 paragraph): the problem or decision that needs making, and
+   why it matters now.
+2. **Options** (1–2 paragraphs): at least two real alternatives, each with
+   its trade-offs stated plainly — not a strawman and a winner.
+3. **Recommendation** (1 paragraph): which option, and why, in terms that
+   connect back to the context (cost, risk, time, team capability).
+4. **Next steps** (optional, 1–2 sentences): what happens if this is approved.
+
+## Why "options" has to be genuine
+
+A proposal that presents one real option and one obviously bad one isn't
+evaluating anything — examiners (and engineering reviewers) can tell. Each
+option needs at least one real advantage: *"Option A is faster to ship but
+locks us into a single vendor; Option B takes longer but keeps our options
+open."*
+
+## The recommendation verb bank
+
+| Weak | C1 |
+|---|---|
+| I think we should... | **I recommend / I would advocate for / the clear choice is...** |
+| This is good because... | **this best balances / this is justified because / this addresses X without introducing Y** |
+| It could work | **it is the more defensible / sustainable / scalable choice** |
+
+## A worked skeleton (topic: should we adopt a new CI provider?)
+
+- Context: *Our current CI pipeline takes 40 minutes per build, which is
+  slowing down iteration across three teams.*
+- Option A: *Migrating to Provider X cuts build time by half but requires
+  two weeks of migration effort and a new per-seat cost.*
+- Option B: *Optimizing our existing pipeline's caching could save 15
+  minutes with one engineer-week of effort and no new cost.*
+- Recommendation: *I recommend Option B first: it is lower-risk and
+  immediately available, and we can revisit Provider X if the gains prove
+  insufficient.*`,
+    traps: `- Presenting a fake second option that's obviously worse, just to look like you "considered alternatives" — reviewers and examiners read this as padding, not analysis.
+- Recommending without connecting the choice back to the stated context (cost, risk, time) — a recommendation needs a *because*, not just a preference.
+- Overusing "I think" throughout instead of the C1 recommendation verbs — "I think" repeated five times reads as uncertain, not measured.
+- Forgetting next steps entirely when the task or the real-world document calls for them — a proposal without a next action reads as unfinished.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Which recommendation is stronger: A) 'I think Option B is probably better.' B) 'I recommend Option B: it addresses the immediate bottleneck without the migration risk Option A introduces.'",
+        reference: "B — it names the option, gives a reason tied to the stated context, and uses a C1 recommendation verb instead of a hedge.",
+        points: ["recognizing the reason-tied recommendation as stronger"],
+      },
+      {
+        kind: "transform",
+        prompt: "Strengthen this weak recommendation: 'Option A could work, I guess, but Option B might also be fine.'",
+        reference: "For example: *I recommend Option A: the faster time-to-market outweighs the added cost, given the deadline pressure described above.*",
+        points: ["picks one option decisively", "ties the choice back to a stated factor (cost, time, risk)"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write a two-sentence 'options' section for a proposal: a choice between hiring a contractor or training an existing team member for a new project.",
+        reference: "For example: *Hiring a contractor delivers results faster but costs more and leaves no lasting in-house expertise. Training an existing engineer costs less long-term but delays the project by several weeks while they ramp up.*",
+        points: ["states a genuine trade-off for each option", "no strawman option"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into English: «Я рекомендую вариант А, потому что он лучше соответствует нашим срокам, несмотря на более высокую стоимость.»",
+        reference: "*I recommend Option A, as it better fits our timeline, despite the higher cost.*",
+        points: ["recommend as the verb", "despite for the acknowledged trade-off"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 40–50 seconds, propose two options for a work decision you've actually faced, and recommend one with a reason.",
+        reference: "For example: *We needed to decide between rewriting the service or patching it. A rewrite would fix the architecture properly but take a month; a patch would be done in a week but leave the same problem for later. I recommended the patch, since the deadline didn't allow for a month-long rewrite, and we scheduled the rewrite for the next quarter.*",
+        points: ["states two real options with trade-offs", "recommends one with a reason tied to context"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-13-proposal-shape", cardType: "grammar", prompt: "What are the four parts of a CAE/RFC-style proposal?", shortAnswer: "Context, options (with real trade-offs), recommendation, next steps.", answer: "This shape mirrors a real engineering RFC or ADR almost exactly, which is why CAE's proposal format transfers directly to workplace writing: state why the decision matters, weigh genuine alternatives, commit to one, and say what happens next." },
+      { slug: "en-c1-13-recommend", cardType: "grammar", prompt: "What's a stronger C1 alternative to «I think we should...» for a recommendation?", shortAnswer: "I recommend / I would advocate for / the clear choice is.", answer: "«I think» signals a personal, somewhat tentative opinion; «I recommend» frames the statement as a professional judgment backed by the analysis above it, which is what a proposal's recommendation section needs to sound like." },
+      { slug: "en-c1-13-genuine-options", cardType: "grammar", prompt: "Why does a strawman second option (obviously worse, with no real advantage) weaken a proposal?", shortAnswer: "It fails to show genuine evaluation — both options need at least one real strength.", answer: "A proposal is judged on whether it actually weighs alternatives; an option with no real upside exists only to make the other one look good, which reviewers and examiners read as padding rather than analysis." },
+      { slug: "en-c1-13-because-link", cardType: "grammar", prompt: "What must a strong recommendation always connect back to?", shortAnswer: "A factor already named in the context (cost, risk, time, capability).", answer: "A recommendation that doesn't tie back to the stated context reads as a preference, not a judgment — the reader should be able to trace the «why» directly to something established earlier in the proposal." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-14
+  {
+    moduleId: "EN-C1-14",
+    goal: "Write an incident postmortem report: a neutral timeline, blameless language, and concrete remediation.",
+    body: `## Why postmortems have their own register
+
+A postmortem report is read by people who want to know *what happened and
+what changes*, not who's at fault. This isn't just politeness — blaming
+language makes people defensive and less likely to report issues honestly
+next time, which is why "blameless" is now standard practice at most
+engineering organizations.
+
+## The fixed shape
+
+1. **Summary** (2–3 sentences): what happened, impact, duration.
+2. **Timeline** (bulleted, timestamped): what was observed and done, in order.
+3. **Root cause**: the technical and process cause — never a person's name.
+4. **Remediation**: concrete, owned, dated action items.
+
+## Blameless language in practice
+
+| Blaming | Blameless |
+|---|---|
+| John deployed a broken config. | **A configuration change introduced an unvalidated field.** |
+| The on-call engineer missed the alert. | **The alert did not page on-call, due to a misconfigured routing rule.** |
+| The team should have tested this. | **The deployment process did not include a check that would have caught this.** |
+
+The pattern: name the *system* or *process* that failed, not the *person*
+who acted within it. A person using a flawed process isn't the root cause;
+the flawed process is.
+
+## A worked timeline fragment
+
+\`\`\`
+14:02 UTC — Error rate on checkout-service exceeds 5%, PagerDuty alert fires.
+14:06 UTC — On-call engineer acknowledges, begins investigating logs.
+14:19 UTC — Root cause identified: a recent config change removed input validation.
+14:24 UTC — Config change reverted; error rate returns to baseline within 3 minutes.
+\`\`\``,
+    traps: `- Naming a person as the cause ("X broke the build") instead of the system or process that let the break happen — this is the single most common postmortem mistake.
+- Writing the timeline in vague relative time ("a while later", "soon after") instead of timestamps — a postmortem's value is partly in being precise enough to spot patterns across incidents.
+- A remediation list with no owner or date ("we should improve monitoring") — an action item without an owner rarely gets done.
+- Using passive voice to hide an actor who should be named as a *system*, not erased entirely ("errors occurred" tells the reader nothing; "the deployment pipeline skipped the validation step" does).`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Which root-cause statement is blameless and useful: A) 'The on-call engineer should have caught this sooner.' B) 'The alerting rule did not route checkout-service errors to on-call, delaying detection by 12 minutes.'",
+        reference: "B — it names the specific system failure (a misrouted alert) and quantifies the impact, without blaming a person for not catching what the system failed to surface.",
+        points: ["recognizing the system-level, non-blaming cause as stronger"],
+      },
+      {
+        kind: "transform",
+        prompt: "Rewrite this blaming sentence into blameless language: 'Sarah pushed a change without running the tests.'",
+        reference: "For example: *A change was deployed without the test suite running, because the CI pipeline did not block merges on a failing required check.*",
+        points: ["removes the named individual", "names the process gap that allowed it"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write a 2-sentence postmortem summary for an incident you've experienced or can imagine: what happened, impact, duration.",
+        reference: "For example: *A database connection pool exhausted during a traffic spike, causing checkout requests to time out for 8 minutes. Approximately 3% of checkout attempts failed before the pool size was increased and traffic normalized.*",
+        points: ["states what happened and the impact", "gives a duration or quantified scope"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into English, in blameless register: «Причина — неправильная конфигурация, а не ошибка конкретного человека.»",
+        reference: "*The root cause was a misconfiguration, not an individual's mistake.*",
+        points: ["root cause as the term", "explicitly frames it as not about an individual"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 40–50 seconds, narrate a postmortem-style account of a mistake or incident, using blameless language throughout.",
+        reference: "For example: *We had an outage because a deployment script skipped a required migration step. The script didn't fail loudly when the migration was missing, so the issue wasn't caught until users reported errors. We've since added a check that blocks deployment if migrations are out of sync.*",
+        points: ["describes the cause without naming or blaming a person", "mentions a concrete remediation"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-14-postmortem-shape", cardType: "grammar", prompt: "What are the four sections of a standard incident postmortem?", shortAnswer: "Summary, timestamped timeline, root cause, remediation (owned, dated).", answer: "This structure lets a reader get the gist from the summary alone, verify the sequence from the timeline, understand the systemic cause, and see exactly what's changing — all without needing to ask a follow-up question." },
+      { slug: "en-c1-14-blameless", cardType: "grammar", prompt: "What's the core move of «blameless» postmortem language?", shortAnswer: "Name the system or process that failed, never the person who acted within it.", answer: "A person using a flawed process isn't the root cause — the flawed process is; blameless language keeps the focus on what will actually prevent recurrence, and keeps people willing to report incidents honestly." },
+      { slug: "en-c1-14-timestamped", cardType: "grammar", prompt: "Why does a postmortem timeline use exact timestamps instead of relative time («soon after», «a while later»)?", shortAnswer: "Precision makes the timeline useful for spotting patterns and verifying response times.", answer: "«Soon after» can mean anything from seconds to hours; a timestamped timeline lets anyone later verify exactly how long detection, diagnosis and remediation each took, which is often the whole point of the review." },
+      { slug: "en-c1-14-remediation-owner", cardType: "grammar", prompt: "What does a weak remediation item lack that a strong one has?", shortAnswer: "An owner and a date — «we should improve X» vs. «X will add Y by [date], owned by [team]».", answer: "An action item without a named owner and a deadline rarely gets done; the remediation section's whole purpose is to turn the postmortem's findings into something that will actually change, not just a wish." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-45
+  {
+    moduleId: "EN-C1-45",
+    goal: "Write a CAE Part 2 review (balanced, personal voice) and a formal letter or email in the right register.",
+    body: `## Two different tasks, two different voices
+
+CAE Writing Part 2 may ask for a **review** or a **formal letter/email** —
+these sound almost opposite, and mixing their registers is a common C1
+mistake.
+
+### The review: personal, evaluative, engaging
+
+A review (of a book, tool, service, conference) is semi-formal and uses
+the writer's own voice: opinions, recommendations, a light narrative tone.
+
+- Structure: brief context → what it does well → what falls short → overall
+  recommendation (who it's for).
+- Register markers: *I found... / what struck me was... / I'd recommend
+  this to... but not to...*
+
+### The formal letter/email: impersonal, structured, precise
+
+A formal letter (a complaint, a request, a formal response) drops the
+personal voice almost entirely, uses fixed openings/closings, and states
+its purpose early.
+
+- Opening: *I am writing to...* (never *Hi, so...*)
+- Closing: *I look forward to your response. / Yours faithfully (unknown
+  recipient) / Yours sincerely (named recipient).*
+- No contractions (*I am*, not *I'm*); no idioms; no first-person opinion
+  phrased casually (*I am writing to raise a concern*, not *I just wanted
+  to say I'm a bit annoyed*).
+
+## Side by side
+
+| Review | Formal letter |
+|---|---|
+| *I found the onboarding surprisingly smooth.* | *I am writing to report a recurring issue with the onboarding process.* |
+| *I'd recommend this to small teams, but larger ones may find it limiting.* | *I would be grateful if you could address this at your earliest convenience.* |`,
+    traps: `- Opening a formal letter the way you'd open a review ("I found this service pretty frustrating, to be honest") — the formal letter needs "I am writing to..." and no casual hedging.
+- Using contractions (I'm, don't, it's) anywhere in a formal letter — C1 formal register avoids them entirely.
+- Writing a review with no actual opinion, just description — a review without "I found / I'd recommend" is a summary, which scores lower on Content.
+- Using "Dear Sir/Madam" and "Yours sincerely" together — unknown recipient pairs with "Yours faithfully"; a named recipient pairs with "Yours sincerely".`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Which opening is correct for a formal letter of complaint to an unnamed company representative: A) 'Hi, I wanted to flag an issue...' B) 'I am writing to express my dissatisfaction with...'",
+        reference: "B — the formal letter's fixed opening states purpose directly, with no casual greeting.",
+        points: ["recognizing the formal opening convention"],
+      },
+      {
+        kind: "transform",
+        prompt: "Rewrite this review sentence in formal-letter register, as a complaint instead: 'The app was honestly pretty buggy and annoying to use.'",
+        reference: "For example: *I am writing to report several technical issues that significantly affected my experience using the app.*",
+        points: ["drops the personal/casual tone", "uses the formal opening convention"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write a 2-sentence opening and closing for a formal email requesting a deadline extension from a named client, Mr. Okafor.",
+        reference: "For example: *I am writing to request a short extension to the project deadline. ... I look forward to your response. Yours sincerely,*",
+        points: ["uses 'I am writing to' opening", "uses 'Yours sincerely' for the named recipient"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into formal English register: «Я пишу, чтобы сообщить о проблеме с заказом номер 4521.»",
+        reference: "*I am writing to report an issue with order number 4521.*",
+        points: ["I am writing to as the formal opening", "no contractions"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 30–40 seconds, give a spoken mini-review of a tool or service you use, in the review register (personal voice, a recommendation for who it suits).",
+        reference: "For example: *I've been using this note-taking app for a few months. I found the search surprisingly fast, though the mobile app lags behind the desktop version. I'd recommend it to anyone who mostly works at a desk, but not as a primary mobile tool.*",
+        points: ["uses personal review language (I found / I'd recommend)", "names who it's for and who it isn't"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-45-review-voice", cardType: "grammar", prompt: "What register does a CAE review use that a formal letter avoids?", shortAnswer: "Personal, evaluative voice: I found... / what struck me was... / I'd recommend this to...", answer: "A review is semi-formal and engages the reader with the writer's own judgment, unlike a formal letter, which states its purpose impersonally and keeps opinion out of the opening." },
+      { slug: "en-c1-45-formal-opening", cardType: "grammar", prompt: "What's the fixed opening convention for a CAE formal letter or email?", shortAnswer: "I am writing to... (never a casual greeting like 'Hi, so...').", answer: "This opening states the letter's purpose immediately and sets the impersonal register the rest of the letter follows — a casual opener signals the wrong register from the first line." },
+      { slug: "en-c1-45-sincerely-faithfully", cardType: "grammar", prompt: "When does a formal letter close with 'Yours sincerely' vs. 'Yours faithfully'?", shortAnswer: "Sincerely for a named recipient (Dear Mr. Okafor); faithfully for an unknown one (Dear Sir/Madam).", answer: "This pairing is a fixed convention in British formal correspondence: naming the recipient earns the more personal «sincerely», while an anonymous «Sir/Madam» opening is closed with the more distant «faithfully»." },
+      { slug: "en-c1-45-no-contractions", cardType: "grammar", prompt: "What's one formal-register rule that applies throughout a formal letter but not a review?", shortAnswer: "No contractions (I am, not I'm; do not, not don't).", answer: "Contractions read as conversational, which fits a review's personal voice but breaks the impersonal, deliberate register a formal letter is expected to maintain from opening to closing." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-46
+  {
+    moduleId: "EN-C1-46",
+    goal: "Shift the same message across formal, neutral and informal register, matching the reader and the channel.",
+    body: `## Register is a dial, not a switch
+
+The same content — asking someone to redo some work — can be formal
+("I would appreciate it if you could revise..."), neutral ("Could you
+update..."), or informal ("Hey, mind tweaking..."). C1 fluency means
+choosing deliberately, not defaulting to one register everywhere.
+
+## The three-register ladder, by feature
+
+| Feature | Formal | Neutral | Informal |
+|---|---|---|---|
+| Request | *I would be grateful if you could...* | *Could you...* | *Mind...? / Can you just...* |
+| Refusal | *Unfortunately, this will not be possible.* | *I'm afraid that won't work.* | *No can do, sorry.* |
+| Opening | *I am writing to...* | *Just following up on...* | *So, about that thing...* |
+| Modal of obligation | *It is essential that...* | *You'll need to...* | *You've gotta...* |
+| Contractions | None | Some (I'm, it's) | Many, plus fillers (kinda, gonna) |
+
+## Matching register to context, not just politeness
+
+Register isn't only about formal-vs-rude — it's about fitting the channel
+and relationship. A Slack message to a close teammate in full formal
+register ("I would be grateful if you could review my pull request at
+your earliest convenience") reads as odd, even cold, not polite. The
+skill is matching the register the context actually calls for.
+
+## A worked example, one message, three registers
+
+- **Formal** (to a client): *I am writing to inform you that the deployment
+  has been rescheduled to Thursday. I apologise for any inconvenience this
+  may cause.*
+- **Neutral** (to a cross-team stakeholder): *Just a heads-up — we've moved
+  the deployment to Thursday. Let me know if that's an issue on your end.*
+- **Informal** (to a teammate): *Deploy's moved to Thursday, fyi — shout if
+  that messes anything up for you.*`,
+    traps: `- Defaulting to formal register everywhere, assuming it's always "safer" — over-formal register to a close colleague can read as distant or passive-aggressive, not professional.
+- Mixing registers within one message (a formal opening with an informal closing, or vice versa) — this reads as inconsistent rather than intentionally casual.
+- Treating contractions as the only register marker — vocabulary (essential vs. need vs. gotta) and sentence structure (I would be grateful if vs. can you just) matter as much as contractions.
+- Using informal register in writing that will be read by someone outside the immediate relationship (forwarded emails, shared docs) — informal register assumes a specific reader, and that assumption can break.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Which register best fits a Slack message to a teammate you work with daily, asking them to re-run a test: A) 'I would be grateful if you could kindly re-run the test suite at your earliest convenience.' B) 'Hey, could you re-run the tests when you get a sec?'",
+        reference: "B — a daily Slack message to a close teammate calls for neutral-to-informal register; A's full formality would read as oddly distant for that relationship and channel.",
+        points: ["matching register to relationship and channel, not defaulting to formal"],
+      },
+      {
+        kind: "transform",
+        prompt: "Convert this informal request into formal register, for an email to a client: 'Hey, mind sending over those files whenever?'",
+        reference: "For example: *I would be grateful if you could send over the files at your earliest convenience.*",
+        points: ["uses the formal request pattern (I would be grateful if you could...)", "drops informal markers (mind, whenever)"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write the same refusal — you can't make a meeting — in both neutral and informal register.",
+        reference: "For example: Neutral: *I'm afraid I can't make that meeting — could we find another time?* Informal: *Can't make it, sorry — can we move it?*",
+        points: ["both versions convey the same refusal", "noticeably different register markers between the two"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into neutral-register English: «Боюсь, это не сработает — может, попробуем другой подход?»",
+        reference: "*I'm afraid that won't work — could we try a different approach?*",
+        points: ["I'm afraid as the neutral-register softener", "could we as the neutral suggestion form"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 30–40 seconds, deliver the same piece of news (your choice) twice: once in formal register, once in informal register, clearly shifting between them.",
+        reference: "For example: Formal: *I am writing to let you know that the project timeline has shifted by two weeks.* Informal: *Quick heads-up — the timeline's slipped by about two weeks.*",
+        points: ["clear register shift audible between the two versions", "same core content preserved in both"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-46-register-ladder", cardType: "grammar", prompt: "What are the three main register levels, and what marks each?", shortAnswer: "Formal (no contractions, fixed phrases), neutral (some contractions, direct), informal (many contractions, fillers).", answer: "Register is a dial across vocabulary, sentence structure and contractions — formal avoids all contractions and uses fixed phrases (I would be grateful if), while informal uses many contractions plus fillers (kinda, gonna)." },
+      { slug: "en-c1-46-match-context", cardType: "grammar", prompt: "Why can full formal register to a close colleague read badly, rather than just 'extra polite'?", shortAnswer: "It can come across as distant or passive-aggressive, mismatched to the relationship and channel.", answer: "Register isn't a politeness scale where more formal is always safer — it signals social distance, and using a very formal register with someone you work closely with can unintentionally signal coldness or irritation." },
+      { slug: "en-c1-46-refusal-register", cardType: "grammar", prompt: "Give the formal, neutral, and informal way to refuse a request.", shortAnswer: "Formal: unfortunately, this will not be possible. Neutral: I'm afraid that won't work. Informal: no can do.", answer: "The same refusal shifts entirely in phrasing across registers while keeping the same core meaning — recognizing and producing all three is what lets a C1 speaker choose deliberately rather than defaulting to one." },
+      { slug: "en-c1-46-consistency", cardType: "grammar", prompt: "Why does mixing registers within a single message read badly?", shortAnswer: "It signals inconsistency rather than intentional tone — pick one register and hold it.", answer: "A formal opening paired with an informal closing (or vice versa) doesn't read as nuanced — it reads as a mistake, because the reader expects the register established in the opening to hold through the message." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-15
+  {
+    moduleId: "EN-C1-15",
+    goal: "Write Slack messages and PR descriptions that put the bottom line first and need no follow-up question.",
+    body: `## Bottom-line-first (BLUF)
+
+Async communication is read in fragments, often out of order, often by
+someone deciding in two seconds whether to open it at all. **BLUF**
+(Bottom Line Up Front) means the single most important fact comes first,
+not buried after the setup.
+
+| Buried | BLUF |
+|---|---|
+| *So I was looking into the checkout bug, and after a while I noticed the issue was in the validation step, and it turns out it's actually fixed now after I added a null check.* | **Fixed: the checkout bug was a missing null check in validation. Deployed to staging; verifying in prod now.** |
+
+## The PR description formula
+
+A PR description a reviewer can act on without pinging you answers three
+things, in order:
+1. **What** changed (one line).
+2. **Why** (the problem it solves — link the ticket if there is one).
+3. **How to verify** (what you tested, what the reviewer should check).
+
+\`\`\`
+## What
+Adds retry logic to the payment webhook handler.
+
+## Why
+Webhook deliveries were failing silently on transient network errors (#482).
+
+## How to verify
+Ran the new retry test locally; also replayed 20 failed webhook payloads
+against staging — all now succeed within 3 retries.
+\`\`\`
+
+## Cutting filler
+
+Filler phrases that add length without adding information: *"I just
+wanted to", "I think maybe", "sort of", "kind of", "just a quick note
+that"*. A BLUF message cuts these on sight.`,
+    traps: `- Writing the full story in chronological order (what you tried, then what you found, then the fix) instead of leading with the fix — this forces the reader to read the whole message to find the one fact that matters.
+- A PR description that's just a list of commit messages, with no "why" — a reviewer approving code should understand the problem it solves, not just the diff.
+- Filler openers ("I just wanted to say...", "Just a quick note that...") that delay the actual content by a full sentence — cut them; the message starts with the point.
+- No "how to verify" section, leaving the reviewer to guess what was actually tested.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Which Slack message is BLUF: A) 'So I was debugging this for a while, tried a few things, and eventually found that the cache was stale — it's fixed now, redeployed at 3pm.' B) 'Fixed: stale cache was causing the bug. Redeployed at 3pm.'",
+        reference: "B — it leads with the outcome; A makes the reader wait through the investigation story to find it.",
+        points: ["recognizing the bottom-line-first version"],
+      },
+      {
+        kind: "transform",
+        prompt: "Rewrite this buried message as BLUF: 'I just wanted to mention that after looking into it for a bit, it turns out the API limit was the issue, so I've increased it.'",
+        reference: "For example: *API limit was the issue — increased it.*",
+        points: ["leads with the outcome", "cuts filler (I just wanted to mention, after looking into it for a bit)"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write a 3-line PR description (What / Why / How to verify) for a fix that adds input validation to a signup form.",
+        reference: "For example: *What: Adds email format validation to signup. Why: Users were submitting malformed emails that silently failed downstream (#312). How to verify: Added a unit test for malformed input; manually tested the form with 5 invalid email formats.*",
+        points: ["three clear sections", "why names the actual problem, not just the change"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into English, BLUF style: «Исправлено: баг был в неправильной валидации, задеплоено в прод в 15:00.»",
+        reference: "*Fixed: the bug was caused by incorrect validation, deployed to prod at 3pm.*",
+        points: ["leads with 'Fixed' or the outcome", "no filler before the key fact"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 20–30 seconds, give a BLUF-style spoken status update on a task — lead with the outcome, then the brief context.",
+        reference: "For example: *Done — the migration finished without issues. Took about 40 minutes, no downtime, verified the data count matches on both sides.*",
+        points: ["leads with the outcome/status word", "brief, no narrated investigation story"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-15-bluf", cardType: "grammar", prompt: "What does BLUF stand for, and what does it mean for writing order?", shortAnswer: "Bottom Line Up Front — the most important fact comes first, not after the backstory.", answer: "Async messages are read in fragments, often by someone deciding in seconds whether to open them fully — BLUF means the one fact that matters most is the first thing they see, not something they have to read to the end to find." },
+      { slug: "en-c1-15-pr-formula", cardType: "grammar", prompt: "What three things does a reviewer-friendly PR description answer, in order?", shortAnswer: "What changed, why (the problem solved), how to verify.", answer: "This order lets a reviewer decide in seconds whether they understand the change (what), whether it's the right change (why), and what to actually check before approving (how to verify) — skipping any one forces a follow-up question." },
+      { slug: "en-c1-15-cut-filler", cardType: "grammar", prompt: "Name two filler phrases a BLUF message cuts on sight.", shortAnswer: "'I just wanted to...' and 'Just a quick note that...' (also: 'I think maybe', 'sort of').", answer: "These phrases delay the actual content by a full clause without adding information — a BLUF message starts directly with the point instead of softening into it." },
+      { slug: "en-c1-15-how-to-verify", cardType: "grammar", prompt: "Why does a PR description need a 'how to verify' section specifically?", shortAnswer: "It tells the reviewer what was actually tested, so they know what to check rather than guess.", answer: "Without this section, a reviewer either has to re-derive the test plan themselves or approve on trust — stating exactly what was run (tests, manual checks, environments) removes that ambiguity." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-16
+  {
+    moduleId: "EN-C1-16",
+    goal: "Give written code-review feedback that distinguishes nits from blocking concerns, and praise that's specific, not empty.",
+    body: `## Three categories of feedback, clearly labelled
+
+Unlabelled feedback forces the reader to guess whether a comment is a
+must-fix or a suggestion — which wastes a review round-trip. Label it:
+
+- **Nit:** a minor, optional style/preference point. *"Nit: I'd call this
+  variable \`userCount\` rather than \`cnt\`, but not blocking."*
+- **Blocking:** something that must change before merge, with a reason.
+  *"Blocking: this doesn't handle the empty-array case, which will throw
+  for new users with zero orders."*
+- **Question:** genuinely asking, not a disguised objection. *"Question:
+  is this meant to run on every request, or only on cache miss?"*
+
+## Why unlabelled feedback is worse than it looks
+
+A comment like *"this seems a bit off"* with no label leaves the author
+unsure whether to argue, fix immediately, or ask a clarifying question —
+each of those costs a round-trip. Labelling the comment's weight removes
+that ambiguity entirely.
+
+## Praise that isn't empty
+
+*"Nice work!"* on its own says nothing useful. Specific praise names what
+was good and, implicitly, teaches the pattern: *"Good catch adding the
+retry here — this exact case bit us in production last month."*
+
+## A worked comment set
+
+\`\`\`
+Blocking: this function doesn't handle a null \`user.email\` — it'll throw
+for any account created before the email-required migration.
+
+Nit: minor naming — \`tmp\` could be \`pendingUpdates\` for clarity, but
+not blocking.
+
+Nice catch moving the validation before the DB write — this avoids the
+partial-write bug we hit last sprint.
+\`\`\``,
+    traps: `- Leaving a blocking concern unlabelled, phrased as a mild suggestion ("might want to consider handling nulls here?") — the author may read it as optional and merge without fixing it.
+- Labelling a personal style preference as "blocking" — this escalates a nit into a merge-blocking argument it doesn't need to be.
+- Generic praise ("nice work", "looks good") with no specifics — it doesn't reinforce what was actually good, so it teaches nothing.
+- Phrasing a real objection as a question to avoid confrontation ("Is this the best way to do this?") — this is a disguised objection, and the author may genuinely answer "yes" and move on, missing the actual concern.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Which review comment is a clear, properly labelled blocking concern: A) 'Might want to maybe think about error handling here?' B) 'Blocking: no error handling for a failed API call — this will crash the whole request instead of returning a user-facing error.'",
+        reference: "B — it's labelled, states the specific problem, and explains the concrete consequence; A disguises a real concern as a soft, unlabelled suggestion.",
+        points: ["recognizing the explicitly labelled, consequence-stated comment as the clear one"],
+      },
+      {
+        kind: "transform",
+        prompt: "Rewrite this disguised objection as a direct, labelled comment: 'Is this really the best approach here?'",
+        reference: "For example: *Blocking: this approach re-fetches the full list on every keystroke, which will be slow with large datasets — worth debouncing or filtering client-side instead.*",
+        points: ["labels the comment's weight (blocking/nit)", "states the actual concern directly instead of as a vague question"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write one blocking comment and one nit for a pull request that adds a new API endpoint with no input validation and a slightly unclear variable name.",
+        reference: "For example: *Blocking: no input validation on the request body — a missing field will cause a 500 instead of a 400. Nit: `res` could be `userResponse` for clarity, not blocking.*",
+        points: ["both comments correctly labelled", "blocking comment states the consequence, not just 'this is wrong'"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into English as a labelled review comment: «Блокирует: эта функция не обрабатывает случай, когда список пуст.»",
+        reference: "*Blocking: this function doesn't handle the case where the list is empty.*",
+        points: ["Blocking: as the label", "doesn't handle as the pattern for the gap"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 30–40 seconds, give spoken code-review feedback on an imagined pull request: one blocking concern (with reason), one nit, and one specific piece of praise.",
+        reference: "For example: *This is blocking because the retry loop has no maximum attempt limit, so a persistent failure would loop forever. Minor nit, not blocking: the function name could be a bit more specific. But good catch adding the timeout on the outer call — that's exactly the kind of thing that causes hung requests in production.*",
+        points: ["clearly distinguishes blocking from nit", "praise names something specific, not just 'good job'"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-16-label-weight", cardType: "grammar", prompt: "What three labels should a code review comment carry to remove ambiguity?", shortAnswer: "Nit (optional), Blocking (must fix, with reason), Question (genuine ask).", answer: "Unlabelled feedback forces the author to guess whether a comment is a must-fix or a style preference, costing a review round-trip; an explicit label removes that guesswork immediately." },
+      { slug: "en-c1-16-disguised-objection", cardType: "grammar", prompt: "What's wrong with phrasing a real objection as a soft question ('Is this really the best approach?')?", shortAnswer: "It disguises the actual concern, risking a 'yes' answer that misses the real objection.", answer: "A genuinely curious question and a disguised objection look identical in text — if the author answers the surface question honestly ('yes, I think so'), the real concern never gets addressed." },
+      { slug: "en-c1-16-specific-praise", cardType: "grammar", prompt: "Why is 'nice work' weaker feedback than 'good catch adding the retry here — this exact case bit us last month'?", shortAnswer: "Specific praise names what was good and reinforces the pattern; generic praise teaches nothing.", answer: "Praise that names the specific decision and its payoff doubles as a lesson for next time, while generic praise ('nice work', 'looks good') gives the author no information about what to repeat." },
+      { slug: "en-c1-16-blocking-reason", cardType: "grammar", prompt: "What must a 'Blocking' comment include beyond the label itself?", shortAnswer: "The concrete reason or consequence — not just 'this is wrong'.", answer: "A bare 'Blocking: fix this' gives the author no way to judge the severity or understand the fix; stating the actual consequence (a crash, a security gap, a data issue) justifies why it blocks merge and helps the author fix it correctly." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-17
+  {
+    moduleId: "EN-C1-17",
+    goal: "Write a three-sentence executive update and a BLUF summary where every number carries the point.",
+    body: `## The three-sentence update
+
+An executive status update has almost no room for narrative. The classic
+shape:
+
+1. **Status** (one word or phrase): on track / at risk / blocked.
+2. **The one fact that explains the status**, with a number if there is one.
+3. **What's needed, if anything** (a decision, a resource, nothing).
+
+*"At risk. The vendor integration is two weeks behind due to an API
+change on their side; we need a decision by Friday on whether to wait or
+build a workaround."*
+
+## Numbers that carry the point, not just decorate it
+
+A number is doing its job when removing it would remove the point:
+
+| Decorative | Carries the point |
+|---|---|
+| We made good progress this sprint. | **We shipped 8 of the 10 planned tickets; the remaining 2 are blocked on a third-party API fix.** |
+| User engagement has improved a lot. | **Daily active users rose from 12,000 to 15,400 (+28%) after the onboarding redesign.** |
+
+A decorative number ("we improved by some amount") can be deleted with no
+loss of information — a number that carries the point is the information.
+
+## Summarizing a long document in three sentences
+
+The same discipline applies to summarizing: state the conclusion first,
+then the one or two facts that most directly support it, and skip
+everything an executive doesn't need to act.
+
+*"The migration is on track for its March deadline. The remaining risk is
+the legacy auth system, which needs 3 more weeks of testing than
+originally scoped. No action needed yet, but flag this if the deadline
+can't move."*`,
+    traps: `- Leading with context or narrative before the status word ("So, this sprint was pretty busy, we had a few things come up, and overall...") — an executive reader needs the status in the first few words, not the last.
+- A number with no comparison or baseline ("we grew by 20%") that doesn't say 20% of what, or compared to when — a number without context can be meaningless or even misleading.
+- Padding a three-sentence update to five or six sentences "to be thorough" — the whole point of this format is that it fits in a glance; extra sentences defeat it.
+- Ending with "let me know if you have questions" as a substitute for actually stating what's needed — if a decision or resource is needed, name it explicitly.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Which status update is correctly structured: A) 'This sprint had some ups and downs, but overall I'd say we're doing okay, though there were a couple of blockers worth mentioning.' B) 'On track. All planned tickets shipped except one, which is blocked on a vendor fix expected Monday; no action needed yet.'",
+        reference: "B — status word first, the one explanatory fact with specifics, then what's (not) needed; A buries the status in vague narrative.",
+        points: ["recognizing the status-first, specific structure"],
+      },
+      {
+        kind: "transform",
+        prompt: "Turn this decorative number into one that carries the point: 'Our test coverage improved quite a bit this quarter.'",
+        reference: "For example: *Test coverage rose from 42% to 68% this quarter, closing most of the gap in the payments module.*",
+        points: ["gives a before/after or baseline for the number", "the number, if removed, would remove real information"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write a three-sentence executive update for a project that's blocked: status, the one fact explaining it, and what's needed.",
+        reference: "For example: *Blocked. The data migration can't proceed until the vendor delivers an updated schema, now three weeks overdue. We need an escalation to the vendor's account manager if this isn't resolved by next week.*",
+        points: ["status word first", "names a concrete need or decision, not just 'let us know'"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into English, executive-update style: «Отстаём от графика. Интеграция с внешним API задерживается на 2 недели из-за изменений на их стороне.»",
+        reference: "*At risk. The external API integration is two weeks behind schedule due to changes on their side.*",
+        points: ["status word (at risk / behind schedule) first", "specific, quantified delay"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 20–30 seconds, give a spoken three-sentence executive update on a real or imagined project: status, the key fact, what's needed.",
+        reference: "For example: *On track. We've completed 9 of 10 milestones, with the last one scheduled for next week. No action needed from leadership at this stage.*",
+        points: ["leads with the status", "fits roughly three clear sentences, no padding"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-17-three-sentence", cardType: "grammar", prompt: "What are the three parts of an executive status update?", shortAnswer: "Status (on track/at risk/blocked), the one fact explaining it, what's needed (if anything).", answer: "This shape fits in a glance, which is the whole point: an executive reader gets the status immediately, the one fact that justifies it, and exactly what action (if any) is required, with nothing to dig for." },
+      { slug: "en-c1-17-carries-the-point", cardType: "grammar", prompt: "What makes a number 'carry the point' rather than just decorate a sentence?", shortAnswer: "Removing it would remove real information — it needs a baseline or comparison.", answer: "«We improved a lot» loses nothing specific if deleted; «daily active users rose from 12,000 to 15,400» is the actual information the sentence exists to convey — that's the test for whether a number is doing real work." },
+      { slug: "en-c1-17-status-first", cardType: "grammar", prompt: "Why does the status word come first in an executive update, before any explanation?", shortAnswer: "A busy reader needs the headline immediately, not after narrative build-up.", answer: "An executive reader often decides how much attention to give a message based on its first few words; burying «blocked» or «on track» after a paragraph of context defeats the format's purpose." },
+      { slug: "en-c1-17-state-the-need", cardType: "grammar", prompt: "What should an executive update say instead of a vague 'let me know if you have questions'?", shortAnswer: "Explicitly state what's needed — a decision, a resource, or that nothing is needed yet.", answer: "«Let me know if you have questions» puts the burden of figuring out next steps back on the reader; naming the actual need (or explicitly saying none exists yet) is what makes the update actionable." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-18
+  {
+    moduleId: "EN-C1-18",
+    goal: "Negotiate contract terms in writing — rates, ranges, scope, payment terms, IP, termination — firmly and politely.",
+    body: `## The negotiation letter's job
+
+A negotiation email states a position clearly, gives a reason, and leaves
+room for the other side to respond — without sounding either aggressive
+or apologetic about having a position at all.
+
+## Core vocabulary for contract terms
+
+| Term | Meaning |
+|---|---|
+| **Rate / range** | A fixed price per unit of work, or a range (*"My rate is $X/hour"* or *"I'd expect a range of $X–Y for this scope"*) |
+| **SOW** (Statement of Work) | The document defining exactly what work is included |
+| **Net 30 / Net 60** | Payment due 30/60 days after invoice |
+| **IP assignment** | Who owns the work produced — a clause assigning rights to the client or retaining some to the contractor |
+| **Termination notice** | The required advance warning before ending a contract (*"either party may terminate with 30 days' written notice"*) |
+
+## The negotiation pattern: state, justify, invite
+
+- **State** your position plainly: *"I'd propose a rate of $X/hour."*
+- **Justify** briefly, without over-explaining: *"This reflects the scope
+  described in the SOW, including the on-call component."*
+- **Invite** a response, not a confrontation: *"Happy to discuss if this
+  doesn't work for your budget."*
+
+## A worked negotiation fragment
+
+*"Thank you for the proposed terms. I'd like to discuss two points: the
+rate and the IP assignment clause. Given the scope outlined in the SOW,
+including after-hours support, I'd propose $X/hour rather than $Y. I'd
+also ask that the IP clause be limited to work product delivered under
+this specific contract, rather than all work during the engagement
+period. Happy to set up a call if that's easier than email."*`,
+    traps: `- Over-apologizing for having a position ("I'm so sorry to bring this up, but I was just wondering if maybe...") — this undercuts the negotiation before it starts; state the position plainly instead.
+- Justifying at excessive length, turning one sentence of reasoning into a defensive paragraph — a brief, confident justification reads stronger than a long one.
+- Confusing Net 30 with "30 days to start work" — it specifically means payment due 30 days after invoice, a common point of confusion.
+- Agreeing to an IP assignment clause without reading what it actually covers (all work during the engagement vs. only the specific deliverables) — this is the clause most worth negotiating specifically.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Which negotiation opener is appropriately firm without being aggressive: A) 'The rate you've offered is honestly not acceptable and needs to change.' B) 'I'd like to propose a higher rate, given the added scope of after-hours support.'",
+        reference: "B — it states a clear position with a brief justification, inviting discussion rather than issuing an ultimatum.",
+        points: ["recognizing the firm-but-collaborative framing"],
+      },
+      {
+        kind: "transform",
+        prompt: "Rewrite this over-apologetic request into a confident one: 'I'm really sorry to ask, but I was just wondering if there's any chance we could maybe revisit the payment terms?'",
+        reference: "For example: *I'd like to revisit the payment terms — specifically, moving from Net 60 to Net 30.*",
+        points: ["removes the excessive apology/hedging", "states the specific ask plainly"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write a 2-sentence request to shorten a termination notice clause from 60 days to 30 days, with a brief justification.",
+        reference: "For example: *I'd propose shortening the termination notice from 60 to 30 days. Given the project's three-month scope, 60 days would make early termination impractical for either party.*",
+        points: ["states the specific change requested", "gives a brief, concrete justification"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into English: «Я бы предложил ставку в диапазоне $80–100 в час, учитывая объём работы, описанный в SOW.»",
+        reference: "*I'd propose a rate in the range of $80–100 per hour, given the scope of work described in the SOW.*",
+        points: ["propose a rate / range as the pattern", "given as the justification connector"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 30–40 seconds, deliver a spoken negotiation point on a contract term of your choice (rate, scope, payment terms), stating your position and a brief reason.",
+        reference: "For example: *I'd like to discuss the payment terms — specifically moving from Net 60 to Net 30, since a two-month wait on invoices is difficult for a small contracting business to manage. Happy to discuss alternatives if that's not workable.*",
+        points: ["states a clear position", "gives a brief reason without over-explaining"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-18-net-terms", cardType: "grammar", prompt: "What does 'Net 30' mean in a contract?", shortAnswer: "Payment is due 30 days after the invoice date, not 30 days to start work.", answer: "«Net 30» (and Net 60, Net 90) specifies payment timing, a common confusion point — it says nothing about when work starts, only when the client must pay after billing." },
+      { slug: "en-c1-18-sow", cardType: "grammar", prompt: "What does SOW stand for and what does it define?", shortAnswer: "Statement of Work — the document defining exactly what work is included in the contract.", answer: "The SOW is the reference point for scope disputes: if a request falls outside what the SOW describes, it's grounds for a change order or renegotiation rather than being assumed as included." },
+      { slug: "en-c1-18-state-justify-invite", cardType: "grammar", prompt: "What's the three-part pattern for a negotiation point in writing?", shortAnswer: "State the position plainly, justify briefly, invite a response.", answer: "This pattern avoids both extremes — over-apologizing (which undercuts the position) and over-justifying (which reads as defensive) — by stating what you want, why, briefly, and leaving room for the other side to respond." },
+      { slug: "en-c1-18-ip-assignment", cardType: "grammar", prompt: "Why is the scope of an IP assignment clause worth checking carefully?", shortAnswer: "It can cover all work during the engagement period, not just the specific deliverables — worth narrowing explicitly.", answer: "A broadly worded IP clause can assign rights to anything a contractor produces during the engagement, even work unrelated to the contracted deliverables — negotiating it to cover only the specific work product is a common and reasonable ask." },
+    ],
+  },
 ];
