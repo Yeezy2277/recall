@@ -226,6 +226,14 @@ describe("what Claude gets", () => {
     expect(pe).toContain('words="40-50" written="3"');
   });
 
+  it("marks on the cheaper grader model, with no server-side fallback", () => {
+    const body = gradeBody(exam, EXAM_PAPER.sections[0]!, ["0", "1", "neuf"]);
+    expect(body.model).toBe("claude-haiku-5-5");
+    expect(body).not.toHaveProperty("fallbacks");
+    // Paper writing stays on the stronger model.
+    expect(paperBody({ module: exam, family: "DELF / DALF", covered: "" }).model).toBe("claude-opus-5-5");
+  });
+
   it("keeps the covered material inside its budget, aims and cards first", () => {
     const mod = (i: number) => ({
       id: `FR-A1-0${i}`,

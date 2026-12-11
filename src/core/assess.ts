@@ -614,6 +614,10 @@ export function paperBody(c: PaperContext) {
   };
 }
 
+// Marking is simpler than writing a paper, so it runs on a cheaper model than TUTOR_MODEL
+// (matches the GRADER_MODEL constant other grading code in this repo is moving to).
+export const GRADER_MODEL = "claude-haiku-5-5";
+
 const GRADE_SYSTEM = `You mark a language learner's answers to one part of a checkpoint or mock exam in Recall. You get each open item with its task, its key and its criteria, and the learner's answer.
 
 - "short" items: score 0 to the item's points in half points. Full marks for any valid wording that does what the key does; half for a partly right answer (one of two points, a small slip in the form being tested); 0 when the tested point is wrong or missing.
@@ -668,11 +672,12 @@ export function gradeBody(m: Pick<LangModule, "id" | "track" | "level" | "title"
     s.recordings.length ? `<transcripts>\n${s.recordings.map((r) => `${r.label}:\n${r.lines.map((l) => `${l.speaker}: ${l.text}`).join("\n")}`).join("\n\n")}\n</transcripts>` : null,
   ].filter(Boolean);
   return {
-    model: TUTOR_MODEL,
+    model: GRADER_MODEL,
     max_tokens: 16000,
     system: GRADE_SYSTEM,
     output_config: { effort: "medium", format: { type: "json_schema", schema: gradeSchema } },
-    fallbacks: "default",
+    // Haiku 5.5 has no server-side fallback model; a refusal surfaces as TutorError
+    // (readStructured) and the route falls back to self-marking.
     messages: [
       {
         role: "user",
