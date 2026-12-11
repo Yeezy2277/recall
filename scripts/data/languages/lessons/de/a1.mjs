@@ -2247,4 +2247,281 @@ export const a1 = [
       },
     ],
   },
+  // ------------------------------------------------------------------ DE-A1-48
+  {
+    moduleId: "DE-A1-48",
+    goal: "Рассказать о своём дне, досуге и погоде: разделяемые глаголы и *gern / lieber / am liebsten*.",
+    body: `## Разделяемые глаголы: приставка улетает в конец
+
+У многих немецких глаголов есть приставка, которая в простом предложении **отрывается и становится последним словом**:
+
+| Инфинитив | Значение | Пример |
+|---|---|---|
+| aufstehen | вставать | *Ich stehe um sieben **auf**.* |
+| einkaufen | делать покупки | *Wir kaufen am Samstag **ein**.* |
+| anrufen | звонить | *Ich rufe meine Mutter **an**.* |
+| fernsehen | смотреть телевизор | *Er sieht abends fern.* |
+
+Спрягается только корень (*steh-e, steh-st, steh-t*), глагол всё равно второй по правилу V2 — просто приставка улетает в самый конец фразы.
+
+EN сохранил ровно ту же картину: *get up, call up, look up* — глагол и частица тоже могут разъезжаться (*I called my mother **up**.*). Приставки *auf-, ein-, an-* всегда ударные и отделяются; приставки без ударения (*ver-, be-*, их разберёте позже) никогда не отделяются.
+
+## Распорядок дня
+
+- *Ich stehe um 7 Uhr auf.*
+- *Ich dusche und frühstücke.*
+- *Um 9 Uhr fange ich an zu arbeiten.* (*anfangen* — начинать)
+- *Am Abend sehe ich fern oder lese ich.*
+- *Am Wochenende kaufe ich ein und treffe Freunde.*
+
+## gern, lieber, am liebsten
+
+*gern* (а не глагол!) показывает, что нравится:
+
+- *Ich lese **gern**.* — Я люблю читать (буквально «читаю охотно»).
+- *Ich lese **lieber** als ich fernsehe.* — Я предпочитаю читать, а не смотреть ТВ.
+- *Am liebsten* koche ich. — Больше всего я люблю готовить.
+
+Это не прилагательное при существительном, а наречие при глаголе: *gern* всегда стоит рядом с глаголом, который характеризует.
+
+## Погода
+
+- *Wie ist das Wetter?* — *Es ist sonnig / regnet / schneit / ist kalt / ist warm.*
+- *Im Sommer ist es warm, im Winter kalt.*
+
+*es* здесь — безличное подлежащее, как в русском «идёт дождь»: действия без реального деятеля.
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| aufstehen, ich stehe … auf | вставать |
+| einkaufen, ich kaufe … ein | делать покупки |
+| anrufen, ich rufe … an | звонить |
+| anfangen, ich fange … an | начинать |
+| fernsehen, ich sehe … fern | смотреть телевизор |
+| duschen, frühstücken | мыться под душем, завтракать |
+| gern, lieber, am liebsten | охотно, предпочтительнее, больше всего |
+| das Wetter | погода |
+| sonnig, regnen, schneien | солнечно, идти (дождь), идти (снег) |
+| kalt, warm | холодно, тепло |
+| der Sommer, der Winter | лето, зима |
+| das Wochenende | выходные |
+| der Freund, die Freundin | друг, подруга |`,
+    traps: `- **Приставка в конец**: *Ich stehe auf*, не ~~Ich aufstehe~~.
+- **gern — не прилагательное**: *Ich trinke gern Tee*, не ~~Ich bin gern~~.
+- **lieber** — сравнительная форма *gern*, не отдельное слово «любимый».
+- **es regnet, es schneit** — безличное *es* нельзя убрать.
+- **fernsehen** пишется и спрягается как один глагол с отделяемой приставкой *fern-*, хотя по смыслу «видеть далеко».
+- **anrufen** — звонить по телефону; «звать» в общем смысле — *rufen* без приставки.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Найдите приставку и переведите: *Ich kaufe am Montag ein. Er ruft seine Schwester an. Wir stehen früh auf. Sie sieht gern fern.*",
+        reference: "*einkaufen* — я делаю покупки в понедельник; *anrufen* — он звонит своей сестре; *aufstehen* — мы встаём рано; *fernsehen* — она любит смотреть телевизор.",
+        points: ["приставка в конце", "инфинитив — одно слово"],
+      },
+      {
+        kind: "transform",
+        prompt: "Поставьте глагол в правильную форму и порядок: 1) ich / aufstehen / um sechs. 2) er / anrufen / seine Mutter. 3) wir / einkaufen / am Samstag. 4) sie (она) / fernsehen / gern.",
+        reference: "1) *Ich stehe um sechs auf.* 2) *Er ruft seine Mutter an.* 3) *Wir kaufen am Samstag ein.* 4) *Sie sieht gern fern.*",
+        points: ["корень на 2-м месте", "приставка в конце"],
+      },
+      {
+        kind: "produce",
+        prompt: "Опишите свой типичный день в 5 фразах, используя минимум два разделяемых глагола.",
+        reference: "Например: *Ich stehe um 7 Uhr auf. Ich frühstücke und fange um 9 Uhr an zu arbeiten. Am Abend sehe ich fern. Am Wochenende kaufe ich ein. Ich koche gern.*",
+        points: ["разделяемые глаголы с приставкой в конце", "gern для предпочтения"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Я встаю в семь. По субботам я делаю покупки и звоню родителям. Вечером я люблю читать, а не смотреть телевизор. Сегодня идёт дождь.»",
+        reference: "*Ich stehe um sieben auf. Am Samstag kaufe ich ein und rufe meine Eltern an. Am Abend lese ich lieber, als ich fernsehe. Heute regnet es.*",
+        points: ["три разделяемых глагола", "lieber als", "es regnet"],
+      },
+      {
+        kind: "speak",
+        prompt: "Goethe A1, Sprechen, Teil 1, тема *Tagesablauf*. Нажмите «Диктовать» и опишите свой день, 5–6 фраз, с погодой сегодня в конце.",
+        reference: "*Ich stehe um sieben auf. Ich frühstücke und fahre zur Arbeit. Am Abend sehe ich gern fern. Am Wochenende kaufe ich ein. Heute ist es sonnig.*",
+        points: ["разделяемые глаголы", "gern / lieber", "погода в конце"],
+      },
+    ],
+    cards: [
+      {
+        slug: "de-a1-48-separable",
+        cardType: "grammar",
+        prompt: "Где стоит приставка у разделяемого глагола?",
+        shortAnswer: "В конце простого предложения: *Ich stehe um sieben **auf**.*",
+        answer: `Спрягается корень: *ich stehe, du stehst*, приставка (*auf-*) улетает в конец. Инфинитив — одно слово: *aufstehen*.`,
+        say: "Ich stehe um sieben auf.",
+        tags: ["verbs"],
+      },
+      {
+        slug: "de-a1-48-en-bridge",
+        cardType: "en-upgrade",
+        prompt: "Какая английская конструкция работает так же, как немецкие разделяемые глаголы?",
+        shortAnswer: "Фразовые глаголы: *call up, get up, look up* — частица может отрываться от глагола.",
+        answer: "В обеих языках частица-приставка может стоять после дополнения: EN *I called my mother up*, DE *Ich rufe meine Mutter an*. Это не совпадение: английский — тоже германский язык, и у него осталась та же модель «глагол + частица».",
+        upgrade: { b2: "I called my mother.", c1: "I called my mother up.", context: "частица up после дополнения — та же логика, что немецкая приставка в конце" },
+        say: "I called my mother up.",
+        tags: ["false-friends"],
+      },
+      {
+        slug: "de-a1-48-gern",
+        cardType: "grammar",
+        prompt: "«Я люблю готовить» — как сказать через gern?",
+        shortAnswer: "*Ich koche gern.* — буквально «готовлю охотно».",
+        answer: `*gern* — наречие при глаголе, не прилагательное. Сравнение: *gern → lieber → am liebsten*.
+
+*Ich koche lieber, als ich putze.* — Я предпочитаю готовить, а не убирать.`,
+        say: "Ich koche gern. Am liebsten koche ich.",
+        tags: ["adverbs"],
+      },
+      {
+        slug: "de-a1-48-weather",
+        cardType: "dialogue",
+        prompt: "Как спросить и ответить о погоде?",
+        shortAnswer: "*Wie ist das Wetter? — Es regnet. / Es ist sonnig.*",
+        answer: `*es* — безличное подлежащее, как в русском «идёт дождь».`,
+        say: "Wie ist das Wetter? Es regnet.",
+        tags: ["weather"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ DE-A1-49
+  {
+    moduleId: "DE-A1-49",
+    goal: "Сказать, что вы можете, должны, хотите и вам разрешено: четыре модальных глагола и их особое спряжение.",
+    body: `## Модальные глаголы: без окончания в ich и er
+
+У *können, müssen, wollen, dürfen* (и *sollen*, который встретится позже) гласный корня меняется, а в **ich** и **er / sie / es** вообще **нет личного окончания**:
+
+| | können (мочь) | müssen (быть должным) | wollen (хотеть) | dürfen (иметь разрешение) |
+|---|---|---|---|---|
+| ich | kann | muss | will | darf |
+| du | kannst | musst | willst | darfst |
+| er, sie, es | kann | muss | will | darf |
+| wir | können | müssen | wollen | dürfen |
+| ihr | könnt | müsst | wollt | dürft |
+| sie / Sie | können | müssen | wollen | dürfen |
+
+*ich kann*, не ~~ich kanne~~ — такой же тип, как в русском «могу» (без окончания на гласную), в отличие от обычных *ich wohne*.
+
+## Второй глагол — инфинитив в конец
+
+Модальный глагол стоит на 2-м месте (V2), а смысловой глагол — **инфинитивом в самом конце**:
+
+- *Ich **kann** gut Deutsch **sprechen**.*
+- *Du **musst** das Formular **ausfüllen**.*
+- *Wir **wollen** nach Berlin **fahren**.*
+- *Hier **darf** man nicht **rauchen**.*
+
+Разделяемые глаголы (модуль 48) в инфинитиве не разделяются: *Ich muss früh aufstehen.*
+
+## Разница между ними
+
+- **können** — способность или возможность: *Ich kann schwimmen.*
+- **müssen** — необходимость: *Ich muss arbeiten.*
+- **wollen** — желание: *Ich will Deutsch lernen.*
+- **dürfen** — разрешение: *Man darf hier parken.*
+- Отрицание *müssen* — не «не обязан», а **nicht dürfen** = «нельзя»: *Du darfst hier **nicht** rauchen.* (запрет, не отсутствие обязанности)
+
+*man* — безличное «один, кто-то», как франц. *on*: *Man darf hier nicht rauchen* — «здесь нельзя курить» (кому угодно).
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| können, ich kann | мочь, уметь |
+| müssen, ich muss | быть должным |
+| wollen, ich will | хотеть |
+| dürfen, ich darf | иметь разрешение |
+| man | безличное «кто-то, любой» |
+| das Formular, ausfüllen | формуляр, заполнять |
+| schwimmen, rauchen, parken | плавать, курить, парковаться |
+| die Regel | правило |
+| leider | к сожалению |`,
+    traps: `- **ich kann, ich muss, ich will, ich darf** — без -e на конце, в отличие от *ich wohne*.
+- **Второй глагол — инфинитив в конце**: *Ich muss arbeiten*, не ~~Ich muss zu arbeiten~~ (без *zu* с модальными).
+- **nicht müssen ≠ dürfen nicht**: «не обязан» — *nicht müssen*; «нельзя» — *nicht dürfen*.
+- **wollen ≠ «хотел бы»**: *wollen* прямое, вежливое «хотел бы» — *möchten* (модуль 42), который спрягается по-другому.
+- **man** — не «мужчина» (*der Mann*): разные слова, пишутся почти одинаково.
+- **dürfen** звучит похоже на *müssen*, но значит противоположное по формальности — разрешение, а не обязанность.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Переведите: *Ich kann Deutsch sprechen. Du musst das Formular ausfüllen. Wir wollen nach Wien fahren. Hier darf man nicht rauchen.*",
+        reference: "Я умею говорить по-немецки. Ты должен заполнить формуляр. Мы хотим поехать в Вену. Здесь нельзя курить.",
+        points: ["können — уметь", "müssen — обязанность", "dürfen nicht — запрет"],
+      },
+      {
+        kind: "transform",
+        prompt: "Вставьте нужный модальный глагол: 1) Ich ___ (уметь) gut kochen. 2) Du ___ (быть должен) arbeiten. 3) Wir ___ (хотеть) Urlaub machen. 4) Man ___ (нельзя) hier parken.",
+        reference: "1) *kann*; 2) *musst*; 3) *wollen*; 4) *darf nicht*.",
+        points: ["kann / musst / wollen без лишнего окончания", "darf nicht — запрет"],
+      },
+      {
+        kind: "produce",
+        prompt: "Напишите 4 фразы о себе: что вы умеете, что должны, что хотите и что вам нельзя (или можно).",
+        reference: "Например: *Ich kann gut kochen. Ich muss morgen arbeiten. Ich will Deutsch lernen. Ich darf heute nicht ausgehen.*",
+        points: ["4 разных модальных глагола", "инфинитив в конце"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Я должен заполнить этот формуляр. Можно здесь курить? — Нет, здесь нельзя курить. Мы хотим поехать на выходных в Берлин.»",
+        reference: "*Ich muss dieses Formular ausfüllen. Darf man hier rauchen? — Nein, hier darf man nicht rauchen. Wir wollen am Wochenende nach Berlin fahren.*",
+        points: ["muss … ausfüllen", "darf man / darf nicht", "wollen … fahren"],
+      },
+      {
+        kind: "speak",
+        prompt: "Goethe A1, Sprechen, Teil 3 (просьба о разрешении). Нажмите «Диктовать»: спросите разрешения на что-то и ответьте отказом с причиной.",
+        reference: "*Darf ich hier rauchen? — Nein, das dürfen Sie hier nicht. Hier darf man nicht rauchen.*",
+        points: ["darf ich", "отказ через nicht dürfen", "причина"],
+      },
+    ],
+    cards: [
+      {
+        slug: "de-a1-49-no-ending",
+        cardType: "grammar",
+        prompt: "Какое окончание у «ich kann, ich muss, ich will, ich darf»?",
+        shortAnswer: "Никакого: в ich и er у модальных глаголов нет личного окончания.",
+        answer: `*ich kann, er kann* — одна и та же форма. Обычные глаголы: *ich wohne, er wohnt* — разные.
+
+Та же логика в русском «я могу», без окончания на согласную/гласную ряда обычных глаголов.`,
+        say: "ich kann, ich muss, ich will, ich darf",
+        tags: ["verbs"],
+      },
+      {
+        slug: "de-a1-49-infinitive-end",
+        cardType: "grammar",
+        prompt: "Где стоит смысловой глагол при модальном?",
+        shortAnswer: "В конце, инфинитивом, без *zu*: *Ich muss heute **arbeiten**.*",
+        answer: `Модальный глагол — на 2-м месте (V2), смысловой — в самом конце.
+
+Разделяемые глаголы в инфинитиве не разделяются: *Ich muss früh aufstehen.*`,
+        say: "Ich muss heute arbeiten. Ich muss früh aufstehen.",
+        tags: ["word order"],
+      },
+      {
+        slug: "de-a1-49-nicht-duerfen",
+        cardType: "grammar",
+        prompt: "«Нельзя» и «не обязан» — разные конструкции?",
+        shortAnswer: "Да: «нельзя» — *nicht dürfen*; «не обязан» — *nicht müssen*.",
+        answer: `*Du darfst hier nicht rauchen* — запрет. *Du musst nicht kommen* — можешь не приходить, но и не запрещено.`,
+        say: "Du darfst hier nicht rauchen. Du musst nicht kommen.",
+        tags: ["negation"],
+      },
+      {
+        slug: "de-a1-49-man",
+        cardType: "false-friend",
+        prompt: "«man» и «der Mann» — одно и то же?",
+        shortAnswer: "Нет: *man* — безличное «кто-то, любой» (как франц. *on*), *der Mann* — мужчина.",
+        answer: `*Man darf hier nicht parken.* — Здесь нельзя парковаться (кому угодно).
+
+*man* пишется с одним n, *der Mann* — с двумя.`,
+        say: "Man darf hier nicht parken.",
+        tags: ["false-friends"],
+      },
+    ],
+  },
 ];
