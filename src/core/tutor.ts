@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { CARD_TYPES, type CefrLevel } from "./content";
+import { GRADER_MODEL } from "./grading";
 import type { LangModule, LangTrack } from "./languages";
 
 /**
@@ -251,11 +252,10 @@ export function practiceBody(m: Pick<LangModule, "id" | "track" | "level" | "tit
     )
     .join("\n");
   return {
-    model: TUTOR_MODEL,
+    model: GRADER_MODEL,
     max_tokens: 16000,
     system: PRACTICE_SYSTEM,
     output_config: { effort: "medium", format: { type: "json_schema", schema: practiceSchema } },
-    fallbacks: "default",
     messages: [
       {
         role: "user",

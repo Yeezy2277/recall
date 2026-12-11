@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { explainIn, lessonBody, LessonVideo, pickVideo, RepoLesson, parseLesson, parsePractice, practiceBody, score, selfResults, TUTOR_MODEL, type LessonContext } from "./tutor";
 import { LESSON } from "./tutor.fixture";
+import { GRADER_MODEL } from "./grading";
 import { markStep } from "./languages";
 
 const ok = (json: unknown) => ({ stop_reason: "end_turn", content: [{ type: "thinking" }, { type: "text", text: JSON.stringify(json) }] });
@@ -71,7 +72,10 @@ describe("parseLesson", () => {
 
 describe("practice", () => {
   it("puts each answer next to its task, reference and points", () => {
-    const text = practiceBody({ id: "FR-A1-01", track: "fr", level: "A1", title: "Se présenter" }, LESSON, ["a1", "", "a3", "a4", "a5"]).messages[0]!.content;
+    const body = practiceBody({ id: "FR-A1-01", track: "fr", level: "A1", title: "Se présenter" }, LESSON, ["a1", "", "a3", "a4", "a5"]);
+    expect(body.model).toBe(GRADER_MODEL);
+    expect(body).not.toHaveProperty("fallbacks");
+    const text = body.messages[0]!.content;
     expect(text).toContain('<item n="5" kind="speak">');
     expect(text).toContain("<learner_answer>a1</learner_answer>");
     expect(text).toContain("<learner_answer>(no answer)</learner_answer>");
