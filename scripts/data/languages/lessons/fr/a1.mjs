@@ -167,6 +167,11 @@ export const a1 = [
   // ------------------------------------------------------------------ FR-A1-41
   {
     moduleId: "FR-A1-41",
+    videos: [
+      { id: "TblszzYQF2o", title: "Common French Greetings: Bonjour, Au revoir, Salut", channel: "Comme une Française" },
+      { id: "PaOVHdpRAK8", title: "The French Alphabet (French Essentials Lesson 3)", channel: "Learn French With Alexa" },
+      { id: "MM47nY7Ym1Q", title: "Bonjour en Français et d'autres Façons de Saluer en Français 🤚 (salut, hello...)", channel: "Français avec Pierre" },
+    ],
     goal: "Поздороваться и попрощаться в нужном регистре (*tu* или *vous*), продиктовать по буквам имя и email и попросить повторить, если не поняли.",
     body: `## Ты или вы: как в русском
 
@@ -981,6 +986,11 @@ export const a1 = [
   // ------------------------------------------------------------------ FR-A1-42
   {
     moduleId: "FR-A1-42",
+    videos: [
+      { id: "mikQZVl13VY", title: "The French Possessive Adjectives - Mon Ma Mes // French Grammar Course // Lesson 10 🇫🇷", channel: "The perfect French with Dylane" },
+      { id: "oNfTB-_xWbY", title: "CE CET CETTE CES: Adjectifs Démonstratifs en Français 🎓", channel: "Français avec Pierre" },
+      { id: "yquUi1iTwWw", title: "C'EST ou IL EST en français 🤔 Ne faites plus la faute ! 👊", channel: "Français avec Pierre" },
+    ],
     goal: "Указать на вещь или человека и сказать, чьё это: *mon, ma, mes*, *ce, cette, ces*, и выбрать между *c'est* и *il est*.",
     body: `## Мой, моя, мои: род вещи, а не хозяина
 
@@ -1383,6 +1393,11 @@ export const a1 = [
   // ------------------------------------------------------------------ FR-A1-43
   {
     moduleId: "FR-A1-43",
+    videos: [
+      { id: "Ad5T8krCUNU", title: "Crazy in French? 50 French Adjectives to Describe People", channel: "Learn French With Alexa" },
+      { id: "Mb2ubEqvGCw", title: "Where to place the adjectives in French - BEFORE or AFTER the noun ? | French for beginners", channel: "The perfect French with Dylane" },
+      { id: "CIO1F1PNgpU", title: "Comment décrire le physique d'une personne en français-Niveau A1 de FLE-😍English subtitles available", channel: "La prof Elisabeth" },
+    ],
     goal: "Описать человека: внешность, одежду и характер, с прилагательными в нужном роде, числе и на нужном месте.",
     body: `## Прилагательное согласуется, как в русском
 
@@ -1602,6 +1617,11 @@ EN *gentle* — «мягкий, нежный», *gentleman* — «благоро
   // ------------------------------------------------------------------ FR-A1-44
   {
     moduleId: "FR-A1-44",
+    videos: [
+      { id: "UUGCTBa6esA", title: "Les habitudes quotidiennes avec les verbes pronominaux en français FLE. Niveau A1. English subtitles", channel: "La prof Elisabeth" },
+      { id: "ffZtGGQJIyA", title: "20 French Verbs To Talk About Your Daily Routine | French lesson", channel: "The perfect French with Dylane" },
+      { id: "NogmD6aj-58", title: "50 most common French reflexive verbs - Les verbes pronominaux | French grammar", channel: "The perfect French with Dylane" },
+    ],
     goal: "Рассказать о своём обычном дне по часам: возвратные глаголы (*se lever*), глаголы на -ir и -re (*finir, partir, attendre*).",
     body: `## Возвратные глаголы: «-ся» стоит впереди
 
@@ -2049,6 +2069,11 @@ EN *gentle* — «мягкий, нежный», *gentleman* — «благоро
   // ------------------------------------------------------------------ FR-A1-45
   {
     moduleId: "FR-A1-45",
+    videos: [
+      { id: "AKjhxR8Phkc", title: "Les repas de la journée en français - Niveau A1 de FLE. 😍English subtitles available!", channel: "La prof Elisabeth" },
+      { id: "Mb_T3Ewz1Ng", title: "Acheter des fruits et des légumes au marché-Dialogue simulé-Delf A1 - 📢English subtitles available!", channel: "La prof Elisabeth" },
+      { id: "HthNRc0qmrk", title: "22 phrases to use in a FRENCH RESTAURANT", channel: "Learn French With Alexa" },
+    ],
     goal: "Прочитать меню, купить продукты на рынке и рассказать, что вы едите и пьёте: *prendre, boire, manger*, количества.",
     body: `## Три глагола еды
 
@@ -2224,6 +2249,11 @@ EN *gentle* — «мягкий, нежный», *gentleman* — «благоро
   // ------------------------------------------------------------------ FR-A1-46
   {
     moduleId: "FR-A1-46",
+    videos: [
+      { id: "_AiwqEJsLBM", title: "Parler du logement et des meubles en français. Niveau A1 de FLE. 😍English subtitles available!", channel: "La prof Elisabeth" },
+      { id: "ZU8kRRX_vX8", title: "French Prepositions Of Place - Entre Sur Sous À côté de ... // French Grammar Course // Lesson 18 🇫🇷", channel: "The perfect French with Dylane" },
+      { id: "HHbpRP1txlc", title: "Les prépositions de lieu en français. Sur, sous, devant, entre...English subtitles available! 😉", channel: "La prof Elisabeth" },
+    ],
     goal: "Описать квартиру и город и сказать, где что находится: *il y a*, комнаты и мебель, предлоги места, объявление о квартире.",
     body: `## Il y a — «есть, имеется»
 
@@ -2645,6 +2675,11 @@ EN *gentle* — «мягкий, нежный», *gentleman* — «благоро
   // ------------------------------------------------------------------ FR-A1-47
   {
     moduleId: "FR-A1-47",
+    videos: [
+      { id: "jRESn-jKnc8", title: "Le verbe FAIRE DE avec un nom de sport ou d'activité. Niveau A1 de FLE", channel: "La prof Elisabeth" },
+      { id: "5-jSzH92sdA", title: "Jouer à - Jouer de - Faire de // What are the differences between them?", channel: "The perfect French with Dylane" },
+      { id: "aPJd2tc60tM", title: "À la salle de sport. Français FLE - Dialogues pour la production orale du Delf A1.😍English subtitles", channel: "La prof Elisabeth" },
+    ],
     goal: "Рассказать, чем вы занимаетесь в свободное время и как часто: *faire du / de la*, *jouer à / de*, *souvent, parfois, jamais*, планы на неделю.",
     body: `## Faire du sport, jouer au tennis
 
@@ -2827,6 +2862,11 @@ EN *gentle* — «мягкий, нежный», *gentleman* — «благоро
   // ------------------------------------------------------------------ FR-A1-48
   {
     moduleId: "FR-A1-48",
+    videos: [
+      { id: "QrlJ1muGBao", title: "Avoir mal à + les parties du corps en français. Exprimer la douleur - Niveau A1 de FLE", channel: "La prof Elisabeth" },
+      { id: "40iTiyh36kY", title: "10 expressions avec le verbe AVOIR. Première partie. Niveau A1 de FLE. 😍 English subtitles available", channel: "La prof Elisabeth" },
+      { id: "lHjrgzWiJco", title: "Vocabulaire - Les maladies + Dialogue chez le docteur 🧑‍⚕️🩺💉💊(FR/ENG)", channel: "Français Facile - Easy French" },
+    ],
     goal: "Сказать, где болит, и получить простую помощь в аптеке и у врача: *j'ai mal à*, *avoir faim / soif / froid*.",
     body: `## Тело
 
@@ -2998,6 +3038,11 @@ EN *gentle* — «мягкий, нежный», *gentleman* — «благоро
   // ------------------------------------------------------------------ FR-A1-49
   {
     moduleId: "FR-A1-49",
+    videos: [
+      { id: "-8fNU7kkf6M", title: "TEF Compréhension Écrite Exercise (Panneaux petites annonces)", channel: "Learn French With Alexa" },
+      { id: "anFoolfdwVY", title: "DELF A1 - Compréhension des écrits - Writing  Comprehension Level A1 - Video 01", channel: "Français Facile - Easy French" },
+      { id: "vYEjy1XWKWQ", title: "DELF A1 - Compréhension des écrits - Writing  Comprehension Level A1 - Video 02", channel: "Français Facile - Easy French" },
+    ],
     goal: "Понять таблички, часы работы, короткие объявления и частные объявления — так, как это проверяет DELF A1, Compréhension des écrits.",
     body: `## Что проверяет DELF A1 в чтении
 
@@ -3177,6 +3222,11 @@ Compréhension des écrits — 30 минут, 25 баллов, четыре-пя
   // ------------------------------------------------------------------ FR-A1-50
   {
     moduleId: "FR-A1-50",
+    videos: [
+      { id: "TvoFkogqPvs", title: "Exercices de compréhension orale FLE. SERIE 1.Préparation au Delf A1.French Listening Exercises", channel: "La prof Elisabeth" },
+      { id: "Rin7y69PtrQ", title: "Compréhension orale. SÉRIE 2  Niveau A1 de FLE. Entrainement au DELF A1. French Listening Exercises", channel: "La prof Elisabeth" },
+      { id: "l9t7YcZvZ5E", title: "DELF A1 - Compréhension de l'oral (no 30) Listening Comprehension Online Practice", channel: "Français Facile - Easy French" },
+    ],
     goal: "Выхватить главное из короткого объявления или голосового сообщения: где, когда, сколько — так, как это проверяет DELF A1, Compréhension de l'oral.",
     body: `## Что проверяет DELF A1 в аудировании
 
@@ -3574,6 +3624,11 @@ ES *caro* (по цене), *querido* (милый); EN *charity* — от тог�
   // ------------------------------------------------------------------ FR-A1-51
   {
     moduleId: "FR-A1-51",
+    videos: [
+      { id: "FIjEsHtZ5ts", title: "Réserver une chambre d'hôtel-Dialogue simulé pour la production orale du DELF A1-👉English subtitles!", channel: "La prof Elisabeth" },
+      { id: "ydDjmrLoX3c", title: "Booking A Hotel in France: Quick Guide for French Beginners", channel: "Comme une Française" },
+      { id: "yInM6Gq49qI", title: "21 \"HOTEL\" phrases to help you book a French hotel", channel: "Learn French With Alexa" },
+    ],
     goal: "Забронировать номер в гостинице по email и понять ответ: даты, цены, завтрак, заезд.",
     body: `## Письмо в гостиницу: схема
 
@@ -3741,6 +3796,11 @@ ES *caro* (по цене), *querido* (милый); EN *charity* — от тог�
   // ------------------------------------------------------------------ FR-A1-52
   {
     moduleId: "FR-A1-52",
+    videos: [
+      { id: "zGDsABvVKL8", title: "DELF A1. EXEMPLE D'EXAMEN", channel: "Français avec Pierre" },
+      { id: "vKeH5TeN1qQ", title: "Production orale du DELF A1.Echange d'informations.Poser des questions en français à partir de mots.", channel: "La prof Elisabeth" },
+      { id: "gcstx0BjcrI", title: "Exercice DELF A1 se présenter | Entraînez-vous la compréhension orale DELF A1 #françaisfacile", channel: "Français Facile - Easy French" },
+    ],
     goal: "Знать, из чего состоит DELF A1: четыре части, время, задания и как их оценивают, — и подойти к пробному экзамену с планом.",
     body: `## Экзамен целиком
 

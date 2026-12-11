@@ -14,6 +14,7 @@
     "migrate:languages": "contentful space migration --space-id \"$CONTENTFUL_SPACE_ID\" --environment-id \"${CONTENTFUL_ENVIRONMENT:-master}\" --management-token \"$CONTENTFUL_MANAGEMENT_TOKEN\" --yes content-model/migrations/001-language-fields.cjs",
     "lang": "node --env-file-if-exists=.env scripts/languages.mjs",
     "check:videos": "node scripts/check-videos.mjs",
+    "find:videos": "node --env-file-if-exists=.env scripts/find-videos.mjs",
     "validate": "node scripts/validate-content.mjs",
     "seed": "node --env-file-if-exists=.env scripts/seed.mjs",
     "db:generate": "drizzle-kit generate --dialect postgresql --schema ./src/db/schema.ts --out ./drizzle",
