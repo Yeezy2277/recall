@@ -362,4 +362,237 @@ Without a second past event to be "before," past perfect has no job to do — do
       },
     ],
   },
+  // ------------------------------------------------------------------ EN-B2-27
+  {
+    moduleId: "EN-B2-27",
+    goal: "Talk about past habits and things you are getting used to.",
+    body: `## Two different ideas, both called "habits" in Russian
+
+Russian expresses a repeated past habit with imperfective past verbs (*я ходил, я работал*) — the same form used for any ongoing or repeated past action. English keeps that idea separate from "being accustomed to something," which is a different idea entirely. Three constructions:
+
+| Construction | Meaning | Example |
+|---|---|---|
+| **used to + infinitive** | a past habit or state that's no longer true | *I **used to work** nights.* |
+| **would + infinitive** | a past habit (repeated action only, not a state) | *Every Friday, we **would order** pizza.* |
+| **be/get used to + -ing** | being, or becoming, accustomed to something | *I'**m used to working** nights now.* |
+
+**used to** works for both habitual actions and past states, and strongly implies "not anymore":
+- *I used to smoke.* (habit, now stopped)
+- *I used to live in Moscow.* (state, no longer true)
+
+**would** only works for repeated actions, never for states — you cannot say ~~I would live in Moscow~~ to mean "I used to live there." It often pairs with a time expression that sets the scene first:
+- *When I was a junior, I would spend hours debugging alone.*
+- ~~I would have a car~~ (wrong — *have a car* is a state, not a repeated action; use *used to have a car*)
+
+**be used to** describes a *current* state of familiarity — nothing to do with past habit at all. **get used to** describes the *process* of becoming familiar. Both take a noun or an *-ing* form, never a bare infinitive — this is the trap, because it looks exactly like *used to + infinitive*.
+- *I'm used to the noise now.* (I no longer find it strange)
+- *It took a month to get used to the time zone.* (the adjustment process)
+- *I'm used to working remotely.* (-ing, not ~~I'm used to work remotely~~)
+
+## Telling them apart at a glance
+
+*I used to work nights* = past habit, not anymore, no sense of "familiar/unfamiliar."
+*I'm used to working nights* = present state — nights don't feel strange to me anymore, I might still do it.
+
+## More examples
+
+- *We used to deploy manually every release.* (past habit, now automated)
+- *My manager would review every PR personally.* (repeated past action)
+- *I'm still not used to the new codebase.* (ongoing adjustment, not complete)
+- *It took him weeks to get used to standups at 8am.* (completed process of adjustment)`,
+    traps: `- ***used to* + infinitive vs. *be used to* + -ing**: these look alike but aren't related — *I used to work* (past habit) vs. *I'm used to working* (current familiarity). Confusing the two reverses the meaning.
+- **would for a past state**: ~~I would have long hair~~ is wrong (state, not repeated action) — use *I used to have long hair.*
+- **used to in the present tense**: ~~I use to work~~ — *used to* never changes form; it only exists as a past-reference phrase.
+- **get used to + bare infinitive**: ~~I'm getting used to work remotely~~ → *I'm getting used to working remotely* (-ing, not infinitive).
+- **used to as a real modal in questions/negatives**: the standard forms are *Did you use to…? / I didn't use to…* (note: no *d* on *use* in these forms), not ~~Did you used to?~~`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Decide which idea each sentence expresses — past habit (no longer true) or current familiarity: 1) I used to code in PHP. 2) I'm used to working with legacy code. 3) We would pair-program every afternoon.",
+        reference: "1) past habit, no longer true (used to + infinitive); 2) current familiarity (be used to + -ing); 3) past habit, repeated action (would + infinitive).",
+        points: ["used to + infinitive = past habit, over now", "be used to + -ing = current familiarity, unrelated meaning"],
+      },
+      {
+        kind: "transform",
+        prompt: "Fix the errors: 1) I would have a dog when I was a kid. 2) It took months to get used to work the night shift. 3) Did you used to play football? 4) I use to review every PR myself.",
+        reference: "1) *I used to have a dog when I was a kid.* (state → used to, not would) 2) *It took months to get used to working the night shift.* (-ing form) 3) *Did you use to play football?* (no -d on use in questions) 4) *I used to review every PR myself.* (past-reference phrase, not present tense)",
+        points: ["would doesn't work for states", "get used to takes -ing", "use to (no d) in questions and negatives"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write 3 sentences: one past habit with used to, one repeated past action with would, one current adjustment with be/get used to.",
+        reference: "For example: *I used to work as a QA engineer before switching to backend. Every sprint, we would do a retro on Fridays. I'm still getting used to the new time zone difference with my team.*",
+        points: ["used to for a habit or state no longer true", "would only for a repeated action, not a state", "be/get used to + -ing for familiarity"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into English: «Раньше я работал по ночам. Каждую пятницу мы заказывали пиццу. Теперь я привык работать удалённо.»",
+        reference: "*I used to work nights. Every Friday, we would order pizza. Now I'm used to working remotely.*",
+        points: ["used to for the state that's over", "would for the repeated action", "be used to + -ing for the current state"],
+      },
+      {
+        kind: "speak",
+        prompt: "B2 First Speaking, Part 1 style: answer in 20–30 seconds: (a) What's something you used to do differently at work before? (b) What's something you're still getting used to?",
+        reference: "For example: *I used to commute to an office every day, but now I work remotely. I'm still getting used to managing my own schedule without a fixed routine.*",
+        points: ["used to for the past, no-longer-true habit", "getting used to for an ongoing adjustment"],
+      },
+    ],
+    cards: [
+      {
+        slug: "en-b2-27-used-to-vs-be-used-to",
+        cardType: "false-friend",
+        prompt: "«I used to work nights» и «I'm used to working nights» — одно и то же?",
+        shortAnswer: "Нет, противоположный смысл: первое — бросил привычку (прошлое), второе — привык, возможно, до сих пор так и делает (настоящее).",
+        answer: "*used to + infinitive* описывает прошлую привычку, которой уже нет. *be/get used to + -ing* описывает нынешнюю привычность к чему-то — и грамматически это два разных *used*, которые просто звучат похоже.",
+        say: "I used to work nights. I'm used to working nights.",
+        tags: ["false-friends"],
+      },
+      {
+        slug: "en-b2-27-would-states",
+        cardType: "grammar",
+        prompt: "Почему нельзя сказать «I would have a car» в значении «раньше у меня была машина»?",
+        shortAnswer: "*would* работает только с повторяющимся действием, не с состоянием. Для состояния — *used to*: *I used to have a car.*",
+        answer: "*would* хорошо подходит к действиям, которые можно представить как повторяющийся эпизод (*I would call her every evening*), но не к статичным фактам вроде владения чем-то, роста, места жительства.",
+        say: "I used to have a car. I would call her every evening.",
+        tags: ["tenses"],
+      },
+      {
+        slug: "en-b2-27-use-to-question",
+        cardType: "grammar",
+        prompt: "Как спросить «Ты раньше играл в футбол?»",
+        shortAnswer: "*Did you use to play football?* — в вопросах и отрицаниях *use* без *-d*.",
+        answer: "*used to* — не обычный глагол с окончаниями, а фраза с фиксированной формой *used*, которая в вопросе/отрицании превращается в *use* после вспомогательного *did*.",
+        say: "Did you use to play football? I didn't use to like coffee.",
+        tags: ["tenses"],
+      },
+      {
+        slug: "en-b2-27-get-used-to",
+        cardType: "grammar",
+        prompt: "«get used to» + что после — инфинитив или -ing?",
+        shortAnswer: "-ing: *get used to working*, не ~~get used to work~~.",
+        answer: "*to* здесь — предлог, а не часть инфинитива (как в *I want to work*), поэтому после него идёт герундий, как после любого другого предлога: *used to **the** noise*, *used to **working**.*",
+        say: "It took weeks to get used to working remotely.",
+        tags: ["tenses"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ EN-B2-03
+  {
+    moduleId: "EN-B2-03",
+    goal: "Talk about plans, predictions and deadlines with the right future form.",
+    body: `## Four ways to talk about the future, four different commitments
+
+Russian future is simpler: imperfective future (*буду делать*, ongoing) or perfective future (*сделаю*, completed) — the verb form itself carries most of the distinction. English splits "the future" by *how sure you are* and *how far the decision is already made*, using four different constructions.
+
+| Form | Use | Example |
+|---|---|---|
+| **will** | a decision made *right now*, a prediction, a promise | *I **will** send you the report.* |
+| **going to** | a plan already decided before now | *We**'re going to** release next Tuesday.* |
+| **present continuous** | a fixed arrangement, often with another person or a calendar entry | *I**'m meeting** the client at 3pm.* |
+| **future perfect** | something that will be *completed by* a point in the future | *By Friday, we **will have finished** the migration.* |
+
+**will** is for the moment of decision — you didn't have a plan until you spoke:
+- *(the phone rings) I'll get it.* (decided right now)
+- *I think the deploy will go smoothly.* (a prediction, not a plan)
+- *I will finish this by Friday.* (a promise/commitment)
+
+**going to** signals the decision already existed before this sentence — there's a plan behind it:
+- *We're going to migrate to Postgres next quarter.* (already decided, planned)
+- *Look at those logs — it's going to crash.* (evidence now points to it)
+
+**present continuous** is for a fixed arrangement — something in a calendar, agreed with someone else, more concrete than *going to*:
+- *I'm presenting the roadmap on Monday.* (it's scheduled)
+- *We're having a retro at 4.* (arranged, on the calendar)
+
+**future perfect** marks a deadline: something finished *by* a future point, looking back from there.
+- *By the end of the sprint, we will have closed 20 tickets.*
+- *In five years, she will have worked here for a decade.*
+
+## The trap: will vs. going to in roadmaps
+
+For a plan you've already made, *going to* (or present continuous, if it's scheduled) is more natural than *will* — using *will* for an existing plan can sound like you're deciding on the spot, which undercuts confidence in a roadmap or a commitment you've already made:
+*We're going to ship this in Q2* (already planned) is stronger than *We will ship this in Q2* in a context where the plan clearly predates the sentence.
+
+## More examples
+
+- *I'll check the logs now.* (decided this second)
+- *We're going to refactor this module eventually.* (an existing intention)
+- *The meeting is starting at 10.* (on the calendar)
+- *By next month, we will have migrated every service.* (deadline, future perfect)`,
+    traps: `- **will for an existing plan**: using *will* where *going to* is meant can sound like an on-the-spot decision rather than a commitment already made — *We will release in Q2* reads weaker than *We're going to release in Q2* when the plan predates the sentence.
+- **going to for a prediction with no evidence**: *going to* implies evidence or an existing plan — a pure guess about something unplanned and unobserved is more natural with *will*: *I think it will rain* (guess) vs. *Look at those clouds — it's going to rain* (evidence).
+- **present continuous for an unscheduled future**: ~~I'm finishing this eventually~~ sounds odd — present continuous needs a specific, fixed arrangement, not a vague future intention (that's *going to*).
+- **future perfect without "by"**: future perfect needs a deadline point to look back from — *I will have finished* alone is incomplete; it needs *by Friday, by the time you're back*, etc.
+- **will for near-certain scheduled events**: ~~The train will leave at 9~~ sounds like a prediction rather than a timetable fact — a fixed schedule often reads more naturally as present simple: *The train leaves at 9.*`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identify which future form is used and why: 1) I'll grab coffee, want one? 2) We're launching the beta on the 10th. 3) By next year, she will have managed the team for two years.",
+        reference: "1) will — decided right now, an offer; 2) present continuous — a fixed, scheduled arrangement; 3) future perfect — completed by a future deadline point.",
+        points: ["will for an on-the-spot decision", "present continuous for a scheduled arrangement", "future perfect for a deadline"],
+      },
+      {
+        kind: "transform",
+        prompt: "Choose the more natural form: 1) (an already-agreed roadmap item) We will ship this feature in March. 2) (pure guess, no evidence) It's going to rain tomorrow, I guess. 3) (missing deadline) We will have completed the audit.",
+        reference: "1) *We're going to ship this feature in March.* (already planned, going to fits better) 2) *I think it will rain tomorrow.* (pure guess, no evidence → will) 3) *By the end of the month, we will have completed the audit.* (needs a deadline point)",
+        points: ["going to for an existing plan", "will for an unevidenced guess", "future perfect needs a by-point"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write 4 sentences about a project: one on-the-spot decision (will), one existing plan (going to), one scheduled arrangement (present continuous), one deadline (future perfect).",
+        reference: "For example: *I'll send you the doc now. We're going to refactor the auth module next sprint. I'm presenting the results on Thursday. By the end of the quarter, we will have migrated every service.*",
+        points: ["will for the spontaneous decision", "going to for the pre-existing plan", "present continuous for the calendar entry", "future perfect with a by-point"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into English: «Мы собираемся выпустить релиз в марте. Я презентую результаты в четверг. К концу квартала мы завершим миграцию.»",
+        reference: "*We're going to release in March. I'm presenting the results on Thursday. By the end of the quarter, we will have finished the migration.*",
+        points: ["going to for the existing plan", "present continuous for the scheduled presentation", "future perfect with by the end of"],
+      },
+      {
+        kind: "speak",
+        prompt: "B2 First Speaking, Part 2 style: in 30–40 seconds, describe your team's plans for the next quarter, using at least a will, a going to, and a future perfect.",
+        reference: "For example: *We're going to launch two new features this quarter. I'll handle the backend work myself. By the end of the quarter, we will have shipped both of them and run a full round of user testing.*",
+        points: ["going to for the existing roadmap", "will for a personal commitment made now", "future perfect for the end-of-quarter outcome"],
+      },
+    ],
+    cards: [
+      {
+        slug: "en-b2-03-will-vs-going-to",
+        cardType: "grammar",
+        prompt: "«We will ship in Q2» или «We're going to ship in Q2» для уже согласованного плана?",
+        shortAnswer: "*We're going to ship in Q2* — звучит увереннее, так как план уже существовал до момента речи; *will* тут звучит как решение «на ходу».",
+        answer: "*will* — для решения, принятого прямо сейчас, или предсказания без доказательств; *going to* — для плана, который уже был принят раньше.",
+        say: "We're going to ship in Q2. I'll check the logs now.",
+        tags: ["tenses"],
+      },
+      {
+        slug: "en-b2-03-present-continuous-future",
+        cardType: "grammar",
+        prompt: "Почему «I'm meeting the client at 3» звучит как будущее время?",
+        shortAnswer: "Present continuous для конкретной назначенной встречи — сильнее подчёркивает, что это уже в календаре, чем *going to*.",
+        answer: "Подходит для договорённости с другим человеком или событием в расписании: *We're having a retro at 4*, *The train is leaving at 9* (по расписанию).",
+        say: "I'm meeting the client at 3pm.",
+        tags: ["tenses"],
+      },
+      {
+        slug: "en-b2-03-future-perfect",
+        cardType: "grammar",
+        prompt: "Что обязательно должно быть в предложении с future perfect?",
+        shortAnswer: "Точка в будущем, «к которой»: *by Friday, by the time…* — без неё конструкция неполная.",
+        answer: "*By the end of the sprint, we will have closed 20 tickets* — смотрим на завершённое действие с будущей точки отсчёта.",
+        say: "By Friday, we will have finished the migration.",
+        tags: ["tenses"],
+      },
+      {
+        slug: "en-b2-03-one-russian-future",
+        cardType: "etymology",
+        prompt: "Почему в русском языке нет такого же разделения будущего времени?",
+        shortAnswer: "Русский различает будущее по виду глагола (совершенный/несовершенный: «сделаю» / «буду делать»), а не по тому, насколько раньше принято решение.",
+        answer: "Английский делит то же самое будущее по другой оси: степень уверенности и момент принятия решения, а не завершённость действия.",
+        say: "I will finish. I'm going to finish. I'm finishing.",
+        tags: ["tenses"],
+      },
+    ],
+  },
 ];
