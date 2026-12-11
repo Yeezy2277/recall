@@ -243,6 +243,16 @@ const practiceSchema = {
   additionalProperties: false,
 } as const;
 
+/**
+ * B2+ answers run longer and the judgment is more subjective (an essay, a
+ * spoken turn), so they go to a stronger, still mid-priced model; Haiku
+ * covers A1-B1, which is closer to checking against a fixed reference.
+ * Sonnet, unlike Haiku, has a server-side fallback, so pass it along.
+ */
+const PRACTICE_GRADER_MODEL = "claude-sonnet-5-5";
+const practiceModel = (level: CefrLevel): { model: string; fallbacks?: "default" } =>
+  level === "B2" || level === "C1" ? { model: PRACTICE_GRADER_MODEL, fallbacks: "default" } : { model: GRADER_MODEL };
+
 /** Answers go in their own tags so the tasks and references stay authoritative. */
 export function practiceBody(m: Pick<LangModule, "id" | "track" | "level" | "title">, lesson: Pick<Lesson, "tasks">, answers: readonly string[]) {
   const items = lesson.tasks
@@ -252,7 +262,7 @@ export function practiceBody(m: Pick<LangModule, "id" | "track" | "level" | "tit
     )
     .join("\n");
   return {
-    model: GRADER_MODEL,
+    ...practiceModel(m.level),
     max_tokens: 16000,
     system: PRACTICE_SYSTEM,
     output_config: { effort: "medium", format: { type: "json_schema", schema: practiceSchema } },

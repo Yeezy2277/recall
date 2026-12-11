@@ -83,6 +83,12 @@ describe("practice", () => {
     expect(text).toContain("Explanation language: Russian");
   });
 
+  it("grades B2 and C1 answers on Sonnet, with its server-side fallback", () => {
+    const body = practiceBody({ id: "EN-B2-01", track: "en", level: "B2", title: "…" }, LESSON, ["a1", "a2", "a3", "a4", "a5"]);
+    expect(body.model).toBe("claude-sonnet-5-5");
+    expect(body.fallbacks).toBe("default");
+  });
+
   it("reads five verdicts and counts the right ones", () => {
     const five = [true, true, false, true, false].map((correct) => ({ correct, feedback: "f" }));
     expect(parsePractice(ok({ results: five }))).toEqual(five);
