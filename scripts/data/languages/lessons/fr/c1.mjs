@@ -1754,4 +1754,883 @@ Avec un nombre de mots limité, chaque thème doit être traité de façon conci
       },
     ],
   },
+  // ------------------------------------------------------------------ FR-C1-126
+  {
+    moduleId: "FR-C1-126",
+    goal: "Écrire une synthèse dans le temps imparti, avec discipline du compte de mots et un titre neutre.",
+    body: `## S'entraîner dans les conditions de l'examen
+
+Le DALF C1 impose un temps limité (environ 2h30 pour lecture + synthèse + essai au total). S'entraîner en conditions réelles (chronométrées) habitue à gérer la pression temporelle sans sacrifier la qualité.
+
+## Le titre neutre: une compétence spécifique
+
+La synthèse requiert souvent un titre qui résume le sujet commun **sans révéler de jugement**: *«Le télétravail: avantages et limites»* (neutre) plutôt que *«Le télétravail, un progrès à ne pas négliger»* (orienté).
+
+## Discipline du compte de mots sous pression
+
+Techniques: rédiger un brouillon mental du plan avant d'écrire, compter approximativement les mots par paragraphe plutôt qu'à la fin seulement, éviter les répétitions qui gonflent artificiellement le compte.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| un titre neutre | a neutral title |
+| le temps imparti | the allotted time |`,
+    traps: `- **un titre orienté (qui révèle un jugement) est une faute dans l'exercice de synthèse** — rester strictement neutre.
+- **compter les mots seulement à la fin de la rédaction est risqué** — mieux vaut suivre le compte approximativement pendant l'écriture.
+- **s'entraîner sans chronomètre ne prépare pas à la gestion réelle du temps** — l'entraînement chronométré est essentiel.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez le titre neutre: «Le télétravail: avantages et limites» vs «Le télétravail, un progrès à ne pas négliger».",
+        reference: "Le premier est neutre; le second révèle un jugement positif.",
+        points: ["distinction entre titre neutre et titre orienté"],
+      },
+      {
+        kind: "transform",
+        prompt: "Rendez neutre ce titre orienté: «L'intelligence artificielle, une menace sous-estimée».",
+        reference: "*L'intelligence artificielle: enjeux et débats.*",
+        points: ["transformation d'un titre orienté en titre neutre"],
+      },
+      {
+        kind: "produce",
+        prompt: "Décrivez une technique pour gérer le compte de mots pendant la rédaction, pas seulement à la fin.",
+        reference: "Par exemple: *Je compte approximativement les mots par paragraphe pendant la rédaction pour ajuster la longueur au fur et à mesure.*",
+        points: ["description claire d'une technique de gestion du compte de mots"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Il faut s'entraîner dans le temps imparti pour l'examen.»",
+        reference: "*Il faut s'entraîner dans le temps imparti pour l'examen.*",
+        points: ["le temps imparti"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et expliquez pourquoi un titre neutre est important dans une synthèse.",
+        reference: "Par exemple: *Un titre neutre évite de révéler un jugement personnel, ce qui serait contraire à l'objectivité requise.*",
+        points: ["explication claire de l'importance du titre neutre"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-c1-126-neutral-title",
+        cardType: "grammar",
+        prompt: "Qu'est-ce qu'un titre neutre pour une synthèse, et pourquoi est-il requis?",
+        shortAnswer: "Un titre qui résume le sujet sans révéler de jugement — requis par l'objectivité de l'exercice.",
+        answer: "Le télétravail: avantages et limites (neutre) vs un progrès à ne pas négliger (orienté).",
+        say: "Le télétravail: avantages et limites.",
+        tags: ["c1-synthese"],
+      },
+      {
+        slug: "fr-c1-126-timed-practice",
+        cardType: "grammar",
+        prompt: "Pourquoi s'entraîner chronométré est-il essentiel pour le DALF C1?",
+        shortAnswer: "La gestion de la pression temporelle est une compétence à part entière, pas seulement la maîtrise du contenu.",
+        answer: "Sans cet entraînement, le temps réel de l'examen peut surprendre et nuire à la qualité.",
+        say: "Je m'entraîne dans le temps imparti de l'examen.",
+        tags: ["c1-synthese"],
+      },
+      {
+        slug: "fr-c1-126-word-count-tracking",
+        cardType: "grammar",
+        prompt: "Quelle technique aide à respecter le compte de mots sous pression?",
+        shortAnswer: "Compter approximativement par paragraphe pendant la rédaction, pas seulement à la fin.",
+        answer: "Permet d'ajuster la longueur au fur et à mesure plutôt que de devoir tout réviser à la fin.",
+        say: "Je compte approximativement les mots par paragraphe.",
+        tags: ["c1-synthese"],
+      },
+      {
+        slug: "fr-c1-126-avoid-repetition",
+        cardType: "grammar",
+        prompt: "Pourquoi éviter les répétitions dans une synthèse au compte de mots limité?",
+        shortAnswer: "Elles gonflent artificiellement le compte sans ajouter d'information utile.",
+        answer: "Chaque mot doit porter une information pertinente dans cet exercice concis.",
+        say: "Éviter les répétitions pour respecter le compte de mots.",
+        tags: ["c1-synthese"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-C1-122
+  {
+    moduleId: "FR-C1-122",
+    goal: "Construire et reconnaître les procédés classiques de l'argumentation.",
+    body: `## Concession et réfutation: la structure classique
+
+**Concéder** un point de l'adversaire avant de le **réfuter** renforce la crédibilité: *Certes, cette mesure a un coût budgétaire. Toutefois, les bénéfices à long terme compensent largement cet investissement.*
+
+## Le raisonnement par l'absurde (reductio ad absurdum)
+
+Pousser une position jusqu'à ses conséquences absurdes pour la réfuter: *Si l'on suit cette logique jusqu'au bout, il faudrait interdire toute activité comportant un risque, y compris sortir de chez soi.*
+
+## L'analogie en argumentation
+
+Comparer une situation à une autre, plus connue, pour clarifier ou persuader: *Réguler l'IA sans comprendre sa technologie, c'est comme légiférer sur l'aviation sans connaître l'aérodynamique.* (l'analogie doit être pertinente, pas superficielle)
+
+## Exemple vs illustration: une nuance
+
+Un **exemple** prouve un point par un cas réel et vérifiable; une **illustration** rend une idée plus concrète sans prétendre à la preuve rigoureuse — ne pas confondre les deux fonctions dans un essai académique.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| concéder, réfuter | to concede, to refute |
+| le raisonnement par l'absurde, l'analogie | reductio ad absurdum, analogy |`,
+    traps: `- **concéder un point ne signifie pas abandonner sa thèse** — c'est une stratégie rhétorique pour renforcer, pas affaiblir, l'argumentation.
+- **le raisonnement par l'absurde doit rester logiquement valide** — une extrapolation déraisonnable affaiblit l'argument plutôt que de le renforcer.
+- **une analogie non pertinente nuit à l'argumentation** — elle doit éclairer, pas simplement décorer le propos.
+- **exemple (preuve) et illustration (clarté) ont des fonctions différentes** — un essai académique doit distinguer les deux usages.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez le procédé: «Certes, cette mesure a un coût. Toutefois, les bénéfices compensent cet investissement.»",
+        reference: "Concession suivie d'une réfutation.",
+        points: ["reconnaissance du procédé concession/réfutation"],
+      },
+      {
+        kind: "transform",
+        prompt: "Construisez un raisonnement par l'absurde contre: «Il faut interdire toute activité risquée.»",
+        reference: "*Si l'on suit cette logique jusqu'au bout, il faudrait interdire toute activité comportant un risque, y compris sortir de chez soi.*",
+        points: ["construction correcte du raisonnement par l'absurde"],
+      },
+      {
+        kind: "produce",
+        prompt: "Écrivez une analogie pertinente pour clarifier un enjeu technologique.",
+        reference: "Par exemple: *Réguler l'IA sans comprendre sa technologie, c'est comme légiférer sur l'aviation sans connaître l'aérodynamique.*",
+        points: ["construction d'une analogie pertinente"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Il concède ce point avant de le réfuter avec des arguments solides.»",
+        reference: "*Il concède ce point avant de le réfuter avec des arguments solides.*",
+        points: ["concéder", "réfuter"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et expliquez la différence entre un exemple et une illustration.",
+        reference: "Par exemple: *Un exemple prouve un point avec un cas réel; une illustration rend une idée plus concrète sans prétendre à la preuve.*",
+        points: ["explication claire de la nuance exemple/illustration"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-c1-122-concession-refutation",
+        cardType: "grammar",
+        prompt: "Pourquoi concéder un point avant de le réfuter renforce-t-il l'argumentation?",
+        shortAnswer: "Montre une reconnaissance honnête de l'autre position avant de la contester avec des arguments solides.",
+        answer: "C'est une stratégie rhétorique classique, pas un signe de faiblesse.",
+        say: "Certes, cette mesure a un coût. Toutefois, les bénéfices compensent.",
+        tags: ["c1-rhetoric"],
+      },
+      {
+        slug: "fr-c1-122-reductio-ad-absurdum",
+        cardType: "grammar",
+        prompt: "Qu'est-ce que le raisonnement par l'absurde?",
+        shortAnswer: "Pousser une position jusqu'à ses conséquences absurdes pour la réfuter.",
+        answer: "Doit rester logiquement valide pour être efficace, pas une simple exagération déraisonnable.",
+        say: "Si l'on suit cette logique, il faudrait interdire toute activité risquée.",
+        tags: ["c1-rhetoric"],
+      },
+      {
+        slug: "fr-c1-122-analogy",
+        cardType: "grammar",
+        prompt: "Quelle condition rend une analogie efficace en argumentation?",
+        shortAnswer: "Elle doit être pertinente et éclairer le propos, pas simplement le décorer superficiellement.",
+        answer: "Une analogie non pertinente peut nuire à la crédibilité de l'argumentation.",
+        say: "Réguler l'IA sans la comprendre, c'est comme légiférer sur l'aviation sans aérodynamique.",
+        tags: ["c1-rhetoric"],
+      },
+      {
+        slug: "fr-c1-122-exemple-vs-illustration",
+        cardType: "grammar",
+        prompt: "Quelle est la différence entre un exemple et une illustration dans l'argumentation?",
+        shortAnswer: "L'exemple prouve avec un cas réel vérifiable; l'illustration rend une idée concrète sans prétendre à la preuve.",
+        answer: "Confondre les deux fonctions affaiblit la rigueur d'un essai académique.",
+        say: "Un exemple prouve; une illustration clarifie.",
+        tags: ["c1-rhetoric"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-C1-38
+  {
+    moduleId: "FR-C1-38",
+    goal: "Écrire un essai argumenté bien construit (250+ mots) sur une question sociale ou scientifique.",
+    body: `## Choisir un sujet abstrait au niveau C1
+
+Contrairement au B2 (sujets plus concrets), le C1 aborde des questions sociales ou scientifiques abstraites: le rôle de la technologie dans la société, la responsabilité individuelle vs collective, les limites de la connaissance scientifique.
+
+## La structure d'un essai bien construit au C1
+
+Reprend le plan B2 (introduction, thèses avec exemples, contre-argument, conclusion), mais exige une argumentation plus abstraite et nuancée, avec des connecteurs logiques variés et un vocabulaire précis.
+
+## Éviter les pièges fréquents à ce niveau
+
+Rester trop général sans développer suffisamment un argument; multiplier les exemples sans les analyser; conclure de façon trop simpliste un sujet complexe.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| une question abstraite | an abstract question |
+| bien construit | well-constructed |`,
+    traps: `- **un sujet abstrait au C1 nécessite une argumentation développée**, pas de simples affirmations générales sans analyse.
+- **multiplier les exemples sans les analyser affaiblit l'essai** — mieux vaut développer moins d'exemples mais plus en profondeur.
+- **une conclusion trop simpliste sur un sujet complexe déçoit** — la conclusion doit refléter la nuance développée dans l'essai.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez le piège: un essai qui multiplie dix exemples sans en analyser aucun en profondeur.",
+        reference: "Erreur: multiplier les exemples sans les analyser affaiblit l'essai.",
+        points: ["reconnaissance d'un piège fréquent à ce niveau"],
+      },
+      {
+        kind: "transform",
+        prompt: "Développez cet argument trop général: «La technologie a des effets sur la société.»",
+        reference: "*La technologie transforme en profondeur les rapports sociaux, notamment en modifiant la façon dont les individus communiquent et perçoivent leur identité collective.*",
+        points: ["développement d'un argument général vers une analyse plus fine"],
+      },
+      {
+        kind: "produce",
+        prompt: "Esquissez un essai (plan) sur la responsabilité individuelle vs collective face au changement climatique.",
+        reference: "Par exemple: introduction (présenter la tension entre les deux responsabilités), thèse 1 (responsabilité individuelle, exemple), thèse 2 (responsabilité collective/institutionnelle, exemple), contre-argument, conclusion nuancée.",
+        points: ["plan cohérent sur un sujet abstrait"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Cet essai est bien construit, avec des arguments développés en profondeur.»",
+        reference: "*Cet essai est bien construit, avec des arguments développés en profondeur.*",
+        points: ["bien construit"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et présentez un sujet abstrait pour un essai C1.",
+        reference: "Par exemple: *Je voudrais écrire sur les limites de la connaissance scientifique face à des phénomènes complexes.*",
+        points: ["présentation claire d'un sujet abstrait approprié au C1"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-c1-38-abstract-topics",
+        cardType: "grammar",
+        prompt: "Quels types de sujets sont typiques de l'essai C1, par rapport au B2?",
+        shortAnswer: "Des questions sociales ou scientifiques plus abstraites: rôle de la technologie, responsabilité individuelle vs collective.",
+        answer: "Le B2 reste plus concret et proche du quotidien.",
+        say: "La responsabilité individuelle face au changement climatique.",
+        tags: ["c1-essay"],
+      },
+      {
+        slug: "fr-c1-38-depth-over-breadth",
+        cardType: "grammar",
+        prompt: "Pourquoi vaut-il mieux développer moins d'exemples mais en profondeur?",
+        shortAnswer: "Multiplier les exemples sans les analyser affaiblit l'essai; la profondeur convainc plus que la quantité.",
+        answer: "Un piège fréquent au C1 est de confondre richesse d'exemples et qualité d'analyse.",
+        say: "Je développe cet exemple en profondeur plutôt que d'en citer dix.",
+        tags: ["c1-essay"],
+      },
+      {
+        slug: "fr-c1-38-nuanced-conclusion",
+        cardType: "grammar",
+        prompt: "Que doit refléter la conclusion d'un essai C1 sur un sujet complexe?",
+        shortAnswer: "La nuance développée dans l'essai, pas une simplification excessive du sujet.",
+        answer: "Une conclusion trop simpliste déçoit après un développement nuancé.",
+        say: "La conclusion doit refléter la complexité du sujet traité.",
+        tags: ["c1-essay"],
+      },
+      {
+        slug: "fr-c1-38-structure-reuse",
+        cardType: "grammar",
+        prompt: "La structure de l'essai C1 diffère-t-elle fondamentalement de celle du B2?",
+        shortAnswer: "Non — même plan (introduction, thèses, contre-argument, conclusion), mais argumentation plus abstraite et nuancée.",
+        answer: "La structure reste un outil stable; c'est le niveau d'abstraction qui change.",
+        say: "Le plan reste le même, mais l'argumentation est plus abstraite.",
+        tags: ["c1-essay"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-C1-127
+  {
+    moduleId: "FR-C1-127",
+    goal: "Transformer une question en problématique et choisir entre plan dialectique et plan thématique.",
+    body: `## De la question à la problématique
+
+Une **question** simple (*Faut-il réguler l'IA?*) devient une **problématique** quand elle révèle une tension ou un paradoxe: *Comment réguler l'IA sans freiner l'innovation qui en fait la valeur?* La problématique oriente tout l'essai.
+
+## Plan dialectique vs plan thématique
+
+**Plan dialectique** (thèse/antithèse/synthèse): utile quand le sujet appelle un débat clair avec deux positions opposées. **Plan thématique** (plusieurs aspects d'une même question, sans opposition binaire): utile quand le sujet a plusieurs dimensions non contradictoires (économique, sociale, éthique).
+
+## La conclusion qui ouvre une perspective
+
+Au niveau C1, la conclusion ne se contente pas de résumer: elle peut **ouvrir** vers une question connexe ou une perspective future, sans développer un nouvel argument complet: *Cette question en soulève une autre, plus large encore: celle de la place de l'humain dans un monde automatisé.*
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| la problématique, le plan dialectique | the problématique, the dialectical plan |
+| ouvrir une perspective | to open a perspective |`,
+    traps: `- **la problématique n'est pas simplement une reformulation de la question** — elle doit révéler une tension ou un paradoxe sous-jacent.
+- **le plan dialectique convient aux sujets à deux positions opposées**, le thématique aux sujets à plusieurs dimensions non contradictoires — mal choisir nuit à la cohérence.
+- **ouvrir une perspective en conclusion ne signifie pas développer un nouvel argument complet** — juste une question ou piste, brièvement évoquée.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Transformez cette question simple en problématique: «Faut-il réguler l'IA?»",
+        reference: "*Comment réguler l'IA sans freiner l'innovation qui en fait la valeur?*",
+        points: ["transformation correcte en problématique révélant une tension"],
+      },
+      {
+        kind: "transform",
+        prompt: "Choisissez le type de plan pour: «Les effets de la mondialisation sur l'économie, la culture et l'environnement.»",
+        reference: "Plan thématique — plusieurs dimensions non contradictoires, pas un débat binaire.",
+        points: ["choix correct du type de plan selon le sujet"],
+      },
+      {
+        kind: "produce",
+        prompt: "Écrivez une conclusion qui ouvre une perspective sur le sujet de l'IA et de l'emploi.",
+        reference: "Par exemple: *Cette question en soulève une autre, plus large encore: celle de la place de l'humain dans un monde de plus en plus automatisé.*",
+        points: ["conclusion ouvrant une perspective sans nouvel argument développé"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Cette problématique révèle une tension entre innovation et régulation.»",
+        reference: "*Cette problématique révèle une tension entre innovation et régulation.*",
+        points: ["la problématique"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et expliquez la différence entre plan dialectique et plan thématique.",
+        reference: "Par exemple: *Le plan dialectique convient à un débat avec deux positions opposées, le plan thématique à un sujet avec plusieurs dimensions non contradictoires.*",
+        points: ["explication claire de la différence entre les deux plans"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-c1-127-question-to-problematique",
+        cardType: "grammar",
+        prompt: "Comment transformer une question en problématique?",
+        shortAnswer: "En révélant une tension ou un paradoxe sous-jacent, pas en reformulant simplement la question.",
+        answer: "Faut-il réguler l'IA? → Comment réguler l'IA sans freiner l'innovation?",
+        say: "Comment réguler l'IA sans freiner l'innovation?",
+        tags: ["c1-essay"],
+      },
+      {
+        slug: "fr-c1-127-dialectique-vs-thematique",
+        cardType: "grammar",
+        prompt: "Quand choisir un plan dialectique plutôt qu'un plan thématique?",
+        shortAnswer: "Dialectique: sujet avec deux positions opposées. Thématique: sujet avec plusieurs dimensions non contradictoires.",
+        answer: "Mal choisir le type de plan nuit à la cohérence de l'essai.",
+        say: "Plan dialectique pour un débat; plan thématique pour plusieurs aspects.",
+        tags: ["c1-essay"],
+      },
+      {
+        slug: "fr-c1-127-opening-conclusion",
+        cardType: "grammar",
+        prompt: "Que signifie une conclusion qui ouvre une perspective?",
+        shortAnswer: "Évoquer brièvement une question connexe ou future, sans développer un nouvel argument complet.",
+        answer: "Une caractéristique attendue de la conclusion au niveau C1.",
+        say: "Cette question en soulève une autre, plus large encore.",
+        tags: ["c1-essay"],
+      },
+      {
+        slug: "fr-c1-127-tension-not-restatement",
+        cardType: "grammar",
+        prompt: "Pourquoi une problématique n'est-elle pas simplement une reformulation de la question?",
+        shortAnswer: "Elle doit révéler une tension ou un paradoxe, orientant ainsi tout l'essai.",
+        answer: "Sans cette tension, la problématique perd sa fonction structurante.",
+        say: "La problématique révèle une tension entre innovation et régulation.",
+        tags: ["c1-essay"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-C1-129
+  {
+    moduleId: "FR-C1-129",
+    goal: "Discuter des textes du domaine lettres et sciences humaines du DALF C1: société, philosophie, histoire.",
+    body: `## Le domaine lettres et sciences humaines au DALF C1
+
+Au DALF C1, les candidats choisissent un domaine (lettres et sciences humaines, ou sciences). Ce domaine couvre: philosophie (grandes questions éthiques/existentielles), sociologie (phénomènes sociaux), histoire (événements et leur interprétation).
+
+## Lire un texte philosophique ou sociologique
+
+Ces textes utilisent souvent des concepts abstraits nécessitant une définition implicite ou explicite: *l'aliénation, la reconnaissance, l'habitus* — repérer comment l'auteur définit ou illustre ces concepts dans le texte même.
+
+## Débattre d'une question de société avec un vocabulaire académique
+
+*Ce phénomène s'inscrit dans une évolution plus large de la société contemporaine.* *Cette interprétation historique reste débattue parmi les spécialistes.*
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| les sciences humaines, l'aliénation | humanities, alienation |
+| l'habitus, la reconnaissance | habitus, recognition |`,
+    traps: `- **les concepts philosophiques/sociologiques sont souvent définis implicitement dans le texte** — ne pas chercher une définition externe si le texte en fournit déjà une.
+- **choisir ce domaine au DALF C1 nécessite un intérêt réel pour ces sujets abstraits** — le vocabulaire et les concepts y sont denses.
+- **une interprétation historique n'est jamais la seule possible** — les textes du domaine présentent souvent des débats entre historiens.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez le concept abstrait et sa définition implicite dans: «L'aliénation, c'est-à-dire la perte de soi dans un travail dénué de sens...»",
+        reference: "Aliénation, définie implicitement comme «la perte de soi dans un travail dénué de sens».",
+        points: ["repérage d'une définition implicite d'un concept"],
+      },
+      {
+        kind: "transform",
+        prompt: "Reformulez cette phrase académique de façon plus accessible: «Ce phénomène s'inscrit dans une évolution plus large de la société contemporaine.»",
+        reference: "*Ce phénomène fait partie d'un changement plus général qui touche la société d'aujourd'hui.*",
+        points: ["reformulation correcte d'une phrase académique"],
+      },
+      {
+        kind: "produce",
+        prompt: "Écrivez une phrase discutant d'une question de société avec un vocabulaire académique.",
+        reference: "Par exemple: *Cette interprétation historique reste débattue parmi les spécialistes, certains y voyant une rupture, d'autres une continuité.*",
+        points: ["usage correct du vocabulaire académique pour discuter d'une question de société"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Ce concept philosophique est central dans ce texte sociologique.»",
+        reference: "*Ce concept philosophique est central dans ce texte sociologique.*",
+        points: ["vocabulaire du domaine lettres et sciences humaines"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et discutez d'un concept philosophique ou sociologique de votre choix.",
+        reference: "Par exemple: *L'habitus, selon Bourdieu, désigne les dispositions acquises par l'individu à travers son milieu social.*",
+        points: ["discussion claire d'un concept du domaine lettres et sciences humaines"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-c1-129-domaine-coverage",
+        cardType: "grammar",
+        prompt: "Que couvre le domaine lettres et sciences humaines au DALF C1?",
+        shortAnswer: "Philosophie, sociologie et histoire — grandes questions, phénomènes sociaux, événements et leur interprétation.",
+        answer: "Un des deux domaines au choix pour l'épreuve du DALF C1.",
+        say: "Philosophie, sociologie, histoire.",
+        tags: ["c1-humanities"],
+      },
+      {
+        slug: "fr-c1-129-implicit-definitions",
+        cardType: "grammar",
+        prompt: "Comment les concepts abstraits sont-ils souvent définis dans les textes de sciences humaines?",
+        shortAnswer: "De façon implicite ou explicite dans le texte même, pas forcément avec une définition formelle isolée.",
+        answer: "Il faut repérer cette définition en contexte, pas seulement reconnaître le mot.",
+        say: "L'aliénation, c'est-à-dire la perte de soi dans un travail dénué de sens.",
+        tags: ["c1-humanities"],
+      },
+      {
+        slug: "fr-c1-129-historical-interpretation",
+        cardType: "grammar",
+        prompt: "Les interprétations historiques sont-elles toujours consensuelles?",
+        shortAnswer: "Non — les textes présentent souvent des débats entre historiens, pas une seule vérité établie.",
+        answer: "Reconnaître ce débat fait partie de la compréhension fine d'un texte historique.",
+        say: "Cette interprétation historique reste débattue parmi les spécialistes.",
+        tags: ["c1-humanities"],
+      },
+      {
+        slug: "fr-c1-129-key-concepts",
+        cardType: "grammar",
+        prompt: "Quels concepts clés reviennent souvent en sociologie et philosophie au niveau C1?",
+        shortAnswer: "L'aliénation, la reconnaissance, l'habitus, entre autres concepts théoriques fréquents.",
+        answer: "Connaître ces concepts facilite la lecture de textes académiques du domaine.",
+        say: "L'habitus, la reconnaissance, l'aliénation.",
+        tags: ["c1-humanities"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-C1-130
+  {
+    moduleId: "FR-C1-130",
+    goal: "Lire et résumer des textes de vulgarisation scientifique: données, causes, effets, hypothèses.",
+    body: `## Le domaine sciences au DALF C1
+
+L'autre domaine possible couvre les textes de vulgarisation scientifique: biologie, physique, environnement, technologie — présentés pour un public non spécialiste mais exigeant.
+
+## Décrire des données scientifiques
+
+*Les résultats montrent une corrélation entre X et Y.* **Attention**: corrélation ≠ causalité — un texte rigoureux distingue ces deux notions, et vous devez le remarquer en lisant.
+
+## Formuler des hypothèses à la manière scientifique
+
+*Les chercheurs supposent que ce phénomène serait dû à...* **(conditionnel pour une hypothèse non confirmée)**, *Les chercheurs ont démontré que ce phénomène est dû à...* **(indicatif pour un fait établi)**.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| la corrélation, la causalité | correlation, causation |
+| une hypothèse, démontrer | a hypothesis, to demonstrate |`,
+    traps: `- **corrélation et causalité sont souvent confondues**, même dans certains textes de vulgarisation — toujours vérifier si le texte fait bien la distinction.
+- **le conditionnel pour une hypothèse non confirmée** (serait dû à) contraste avec **l'indicatif pour un fait établi** (est dû à) — un indice grammatical précieux pour évaluer le degré de certitude.
+- **la vulgarisation scientifique peut simplifier à l'excès** — rester attentif à la perte de nuance par rapport à la recherche originale.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez la nuance: «Les chercheurs supposent que ce phénomène serait dû à... Les chercheurs ont démontré que ce phénomène est dû à...»",
+        reference: "hypothèse non confirmée (conditionnel), fait établi (indicatif).",
+        points: ["distinction entre hypothèse et fait établi par le mode verbal"],
+      },
+      {
+        kind: "transform",
+        prompt: "Identifiez l'erreur possible: «Cette étude montre une corrélation, donc X cause Y.»",
+        reference: "Erreur: corrélation n'implique pas causalité — l'étude montre seulement un lien statistique, pas une preuve de cause.",
+        points: ["reconnaissance de l'erreur corrélation/causalité"],
+      },
+      {
+        kind: "produce",
+        prompt: "Écrivez une phrase formulant une hypothèse non confirmée avec le conditionnel.",
+        reference: "Par exemple: *Les chercheurs supposent que ce changement climatique serait en partie dû à l'activité humaine, bien que d'autres facteurs restent à explorer.*",
+        points: ["usage correct du conditionnel pour une hypothèse"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Les résultats montrent une corrélation, mais pas nécessairement une causalité.»",
+        reference: "*Les résultats montrent une corrélation, mais pas nécessairement une causalité.*",
+        points: ["corrélation", "causalité"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et expliquez la différence entre corrélation et causalité.",
+        reference: "Par exemple: *Une corrélation signifie que deux phénomènes évoluent ensemble, sans que l'un cause nécessairement l'autre.*",
+        points: ["explication claire de la distinction corrélation/causalité"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-c1-130-correlation-causation",
+        cardType: "grammar",
+        prompt: "Quelle distinction cruciale faut-il repérer dans un texte scientifique?",
+        shortAnswer: "Corrélation (deux phénomènes liés statistiquement) vs causalité (l'un provoque l'autre).",
+        answer: "Un texte rigoureux distingue ces deux notions; une confusion est une faiblesse argumentative.",
+        say: "Les résultats montrent une corrélation, pas nécessairement une causalité.",
+        tags: ["c1-sciences"],
+      },
+      {
+        slug: "fr-c1-130-conditional-hypothesis",
+        cardType: "grammar",
+        prompt: "Comment le mode verbal signale-t-il le degré de certitude d'une affirmation scientifique?",
+        shortAnswer: "Conditionnel pour une hypothèse non confirmée (serait dû à), indicatif pour un fait établi (est dû à).",
+        answer: "Un indice grammatical précieux pour évaluer la fiabilité d'une affirmation scientifique.",
+        say: "Ce phénomène serait dû à... (hypothèse) vs est dû à... (fait établi)",
+        tags: ["c1-sciences"],
+      },
+      {
+        slug: "fr-c1-130-popularization-simplification",
+        cardType: "grammar",
+        prompt: "Quel risque présente la vulgarisation scientifique?",
+        shortAnswer: "Une simplification excessive qui peut faire perdre des nuances importantes de la recherche originale.",
+        answer: "Rester attentif à cette perte de nuance en lisant des textes de vulgarisation.",
+        say: "La vulgarisation peut simplifier à l'excès des résultats nuancés.",
+        tags: ["c1-sciences"],
+      },
+      {
+        slug: "fr-c1-130-domain-choice",
+        cardType: "grammar",
+        prompt: "Que couvre le domaine sciences au DALF C1?",
+        shortAnswer: "Des textes de vulgarisation scientifique: biologie, physique, environnement, technologie, pour un public non spécialiste.",
+        answer: "L'autre domaine au choix, en alternative aux lettres et sciences humaines.",
+        say: "Biologie, physique, environnement, technologie.",
+        tags: ["c1-sciences"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-C1-131
+  {
+    moduleId: "FR-C1-131",
+    goal: "Discuter des questions économiques avec un vocabulaire précis au niveau C1.",
+    body: `## Vocabulaire économique avancé
+
+| Mot | Sens |
+|---|---|
+| **la mondialisation, les inégalités** | globalization, inequalities |
+| **l'avenir du travail, l'automatisation** | the future of work, automation |
+| **la redistribution des richesses** | wealth redistribution |
+| **le PIB, la croissance** | GDP, growth |
+
+## Discuter de la mondialisation avec nuance
+
+*La mondialisation a permis une réduction de la pauvreté extrême à l'échelle mondiale, tout en accentuant les inégalités au sein même des pays développés.* (deux échelles d'analyse à distinguer: mondiale et nationale)
+
+## L'avenir du travail: un débat économique et social
+
+*L'automatisation pourrait détruire certains emplois tout en créant de nouveaux métiers encore difficiles à anticiper.* Le débat oppose souvent une vision optimiste (adaptation du marché) et une vision pessimiste (destruction nette d'emplois).
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| l'automatisation, la redistribution | automation, redistribution |
+| le PIB | GDP |`,
+    traps: `- **la mondialisation a des effets différents selon l'échelle d'analyse** (mondiale vs nationale) — ne pas généraliser sans préciser l'échelle.
+- **le débat sur l'automatisation oppose deux visions légitimes**, pas une vérité unique à défendre absolument.
+- **le PIB mesure la production, pas directement le bien-être** — une nuance importante dans les débats économiques contemporains.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez l'échelle d'analyse: «La mondialisation a réduit la pauvreté mondiale, mais accentué les inégalités nationales.»",
+        reference: "Deux échelles distinctes: mondiale (réduction de la pauvreté) et nationale (inégalités accentuées).",
+        points: ["distinction entre les échelles d'analyse économique"],
+      },
+      {
+        kind: "transform",
+        prompt: "Présentez les deux visions du débat sur l'automatisation.",
+        reference: "*Certains estiment que l'automatisation détruira massivement des emplois, tandis que d'autres pensent que le marché s'adaptera en créant de nouveaux métiers.*",
+        points: ["présentation équilibrée du débat sur l'automatisation"],
+      },
+      {
+        kind: "produce",
+        prompt: "Écrivez une phrase nuançant la notion de PIB comme mesure du bien-être.",
+        reference: "Par exemple: *Le PIB mesure la production économique, mais ne reflète pas nécessairement le bien-être réel de la population.*",
+        points: ["nuance correcte sur la limite du PIB"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «La redistribution des richesses reste un sujet de débat économique majeur.»",
+        reference: "*La redistribution des richesses reste un sujet de débat économique majeur.*",
+        points: ["la redistribution des richesses"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et discutez de l'avenir du travail face à l'automatisation.",
+        reference: "Par exemple: *L'automatisation transformera le marché du travail, mais son impact net sur l'emploi reste débattu.*",
+        points: ["discussion nuancée de l'avenir du travail"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-c1-131-scale-of-analysis",
+        cardType: "grammar",
+        prompt: "Pourquoi faut-il préciser l'échelle d'analyse en discutant de la mondialisation?",
+        shortAnswer: "Ses effets diffèrent selon l'échelle: réduction de la pauvreté mondiale, mais inégalités nationales accentuées.",
+        answer: "Généraliser sans préciser l'échelle produit une analyse confuse ou trompeuse.",
+        say: "La mondialisation a réduit la pauvreté mondiale, mais accentué les inégalités nationales.",
+        tags: ["c1-economics"],
+      },
+      {
+        slug: "fr-c1-131-automation-debate",
+        cardType: "grammar",
+        prompt: "Quelles sont les deux visions du débat sur l'automatisation du travail?",
+        shortAnswer: "Vision pessimiste (destruction nette d'emplois) vs vision optimiste (adaptation du marché, nouveaux métiers).",
+        answer: "Deux positions légitimes, pas une vérité unique à défendre absolument.",
+        say: "Certains craignent la destruction d'emplois, d'autres l'adaptation du marché.",
+        tags: ["c1-economics"],
+      },
+      {
+        slug: "fr-c1-131-pib-limits",
+        cardType: "grammar",
+        prompt: "Le PIB mesure-t-il le bien-être réel d'une population?",
+        shortAnswer: "Non — il mesure la production économique, pas directement le bien-être.",
+        answer: "Une nuance importante dans les débats économiques contemporains sur les indicateurs alternatifs.",
+        say: "Le PIB mesure la production, pas le bien-être réel.",
+        tags: ["c1-economics"],
+      },
+      {
+        slug: "fr-c1-131-vocabulary",
+        cardType: "grammar",
+        prompt: "Quel vocabulaire économique avancé est utile à ce niveau?",
+        shortAnswer: "La mondialisation, les inégalités, l'automatisation, la redistribution des richesses, le PIB.",
+        answer: "Ce vocabulaire structure les discussions économiques de niveau C1.",
+        say: "La mondialisation, l'automatisation, la redistribution.",
+        tags: ["c1-economics"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-C1-132
+  {
+    moduleId: "FR-C1-132",
+    goal: "Peser les compromis des politiques environnementales les unes contre les autres.",
+    body: `## La transition écologique: des compromis, pas de solution parfaite
+
+Chaque politique environnementale implique des compromis: le nucléaire réduit les émissions de CO2 mais pose des questions de déchets radioactifs; la taxation carbone réduit les émissions mais peut pénaliser les ménages modestes sans mesures d'accompagnement.
+
+## Vocabulaire pour peser les compromis
+
+*Au prix de..., en contrepartie de..., ce choix implique de sacrifier... pour gagner...* permettent d'exprimer clairement qu'une politique a un coût en échange d'un bénéfice.
+
+## Comparer deux politiques environnementales
+
+*Si la taxation carbone a l'avantage de modifier les comportements rapidement, elle risque, au prix d'une forte opposition sociale, de ne pas être tenable politiquement sur la durée.*
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| la transition écologique, le compromis | ecological transition, trade-off |
+| au prix de, en contrepartie de | at the cost of, in exchange for |`,
+    traps: `- **aucune politique environnementale n'est sans compromis** — présenter une politique comme une solution parfaite affaiblit l'analyse.
+- **au prix de et en contrepartie de sont des formules utiles pour exprimer un compromis**, pas de simples connecteurs neutres.
+- **comparer deux politiques nécessite de préciser les critères de comparaison** (coût social, efficacité environnementale, faisabilité politique).`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez le compromis: «Le nucléaire réduit les émissions de CO2, mais pose des questions de déchets radioactifs.»",
+        reference: "Bénéfice (réduction des émissions) au prix d'un coût (gestion des déchets).",
+        points: ["identification correcte d'un compromis environnemental"],
+      },
+      {
+        kind: "transform",
+        prompt: "Exprimez ce compromis avec au prix de: «La taxation carbone réduit les émissions, mais pénalise les ménages modestes.»",
+        reference: "*La taxation carbone réduit les émissions, au prix d'une pénalisation des ménages modestes sans mesures d'accompagnement.*",
+        points: ["usage correct de au prix de pour exprimer un compromis"],
+      },
+      {
+        kind: "produce",
+        prompt: "Comparez deux politiques environnementales en précisant vos critères de comparaison.",
+        reference: "Par exemple: *En termes d'efficacité environnementale, le nucléaire surpasse les énergies fossiles, mais en termes de faisabilité politique, les énergies renouvelables rencontrent moins d'opposition.*",
+        points: ["comparaison claire avec critères précisés"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Ce choix implique de sacrifier une partie de la croissance économique pour préserver l'environnement.»",
+        reference: "*Ce choix implique de sacrifier une partie de la croissance économique pour préserver l'environnement.*",
+        points: ["ce choix implique de sacrifier"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et pesez les compromis d'une politique environnementale de votre choix.",
+        reference: "Par exemple: *La transition vers les énergies renouvelables demande des investissements importants, mais elle permet de réduire la dépendance aux énergies fossiles à long terme.*",
+        points: ["discussion claire d'un compromis environnemental"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-c1-132-no-perfect-solution",
+        cardType: "grammar",
+        prompt: "Pourquoi n'existe-t-il pas de politique environnementale sans compromis?",
+        shortAnswer: "Chaque choix implique des coûts (sociaux, économiques, techniques) en échange de bénéfices environnementaux.",
+        answer: "Présenter une politique comme parfaite affaiblit la crédibilité de l'analyse.",
+        say: "Le nucléaire réduit les émissions, mais pose des questions de déchets.",
+        tags: ["c1-environment"],
+      },
+      {
+        slug: "fr-c1-132-au-prix-de",
+        cardType: "grammar",
+        prompt: "Comment exprimer un compromis avec au prix de?",
+        shortAnswer: "«La taxation carbone réduit les émissions, au prix d'une pénalisation des ménages modestes.»",
+        answer: "Formule utile pour exprimer qu'un bénéfice a un coût correspondant.",
+        say: "Au prix de, en contrepartie de.",
+        tags: ["c1-environment"],
+      },
+      {
+        slug: "fr-c1-132-comparison-criteria",
+        cardType: "grammar",
+        prompt: "Que faut-il préciser pour comparer deux politiques environnementales?",
+        shortAnswer: "Les critères de comparaison: coût social, efficacité environnementale, faisabilité politique.",
+        answer: "Sans ces critères explicites, la comparaison reste vague et peu convaincante.",
+        say: "En termes d'efficacité... en termes de faisabilité politique...",
+        tags: ["c1-environment"],
+      },
+      {
+        slug: "fr-c1-132-vocabulary",
+        cardType: "grammar",
+        prompt: "Quel vocabulaire aide à peser des compromis environnementaux?",
+        shortAnswer: "la transition écologique, le compromis, au prix de, en contrepartie de.",
+        answer: "Ce vocabulaire structure une discussion nuancée sur les politiques environnementales.",
+        say: "La transition écologique implique des compromis.",
+        tags: ["c1-environment"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-C1-133
+  {
+    moduleId: "FR-C1-133",
+    goal: "Débattre des effets sociaux de la technologie à un niveau abstrait: IA, surveillance, souveraineté numérique.",
+    body: `## Vocabulaire de la technologie et de la société à un niveau abstrait
+
+| Mot | Sens |
+|---|---|
+| **la surveillance de masse** | mass surveillance |
+| **la souveraineté numérique** | digital sovereignty |
+| **l'autonomisation algorithmique** | algorithmic autonomy/empowerment |
+| **le capitalisme de surveillance** | surveillance capitalism |
+
+## La souveraineté numérique: un enjeu géopolitique
+
+Les pays cherchent à réduire leur dépendance aux géants technologiques étrangers (données, infrastructures cloud) — un enjeu à la fois économique, politique et de sécurité nationale.
+
+## Le capitalisme de surveillance: un concept théorique
+
+Désigne un modèle économique où la collecte massive de données personnelles devient la ressource principale de valeur pour les entreprises technologiques, souvent sans un consentement pleinement informé des utilisateurs.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| la souveraineté numérique, la surveillance de masse | digital sovereignty, mass surveillance |
+| le capitalisme de surveillance | surveillance capitalism |`,
+    traps: `- **la souveraineté numérique n'est pas qu'une question technique** — c'est aussi un enjeu politique et de sécurité nationale.
+- **le capitalisme de surveillance est un concept théorique précis**, pas simplement une critique générale de la publicité en ligne.
+- **l'autonomisation algorithmique peut être positive ou négative selon le contexte** — ne pas la traiter comme nécessairement bonne ou mauvaise.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez le sujet: «la souveraineté numérique, le capitalisme de surveillance, la surveillance de masse.»",
+        reference: "digital sovereignty, surveillance capitalism, mass surveillance.",
+        points: ["compréhension du vocabulaire technologique abstrait"],
+      },
+      {
+        kind: "transform",
+        prompt: "Expliquez pourquoi la souveraineté numérique est aussi un enjeu politique, pas seulement technique.",
+        reference: "*La dépendance aux géants technologiques étrangers pose des questions de sécurité nationale et d'autonomie décisionnelle, pas seulement des questions d'infrastructure.*",
+        points: ["explication correcte des multiples dimensions de l'enjeu"],
+      },
+      {
+        kind: "produce",
+        prompt: "Écrivez une définition du capitalisme de surveillance en vos propres termes.",
+        reference: "Par exemple: *Le capitalisme de surveillance désigne un modèle économique où la collecte massive de données personnelles devient la ressource principale de valeur pour les entreprises technologiques.*",
+        points: ["définition claire et correcte du concept"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «La souveraineté numérique est devenue un enjeu géopolitique majeur.»",
+        reference: "*La souveraineté numérique est devenue un enjeu géopolitique majeur.*",
+        points: ["la souveraineté numérique"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et débattez des effets de la surveillance de masse sur la société.",
+        reference: "Par exemple: *La surveillance de masse, justifiée par la sécurité, pose aussi des questions fondamentales sur les libertés individuelles.*",
+        points: ["débat clair et nuancé sur un enjeu technologique abstrait"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-c1-133-souverainete-numerique",
+        cardType: "grammar",
+        prompt: "Pourquoi la souveraineté numérique est-elle un enjeu géopolitique, pas seulement technique?",
+        shortAnswer: "La dépendance aux géants technologiques étrangers touche à la sécurité nationale et à l'autonomie décisionnelle d'un pays.",
+        answer: "Un enjeu à la fois économique, politique et de sécurité nationale.",
+        say: "La souveraineté numérique est devenue un enjeu géopolitique majeur.",
+        tags: ["c1-technology"],
+      },
+      {
+        slug: "fr-c1-133-surveillance-capitalism",
+        cardType: "grammar",
+        prompt: "Qu'est-ce que le capitalisme de surveillance?",
+        shortAnswer: "Un modèle économique où la collecte massive de données personnelles devient la ressource principale de valeur pour les entreprises.",
+        answer: "Un concept théorique précis, pas simplement une critique générale de la publicité en ligne.",
+        say: "Le capitalisme de surveillance repose sur la collecte massive de données.",
+        tags: ["c1-technology"],
+      },
+      {
+        slug: "fr-c1-133-algorithmic-autonomy",
+        cardType: "grammar",
+        prompt: "L'autonomisation algorithmique est-elle nécessairement positive?",
+        shortAnswer: "Non — elle peut être positive ou négative selon le contexte, pas un phénomène intrinsèquement bon ou mauvais.",
+        answer: "Une analyse nuancée évite de juger ce concept de façon absolue.",
+        say: "L'autonomisation algorithmique peut émanciper ou aliéner selon le contexte.",
+        tags: ["c1-technology"],
+      },
+      {
+        slug: "fr-c1-133-mass-surveillance",
+        cardType: "grammar",
+        prompt: "Quelle tension la surveillance de masse soulève-t-elle?",
+        shortAnswer: "Entre la sécurité qu'elle est censée garantir et les libertés individuelles qu'elle peut menacer.",
+        answer: "Un débat classique mais qui prend une nouvelle ampleur avec les technologies modernes.",
+        say: "La surveillance de masse pose des questions sur les libertés individuelles.",
+        tags: ["c1-technology"],
+      },
+    ],
+  },
 ];
