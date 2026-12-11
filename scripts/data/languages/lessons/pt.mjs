@@ -7,5 +7,6 @@
 // Russian through B1, then in Portuguese; examples always in Portuguese.
 
 import { a1 } from "./pt/a1.mjs";
+import { a2 } from "./pt/a2.mjs";
 
-export const ptLessons = [...a1];
+export const ptLessons = [...a1, ...a2];
