@@ -1528,4 +1528,576 @@ export const a1 = [
       },
     ],
   },
+  // ------------------------------------------------------------------ DE-A1-44
+  {
+    moduleId: "DE-A1-44",
+    goal: "Говорить о еде, чтении и поездках: глаголы, у которых в *du* и *er* меняется гласный корня (*fährt, isst, liest, nimmt*).",
+    body: `## Что меняется и где
+
+У части самых частых глаголов гласный корня меняется **только в du и er / sie / es**. Окончания обычные.
+
+| | fahren (a → ä) | essen (e → i) | lesen (e → ie) | nehmen (e → i) |
+|---|---|---|---|---|
+| ich | fahre | esse | lese | nehme |
+| du | f**ä**hrst | **i**sst | l**ie**st | n**imm**st |
+| er, sie, es | f**ä**hrt | **i**sst | l**ie**st | n**imm**t |
+| wir | fahren | essen | lesen | nehmen |
+| ihr | fahrt | esst | lest | nehmt |
+| sie / Sie | fahren | essen | lesen | nehmen |
+
+- **a → ä**: *fahren, schlafen* → *du schläfst*; **au → äu**: *laufen* → *er läuft*.
+- **e → i**: *essen, sprechen* (*du sprichst*), *treffen* (*er trifft*), *geben* (*er gibt* — отсюда *es gibt*).
+- **e → ie** (долгое): *lesen, sehen* (*du siehst*).
+- *du isst, du liest* — окончание только **-t**: основа уже на -s.
+- *nehmen* меняет и согласные: *du nimmst, er nimmt*.
+
+## Почему
+
+В древневерхненемецком окончания 2-го и 3-го лица начинались с **i**: *faris → feris, ferit*; *nimis, nimit*. Этот *i* «подтягивал» гласный корня к себе — то же самое явление, что дало EN *man → men*, *food → feed*. Окончания потом стёрлись, а изменённый гласный остался.
+
+Поэтому это не исключения «просто так»: меняется только та гласная, которую мог подвинуть *i*.
+
+## Примеры
+
+- *Was isst du?* — *Ich esse Brot und Fisch.*
+- *Er isst kein Fleisch.*
+- *Meine Mutter liest die Zeitung.*
+- *Sprichst du Englisch?*
+- *Ich nehme den Bus. Mein Bruder nimmt das Auto.*
+- *Der Zug fährt nach München.*
+- *Das Kind schläft.*
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| fahren, du fährst | ехать |
+| essen, du isst | есть |
+| lesen, du liest | читать |
+| nehmen, du nimmst | брать |
+| sprechen, du sprichst | говорить |
+| sehen, du siehst | видеть, смотреть |
+| schlafen, du schläfst | спать |
+| laufen, du läufst | бегать, идти |
+| treffen, du triffst | встречать |
+| das Brot, der Fisch, das Fleisch | хлеб, рыба, мясо |
+| das Obst, das Gemüse | фрукты, овощи |
+| die Zeitung, der Film, der Bus | газета, фильм, автобус |
+| viel | много |`,
+    traps: `- **Меняется только du и er**: *wir fahren*, *ihr fahrt* — без умлаута.
+- **du isst / du liest**: не ~~du issst~~, не ~~du liesst~~.
+- **er ist ≠ er isst**: звучат одинаково, но *ist* — «есть, является», *isst* — «ест».
+- **nimmt**, не ~~nehmt~~ (*ihr nehmt* — только для «вы»).
+- **das Obst** — всегда ед. число: «фрукты» как одно целое.
+- **sehen** — ie читается как долгое «и»: *er sieht* [зиːт].
+- **essen** (есть) и **das Essen** (еда) различаются заглавной буквой.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Назовите инфинитив и переведите: *er nimmt, du siehst, sie läuft, er trifft, du sprichst, es gibt*.",
+        reference: "*nehmen* — он берёт; *sehen* — ты видишь; *laufen* — она бежит; *treffen* — он встречает; *sprechen* — ты говоришь; *geben* — имеется (буквально «оно даёт»).",
+        points: ["инфинитив восстанавливается без изменения гласного", "перевод лица"],
+      },
+      {
+        kind: "transform",
+        prompt: "Замените *ich* на *er*: 1) Ich esse Fisch. 2) Ich fahre Bus. 3) Ich lese die Zeitung. 4) Ich nehme den Kaffee. 5) Ich schlafe viel.",
+        reference: "1) *Er isst Fisch.* 2) *Er fährt Bus.* 3) *Er liest die Zeitung.* 4) *Er nimmt den Kaffee.* 5) *Er schläft viel.*",
+        points: ["isst, fährt, liest, nimmt, schläft"],
+      },
+      {
+        kind: "produce",
+        prompt: "Напишите 4 фразы о том, что кто-то в вашей семье ест, читает, смотрит и на чём ездит.",
+        reference: "Например: *Meine Mutter isst viel Gemüse. Mein Vater liest die Zeitung. Meine Schwester sieht einen Film. Mein Bruder fährt Auto.*",
+        points: ["изменённый гласный в 3-м лице", "притяжательное по роду", "Akkusativ: einen Film"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Что ты ешь? Мой брат не ест мяса. Ты говоришь по-английски? Я беру автобус, а моя жена берёт машину.»",
+        reference: "*Was isst du? Mein Bruder isst kein Fleisch. Sprichst du Englisch? Ich nehme den Bus, aber meine Frau nimmt das Auto.*",
+        points: ["isst, sprichst, nimmt", "kein Fleisch", "den Bus — Akkusativ"],
+      },
+      {
+        kind: "speak",
+        prompt: "Goethe A1, Sprechen, Teil 2, тема *Essen und Trinken*. Нажмите «Диктовать»: задайте два вопроса на *du* и ответьте на них о себе.",
+        reference: "*Was isst du? Trinkst du Kaffee? — Ich esse viel Obst und Brot. Ich trinke Tee, aber keinen Kaffee.*",
+        points: ["вопрос с isst на du", "ответ в 1-м лице без изменения гласного", "kein / keinen для отрицания"],
+      },
+    ],
+    cards: [
+      {
+        slug: "de-a1-44-where",
+        cardType: "grammar",
+        prompt: "В каких лицах меняется гласный у «fahren, essen, lesen»?",
+        shortAnswer: "Только в *du* и *er / sie / es*: *du fährst, er isst, sie liest*.",
+        answer: `Остальные формы обычные: *ich fahre, wir fahren, ihr fahrt*.
+
+Типы: a → ä, au → äu, e → i, e → ie.`,
+        say: "ich fahre, du fährst, er fährt, wir fahren",
+        tags: ["verbs"],
+      },
+      {
+        slug: "de-a1-44-why-umlaut",
+        cardType: "etymology",
+        prompt: "Почему «er fährt», а не «er fahrt»?",
+        shortAnswer: "В древности окончание начиналось с *i* и подтянуло гласный корня — тот же умлаут, что в EN *man → men*.",
+        answer: `Древневерхненемецкое *ferit* «едет» из более раннего *\\*farit*: *i* следующего слога сдвинул *a* к *e* (сегодня пишут *ä*).
+
+Окончание потом стёрлось, а гласный остался.`,
+        etymologyBridge: { root: "PGmc *faraną «ехать»", en: "fare, ferry; man → men (тот же умлаут)", phoneticRule: "i-умлаут: a → e/ä перед i" },
+        say: "er fährt",
+        tags: ["umlaut", "etymology"],
+      },
+      {
+        slug: "de-a1-44-nehmen",
+        cardType: "grammar",
+        prompt: "Проспрягайте «nehmen» в du и er.",
+        shortAnswer: "*du nimmst, er nimmt* — меняются и гласный, и согласные.",
+        answer: `*ich nehme, du nimmst, er nimmt, wir nehmen, ihr nehmt, sie nehmen*.
+
+*Ich nehme den Bus* — «поеду на автобусе»; в магазине *Ich nehme das* — «беру».`,
+        say: "ich nehme, du nimmst, er nimmt",
+        tags: ["verbs"],
+      },
+      {
+        slug: "de-a1-44-ist-isst",
+        cardType: "pronunciation",
+        prompt: "«er ist» и «er isst» — в чём разница?",
+        shortAnswer: "Звучат одинаково [ɪst]; *ist* — «является», *isst* — «ест» (*essen*).",
+        answer: `*Er ist Arzt.* — Он врач. *Er isst Fisch.* — Он ест рыбу.
+
+Русское «есть» тоже совмещает оба значения: *\\*h₁es-* «быть» и *\\*h₁ed-* «есть» в русском совпали по звучанию.`,
+        say: "Er ist Arzt. Er isst Fisch.",
+        tags: ["pronunciation"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ DE-A1-06
+  {
+    moduleId: "DE-A1-06",
+    goal: "Спрашивать и отвечать: вопросы с W-словом и без него, *ja / nein / doch*, и выбор между *nicht* и *kein*.",
+    body: `## Вопрос с W-словом
+
+Вопросительное слово — первое, глагол — **второй** (то же правило V2).
+
+| Слово | Значение | Пример |
+|---|---|---|
+| wer | кто | *Wer ist das?* |
+| wen | кого | *Wen besuchst du?* |
+| was | что | *Was liest du?* |
+| wo | где | *Wo wohnst du?* |
+| wohin | куда | *Wohin fährst du?* |
+| woher | откуда | *Woher kommen Sie?* |
+| wann | когда | *Wann kommt der Zug?* |
+| wie | как | *Wie heißen Sie?* |
+| wie viel | сколько | *Wie viel kostet das?* |
+| warum | почему | *Warum lernst du Deutsch?* |
+
+*wer / wen* — та же пара, что «кто / кого». *wo / wohin / woher* различаются, как «где / куда / откуда».
+
+Немецкие *w-* — это английские *wh-* и русские «к-»: всё из индоевропейского *\\*kʷ-* (лат. *quis*, *quando*).
+
+## Вопрос без W-слова
+
+Глагол встаёт **первым**: *Kommst du? Haben Sie Kinder? Ist das dein Auto?*
+
+## ja, nein, doch
+
+- На обычный вопрос: *ja* или *nein*.
+- На вопрос с отрицанием, когда ответ «нет, как раз да» — **doch**:
+  *Hast du kein Auto?* — ***Doch**, ich habe ein Auto.*
+
+В русском эту роль играет «нет, есть» или «почему же», во французском — *si*.
+
+## nicht или kein
+
+- **kein** отрицает существительное, у которого было бы *ein* или не было артикля: *Ich habe **kein** Auto. Er isst **kein** Fleisch.*
+- **nicht** отрицает всё остальное: глагол, прилагательное, имя, существительное с *der / mein*.
+  *Ich komme **nicht**. Das ist **nicht** gut. Das ist **nicht** mein Bruder.*
+
+Где стоит *nicht*: если отрицается вся фраза — в конце (*Ich verstehe das nicht*); если одно слово, прилагательное или место — прямо перед ним (*Ich wohne nicht in Berlin*).
+
+## ein или der
+
+*ein* — когда предмет появляется впервые, *der* — когда уже известен: *Ich habe **ein** Auto. **Das** Auto ist neu.* По-русски это передаёт порядок слов или «этот».
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| wer, wen, was | кто, кого, что |
+| wo, wohin, woher | где, куда, откуда |
+| wann, warum | когда, почему |
+| wie, wie viel | как, сколько |
+| nicht | не |
+| doch | нет, наоборот да |
+| morgen | завтра |
+| Warum nicht? | Почему бы и нет? |`,
+    traps: `- **wer ≠ где**: *wer* — «кто» (не EN *where*), «где» — *wo*.
+- **wo / wohin**: *Wo wohnst du?*, но *Wohin fährst du?*
+- **nicht ein → kein**: не ~~Ich habe nicht ein Auto~~.
+- **nicht** не стоит перед глаголом, как русское «не»: *Ich komme nicht*, не ~~Ich nicht komme~~.
+- **doch** на отрицательный вопрос: ответ *ja* здесь прозвучит странно.
+- **morgen** (завтра) и **der Morgen** (утро) — различаются заглавной буквой.
+- В вопросе нет аналога EN *do*: *Kommst du?*, а не ~~Tust du kommen?~~`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Переведите вопросы: *Wer ist das? Wo arbeitet er? Wohin fährt der Bus? Woher kommt deine Frau? Wann kommst du?*",
+        reference: "Кто это? Где он работает? Куда едет автобус? Откуда твоя жена? Когда ты придёшь?",
+        points: ["wer — кто", "wo / wohin / woher", "wann — когда"],
+      },
+      {
+        kind: "transform",
+        prompt: "Сделайте отрицательными: 1) Ich habe ein Auto. 2) Das ist gut. 3) Er isst Fleisch. 4) Ich komme. 5) Das ist mein Handy.",
+        reference: "1) *Ich habe kein Auto.* 2) *Das ist nicht gut.* 3) *Er isst kein Fleisch.* 4) *Ich komme nicht.* 5) *Das ist nicht mein Handy.*",
+        points: ["kein при ein и без артикля", "nicht при прилагательном, глаголе, притяжательном"],
+      },
+      {
+        kind: "produce",
+        prompt: "Задайте вопросы к ответам: 1) *Ich wohne in Wien.* 2) *Ich heiße Anna.* 3) *Ich lerne Deutsch.* 4) *Ja, ich habe Geschwister.* (на du)",
+        reference: "1) *Wo wohnst du?* 2) *Wie heißt du?* 3) *Was lernst du?* 4) *Hast du Geschwister?*",
+        points: ["W-слово первое, глагол второй", "в общем вопросе глагол первый"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Куда ты едешь завтра? Почему ты не ешь мясо? У тебя нет машины? — Нет, есть, у меня есть машина.»",
+        reference: "*Wohin fährst du morgen? Warum isst du kein Fleisch? Hast du kein Auto? — Doch, ich habe ein Auto.*",
+        points: ["wohin", "kein Fleisch, kein Auto", "doch"],
+      },
+      {
+        kind: "speak",
+        prompt: "Goethe A1, Sprechen, Teil 2, тема *Wohnen und Arbeit*. Нажмите «Диктовать»: задайте на *Sie* три вопроса с разными W-словами и один без W-слова.",
+        reference: "*Wo wohnen Sie? Was sind Sie von Beruf? Wann arbeiten Sie? Haben Sie Kinder?*",
+        points: ["три разных W-слова", "общий вопрос с глаголом на первом месте", "Sie и форма глагола на -en"],
+      },
+    ],
+    cards: [
+      {
+        slug: "de-a1-06-w-words",
+        cardType: "grammar",
+        prompt: "«Где, куда, откуда» по-немецки?",
+        shortAnswer: "*wo, wohin, woher*.",
+        answer: `*Wo wohnst du? Wohin fährst du? Woher kommst du?*
+
+*hin* — «туда», *her* — «сюда».`,
+        say: "wo, wohin, woher",
+        tags: ["questions"],
+      },
+      {
+        slug: "de-a1-06-wer-wo",
+        cardType: "false-friend",
+        prompt: "Что значат «wer» и «wo»?",
+        shortAnswer: "*wer* — кто, *wo* — где. Не путать с EN *where* и *who*.",
+        answer: `*wer* звучит как EN *where*, но значит *who*; *wo* похоже на *who*, а значит *where*.
+
+Оба из *\\*kʷ-*, как русские «кто», «где».`,
+        say: "Wer ist das? Wo ist er?",
+        tags: ["false-friends", "questions"],
+      },
+      {
+        slug: "de-a1-06-nicht-kein",
+        cardType: "grammar",
+        prompt: "Когда «nicht», а когда «kein»?",
+        shortAnswer: "*kein* — вместо *ein* или перед существительным без артикля; *nicht* — во всех остальных случаях.",
+        answer: `- *Ich habe kein Auto.*
+- *Das ist nicht gut.*
+- *Ich komme nicht.*
+- *Das ist nicht mein Auto.*`,
+        say: "Ich habe kein Auto. Das ist nicht gut.",
+        tags: ["negation"],
+      },
+      {
+        slug: "de-a1-06-doch",
+        cardType: "dialogue",
+        prompt: "«Du hast kein Auto?» — как сказать «нет, есть»?",
+        shortAnswer: "*Doch! Ich habe ein Auto.*",
+        answer: `*doch* опровергает отрицание в вопросе. *ja* на отрицательный вопрос звучит неясно, *nein* подтверждает: «да, нет машины».`,
+        say: "Hast du kein Auto? Doch, ich habe ein Auto.",
+        tags: ["questions"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ DE-A1-45
+  {
+    moduleId: "DE-A1-45",
+    goal: "Купить еду и одежду: количество, цена, цвет и размер.",
+    body: `## Количество: без «of» и без родительного
+
+После меры стоит просто название: **ein Kilo Äpfel** — килограмм яблок, **eine Flasche Wasser** — бутылка воды.
+
+| | |
+|---|---|
+| ein Kilo | килограмм |
+| ein Pfund | полкило (500 г) |
+| 200 Gramm | 200 граммов |
+| ein Liter | литр |
+| eine Flasche, zwei Flaschen | бутылка |
+| eine Packung, zwei Packungen | упаковка |
+
+Меры мужского и среднего рода не меняются по числу: *zwei Kilo, drei Pfund, fünf Euro*. Женские — меняются: *zwei Flaschen*.
+
+*Pfund* — раннее заимствование из лат. *pondō* «весом»: в нём виден второй сдвиг *p → pf*. То же слово — EN *pound* и русский «пуд».
+
+## В магазине
+
+- *Ich möchte ein Kilo Kartoffeln.*
+- *Was kostet der Käse?* — *Was kosten die Eier?* (мн. ч. — *kosten*)
+- *Ich nehme das.* — Беру.
+- *Sonst noch etwas?* — Что-нибудь ещё?
+- *Nein, danke. Das ist alles.*
+- *Wo ist die Kasse?*
+
+## Цвета и размер
+
+*rot, blau, grün, gelb, schwarz, weiß, braun, grau* — после *sein* без окончаний: *Die Jacke ist blau.*
+
+- *Haben Sie die Hose in Blau?*
+- *Welche Größe haben Sie?* — *Größe 38 / M.*
+- *Die Schuhe sind **zu** groß.* — Туфли велики. (*zu* — «слишком»)
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| die Milch, der Käse, das Ei (die Eier) | молоко, сыр, яйцо |
+| die Tomate, die Kartoffel | помидор, картофель |
+| die Flasche, die Packung | бутылка, упаковка |
+| das Kilo, das Pfund, das Gramm, der Liter | меры |
+| die Hose, das Hemd, die Jacke | брюки, рубашка, куртка |
+| das Kleid, der Pullover, die Schuhe | платье, свитер, обувь |
+| rot, blau, grün, gelb | красный, синий, зелёный, жёлтый |
+| schwarz, weiß, braun, grau | чёрный, белый, коричневый, серый |
+| groß, klein | большой, маленький |
+| die Größe | размер |
+| welche | какая |
+| zu (groß) | слишком |
+| kosten | стоить |
+| die Kasse | касса |
+| Sonst noch etwas? Das ist alles. | Что-то ещё? Это всё. |`,
+    traps: `- **ein Kilo Äpfel**, не ~~ein Kilo von Äpfel~~.
+- **zwei Kilo, drei Euro** — без множественного.
+- **die Hose** — в немецком брюки в единственном числе: *Die Hose ist neu.*
+- **die Jacke** — куртка или пиджак, не «жакет» в узком смысле.
+- **kostet / kosten**: *Die Eier kosten 3 Euro.*
+- **Kartoffel** — ударение на *-tof-*; женский род.
+- **zu groß** — «слишком большой»; «очень большой» — *sehr groß*.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Что покупают? *zwei Flaschen Milch, ein Pfund Tomaten, 200 Gramm Käse, eine Packung Tee*.",
+        reference: "Две бутылки молока; полкило помидоров; 200 граммов сыра; упаковку чая.",
+        points: ["Pfund — 500 г", "название после меры без предлога"],
+      },
+      {
+        kind: "transform",
+        prompt: "Поставьте во множественное и согласуйте: 1) eine Flasche → drei … 2) ein Kilo → zwei … 3) Das Ei kostet … → Die … 4) ein Euro → fünf …",
+        reference: "1) *drei Flaschen*; 2) *zwei Kilo*; 3) *Die Eier kosten …*; 4) *fünf Euro*.",
+        points: ["Flaschen, но Kilo и Euro без изменения", "kosten во мн. ч."],
+      },
+      {
+        kind: "produce",
+        prompt: "Вы покупаете одежду. Напишите 4 фразы: что ищете, какой цвет, какой размер и что не подходит.",
+        reference: "Например: *Ich suche eine Jacke. Haben Sie die Jacke in Schwarz? Ich habe Größe M. Die Jacke ist zu klein.*",
+        points: ["eine Jacke — Akkusativ", "цвет через in …", "zu + прилагательное"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Мне килограмм картофеля и бутылку молока, пожалуйста. Сколько стоят яйца? Это всё, спасибо.»",
+        reference: "*Ich möchte ein Kilo Kartoffeln und eine Flasche Milch, bitte. Was kosten die Eier? Das ist alles, danke.*",
+        points: ["ein Kilo Kartoffeln", "was kosten — мн. ч.", "Das ist alles"],
+      },
+      {
+        kind: "speak",
+        prompt: "Goethe A1, Sprechen, Teil 3 (просьбы). Нажмите «Диктовать» и разыграйте покупку: поприветствуйте, попросите два товара с количеством, спросите цену, попрощайтесь.",
+        reference: "*Guten Tag! Ich möchte ein Pfund Tomaten und 200 Gramm Käse, bitte. Was kostet das? Danke. Auf Wiedersehen!*",
+        points: ["приветствие и прощание", "два товара с мерой", "вопрос о цене"],
+      },
+    ],
+    cards: [
+      {
+        slug: "de-a1-45-quantity",
+        cardType: "grammar",
+        prompt: "«Килограмм яблок» и «две бутылки воды» по-немецки?",
+        shortAnswer: "*ein Kilo Äpfel*, *zwei Flaschen Wasser* — без предлога и без родительного.",
+        answer: `Мужские и средние меры не меняются по числу (*zwei Kilo*), женские меняются (*zwei Flaschen*).`,
+        say: "ein Kilo Äpfel, zwei Flaschen Wasser",
+        tags: ["shopping"],
+      },
+      {
+        slug: "de-a1-45-pfund",
+        cardType: "etymology",
+        prompt: "Что такое «ein Pfund» и откуда слово?",
+        shortAnswer: "500 граммов; из лат. *pondō*, родня EN *pound* и русскому «пуд».",
+        answer: `Заимствовано германцами рано, поэтому прошло второй сдвиг: *p → pf*.
+
+Русское «пуд» пришло из древнескандинавского *pund*.`,
+        etymologyBridge: { root: "лат. pondō «весом»", ru: "пуд", en: "pound", phoneticRule: "p → pf" },
+        say: "ein Pfund Tomaten",
+        tags: ["shopping", "etymology"],
+      },
+      {
+        slug: "de-a1-45-prices",
+        cardType: "dialogue",
+        prompt: "Фразы покупателя: спросить цену, взять, закончить.",
+        shortAnswer: "*Was kostet das? Ich nehme das. Das ist alles, danke.*",
+        answer: `Продавец спросит *Sonst noch etwas?* — «что-нибудь ещё?»`,
+        say: "Was kostet das? Ich nehme das. Das ist alles, danke.",
+        tags: ["shopping"],
+      },
+      {
+        slug: "de-a1-45-zu-sehr",
+        cardType: "false-friend",
+        prompt: "«Zu groß» и «sehr groß» — в чём разница?",
+        shortAnswer: "*zu groß* — слишком большой (не подходит); *sehr groß* — очень большой.",
+        answer: `*Die Schuhe sind zu groß* — нужна меньшая пара. *Das Haus ist sehr groß* — просто большой.
+
+*zu* родственно EN *too* и *to*.`,
+        say: "Die Schuhe sind zu groß.",
+        tags: ["shopping"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ DE-A1-46
+  {
+    moduleId: "DE-A1-46",
+    goal: "Описать квартиру и понять простое объявление о съёме.",
+    body: `## Комнаты и мебель
+
+| Комнаты | Мебель и техника |
+|---|---|
+| das Wohnzimmer — гостиная | das Sofa — диван |
+| das Schlafzimmer — спальня | das Bett — кровать |
+| das Kinderzimmer — детская | der Schrank — шкаф |
+| die Küche — кухня | der Kühlschrank — холодильник |
+| das Bad — ванная | das Regal — полка, стеллаж |
+| der Flur — коридор | der Tisch, der Stuhl — стол, стул |
+| der Balkon — балкон | die Lampe — лампа |
+
+Немецкий склеивает слова: *Schlaf + Zimmer*, *kühl + Schrank*. Род берётся от **последней** части: *das Zimmer → das Wohnzimmer*, *der Schrank → der Kühlschrank*.
+
+*Zimmer* родственно EN *timber*: сначала «дерево для постройки», потом «деревянная постройка, комната».
+
+## Прилагательное после sein — без окончаний
+
+*Die Küche ist **hell**. Das Bad ist **klein**. Die Zimmer sind **ruhig**.*
+
+В русском краткая и полная формы меняются по роду («тиха», «тих»), а немецкое прилагательное после *sein* не меняется вообще.
+
+Пары: *hell — dunkel, groß — klein, teuer — billig, neu — alt, ruhig — laut*.
+
+## Что в квартире
+
+*Meine Wohnung hat drei Zimmer. Es gibt einen Balkon, aber keinen Flur.* (после *hat* и *es gibt* — Akkusativ)
+
+## Объявление
+
+> 2-Zi-Wohnung, 55 m², Balkon, EBK, KM 700 € + NK 150 €, ab sofort
+
+| Сокращение | Значение |
+|---|---|
+| Zi (Zimmer) | комнаты; кухня и ванная не считаются |
+| m² (Quadratmeter) | квадратные метры |
+| EBK (Einbauküche) | встроенная кухня |
+| KM (Kaltmiete) | аренда без расходов |
+| NK (Nebenkosten) | коммунальные расходы |
+| WM (Warmmiete) | аренда с расходами |
+| ab sofort | с сегодняшнего дня, сразу |
+
+Сколько комнат — *Wie viele Zimmer?*
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| das Zimmer | комната |
+| das Wohnzimmer, das Schlafzimmer, das Kinderzimmer | гостиная, спальня, детская |
+| die Küche, das Bad, der Flur, der Balkon | кухня, ванная, коридор, балкон |
+| das Sofa, das Bett, der Schrank, das Regal, der Kühlschrank | мебель и техника |
+| die Miete | арендная плата |
+| hell, dunkel | светлый, тёмный |
+| teuer, billig | дорогой, дешёвый |
+| ruhig, laut | тихий, шумный |
+| gemütlich | уютный |
+| ab sofort | сразу, с этого дня |`,
+    traps: `- **die Küche** (кухня) и **der Kuchen** (пирог): разные гласные.
+- **Род по последней части**: *der Kühlschrank*, *das Schlafzimmer*.
+- **die Wohnung ist hell**, без окончания: не ~~helle~~.
+- **2-Zimmer-Wohnung** — «двушка»: считаются только комнаты.
+- **KM — не километры** в объявлении, а *Kaltmiete*.
+- **die Miete** [ˈmiːtə] — аренда, не путать с EN *meet*.
+- **billig** может звучать как «дешёвка»: о качестве говорите осторожно.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Прочитайте: *3-Zi-Wohnung, 80 m², Balkon, EBK, WM 1100 €, ab sofort*. Сколько комнат, какая площадь, входит ли в цену коммуналка и когда можно въехать?",
+        reference: "Три комнаты (кухня и ванная сверх того), 80 кв. м, есть балкон и встроенная кухня; 1100 € — тёплая аренда, расходы входят; въехать можно сразу.",
+        points: ["Zi — только комнаты", "WM — с расходами", "ab sofort"],
+      },
+      {
+        kind: "transform",
+        prompt: "Скажите наоборот, через противоположное прилагательное: 1) Die Küche ist hell. 2) Die Wohnung ist teuer. 3) Das Zimmer ist klein. 4) Das Haus ist alt. 5) Die Wohnung ist ruhig.",
+        reference: "1) *dunkel*; 2) *billig*; 3) *groß*; 4) *neu*; 5) *laut*.",
+        points: ["пары прилагательных", "без окончаний"],
+      },
+      {
+        kind: "produce",
+        prompt: "Опишите свою квартиру в 5 фразах: сколько комнат, что есть и чего нет, какая она.",
+        reference: "Например: *Meine Wohnung hat zwei Zimmer. Es gibt eine Küche und ein Bad. Es gibt keinen Balkon. Das Wohnzimmer ist groß und hell. Die Wohnung ist gemütlich.*",
+        points: ["hat / es gibt + Akkusativ", "keinen Balkon", "прилагательные после sein без окончаний"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Моя квартира новая. Она маленькая, но уютная. В ней есть кухня и балкон. У меня нет холодильника. Аренда не дорогая.»",
+        reference: "*Meine Wohnung ist neu. Sie ist klein, aber gemütlich. Es gibt eine Küche und einen Balkon. Ich habe keinen Kühlschrank. Die Miete ist nicht teuer.*",
+        points: ["sie для die Wohnung", "einen Balkon, keinen Kühlschrank", "nicht teuer"],
+      },
+      {
+        kind: "speak",
+        prompt: "Goethe A1, Sprechen, Teil 2, тема *Wohnen*, карточки *Zimmer? Küche? Miete?* Нажмите «Диктовать»: задайте по вопросу на *Sie* и ответьте о себе.",
+        reference: "*Wie viele Zimmer hat Ihre Wohnung? Ist Ihre Küche groß? Ist die Miete teuer? — Meine Wohnung hat zwei Zimmer. Die Küche ist klein. Die Miete ist nicht teuer.*",
+        points: ["три вопроса", "Ihre / meine", "прилагательные без окончаний"],
+      },
+    ],
+    cards: [
+      {
+        slug: "de-a1-46-compounds",
+        cardType: "grammar",
+        prompt: "Какого рода «Kühlschrank» и почему?",
+        shortAnswer: "*der* — род сложного слова берётся от последней части (*der Schrank*).",
+        answer: `*das Zimmer → das Schlafzimmer*, *der Schrank → der Kühlschrank*, *die Küche → die Einbauküche*.`,
+        say: "der Kühlschrank, das Schlafzimmer",
+        tags: ["compounds", "gender"],
+      },
+      {
+        slug: "de-a1-46-zimmer-timber",
+        cardType: "etymology",
+        prompt: "С каким английским словом родственно «Zimmer»?",
+        shortAnswer: "*timber* — строевой лес.",
+        answer: `Прагерманское *\\*timbrą* «строение, строевое дерево». В немецком: *t → z* (как *ten — zehn*) и значение «комната».`,
+        etymologyBridge: { root: "PGmc *timbrą", en: "timber", phoneticRule: "t → z" },
+        say: "das Zimmer",
+        tags: ["etymology", "home"],
+      },
+      {
+        slug: "de-a1-46-advert",
+        cardType: "grammar",
+        prompt: "Что значат «KM», «NK», «WM» в объявлении о квартире?",
+        shortAnswer: "*Kaltmiete* — аренда без расходов, *Nebenkosten* — расходы, *Warmmiete* — всё вместе.",
+        answer: `*KM + NK = WM*. *EBK* — встроенная кухня, *Zi* — комнаты.`,
+        say: "Kaltmiete, Nebenkosten, Warmmiete",
+        tags: ["home", "reading"],
+      },
+      {
+        slug: "de-a1-46-kueche-kuchen",
+        cardType: "pronunciation",
+        prompt: "«die Küche» и «der Kuchen» — что есть что?",
+        shortAnswer: "*Küche* [ˈkʏçə] — кухня; *Kuchen* [ˈkuːxən] — пирог.",
+        answer: `Умлаут меняет и гласный, и звук *ch*: после *ü* мягкий [ç], после *u* — твёрдый [x].
+
+*Küche* — из поздней латыни *coquīna*; русское «кухня» пришло оттуда же через немецкий и польский.`,
+        say: "die Küche, der Kuchen",
+        tags: ["pronunciation"],
+      },
+    ],
+  },
 ];
