@@ -774,4 +774,634 @@ worth losing time on the rest.`,
       { slug: "en-c1-41-time-discipline", cardType: "grammar", prompt: "What should you do if you're stuck on one CAE reading question and time is limited?", shortAnswer: "Make a best guess and move on — don't let one hard question cost you the rest of the section.", answer: "Every CAE reading item is worth roughly the same; spending five extra minutes on one question you're unsure about costs far more than it could gain, if it means leaving later questions unanswered. Mark a reasoned guess and keep moving — you can return to it only if time remains at the end." },
     ],
   },
+
+  // ------------------------------------------------------------------ EN-C1-07
+  {
+    moduleId: "EN-C1-07",
+    goal: "Plan and write a C1 essay that weighs two points and reaches a justified view, in 220–260 words.",
+    body: `## The shape CAE Part 1 expects
+
+Every CAE Writing Part 1 essay follows the same skeleton, regardless of topic:
+
+1. **Introduction** (1–2 sentences): restate the question's issue, no opinion yet.
+2. **Point 1** (one paragraph): the strongest point for one side, with a reason and an example.
+3. **Point 2** (one paragraph): the strongest point for the other side (or a second point on the chosen side, if the task gives two notes to use), with a reason and an example.
+4. **Balanced evaluation** (closing paragraph): weigh the two points against each other and reach a clear, justified view — not a restatement of both sides with no conclusion.
+
+## Why "balanced" doesn't mean "neutral"
+
+A common C1 error is ending with *"there are good points on both sides"* — this
+scores poorly because it evaluates nothing. A balanced essay *acknowledges*
+both points fairly, then *judges* which matters more, and says why: *"While
+cost is a real concern, the long-term reliability gains outweigh it, because
+outages are far more expensive than the migration itself."*
+
+## A worked skeleton (topic: should companies move to microservices?)
+
+- Intro: *Whether to adopt a microservices architecture is a question many
+  engineering teams face as they scale.*
+- Point 1 (for): *Microservices allow teams to deploy independently…*
+- Point 2 (against): *However, the operational complexity of running dozens
+  of services should not be underestimated…*
+- Evaluation: *On balance, for a team past a certain size, the benefits of
+  independent deployment outweigh the added complexity, provided the team
+  invests in the tooling to manage it.*`,
+    traps: `- Ending with "both sides have good points" and no actual judgment — the task specifically requires a justified opinion, not a summary.
+- Writing two paragraphs of roughly equal length but with no connecting language between them — use a contrastive linker (*however, on the other hand, that said*) to signal the pivot.
+- Going under 220 or well over 260 words — CAE marks for task achievement partly on hitting the target length; too short under-develops, too long usually means losing focus.
+- Choosing two weak points instead of the two strongest ones — a C1 essay is judged on the quality of the argument, not the number of points raised.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Which closing sentence is a stronger C1 evaluation: A) 'Both sides have valid points, and it depends on the situation.' B) 'On balance, the reliability gains outweigh the added complexity, because outages cost far more than the migration itself.'",
+        reference: "B — it weighs the two points and reaches a specific, reasoned judgment; A evaluates nothing.",
+        points: ["recognizing that a real judgment, with a reason, is required"],
+      },
+      {
+        kind: "transform",
+        prompt: "Strengthen this weak evaluation into a proper C1 conclusion: 'In conclusion, there are pros and cons to remote work, and companies should think about what works for them.'",
+        reference: "For example: *On balance, remote work's productivity and retention gains outweigh the coordination costs, provided a company invests deliberately in async communication practices.*",
+        points: ["reaches a specific, justified conclusion", "names which factor outweighs the other, and why"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write a 3-sentence skeleton (intro, point 1, point 2) for an essay on a technical or workplace topic of your choice.",
+        reference: "For example: *Whether teams should adopt a four-day work week is increasingly debated. Proponents argue it improves focus and reduces burnout. Critics point out that client-facing teams may struggle to maintain coverage.*",
+        points: ["clear introduction stating the issue, no opinion yet", "one point per sentence, each with an implicit reason"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate this essay conclusion into English: «В итоге, преимущества перевешивают издержки, при условии что команда инвестирует в нужные инструменты.»",
+        reference: "*On balance, the benefits outweigh the costs, provided the team invests in the right tools.*",
+        points: ["on balance / overall as the evaluative opener", "outweigh for comparing the two sides", "provided that for the condition"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 30–40 seconds, give a spoken version of a balanced evaluation on a work-related question, reaching a clear, justified conclusion.",
+        reference: "For example: *Should we centralize our logging? There's a real cost in migration effort, but the current fragmented setup is already costing us hours in every incident. On balance, I'd say the migration pays for itself within a couple of major incidents.*",
+        points: ["states both sides fairly", "reaches a specific, reasoned conclusion, not a shrug"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-07-on-balance", cardType: "grammar", prompt: "What phrase signals a C1 essay's final, weighed judgment, as opposed to just restating both sides?", shortAnswer: "On balance / overall, followed by a specific stance and a reason.", answer: "«On balance» signals that you've weighed competing points and are about to state which outweighs the other — it's the standard opener for a CAE essay's evaluative conclusion, and its absence often correlates with a weak, non-committal ending." },
+      { slug: "en-c1-07-outweigh", cardType: "grammar", prompt: "What's the key verb for comparing the weight of two arguments in an essay conclusion?", shortAnswer: "Outweigh — «the benefits outweigh the costs».", answer: "«Outweigh» directly expresses that one factor matters more than another, which is exactly the judgment a balanced evaluation needs to make. It's more precise than «is better than» because it implies a genuine weighing of competing factors, not a simple preference." },
+      { slug: "en-c1-07-essay-skeleton", cardType: "grammar", prompt: "What are the four parts of a CAE Writing Part 1 essay?", shortAnswer: "Introduction (no opinion), Point 1, Point 2, balanced evaluation with a clear, justified view.", answer: "This fixed structure is what examiners expect and what makes an essay easy to follow under time pressure: restate the issue, present the strongest point on each side with a reason/example, then weigh them and commit to a specific conclusion." },
+      { slug: "en-c1-07-both-sides-trap", cardType: "grammar", prompt: "Why does ending an essay with «both sides have good points» score poorly at C1?", shortAnswer: "It describes the situation without evaluating it — the task explicitly asks for a justified opinion.", answer: "CAE Writing's task-achievement criterion specifically rewards reaching and justifying a position; a conclusion that only restates both sides fails to do the one thing the task requires, no matter how fluent the rest of the essay is." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-08
+  {
+    moduleId: "EN-C1-08",
+    goal: "Concede a point to an opposing argument without giving up your own position.",
+    body: `## Why concession matters
+
+Conceding a point first, then returning to your position, is more persuasive
+than ignoring the counter-argument — it signals you've considered it
+seriously, which makes your own conclusion more credible.
+
+| Structure | Example |
+|---|---|
+| **admittedly, …** | *Admittedly, the migration will take weeks. Even so, the current system can't scale past this quarter.* |
+| **while it is true that…, …** | *While it is true that the new framework has a learning curve, the productivity gains justify it within a month.* |
+| **granted, … yet …** | *Granted, rewriting the service is risky. Yet continuing to patch the legacy code is riskier still.* |
+| **it would be wrong to deny that…** | *It would be wrong to deny that on-call rotations are stressful; still, the alternative — one person carrying all incidents — is worse.* |
+| **there is some truth in the view that…** | *There is some truth in the view that microservices add complexity, but the alternative monolith had become unmaintainable.* |
+
+## The shape: concede, then pivot
+
+Each pattern has two parts: an honest concession, and a pivot word (*even so,
+yet, still, but*) that returns to your own point. Dropping the pivot leaves
+the concession standing alone, which reads as agreeing with the opposing view
+rather than countering it.`,
+    traps: `- Conceding a point and never pivoting back — without *even so / yet / still*, the sentence reads as simple agreement, undermining your own argument instead of strengthening it.
+- Overusing concession on every point, which makes your essay or argument sound unconvinced of its own conclusion — reserve it for the one or two strongest counter-arguments.
+- Using *granted* as a standalone sentence starter without the paired *yet*: *granted, it's risky* on its own is incomplete rhetorically, even if grammatically fine.
+- Confusing *admittedly* (conceding a fact) with *arguably* (asserting a debatable claim) — they do different jobs and aren't interchangeable.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Which sentence correctly concedes and then pivots back to a position? A) 'Admittedly, the migration is expensive.' B) 'Admittedly, the migration is expensive, yet the current system's downtime costs more.'",
+        reference: "B — it concedes the cost, then pivots back with 'yet' to the stronger counter-point; A concedes without returning to a position.",
+        points: ["recognizing that a concession needs a pivot word to be rhetorically complete"],
+      },
+      {
+        kind: "transform",
+        prompt: "Add a concession-and-pivot structure to strengthen this flat statement: 'The new process is slower. We should still use it.'",
+        reference: "For example: *Granted, the new process is slower. Yet it catches far more bugs before release, which is worth the extra time.*",
+        points: ["adds a genuine concession", "pivots back with a contrastive word", "gives a reason for the pivot"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write 2 sentences conceding a real counter-argument to a position you hold about work or technology, each using a different structure from this lesson's table.",
+        reference: "For example: *Admittedly, code review slows down shipping in the short term. While it is true that pair programming has a real cost in developer hours, the reduction in production bugs more than makes up for it.*",
+        points: ["two distinct concession structures used correctly", "each pivots back to a position with a reason"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate, using a concession structure: «Признаю, переход на новую систему займёт время. Но нынешняя система уже не справляется с нагрузкой.»",
+        reference: "*Admittedly, migrating to the new system will take time. Even so, the current system can no longer handle the load.*",
+        points: ["admittedly for the concession", "even so (or yet/still) for the pivot back"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 30–40 seconds, argue for a technical decision while explicitly conceding the strongest counter-argument against it, using at least one structure from this lesson.",
+        reference: "For example: *I think we should switch to the new queue system. Granted, the migration will cost us a sprint, and there's real risk in touching something that currently works. Yet the current system is already struggling under load, and that risk will only grow.*",
+        points: ["concedes a genuine, specific counter-argument", "pivots back to the position with a clear reason", "sounds persuasive, not evasive"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-08-concede-pivot", cardType: "grammar", prompt: "Why does a concession sentence need a pivot word like «yet» or «even so»?", shortAnswer: "Without it, the concession reads as agreement with the opposing view, not a step toward your own conclusion.", answer: "«Admittedly, X» on its own just states a fact favorable to the other side. Adding «yet Y» or «even so, Y» turns it into a rhetorical move: acknowledging X, then showing why Y still wins — which is what makes concession persuasive rather than self-undermining." },
+      { slug: "en-c1-08-admittedly-vs-arguably", cardType: "grammar", prompt: "What's the difference between «admittedly» and «arguably»?", shortAnswer: "«Admittedly» concedes a fact that's true; «arguably» asserts a debatable claim as if defending it.", answer: "«Admittedly, the migration is expensive» concedes an uncontroversial fact. «Arguably, the migration is overdue» puts forward a claim that invites disagreement, framed as reasonable. Confusing the two can make a concession sound like an assertion, or vice versa." },
+      { slug: "en-c1-08-granted-yet", cardType: "grammar", prompt: "What's the fixed pairing for «granted» in a concession-and-pivot sentence?", shortAnswer: "Granted, X. Yet Y. — «granted» almost always pairs with «yet» (or «still») for the pivot.", answer: "«Granted» is a strong concession marker that specifically sets up a «yet»/«still» pivot; using it without a clear pivot leaves the sentence rhetorically unfinished, even if each half is grammatical on its own." },
+      { slug: "en-c1-08-there-is-some-truth", cardType: "grammar", prompt: "What does «there is some truth in the view that X» signal about how much you agree with X?", shortAnswer: "Partial agreement — enough to take X seriously, not enough to accept it fully.", answer: "This hedge concedes that a view has partial validity without fully endorsing it, which is useful when a counter-argument is reasonable but not strong enough to change your overall position — a more measured concession than «admittedly»." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-42
+  {
+    moduleId: "EN-C1-42",
+    goal: "Use the subjunctive and other formal written structures correctly: insist that he be, were it not for, should you need.",
+    body: `## The subjunctive survives in formal English
+
+Russian has no direct equivalent of the English subjunctive, which is why it's
+easy to miss — but it's required, not optional, in certain fixed formal
+patterns.
+
+| Structure | Form | Example |
+|---|---|---|
+| **insist / demand / recommend that + subjunctive** | base form, no -s, no "should" needed (though "should" is also acceptable, mainly British) | *We insist that the fix be deployed today.* (not "is deployed") |
+| **were it not for…** | inverted, formal conditional | *Were it not for the on-call engineer, the outage would have lasted hours.* |
+| **had it not been for…** | past version of the above | *Had it not been for the backup, we would have lost the data.* |
+| **should you need…** | inverted conditional, formal/written | *Should you need further details, please contact the on-call team.* |
+| **it is essential/vital/important that + subjunctive** | base form | *It is essential that everyone be notified before the change.* |
+
+## Why it's worth learning for writing, not speech
+
+These structures are almost exclusively written and formal — a design doc, an
+RFC, a formal email, a contract. Using "were it not for" in casual conversation
+sounds stiff; using "if it wasn't for" in a formal proposal sounds too casual.
+Match the register to the medium.`,
+    traps: `- Conjugating the subjunctive like a normal present tense: *we insist that he submits the report* should be *we insist that he **submit** the report* — no -s, regardless of the subject.
+- Confusing *were it not for* (present/general) with *had it not been for* (specifically past) — they're not interchangeable tenses.
+- Using *should you need* only in writing and expecting it to sound natural spoken aloud casually — it's correct, just registrally mismatched outside formal contexts.
+- Forgetting the inversion in *should you need* and *were it not for* — these only work with the auxiliary/verb fronted; *you should need* and *it were not for* are not the same structure.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Choose the correct subjunctive form: 1) We recommend that the server (is / be) restarted during the maintenance window. 2) (Were it not for / If it wasn't for) the backup, we'd have lost everything — which register fits a formal incident report? 3) (Should you need / If you need) more time, let us know — which is more formal?",
+        reference: "1) be; 2) 'Were it not for' is the formal register fit for an incident report; 3) 'Should you need' is the more formal option.",
+        points: ["be, not is, after recommend that", "were it not for as the formal register choice", "should you need as the more formal inverted form"],
+      },
+      {
+        kind: "transform",
+        prompt: "Rewrite in the correct subjunctive or formal inverted form: 1) It's important that everyone knows about the change. 2) If it wasn't for the monitoring alert, we wouldn't have caught this. 3) If you need help, contact support.",
+        reference: "1) *It's important that everyone know about the change.* 2) *Were it not for the monitoring alert, we wouldn't have caught this.* 3) *Should you need help, contact support.*",
+        points: ["know, not knows, after it's important that", "were it not for, correctly inverted", "should you need, correctly inverted"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write 2 formal sentences for a written document (an RFC, incident report, or formal email), each using a different structure from this lesson.",
+        reference: "For example: *We recommend that the migration be scheduled outside business hours. Had it not been for the rollback plan, the incident would have lasted considerably longer.*",
+        points: ["two distinct formal structures used correctly", "appropriate written, formal register", "correct subjunctive/inversion grammar"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into formal written English: «Мы настаиваем, чтобы отчёт был подан сегодня. Если бы не резервная копия, мы бы потеряли все данные.»",
+        reference: "*We insist that the report be submitted today. Had it not been for the backup, we would have lost all the data.*",
+        points: ["be submitted, subjunctive after insist that", "had it not been for, correctly inverted past form"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 30–40 seconds, deliver a short formal statement (as if reading part of a report aloud) using at least two structures from this lesson.",
+        reference: "For example: *It is essential that the rollback plan be tested before every major release. Had it not been for last month's near-miss, this requirement might not exist today. Should any team need an exception, they must get sign-off from the lead.*",
+        points: ["two or more correctly used formal structures", "subjunctive base forms used correctly", "sounds appropriately formal when read aloud"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-42-subjunctive-base-form", cardType: "grammar", prompt: "What form does the verb take after «insist/recommend/demand that», regardless of subject?", shortAnswer: "The base form (no -s, no tense marking): «that he submit», not «that he submits».", answer: "This is the (mandative) subjunctive, a fossilized grammatical mood that survives in formal English specifically after verbs of insistence, recommendation and necessity. Unlike the regular present tense, the verb never takes -s, even with a third-person singular subject — «insist that she be present», not «is present»." },
+      { slug: "en-c1-42-were-it-not-for", cardType: "grammar", prompt: "What does «were it not for the backup, we'd have lost everything» mean, and what's its past-tense counterpart?", shortAnswer: "«If it weren't for the backup...» — a formal inverted conditional. Past version: «had it not been for the backup...»", answer: "«Were it not for X» is a formal, inverted way of saying «if it weren't for X», used for a present/general hypothetical. Its past equivalent, for a specific past event, is «had it not been for X» — the two aren't interchangeable, since they're set to different times." },
+      { slug: "en-c1-42-should-you-need", cardType: "grammar", prompt: "What does «should you need further details, please contact us» mean, and what makes it formal?", shortAnswer: "«If you need further details...» — the formality comes from the inverted conditional (should + subject) replacing «if».", answer: "This is a conditional inversion common in formal written English (emails, contracts, documentation): dropping «if» and fronting «should» creates the same conditional meaning in a more formal register. It's grammatically correct but would sound stilted in casual speech." },
+      { slug: "en-c1-42-it-is-essential-that", cardType: "grammar", prompt: "After «it is essential/vital/important that», what verb form is required?", shortAnswer: "The subjunctive base form: «that everyone be notified», not «is notified».", answer: "These adjective-led structures trigger the same mandative subjunctive as insist/recommend/demand: the clause after «that» uses the bare infinitive form of the verb, with no -s and no tense marking, regardless of subject." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-09
+  {
+    moduleId: "EN-C1-09",
+    goal: "Put the weight of a sentence where you want it, using inversion, cleft sentences and fronting.",
+    body: `## Reordering a sentence for emphasis
+
+Standard word order (subject–verb–object) is neutral. C1 English has several
+ways to reorder a sentence specifically to emphasise one part of it.
+
+| Tool | Example | What's emphasised |
+|---|---|---|
+| **negative inversion** | *Not only did we cut latency, we also reduced cost.* | the surprising double achievement |
+| **"it" cleft** | *It was the cache, not the database, that caused the slowdown.* | the specific cause, ruling out an obvious alternative |
+| **"what" cleft** | *What surprised us most was how quickly the fix worked.* | the specific element that stands out |
+| **fronting an adverbial** | *Only after the third retry did the request succeed.* | the condition under which something happened |
+| **fronting for contrast** | *Fast, this solution is not. Reliable, it certainly is.* | an explicit contrast between two qualities |
+
+## Negative inversion specifically
+
+Starting a sentence with a negative adverbial (*not only, never, rarely,
+seldom, no sooner, under no circumstances*) forces subject-auxiliary inversion:
+*Not only **did we** cut latency* (not *not only we cut*). This is one of the
+clearest markers of advanced written English, and one of the most commonly
+botched when learners forget the inversion.`,
+    traps: `- Forgetting the inversion after a fronted negative adverbial: *Not only we reduced cost* is incorrect; it must be *Not only **did we** reduce cost*.
+- Overusing cleft sentences, which makes writing sound artificially dramatic if every sentence is emphasised this way — reserve it for the point that genuinely needs highlighting.
+- Using "it was X that Y" when there's no real contrast or correction being made — the cleft implies "X, not something else", so it needs a genuine alternative in context.
+- Fronting for contrast (*Fast, this is not*) too often — it's a striking, literary device that reads as overwrought if used more than once in a short text.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Which version correctly uses negative inversion? A) 'Not only we fixed the bug, we also added a test.' B) 'Not only did we fix the bug, we also added a test.'",
+        reference: "B — the fronted negative adverbial 'not only' forces subject-auxiliary inversion (did we), which A is missing.",
+        points: ["recognizing that a fronted negative adverbial requires inversion"],
+      },
+      {
+        kind: "transform",
+        prompt: "Rewrite for emphasis using the device named: 1) The cache caused the slowdown, not the database. (IT CLEFT) 2) We reduced latency. We also cut costs. (NOT ONLY... inversion) 3) The fix worked surprisingly quickly, and that surprised us most. (WHAT CLEFT)",
+        reference: "1) *It was the cache, not the database, that caused the slowdown.* 2) *Not only did we reduce latency, we also cut costs.* 3) *What surprised us most was how quickly the fix worked.*",
+        points: ["correct it-cleft structure", "correct negative inversion after not only", "correct what-cleft structure"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write 2 sentences about a technical achievement, each using a different emphasis device from this lesson's table.",
+        reference: "For example: *Not only did the new index speed up queries, it also cut our database costs by a third. What made the biggest difference, surprisingly, was a single missing index.*",
+        points: ["two distinct emphasis devices, correctly formed", "each highlights a genuinely notable point", "correct inversion where required"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate, using an emphasis device: «Не только мы сократили задержку, мы ещё и снизили затраты. Именно кэш, а не база данных, вызвал замедление.»",
+        reference: "*Not only did we reduce latency, we also cut costs. It was the cache, not the database, that caused the slowdown.*",
+        points: ["not only did we, correctly inverted", "it was X, not Y, that... cleft structure"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 30–40 seconds, describe a technical result using at least two emphasis devices from this lesson, including one negative inversion.",
+        reference: "For example: *Not only did we fix the memory leak, we also improved startup time by a third. What really made the difference was switching the allocator — it was that change, not the code review process, that caught the root cause.*",
+        points: ["one correctly formed negative inversion", "one additional emphasis device used correctly", "sounds natural and genuinely emphatic, not forced"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-09-negative-inversion", cardType: "grammar", prompt: "Why does «not only did we cut latency» need «did we», not «we»?", shortAnswer: "A fronted negative adverbial like «not only» forces subject-auxiliary inversion.", answer: "Certain negative or restrictive adverbials, when moved to the front of a sentence for emphasis, force the auxiliary verb before the subject, mirroring question word order: «not only did we…», «never have I…», «rarely does this happen». Leaving out the inversion is a very visible C1-level error." },
+      { slug: "en-c1-09-it-cleft", cardType: "grammar", prompt: "What does an «it was X, not Y, that…» cleft sentence do that a plain statement doesn't?", shortAnswer: "It explicitly singles out X as the cause/agent, ruling out an obvious alternative (Y).", answer: "«It was the cache, not the database, that caused the slowdown» does more than state a fact — it corrects an assumption, implying someone might have expected the database to be the cause. Cleft sentences carry this contrastive, corrective force that a plain SVO sentence doesn't." },
+      { slug: "en-c1-09-what-cleft", cardType: "grammar", prompt: "What's the structure and function of a «what» cleft sentence like «what surprised us most was how quickly the fix worked»?", shortAnswer: "«What + clause + was/is + the emphasised element» — it highlights that element as the most notable part of the statement.", answer: "The «what» clause acts as the subject, and everything after «was/is» is the emphasised point. This structure is especially useful for building up to a specific, notable detail, since the listener hears «what surprised us most was…» and waits for the payoff." },
+      { slug: "en-c1-09-fronting-contrast", cardType: "grammar", prompt: "What effect does fronting an adjective create in «fast, this solution is not — but reliable, it certainly is»?", shortAnswer: "A deliberate, literary-feeling contrast between two qualities, each emphasised by being moved to the front of its clause.", answer: "Moving the adjective to the front of the sentence, ahead of the subject, is a marked, somewhat literary device for contrast. It's striking precisely because it departs from neutral word order — which is also why it should be used sparingly, reserved for a point that genuinely merits the emphasis." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-10
+  {
+    moduleId: "EN-C1-10",
+    goal: "Say exactly how sure you are, using a precise scale of hedging and modality.",
+    body: `## Certainty isn't binary
+
+Native C1 English distinguishes many shades between "certain" and "unsure" —
+using the right one matters, especially in technical writing where overstating
+or understating confidence has real consequences.
+
+| Certainty | Phrases | Example |
+|---|---|---|
+| **near-certain** | undoubtedly, it is clear that, there is no doubt that | *There is no doubt that the config change caused this.* |
+| **strong likelihood** | it is highly likely that, in all likelihood, the evidence suggests | *The evidence suggests the leak started last Tuesday.* |
+| **moderate likelihood** | it seems likely that, arguably, presumably | *It seems likely that the retry logic is the culprit.* |
+| **genuine uncertainty** | it is unclear whether, it remains to be seen, it's hard to say | *It remains to be seen whether this fix is sufficient.* |
+| **deliberate softening** | to some extent, in a sense, it could be argued that | *To some extent, this was a predictable failure mode.* |
+
+## Softening without sounding unsure of yourself
+
+Hedging isn't weakness — it's precision about what you actually know. *"It
+seems likely that X caused this"* is more credible than an overconfident *"X
+caused this"* when you haven't fully confirmed it, and more useful than a vague
+*"maybe X"* that gives no sense of how strong the evidence actually is.`,
+    traps: `- Using *maybe* or *I think* for everything, regardless of actual confidence — this flattens a scale that English expresses with real precision, and reads as consistently unsure rather than appropriately calibrated.
+- Overstating certainty with *undoubtedly* or *clearly* when the evidence is only moderately suggestive — this damages credibility if later proven wrong, more than a hedge would have.
+- Confusing *arguably* (a defensible but debatable claim) with *presumably* (a reasonable assumption, not yet confirmed) — they hedge different things.
+- Using "it remains to be seen" for something you could and should just investigate now — this phrase specifically implies waiting for future information, not current laziness.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Which phrase best fits strong but not absolute confidence: 'The evidence (undoubtedly / strongly suggests / might possibly) points to the config change as the cause.'",
+        reference: "strongly suggests — it signals solid, but not 100% certain, confidence; 'undoubtedly' overstates it, 'might possibly' understates it.",
+        points: ["recognizing the middle-certainty register as the best fit"],
+      },
+      {
+        kind: "transform",
+        prompt: "Calibrate the certainty correctly: 1) (You're 95% sure) The outage was caused by the deploy. 2) (You genuinely don't know yet) Whether the fix will hold under load. 3) (You have weak evidence, a guess) The root cause is a race condition.",
+        reference: "1) *There is little doubt the outage was caused by the deploy.* 2) *It's unclear whether the fix will hold under load.* 3) *It's possible — though not yet confirmed — that the root cause is a race condition.*",
+        points: ["high-certainty phrase for near-certain claim", "genuine-uncertainty phrase for the unknown", "a weak-evidence hedge for the guess"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write 3 sentences about a real or imagined technical issue, each pitched at a different certainty level from the table (near-certain, moderate, genuinely uncertain).",
+        reference: "For example: *There is no doubt that the service was down for an hour. It seems likely that a dependency timeout was involved. It remains to be seen whether the underlying cause has been fully addressed.*",
+        points: ["three distinct certainty levels, correctly matched to phrase", "each sentence's confidence matches a plausible real situation"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate, calibrating certainty precisely: «Нет сомнений, что проблема в конфигурации. Вероятно, дело в тайм-ауте. Пока неясно, сработает ли исправление.»",
+        reference: "*There is no doubt that the issue is in the configuration. It's likely a timeout is involved. It's still unclear whether the fix will work.*",
+        points: ["no doubt for high certainty", "likely for moderate certainty", "unclear whether for genuine uncertainty"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 30–40 seconds, describe your assessment of a technical problem's cause, using at least three different certainty levels from this lesson, matched honestly to how sure you'd actually be.",
+        reference: "For example: *There's no doubt the service went down at 9am — the logs are clear on that. It seems likely the cause was the new deploy, since the timing lines up. What's still unclear is whether there's a deeper issue in the retry logic, and it'll take more digging to say for sure.*",
+        points: ["three distinct, correctly matched certainty levels", "sounds like an honest, calibrated technical assessment"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-10-certainty-scale", cardType: "grammar", prompt: "What are three phrases for three different levels of certainty about a technical claim, from near-certain to genuinely unsure?", shortAnswer: "Near-certain: «there is no doubt that». Moderate: «it seems likely that». Uncertain: «it's unclear whether».", answer: "English marks a real scale here, not a binary: «undoubtedly/there's no doubt» (near 100%), «it's highly likely» (strong but not certain), «it seems likely/presumably» (moderate), and «it's unclear/it remains to be seen» (genuine uncertainty). Matching the phrase to actual confidence is a mark of precise, credible writing." },
+      { slug: "en-c1-10-arguably-vs-presumably", cardType: "grammar", prompt: "What's the difference between «arguably» and «presumably»?", shortAnswer: "«Arguably» introduces a defensible but debatable opinion; «presumably» introduces a reasonable assumption based on available evidence.", answer: "«Arguably the best solution» invites the listener to weigh a claim that's open to disagreement. «Presumably the config was wrong» assumes a likely explanation based on what's known, without claiming it as settled fact. They hedge different things: an opinion versus an inference." },
+      { slug: "en-c1-10-it-remains-to-be-seen", cardType: "grammar", prompt: "What does «it remains to be seen whether the fix holds» specifically imply?", shortAnswer: "Genuine uncertainty that only time or further evidence will resolve — not something you could determine right now by investigating.", answer: "This phrase implies the answer depends on future events (continued monitoring, more time passing), not on information already available that you simply haven't checked. Using it for something you could investigate now would misrepresent genuine uncertainty as unavoidable." },
+      { slug: "en-c1-10-strongly-suggests", cardType: "grammar", prompt: "Why might «the evidence strongly suggests X» be more credible than «X caused this», when you're not 100% sure?", shortAnswer: "It accurately represents your actual confidence level, which protects credibility if you later learn you were wrong.", answer: "Overstating certainty (stating something as settled fact) risks a credibility cost if it later proves wrong. «Strongly suggests» commits to a real, substantive claim while accurately flagging that it's an inference from evidence, not a confirmed fact — precise rather than evasive." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-11
+  {
+    moduleId: "EN-C1-11",
+    goal: "Make a long text easy to follow, and follow the logic of one, using cohesion devices across paragraphs.",
+    body: `## Cohesion vs. coherence
+
+Coherence is whether the ideas make logical sense together; cohesion is the
+visible language that signals how they connect. A text can be coherent but
+poorly cohesive — correct ideas, with no signposting — and hard to follow as
+a result.
+
+| Device | Example | Function |
+|---|---|---|
+| **discourse markers** | *firstly, moreover, consequently, in contrast* | signal the logical relation between sentences/paragraphs |
+| **reference** | *this approach, the former, the latter, such an outcome* | point back to something already mentioned, without repeating it |
+| **signposting** | *as mentioned above, we will return to this point, the following section covers…* | explicitly tell the reader where they are in the argument |
+| **substitution** (see also EN-C1-39) | *the first solution… the second one* | avoid repeating a full noun phrase |
+
+## A short example of poor vs. good cohesion
+
+**Poor**: *We tried caching. It didn't help much. We tried a new index. That
+worked. We tried connection pooling. It also worked.*
+
+**Good**: *We first tried caching, which brought only a marginal improvement.
+A new index, by contrast, made a substantial difference — as did connection
+pooling, which we added afterwards for the same reason.*
+
+The second version uses *first, by contrast, as did, for the same reason* to
+show the *relationship* between the attempts, not just list them.`,
+    traps: `- Writing a sequence of true, correct sentences with no discourse markers between them — this is grammatically fine but reads as a list, not an argument.
+- Using *the former/the latter* when more than two things have been mentioned — this reference only works cleanly for exactly two.
+- Overusing signposting phrases (*as mentioned above*) to the point that they clutter rather than help — use them at genuine structural turns, not every paragraph.
+- Choosing the wrong discourse marker for the logical relation: *consequently* implies a result; using it where you mean a contrast (which needs *however/in contrast*) confuses the logic of the text.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Which discourse marker fits: 'The new cache reduced load. ___, response times improved by 40%.' A) However B) Consequently C) In contrast",
+        reference: "B) Consequently — it signals a result/consequence, which matches the logical relation between the two sentences.",
+        points: ["recognizing that consequently signals a result, not a contrast"],
+      },
+      {
+        kind: "transform",
+        prompt: "Rewrite this list of flat sentences into a cohesive paragraph using discourse markers and reference: 'We tried option A. It failed. We tried option B. It worked.'",
+        reference: "For example: *We first tried option A, which failed. Option B, by contrast, worked — and for a clear reason: it addressed the actual bottleneck, which A had missed.*",
+        points: ["adds at least one discourse marker signaling the logical relation", "uses a reference device instead of repeating the full phrase"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write a short paragraph (3–4 sentences) describing two approaches you considered for a technical problem, using at least two cohesion devices from this lesson (a discourse marker, a reference device, or signposting).",
+        reference: "For example: *We initially considered a full rewrite of the service. This approach, while thorough, would have taken months. We opted instead for an incremental migration, which, as the following weeks showed, let us ship improvements continuously rather than all at once.*",
+        points: ["at least two distinct cohesion devices used correctly", "the paragraph reads as a connected argument, not a list"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate, preserving the cohesion: «Мы сначала попробовали кэширование. Это не сильно помогло. В отличие от этого, новый индекс дал значительный эффект.»",
+        reference: "*We first tried caching. This didn't help much. A new index, by contrast, made a significant difference.*",
+        points: ["first as a sequencing discourse marker", "by contrast correctly signaling the opposing result", "this as a reference device avoiding repetition"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 30–40 seconds, explain a technical decision process with at least two approaches considered, using discourse markers and reference devices to make the logic explicit.",
+        reference: "For example: *We first looked at adding more caching, which helped a little but didn't solve the core problem. A proper index, by contrast, addressed the bottleneck directly, and that's the approach we ultimately shipped, for the simple reason that it required no changes to the application code.*",
+        points: ["uses discourse markers to signal logical relations between points", "uses reference devices instead of repeating full phrases", "sounds like a coherent explanation, not a list of facts"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-11-cohesion-vs-coherence", cardType: "grammar", prompt: "What's the difference between cohesion and coherence in a piece of writing?", shortAnswer: "Coherence is whether the ideas make sense together; cohesion is the visible language that signals how they connect.", answer: "A text can have fully coherent, logically sound ideas and still be hard to follow if it lacks cohesion — the discourse markers, reference words, and signposting that make the connections between ideas explicit rather than left for the reader to infer." },
+      { slug: "en-c1-11-the-former-the-latter", cardType: "grammar", prompt: "When can you correctly use «the former» and «the latter»?", shortAnswer: "Only when exactly two things have just been mentioned — «the former» refers to the first, «the latter» to the second.", answer: "«We considered caching and indexing; the latter proved more effective» works because exactly two options were named. With three or more options, «the former/latter» becomes ambiguous or ungrammatical — use «the first/second/third» or name them again instead." },
+      { slug: "en-c1-11-consequently", cardType: "grammar", prompt: "What logical relation does «consequently» signal, and how is it different from «however»?", shortAnswer: "«Consequently» signals a result/cause-effect relation; «however» signals a contrast.", answer: "Choosing the wrong discourse marker misrepresents the logic of a text even when each sentence is individually correct: «the cache filled up. Consequently, requests slowed down» (cause→effect) is a different claim from «however, requests slowed down» (an unexpected contrast)." },
+      { slug: "en-c1-11-signposting", cardType: "grammar", prompt: "What's «signposting» in a long piece of writing, and why use it sparingly?", shortAnswer: "Explicit phrases telling the reader where they are in the argument («as mentioned above», «we return to this below»). Overusing it clutters the text.", answer: "Signposting is most useful at genuine structural turns in a long document — introducing a new major section, or explicitly returning to an earlier point. Used in every paragraph, it becomes noise that gets in the way of the actual content rather than helping the reader navigate it." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-43
+  {
+    moduleId: "EN-C1-43",
+    goal: "Read and write the dense noun phrases that characterise the nominal style of academic and formal writing.",
+    body: `## Why academic English compresses into noun phrases
+
+Spoken and casual English tends toward verbs: *the system failed because
+traffic increased suddenly.* Academic and formal written English often
+compresses the same idea into a dense noun phrase: *the sudden increase in
+traffic caused system failure.* This "nominal style" packs more information
+per sentence, at the cost of being harder to parse on first read.
+
+| Verb-style (spoken) | Nominal style (written/academic) |
+|---|---|
+| *Traffic increased suddenly, so the system failed.* | *The sudden increase in traffic caused system failure.* |
+| *We migrated the database, and this reduced latency.* | *The database migration resulted in a reduction in latency.* |
+| *Engineers reviewed the code carefully, which prevented bugs.* | *Careful code review by engineers prevented the introduction of bugs.* |
+
+## Decoding a dense noun phrase
+
+*"The implementation of automated rollback mechanisms following the
+investigation of the previous incident"* — strip it back to its core: a noun
+(*implementation*), what's being implemented (*automated rollback
+mechanisms*), and when (*following the investigation of the previous
+incident*, itself another nested noun phrase: *investigation of X*). Reading
+academic C1 texts means routinely unpacking nested noun phrases like this one.`,
+    traps: `- Writing everything in nominal style, including casual speech or Slack messages, where it sounds stilted and overly formal — this register is for academic/formal writing, not everyday communication.
+- Misreading a dense noun phrase by trying to process it word-by-word instead of finding its core noun first, then unpacking the modifiers around it.
+- Nominalising a verb incorrectly: *the migration of the database* (correct) vs. *the migrated of the database* (incorrect — only certain derived nouns work this way, not arbitrary past participles).
+- Over-nesting noun phrases in your own writing to the point they become genuinely hard to parse even for a native reader — academic style compresses, but good academic writing still avoids excessive nesting.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "What's the core noun and its main modifier in this phrase: 'the implementation of automated rollback mechanisms'?",
+        reference: "Core noun: implementation. Main modifier: of automated rollback mechanisms (what is being implemented).",
+        points: ["correctly identifies the head noun", "correctly identifies what it's modified by"],
+      },
+      {
+        kind: "transform",
+        prompt: "Convert to nominal/academic style: 1) We reviewed the code carefully, and this prevented bugs. 2) The team migrated the service, which reduced costs significantly.",
+        reference: "1) *Careful code review prevented the introduction of bugs.* 2) *The service migration resulted in a significant reduction in costs.*",
+        points: ["converts the verb phrase into a noun phrase correctly", "preserves the original meaning", "reads as natural academic/formal style"],
+      },
+      {
+        kind: "produce",
+        prompt: "Take one true sentence about your own work written in verb style, and convert it into nominal/academic style.",
+        reference: "For example: *We automated the deployment process, which reduced errors.* → *The automation of the deployment process resulted in a reduction in errors.*",
+        points: ["correctly nominalises at least one verb", "preserves the original meaning", "reads as plausible formal/academic writing"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into nominal/academic style: «Внедрение автоматического откатa снизило количество инцидентов.»",
+        reference: "*The implementation of automated rollback reduced the number of incidents.* (or: *...resulted in a reduction in the number of incidents.*)",
+        points: ["correctly uses implementation of as the nominalised form", "reads as natural academic English"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 30–40 seconds, describe a technical process first in natural spoken (verb) style, then restate the same content in nominal/academic style, so the contrast is clear.",
+        reference: "For example: Spoken: *We noticed traffic spiked suddenly, and that's what crashed the system.* Academic: *The sudden spike in traffic was the cause of the system crash.*",
+        points: ["clearly contrasts verb-style and nominal-style versions", "the nominal version is grammatically correct and natural", "both versions preserve the same meaning"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-43-nominal-style", cardType: "grammar", prompt: "What is «nominal style» in academic/formal English?", shortAnswer: "Expressing ideas through dense noun phrases rather than verbs — e.g. «the increase in traffic» instead of «traffic increased».", answer: "Nominal style compresses what would be a clause into a noun phrase, packing more information into fewer words at the cost of being denser to parse. It's a defining feature of academic and formal written registers, and largely absent from casual speech." },
+      { slug: "en-c1-43-decoding-dense-noun-phrases", cardType: "grammar", prompt: "What's the fastest way to decode a long, dense noun phrase like «the implementation of automated rollback mechanisms following the investigation»?", shortAnswer: "Find the head (core) noun first, then unpack each modifier around it one at a time.", answer: "Trying to process a dense noun phrase word-by-word in order is slow and error-prone. Finding the head noun (here, «implementation») first, then asking what it modifies and what modifies it, mirrors how the phrase was actually built and decodes it far faster." },
+      { slug: "en-c1-43-nominalising-a-verb", cardType: "grammar", prompt: "How do you convert «we migrated the database» into nominal style?", shortAnswer: "«The database migration» or «the migration of the database» — using the derived noun form of the verb.", answer: "Nominalisation uses a noun derived from the verb (migrate → migration, implement → implementation, reduce → reduction) as the sentence's subject or object, which is what lets the whole clause compress into a phrase: «the database migration reduced costs»." },
+      { slug: "en-c1-43-register-mismatch", cardType: "grammar", prompt: "Why would heavy nominal style sound wrong in a Slack message, even though it's grammatically correct?", shortAnswer: "It's a formal/academic register, mismatched with the casual, direct register Slack messages use.", answer: "«The implementation of the aforementioned fix resulted in a reduction in error rate» is correct English, but reads as stiff and out of place in a Slack update, where «we shipped the fix and errors dropped» is the expected, natural register. Matching register to medium matters as much as grammatical correctness." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-44
+  {
+    moduleId: "EN-C1-44",
+    goal: "Use academic vocabulary (undermine, constitute, derive, implication) precisely in essays and reports.",
+    body: `## Precision over impressiveness
+
+Academic vocabulary isn't about sounding sophisticated — each of these words
+does a specific logical job that a simpler word doesn't do as precisely.
+
+| Word | Precise meaning | Example |
+|---|---|---|
+| **undermine** | weaken something's foundation or credibility, often gradually | *Skipping tests undermines confidence in the release.* |
+| **constitute** | count as, amount to, formally make up | *This change constitutes a breaking API change.* |
+| **derive** | obtain something by reasoning from something else | *We can derive the root cause from the timeline of events.* |
+| **implication** | a consequence that follows logically, often unstated | *The implication of this design is that we can't scale horizontally.* |
+| **underpin** | provide the fundamental support or basis for | *This assumption underpins the entire architecture.* |
+| **warrant** | justify, make necessary or appropriate | *The severity of the bug warrants an immediate hotfix.* |
+| **mitigate** | reduce the severity of something, without eliminating it | *We added retries to mitigate the effect of transient failures.* |
+
+## The difference precision makes
+
+*"This is a big problem"* is vague. *"This undermines the reliability
+guarantees we've made to customers"* names exactly what's damaged and how.
+Academic vocabulary at its best replaces vague evaluation with a specific
+causal or logical claim.`,
+    traps: `- Using *constitute* for simple identity or description rather than a formal "counts as" claim: *this constitutes a server* is odd; *this constitutes a breach of the SLA* is the correct kind of use.
+- Confusing *derive* (obtain by reasoning) with *drive* (push or cause) — unrelated words that are easy to mis-hear or mis-type for a non-native speaker.
+- Using *mitigate* to mean "fix completely" — it specifically means to reduce severity, not eliminate the problem; *mitigate* and *resolve* are not synonyms.
+- Reaching for these words everywhere to sound advanced, when a plainer word would communicate more clearly — precision, not density, is the goal.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Choose the correct word: 1) Skipping code review (undermines / underpins) confidence in the release process. 2) This change (constitutes / derives) a breaking API change. 3) We added retries to (mitigate / resolve) the effect of transient failures, though the underlying issue remains.",
+        reference: "1) undermines; 2) constitutes; 3) mitigate (since the underlying issue is explicitly not resolved).",
+        points: ["undermine for weakening confidence", "constitute for formally counting as something", "mitigate for reducing, not eliminating, severity"],
+      },
+      {
+        kind: "transform",
+        prompt: "Replace the vague phrase with a precise academic word: 1) This is a really bad sign for the architecture. 2) We figured out the cause from the logs. 3) This basically means we can't scale past one region.",
+        reference: "1) *This undermines confidence in the architecture.* 2) *We derived the cause from the logs.* 3) *The implication is that we can't scale past one region.*",
+        points: ["undermine replacing a vague negative claim", "derive replacing figured out, for reasoning from evidence", "implication replacing basically means"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write 3 sentences about a technical or work topic, each using a different word from this lesson's table precisely.",
+        reference: "For example: *Repeated incidents undermine the team's credibility with stakeholders. The severity of this bug warrants an immediate fix. The implication of this design choice is that we're locked into a single vendor.*",
+        points: ["three distinct words, each used with its precise meaning", "no word used loosely where a plainer term would be equally accurate", "reads naturally, not as vocabulary-stuffing"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate precisely: «Это подрывает доверие к процессу. Серьёзность проблемы оправдывает срочное исправление. Подтекст такой, что мы не можем масштабироваться.»",
+        reference: "*This undermines confidence in the process. The severity of the issue warrants an urgent fix. The implication is that we can't scale.*",
+        points: ["undermines for the trust-damaging claim", "warrants for justifying urgency", "implication for the unstated consequence"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 30–40 seconds, assess a technical risk or decision using at least three precise academic words from this lesson.",
+        reference: "For example: *This dependency underpins most of our critical paths, so any instability there undermines the whole system's reliability. The implication is that we need a fallback, and the risk warrants prioritising it this quarter — though a fallback would only mitigate the risk, not eliminate it.*",
+        points: ["three or more precise academic words used correctly", "each adds real precision over a plainer alternative", "sounds like a genuine technical assessment"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-44-undermine", cardType: "grammar", prompt: "What does «undermine» mean, and what kind of thing typically gets undermined?", shortAnswer: "To weaken something's foundation or credibility, often gradually — confidence, trust, an argument, a position.", answer: "«Undermine» specifically describes a weakening effect on something abstract that depends on a foundation: confidence, credibility, an argument. «Skipping tests undermines confidence in the release» names precisely what's damaged, which «this is bad» doesn't." },
+      { slug: "en-c1-44-constitute", cardType: "grammar", prompt: "What does «this change constitutes a breaking API change» mean, more precisely than «this is a breaking change»?", shortAnswer: "It formally counts as, or amounts to, a breaking change by definition — a slightly more formal, definitional claim.", answer: "«Constitute» frames the claim as a matter of correct categorisation (does this count as X, by the definition of X?), which is useful in formal or legal-adjacent contexts: «this constitutes a breach of the SLA» is a stronger, more definitional claim than «this is a problem with the SLA»." },
+      { slug: "en-c1-44-mitigate-not-resolve", cardType: "grammar", prompt: "Why is «mitigate the issue» not the same as «resolve the issue»?", shortAnswer: "«Mitigate» reduces severity without eliminating the underlying problem; «resolve» fixes it completely.", answer: "Using «mitigate» precisely signals that a problem still exists in some reduced form — «we added retries to mitigate transient failures» means the failures still happen, just with less impact. Saying «resolve» here would overstate what was actually done." },
+      { slug: "en-c1-44-implication", cardType: "grammar", prompt: "What's the difference between «the implication of X» and «the result of X»?", shortAnswer: "«Implication» is a logical consequence that follows from X, often unstated or inferred; «result» is a direct, usually observed outcome.", answer: "«The implication of this design is that we can't scale horizontally» draws out a consequence by reasoning, which might not be immediately obvious or directly observed — as opposed to «the result of this design was a 20% speedup», which reports something that actually happened and was measured." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-12
+  {
+    moduleId: "EN-C1-12",
+    goal: "Write a full IELTS Writing Task 2 essay, 250+ words, in 40 minutes, checked against the band 8 descriptors.",
+    body: `## Task 2's four criteria
+
+IELTS Writing Task 2 is marked on four criteria, each 0–9: **Task Response**
+(did you fully address the question and support your position?), **Coherence
+and Cohesion** (is it logically organised with clear linking?), **Lexical
+Resource** (range and precision of vocabulary), **Grammatical Range and
+Accuracy** (variety and correctness of structures).
+
+## What separates band 6–7 from band 8
+
+| Criterion | Band 6–7 | Band 8 |
+|---|---|---|
+| Task Response | addresses the question, position may be unclear in places | fully addresses all parts, with a clear, well-developed position throughout |
+| Coherence | generally organised, some mechanical use of linkers | logically sequenced, cohesion used naturally, rarely over- or under-signposted |
+| Lexical Resource | adequate range, some errors in word choice | wide range used naturally and precisely, rare errors |
+| Grammar | a mix of simple and complex structures, some errors | wide range of structures used flexibly, errors are rare and don't impede communication |
+
+## This module reuses CAE's essay skeleton (EN-C1-07), with two IELTS-specific differences
+
+IELTS Task 2 wants a clear personal position stated early (not withheld until
+the conclusion, as some Cambridge tasks allow), and it's marked on four
+distinct bands rather than Cambridge's overall holistic score — so a genuine
+weakness in grammar, say, is visible as its own number, not averaged away.`,
+    traps: `- Writing under 250 words — this directly costs Task Response marks, regardless of quality.
+- Stating no clear personal position, or changing it partway through — Task Response specifically rewards a position that's clear and consistent from early in the essay.
+- Memorising "advanced" vocabulary that doesn't fit the context naturally — band 8 Lexical Resource rewards natural, precise use, not impressive-sounding but awkward word choice.
+- Using only simple sentences for safety — band 8 Grammatical Range specifically requires a variety of complex structures, used with only rare errors, not just correct simple ones.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Which opening states a clearer Task Response position? A) 'This essay will discuss both views on remote work.' B) 'While remote work offers flexibility, I believe its drawbacks for team cohesion ultimately outweigh its benefits.'",
+        reference: "B — it states a clear, specific position from the start, which A withholds.",
+        points: ["recognizing that IELTS Task 2 rewards an early, clear position"],
+      },
+      {
+        kind: "transform",
+        prompt: "Strengthen this weak essay opening to state a clear position: 'There are many views on whether companies should allow remote work. Some people think it's good, others think it's bad.'",
+        reference: "For example: *Although remote work offers clear flexibility benefits, I would argue that its long-term costs to team cohesion and mentorship make it, on balance, the wrong default for most companies.*",
+        points: ["states a specific, clear position", "acknowledges the other side briefly without losing the stance", "reads as a genuine essay opening, not a generic framing sentence"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write a one-sentence thesis statement for an IELTS Task 2 essay on a topic of your choice, stating a clear position from the start.",
+        reference: "For example: *While some argue that automation threatens jobs, I believe that, on balance, it creates more opportunity than it destroys, provided governments invest in retraining.*",
+        points: ["states a specific, clear, defensible position", "acknowledges the question's complexity without hedging into no position at all"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into a clear IELTS-style thesis statement: «Хотя автоматизация создаёт риски для рабочих мест, я считаю, что в целом она приносит больше возможностей, чем угроз.»",
+        reference: "*While automation poses risks to jobs, I believe that, on balance, it brings more opportunities than threats.*",
+        points: ["while, correctly introducing the concession", "on balance, signaling the weighed conclusion", "a clear, specific stated position"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 30–40 seconds, state and briefly defend a clear position on a debatable topic, as if opening an IELTS Task 2 essay aloud.",
+        reference: "For example: *I'd argue that remote work, on balance, benefits most knowledge workers more than it costs employers — flexibility and reduced commute time tend to outweigh the coordination challenges, provided a company invests properly in async tools and documentation.*",
+        points: ["states a clear, specific position early", "gives at least one supporting reason", "sounds like a natural, confident essay opening"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-12-task-response", cardType: "grammar", prompt: "What does IELTS Writing Task 2's «Task Response» criterion specifically reward?", shortAnswer: "Fully addressing all parts of the question with a clear, well-developed, consistent position throughout.", answer: "Task Response isn't just about writing on-topic — it specifically checks whether every part of the prompt is addressed and whether the essay states and maintains one clear position, rather than hedging into vagueness or drifting between positions." },
+      { slug: "en-c1-12-band-8-grammar", cardType: "grammar", prompt: "What distinguishes band 8 Grammatical Range and Accuracy from band 6–7?", shortAnswer: "A wide range of complex structures used flexibly, with only rare errors — not just correct simple sentences.", answer: "Band 6–7 can be achieved with a safe mix of mostly simple, correct sentences. Band 8 specifically requires demonstrating a wide range of complex grammatical structures (conditionals, passives, relative clauses, inversion) used naturally, with only occasional slips — safety alone caps the score." },
+      { slug: "en-c1-12-word-count", cardType: "grammar", prompt: "Why does writing under 250 words on IELTS Task 2 cost marks even if the content is good?", shortAnswer: "It directly affects Task Response, which expects the question to be fully and sufficiently developed — too short usually means under-development.", answer: "The 250-word minimum isn't arbitrary: it's roughly the length needed to state a position, support it with developed reasons and examples, and reach a conclusion. Falling well short of it signals under-developed content, which Task Response penalizes regardless of how error-free the writing is." },
+      { slug: "en-c1-12-position-early", cardType: "grammar", prompt: "Why does IELTS Task 2 reward stating your position early, unlike some other essay traditions?", shortAnswer: "Task Response is marked on having a clear, consistent position throughout — stating it early makes that consistency easier to demonstrate and easier for the examiner to track.", answer: "Some essay traditions build up to a position only in the conclusion. IELTS Task 2 specifically rewards clarity and consistency of position across the whole essay, which is much easier to achieve, and to demonstrate to an examiner reading quickly, when the position is stated from the introduction onward." },
+    ],
+  },
 ];
