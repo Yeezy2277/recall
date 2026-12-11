@@ -32,7 +32,7 @@ describe("syllabus", () => {
   it("aligns each track to its exam family, with a mock closing every level", () => {
     const shape = syllabus.tracks.map((t) => [t.id, t.family, ...(["module", "audit", "exam"] as const).map((k) => t.modules.filter((m) => m.kind === k).length)]);
     expect(shape).toEqual([
-      ["en", "Cambridge English (B2 First → C1 Advanced)", 71, 3, 6],
+      ["en", "Cambridge English (B2 First → C1 Advanced)", 71, 3, 7],
       ["fr", "DELF / DALF", 142, 13, 5],
       ["de", "Goethe-Zertifikat / TestDaF", 145, 13, 5],
       ["es", "Repaso personal (sin examen oficial)", 52, 4, 0],
@@ -78,7 +78,14 @@ describe("syllabus", () => {
   it("names the command that runs each item", () => {
     const cmd = (id: string) => commandFor(findModule(syllabus, id)!);
     expect([cmd("FR-A1-03"), cmd("FR-AUDIT-1"), cmd("FR-EXAM-B2"), cmd("DE-EXAM-C1")]).toEqual(["/next FR", "/audit FR", "/delf-mock B2 FULL", "/goethe-mock C1 FULL"]);
-    expect([cmd("EN-AUDIT-1"), cmd("EN-EXAM-B2"), cmd("EN-EXAM-1"), cmd("EN-EXAM-4"), cmd("EN-EXAM-C1")]).toEqual(["/audit EN", "/cae-mock B2 FULL", "/cae-mock UseOfEnglish", "/cae-mock Listening+Speaking", "/cae-mock FULL"]);
+    expect([cmd("EN-AUDIT-1"), cmd("EN-EXAM-B2"), cmd("EN-EXAM-1"), cmd("EN-EXAM-4"), cmd("EN-EXAM-5"), cmd("EN-EXAM-C1")]).toEqual([
+      "/audit EN",
+      "/cae-mock B2 FULL",
+      "/cae-mock UseOfEnglish",
+      "/cae-mock Listening+Speaking",
+      "/ielts-mock FULL",
+      "/cae-mock FULL",
+    ]);
   });
 
   it("refuses duplicates, unknown skills, empty checkpoints and exams that don't add up", () => {

@@ -206,6 +206,7 @@ export function commandFor(m: LangModule): string {
   if (m.kind === "audit" || !m.exam) return `/audit ${T}`;
   if (m.track === "fr") return `/delf-mock ${m.level} FULL`;
   if (m.track === "de") return `/goethe-mock ${m.level} FULL`;
+  if (m.id === "EN-EXAM-5") return "/ielts-mock FULL";
   if (m.exam.certifies === "B2") return "/cae-mock B2 FULL";
   const full = m.exam.parts.length === Object.keys(CAE_MODE).length;
   return `/cae-mock ${full ? "FULL" : [...new Set(m.exam.parts.map((p) => CAE_MODE[p] ?? p))].join("+")}`;

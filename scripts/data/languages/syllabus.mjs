@@ -158,6 +158,7 @@ export const syllabus = {
             { id: "EN-C1-58", title: "IELTS Speaking Part 3: abstract discussion at band 8 — fluency, lexical resource, range", skills: ["Speaking"], standards: ["IELTS 8.0"], canDo: "I can discuss abstract questions at band 8." },
             { id: "EN-C1-59", title: "IELTS band 8: what separates 7 from 8 in each criterion, and the test-day plan", skills: ["Reading", "Writing", "Listening", "Speaking"], standards: ["IELTS 8.0"], canDo: "I know what band 8 needs in each paper and criterion." },
             { id: "EN-AUDIT-3", audit: true },
+            { id: "EN-EXAM-5", exam: { title: "IELTS Academic mock", parts: ["Listening", "Reading", "Writing", "Speaking"], pass: 60 } },
             { id: "EN-EXAM-C1", exam: { title: "Cambridge C1 Advanced (CAE) & Executive Mock", parts: ["Use of English", "Reading", "Writing", "Listening", "Speaking"], pass: 60, certifies: "C1", final: true } },
           ],
         },

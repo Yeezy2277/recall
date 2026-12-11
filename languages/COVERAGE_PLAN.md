@@ -150,7 +150,9 @@ videos: [
       (B2 stage 24, C1 blocks 1–4: 37, Block 5 IELTS Academic 8.0: 10)
 - [x] Checkpoints re-spaced: FR and DE one per ~10 modules; EN B2 has two, the
       C1 blocks close on their part mocks, the IELTS block on a checkpoint
-- [ ] An IELTS mock (needs a mock skill of its own; /cae-mock is Cambridge)
+- [x] An IELTS mock (`/ielts-mock`, closing Block 5 on `EN-EXAM-5`; own format
+      from Cambridge's: single-play listening, no Use of English, Task 1/Task 2
+      writing, no-partner speaking, band 1-9 scoring)
 
 ### Phase 3: lessons, level by level (checked against the demo paper)
 Order: what the learner is on first.
@@ -180,7 +182,7 @@ files are split by level (`lessons/<lang>/<level>.mjs`) to keep them
 reviewable.
 
 ### Phase 3b: checkpoints and mocks in the app (decided 2026-12-10)
-- [ ] Checkpoints and mock exams taken in Recall, written and graded by
+- [x] Checkpoints and mock exams taken in Recall, written and graded by
       Claude: all four parts, listening read aloud by the browser, speaking
       answered by dictation, scores saved per part. The Claude Code skills
       stay as an alternative.

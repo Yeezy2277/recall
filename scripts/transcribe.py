@@ -17,7 +17,7 @@ import json
 import sys
 from pathlib import Path
 
-LANGS = ("en", "fr", "de")
+LANGS = ("en", "fr", "de", "es", "pt")
 MODELS = ("tiny", "base", "small", "medium", "large-v3")
 
 
