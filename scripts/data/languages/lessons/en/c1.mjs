@@ -2791,4 +2791,841 @@ as apologizing for it.`,
       { slug: "en-c1-24-state-rate-plainly", cardType: "grammar", prompt: "Why does over-qualifying a rate ('maybe, I don't know, around $80, if that's okay?') undercut confidence?", shortAnswer: "It signals uncertainty about a number you've actually already decided on, which reads as apologizing for it.", answer: "Hedging language is appropriate when there's genuine uncertainty; applying it to a number you've already settled on just signals discomfort with stating it, which a plain, declarative statement of the rate avoids entirely." },
     ],
   },
+
+  // ------------------------------------------------------------------ EN-C1-52
+  {
+    moduleId: "EN-C1-52",
+    goal: "Describe trends, proportions and approximations accurately and with varied language, for data-based writing and speaking.",
+    body: `## The three building blocks of data language
+
+1. **Trend verbs** (direction + manner): *rose sharply, fell gradually,
+   fluctuated, plateaued, remained stable, dipped slightly.*
+2. **Proportion language**: *roughly a third, just under half, the vast
+   majority, a negligible proportion, slightly more than two-thirds.*
+3. **Comparison language**: *nearly double, marginally higher than,
+   considerably lower than, on a par with.*
+
+## Why variety matters here specifically
+
+A band 8 IELTS Task 1, or any data-driven writing, is judged partly on
+**lexical resource** — repeating "increased" six times in one paragraph
+caps the score regardless of how accurate the description is. The fix
+isn't inventing synonyms randomly; it's matching the verb's *manner* to
+the actual shape of the data.
+
+| Shape of change | Verb |
+|---|---|
+| Fast, large | surged, rocketed, plummeted, collapsed |
+| Steady, moderate | rose steadily, climbed gradually, declined gradually |
+| Small | edged up, dipped slightly, crept up |
+| No change | remained stable, plateaued, levelled off |
+
+## Approximation: precision about imprecision
+
+Academic data description rarely uses exact numbers for complex charts —
+it uses precise *approximation* language instead: *"roughly a third"* is
+more useful and more natural than *"32.7%"* in a 150-word overview, and
+signals you're summarizing, not just reading off numbers.
+
+*"The proportion of remote workers rose sharply from roughly a tenth to
+nearly half over the decade, before levelling off in the final two
+years."*`,
+    traps: `- Repeating "increased" or "decreased" for every change in a data description — lexical resource is scored partly on avoiding exactly this.
+- Using a dramatic verb (surged, rocketed) for a small, gradual change, or a mild verb (edged up) for a sharp spike — the verb's manner must match the data's actual shape, not just its direction.
+- Reading off exact decimal percentages instead of using approximation language — "32.7%" in running prose reads as less fluent than "roughly a third" for a Task 1 overview.
+- Describing every single data point individually instead of grouping them into an overview with key features — a strong description summarizes the overall pattern first.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "A line graph shows a value rising from 10 to 12 slowly over five years. Which verb fits: A) 'surged' B) 'edged up'",
+        reference: "B — 'edged up' matches a small, gradual rise; 'surged' implies a fast, large increase, which doesn't match this data's shape.",
+        points: ["matching verb manner to the actual shape of the data"],
+      },
+      {
+        kind: "transform",
+        prompt: "Rewrite to avoid repeating 'increased': 'Sales increased in January, then increased again in February, and increased further in March.'",
+        reference: "For example: *Sales rose steadily throughout the first quarter, climbing from January through March.*",
+        points: ["removes the repetition of 'increased'", "uses varied trend language"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write one sentence describing a trend using approximation language rather than an exact percentage, for data where a value went from 15% to 48%.",
+        reference: "For example: *The proportion rose sharply, from roughly a seventh to just under half.*",
+        points: ["uses approximation language (roughly, just under) rather than exact numbers"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into English, using data language: «Доля удалённых сотрудников выросла резко с примерно десятой части до почти половины.»",
+        reference: "*The proportion of remote workers rose sharply from roughly a tenth to nearly half.*",
+        points: ["rose sharply as the trend verb", "roughly / nearly as approximation language"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 30-40 seconds, describe an imagined trend (your choice of topic) using at least three different trend verbs and one approximation phrase.",
+        reference: "For example: *Over the past decade, remote work adoption climbed steadily at first, then surged during a specific period, before levelling off at roughly 40% of the workforce.*",
+        points: ["uses at least two or three varied trend verbs, not repetition", "includes an approximation phrase"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-52-trend-verbs", cardType: "grammar", prompt: "Give trend verbs for: fast large change, steady moderate change, and small change.", shortAnswer: "Fast: surged, plummeted. Steady: rose/declined gradually. Small: edged up, dipped slightly.", answer: "Matching the verb's manner to the data's actual shape is what lexical resource is scored on — a dramatic verb for a small change, or a mild one for a sharp spike, reads as inaccurate even if the direction is correct." },
+      { slug: "en-c1-52-approximation", cardType: "grammar", prompt: "Why does 'roughly a third' often read better than '32.7%' in a data description?", shortAnswer: "It signals summarizing and fluency rather than just reading off a number; exact decimals suit a table, not prose.", answer: "Academic data description is about conveying the overall pattern, not transcribing every digit — approximation language like «roughly», «just under», «the vast majority» is the natural register for summarizing data in running prose." },
+      { slug: "en-c1-52-vary-repetition", cardType: "grammar", prompt: "Why does repeating 'increased' for every rise in a Task 1 description cap the score?", shortAnswer: "Lexical resource is scored partly on avoiding repetition — variety across the whole response matters.", answer: "Even a completely accurate description loses marks on lexical resource if it relies on the same verb throughout; the fix is choosing from the manner-matched verb bank, not inventing synonyms that don't fit the data." },
+      { slug: "en-c1-52-overview-first", cardType: "grammar", prompt: "What should a data description do before listing individual data points?", shortAnswer: "State an overview of the key overall pattern(s).", answer: "A strong data description groups the data into its main pattern(s) first — this overview is what a reader actually needs; listing every point individually without one leaves the reader to find the pattern themselves." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-50
+  {
+    moduleId: "EN-C1-50",
+    goal: "Write an IELTS Task 1 chart/table description at band 8 in 20 minutes: overview, key features, comparisons.",
+    body: `## The band 8 shape, in order
+
+1. **Paraphrase the title** (1 sentence): restate what the chart shows,
+   without copying the prompt word-for-word.
+2. **Overview** (1-2 sentences): the one or two most striking overall
+   patterns — written *before* any specific numbers. This is the single
+   most commonly missed element at lower bands.
+3. **Key features with data** (2-3 paragraphs): group related data
+   together (don't just describe left to right); cite specific figures
+   to support each point.
+4. **No conclusion, no opinion** — Task 1 is purely descriptive; adding
+   "I think this shows that remote work is the future" costs marks for
+   going off-task.
+
+## Why the overview is the highest-leverage sentence
+
+Band 8 specifically requires "a clear overview of main trends,
+differences or stages" — missing it, even with perfect detail elsewhere,
+caps Task Achievement well below band 8. The overview is not a summary
+of everything; it's the two or three sentences that would let someone
+understand the chart's *point* without reading the rest.
+
+## A worked overview + first feature
+
+*"Overall, while all three regions saw growth in renewable energy use,
+Region A's growth far outpaced the other two, and only Region C showed
+any decline during the period.*
+
+*Region A's renewable share rose most dramatically, climbing from
+roughly 10% to over 60% between 2010 and 2020, more than six times its
+starting figure..."*
+
+## Grouping data, not narrating left to right
+
+Weak: describing each year in sequence for each region separately.
+Strong: grouping by *pattern* — "the two regions that grew steadily" vs.
+"the one that declined", regardless of their order in the chart.`,
+    traps: `- Skipping the overview entirely and going straight into specific data points — this single omission caps Task Achievement regardless of how accurate the detail is.
+- Writing an overview that's actually just a restated first data point, not a genuine summary of the whole chart's pattern.
+- Including a personal opinion or explanation of why the trend happened ("this is probably because of remote work policies") — Task 1 is purely descriptive; causal speculation is off-task.
+- Describing data in the chart's literal left-to-right or top-to-bottom order instead of grouping by shared pattern — grouping produces a more coherent, higher-scoring response.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Which opening correctly includes a band-8 overview: A) 'The chart shows renewable energy use in three regions from 2010 to 2020. In 2010, Region A was at 10%.' B) 'The chart shows renewable energy use in three regions. Overall, Region A's growth far outpaced the other two, while Region C was the only one to decline.'",
+        reference: "B — it states the chart's overall pattern as an overview before any specific data; A jumps straight to a single data point with no overview at all.",
+        points: ["recognizing the presence of a genuine overview as the key difference"],
+      },
+      {
+        kind: "transform",
+        prompt: "Add a proper overview sentence before this feature description: 'Region A rose from 10% to 60%. Region B rose from 15% to 35%. Region C fell from 20% to 12%.'",
+        reference: "For example: *Overall, two of the three regions saw substantial growth, with Region A's increase far outpacing Region B's, while Region C was the only region to see a decline.*",
+        points: ["adds a genuine summary overview, not just a restated data point"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write a two-sentence overview (no specific numbers) for a bar chart showing that company spending on marketing rose in two departments but fell in a third.",
+        reference: "For example: *Overall, marketing spending increased in two of the three departments shown, while the third saw a decline over the same period. The increases were considerably larger than the one decrease.*",
+        points: ["no specific numbers in the overview, only the overall pattern", "compares the magnitude or direction across categories"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into English, as a Task 1 overview sentence: «В целом, во всех трёх регионах наблюдался рост, хотя темпы роста существенно различались.»",
+        reference: "*Overall, all three regions saw growth, although the rate of growth varied considerably.*",
+        points: ["overall as the overview opener", "varied considerably as comparison language"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 40-50 seconds, describe an imagined chart (your choice: sales, population, usage) giving a clear overview first, then one or two grouped key features with approximate figures, with no conclusion or opinion.",
+        reference: "For example: *This chart shows internet usage across four age groups over a decade. Overall, usage rose across every group, but the youngest group started and remained far ahead of the others throughout. The youngest group climbed from roughly 60% to nearly 100%, while the oldest group rose more modestly, from about 10% to 35%.*",
+        points: ["clear overview before specific data", "groups related data rather than narrating point by point", "no opinion or causal explanation added"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-50-overview-first", cardType: "grammar", prompt: "What's the single most commonly missed element that caps Task 1 scores below band 8?", shortAnswer: "A clear overview of the main trends/differences, written before specific data.", answer: "Band 8 Task Achievement specifically requires a clear overview — skipping it, even with flawless detail elsewhere, caps the score, because the overview is what demonstrates the writer actually grasped the chart's overall point." },
+      { slug: "en-c1-50-no-opinion", cardType: "grammar", prompt: "Why does adding a causal explanation ('this is probably because of...') hurt a Task 1 score?", shortAnswer: "Task 1 is purely descriptive; speculation about causes is off-task.", answer: "Task 1 specifically asks for an objective description of the given data, not an explanation of why it happened — adding causal speculation or opinion, however well-written, is answering a question the task didn't ask." },
+      { slug: "en-c1-50-group-dont-narrate", cardType: "grammar", prompt: "Why is grouping data by shared pattern stronger than describing it in chart order?", shortAnswer: "Grouping produces a more coherent response that highlights the actual comparisons, rather than a flat narration.", answer: "Describing data strictly left-to-right or category-by-category often misses the comparisons the chart is actually showing; grouping by pattern (e.g. 'the two that grew' vs. 'the one that declined') surfaces the real structure of the data." },
+      { slug: "en-c1-50-paraphrase-title", cardType: "grammar", prompt: "Why does a Task 1 response open by paraphrasing the title rather than copying it?", shortAnswer: "Lexical Resource is partly scored on using your own language rather than lifting the prompt verbatim.", answer: "Copying the task's title word-for-word doesn't demonstrate any language ability; a brief paraphrase in the first sentence shows the writer can restate the chart's subject in their own words before moving into the overview and detail." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-51
+  {
+    moduleId: "EN-C1-51",
+    goal: "Describe a process diagram or a map's changes clearly, in the sequencing and spatial language IELTS Task 1 expects.",
+    body: `## Process diagrams: sequencing language
+
+A process diagram (how something is made, a cycle, a flowchart) needs
+clear stage-by-stage sequencing, almost always in the **passive voice**,
+since the actor is usually unknown or irrelevant.
+
+| Weak | C1 |
+|---|---|
+| They put the raw material in the machine. | **The raw material is fed into the machine.** |
+| Then they heat it. | **It is then heated to a specific temperature.** |
+
+Sequencing connectors: *first, once X has happened, at this stage,
+following this, finally.*
+
+## Maps: describing change over time or location
+
+A map task usually compares two time periods or shows a layout, needing
+precise spatial and change language.
+
+- **Spatial**: *in the north-west of, adjacent to, to the south of,
+  running along the coast.*
+- **Change**: *was replaced by, was converted into, was demolished and
+  replaced with, expanded to cover.*
+
+## A worked process fragment (making paper, simplified)
+
+*"The process begins when wood is cut into small chips. These chips are
+then mixed with water and chemicals to form a pulp. Once the pulp has
+been cleaned, it is spread onto a mesh screen, where excess water
+drains away. Following this, the sheet is pressed and dried, and
+finally cut into standard sizes."*
+
+## A worked map fragment
+
+*"In 2000, the area to the north of the river was mostly farmland. By
+2020, this farmland had been replaced by a residential development,
+while a new road had been built running parallel to the river."*`,
+    traps: `- Describing a process in active voice with an unspecified "they" doing everything — process diagrams almost always call for passive voice, since the agent isn't the point.
+- Skipping sequencing connectors and listing stages as a flat series of separate sentences — "first... then... following this... finally" ties the stages into one coherent process.
+- For a map task, describing only the final state without comparing it to the earlier one — the whole point of a two-map task is the *change*, not just a static description.
+- Vague spatial language ("near", "close to") when the map allows more precise description ("to the north-west of", "running along the eastern edge").`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Which sentence correctly uses passive voice for a process diagram: A) 'They heat the mixture to 200 degrees.' B) 'The mixture is heated to 200 degrees.'",
+        reference: "B — process descriptions almost always use passive voice, since the unspecified actor ('they') isn't the point; stating the action on the material itself is the natural register.",
+        points: ["recognizing passive voice as the standard register for process description"],
+      },
+      {
+        kind: "transform",
+        prompt: "Rewrite this active-voice process step in passive voice: 'Workers sort the recyclables by material type.'",
+        reference: "*The recyclables are sorted by material type.*",
+        points: ["converts to passive voice", "drops the unspecified agent (workers)"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write a two-sentence description of a map change: an area that was a car park in 2000 became a park by 2020, with a new path added.",
+        reference: "For example: *In 2000, the area was used as a car park. By 2020, the car park had been replaced by a park, and a new path had been added running through it.*",
+        points: ["uses change language (replaced by)", "compares two time periods explicitly"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into English using passive, sequencing language: «Сначала сырьё измельчается. Затем, после очистки, оно смешивается с водой.»",
+        reference: "*First, the raw material is crushed. Then, once it has been cleaned, it is mixed with water.*",
+        points: ["passive voice throughout", "first / once / then as sequencing connectors"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 30-40 seconds, describe an imagined simple process (e.g. how coffee is made, or a recycling process) using passive voice and at least two sequencing connectors.",
+        reference: "For example: *First, the coffee beans are roasted at a high temperature. Once they've cooled, they are ground to a specific coarseness. Following this, hot water is passed through the grounds, and finally the liquid is filtered and served.*",
+        points: ["uses passive voice consistently", "uses at least two sequencing connectors (first, once, following this, finally)"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-51-passive-process", cardType: "grammar", prompt: "Why does a process description almost always use passive voice?", shortAnswer: "The actor doing each step is usually unknown or irrelevant; the action on the material is the point.", answer: "Describing who does each step ('they heat it') introduces an unspecified, irrelevant agent; passive voice ('it is heated') keeps the focus on the material and the process itself, which is what the task is actually asking to describe." },
+      { slug: "en-c1-51-sequencing", cardType: "grammar", prompt: "Give four sequencing connectors useful for describing a process.", shortAnswer: "First, once X has happened, following this, finally.", answer: "These connectors tie individual stages into one coherent process description rather than a flat list of separate sentences, which is exactly what a band 8 process description needs to demonstrate." },
+      { slug: "en-c1-51-change-language", cardType: "grammar", prompt: "Give three phrases for describing change on a before/after map.", shortAnswer: "Was replaced by, was converted into, was demolished and replaced with.", answer: "A two-map task is specifically testing the ability to describe change over time, not just a static layout — these phrases let the writer directly compare the earlier and later states rather than describing each map separately." },
+      { slug: "en-c1-51-spatial-precision", cardType: "grammar", prompt: "Why is 'to the north-west of' stronger than 'near' for describing a map feature's location?", shortAnswer: "It gives a precise, specific position rather than a vague proximity.", answer: "Vague spatial language ('near', 'close to') doesn't convey the actual layout clearly; precise spatial phrases ('to the north-west of', 'running along the eastern edge') let a reader who hasn't seen the map accurately picture the described feature's position." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-53
+  {
+    moduleId: "EN-C1-53",
+    goal: "Correctly distinguish True/False/Not Given and Yes/No/Not Given, the two IELTS Reading question types most often confused.",
+    body: `## Why "Not Given" is the hardest category
+
+The temptation in True/False/Not Given is to treat every statement as
+either True or False — but "Not Given" means the passage simply doesn't
+address the claim at all, which requires recognizing *absence of
+information*, a genuinely different skill from recognizing contradiction.
+
+## The precise distinctions
+
+- **True**: the statement matches what the passage states.
+- **False**: the statement directly contradicts what the passage states.
+- **Not Given**: the passage doesn't provide enough information to say
+  either way — it's simply not addressed, or only partially addressed.
+
+## True/False/Not Given vs. Yes/No/Not Given
+
+| | Tests |
+|---|---|
+| **True/False/Not Given** | Factual information |
+| **Yes/No/Not Given** | The *writer's claims, opinions or views* |
+
+This distinction matters: Yes/No/Not Given is about whether the writer
+would agree with the statement, not whether the statement is objectively
+true — a statement could be factually true but still "No" if the writer's
+argument explicitly disagrees with or doesn't support it.
+
+## The classic trap: a statement that's "almost" in the text
+
+*"The passage mentions that the study included 200 participants from
+three countries."* vs. a question statement: *"The study was conducted in
+exactly three countries, each contributing equally."* — the passage gives
+the first fact but says nothing about equal contribution, making this
+**Not Given**, not True or False.
+
+## A reliable approach
+
+1. Find the exact part of the passage the statement relates to.
+2. Check: does it state this, contradict this, or simply not say enough
+   to decide? Resist the urge to infer or assume.`,
+    traps: `- Marking 'Not Given' as 'False' when a statement simply isn't addressed, rather than contradicted — these are different categories and the test is specifically checking the distinction.
+- Using outside knowledge or common sense to decide "it's probably true" when the passage itself doesn't actually state it — only the passage's own content counts, nothing external.
+- For Yes/No/Not Given, judging a statement's objective truth rather than whether the writer's stated opinion agrees with it — these can genuinely differ.
+- Spending too long debating a borderline case instead of moving on — if a statement is only partially supported, it's very often Not Given.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "A passage says 'the study included 200 participants from three countries' but says nothing about equal contribution. The question statement is 'the study was conducted equally across three countries.' Is this True, False, or Not Given?",
+        reference: "Not Given — the passage confirms three countries but never addresses whether contribution was equal, so there's no basis to call it True or False.",
+        points: ["recognizing Not Given for a partially-matching but not fully addressed statement"],
+      },
+      {
+        kind: "transform",
+        prompt: "Explain why marking this as 'False' is a common mistake: a passage never mentions a company's founding year, and the question states 'the company was founded in 1995.'",
+        reference: "For example: *This should be Not Given, not False — the passage doesn't contradict 1995, it simply never mentions a founding year at all, so there's no information to compare against.*",
+        points: ["correctly identifies that absence of a contradiction, not presence of one, means Not Given"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write one short passage sentence and a question statement that would correctly be marked 'Not Given' because the statement adds a detail the passage never addresses.",
+        reference: "For example: Passage: *The city's population grew significantly after 1990.* Statement: *The population growth was mainly due to immigration.* → Not Given, since the passage states growth happened but never addresses its cause.",
+        points: ["the question statement adds information the passage genuinely doesn't address"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into English the distinction: «False» значит текст прямо противоречит утверждению; «Not Given» значит текст просто не упоминает это.",
+        reference: "*'False' means the passage directly contradicts the statement; 'Not Given' means the passage simply doesn't mention it.*",
+        points: ["directly contradicts for False", "simply doesn't mention for Not Given"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 30-40 seconds, explain to someone preparing for IELTS why True/False/Not Given is harder than a simple true-or-false test, and what the key distinction to watch for is.",
+        reference: "For example: *The tricky part is that there are three options, not two — you can't just decide true or false. 'Not Given' means the passage just doesn't address the claim at all, which is a completely different thing from the passage contradicting it. The classic trap is a statement that's almost supported by the text but adds one extra detail the passage never actually confirms — that's Not Given, not True.*",
+        points: ["clearly explains the three-way distinction", "mentions the common trap of a statement adding unaddressed detail"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-53-not-given", cardType: "grammar", prompt: "What does 'Not Given' mean, as distinct from 'False'?", shortAnswer: "The passage doesn't address the claim at all — not that it contradicts it.", answer: "False requires an actual contradiction in the text; Not Given means the information simply isn't there — confusing the two is the single most common error in this question type, since both feel like 'not true' at a glance." },
+      { slug: "en-c1-53-tf-vs-yn", cardType: "grammar", prompt: "What's the difference between True/False/Not Given and Yes/No/Not Given?", shortAnswer: "TFNG tests factual information; YNNG tests the writer's claims or opinions.", answer: "Yes/No/Not Given asks whether the writer's argument would agree with the statement, not whether the statement is objectively true — a statement can be factually accurate yet still 'No' if the writer's stated view explicitly disagrees with or doesn't support it." },
+      { slug: "en-c1-53-no-outside-knowledge", cardType: "grammar", prompt: "Why shouldn't outside knowledge be used to decide True/False/Not Given answers?", shortAnswer: "Only the passage's own stated content counts — not what's generally true or likely.", answer: "The task tests reading comprehension of this specific passage, not general knowledge; a statement that's true in the real world is still Not Given if the passage itself never states it." },
+      { slug: "en-c1-53-partial-match-trap", cardType: "grammar", prompt: "What's the classic trap in this question type involving a statement that's 'almost' supported by the text?", shortAnswer: "A statement that matches part of the passage but adds an extra detail the passage never confirms — that's Not Given, not True.", answer: "A passage confirming part of a claim doesn't mean the whole claim is True; if the statement adds something the passage never addresses, the correct answer is almost always Not Given, even though the beginning of the statement felt confirmed." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-54
+  {
+    moduleId: "EN-C1-54",
+    goal: "Handle matching headings, matching information/features, and sentence/summary completion — IELTS Reading's main question types.",
+    body: `## Matching headings: the paragraph's main idea, not its first sentence
+
+This task gives a list of possible headings for each paragraph. The
+trap: picking a heading because it matches a detail mentioned early in
+the paragraph, rather than the paragraph's *overall* point.
+
+**Strategy**: read the paragraph fully first, summarize its main idea in
+your own words, *then* scan the headings for a match — rather than
+scanning headings first and looking for any overlapping word.
+
+## Matching information/features: scanning for specific claims
+
+This task asks which paragraph contains a specific piece of information,
+or which of several people/things a statement describes. Unlike matching
+headings (overall idea), this is precise detail-scanning.
+
+**Strategy**: identify keywords in the question likely to appear
+(near-)verbatim or as a close paraphrase, and scan — don't read every
+paragraph in full for this task type.
+
+## Sentence and summary completion: grammar constrains the answer
+
+The gap in a sentence/summary completion task has a specific grammatical
+slot — noun, verb, adjective — which narrows what can possibly fill it,
+before you even find the matching information.
+
+*"The experiment's results were affected by a lack of ___."* — the gap
+needs a noun (a lack of *what*), which immediately rules out half the
+passage's vocabulary before you start scanning.
+
+## Word limit discipline
+
+Completion tasks specify a word limit ("no more than two words") — going
+over it, even with a correct answer, scores zero. Always re-count before
+finalizing.`,
+    traps: `- In matching headings, picking a heading because one word overlaps with something mentioned early in the paragraph, rather than confirming it matches the paragraph's overall idea — this is the task's main designed trap.
+- In matching information/features, reading every paragraph in full when scanning for keywords would be faster and more targeted — this task rewards scanning, not close reading.
+- Ignoring the grammatical slot of a completion gap and writing an answer of the wrong word class (a verb where a noun is needed).
+- Exceeding the stated word limit on a completion answer — even a correct answer over the limit scores zero.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "In matching headings, a paragraph starts by mentioning 'rising costs' but spends most of its length discussing 'regulatory changes' as the real driver. Which should the heading reflect?",
+        reference: "The regulatory changes — the paragraph's overall main idea, not the detail mentioned first; matching headings tests overall gist, which can differ from the opening sentence.",
+        points: ["recognizing that the heading should match the paragraph's overall point, not its opening detail"],
+      },
+      {
+        kind: "transform",
+        prompt: "Explain why scanning (not full reading) is the right strategy for matching information/features, using this example: the question asks which paragraph mentions a specific statistic.",
+        reference: "For example: *Since the task asks for one specific fact, scanning for likely keywords (numbers, named terms) across paragraphs is faster and more accurate than reading every paragraph fully for overall meaning.*",
+        points: ["correctly explains that this task type rewards targeted scanning over full reading"],
+      },
+      {
+        kind: "produce",
+        prompt: "Given the gap 'The experiment's results were affected by a lack of ___.' (max 2 words), what word class must fill the gap, and why does knowing this help before you even scan the text?",
+        reference: "For example: *A noun, since 'a lack of' is followed by a noun phrase. Knowing this rules out verbs and adjectives from the passage immediately, narrowing the search before scanning.*",
+        points: ["correctly identifies the noun slot", "explains how this narrows the search before reading"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into English the strategy: «Сначала прочитай весь абзац и сформулируй его главную идею своими словами, а потом ищи подходящий заголовок.»",
+        reference: "*First read the whole paragraph and summarize its main idea in your own words, then look for a matching heading.*",
+        points: ["captures the read-first, then-match strategy clearly"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 30-40 seconds, explain the key difference in strategy between matching headings and matching information/features.",
+        reference: "For example: *Matching headings is about the overall idea of a whole paragraph, so you need to read it fully and summarize it before picking a heading — picking based on one matching word is the classic trap. Matching information is the opposite: it's about one specific fact, so scanning for keywords across paragraphs is actually the faster and more accurate approach.*",
+        points: ["clearly distinguishes the gist-based strategy from the scanning-based one"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-54-headings-overall-idea", cardType: "grammar", prompt: "What's the main trap in matching headings, and how do you avoid it?", shortAnswer: "Picking a heading matching an early detail, not the paragraph's overall idea — read fully, summarize, then match.", answer: "A paragraph often opens with one detail but makes a different point overall; the task is specifically designed so that matching on the first overlapping word leads to the wrong heading, which is why reading the whole paragraph first is essential." },
+      { slug: "en-c1-54-scan-dont-read", cardType: "grammar", prompt: "Why does matching information/features reward scanning rather than full reading?", shortAnswer: "It asks for one specific fact per question, which keyword-scanning finds faster than close reading.", answer: "Unlike matching headings, this task type isn't about overall meaning — it's precise fact-location, so identifying likely keywords and scanning for them across paragraphs is both faster and more accurate than reading every paragraph in full." },
+      { slug: "en-c1-54-grammar-slot", cardType: "grammar", prompt: "Why does identifying the grammatical slot of a completion gap help before scanning the passage?", shortAnswer: "It narrows what can possibly fill the gap (noun/verb/adjective) before you start searching.", answer: "A gap after 'a lack of' needs a noun; recognizing this immediately rules out verbs and adjectives from consideration, which focuses the scan on a much smaller set of candidate words in the passage." },
+      { slug: "en-c1-54-word-limit", cardType: "grammar", prompt: "What happens if a completion answer is correct but exceeds the stated word limit?", shortAnswer: "It scores zero — exceeding the limit invalidates an otherwise correct answer.", answer: "IELTS completion tasks state a strict word limit (e.g. 'no more than two words'); the content being right doesn't matter if the limit is exceeded, so always re-counting words before finalizing an answer is essential." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-55
+  {
+    moduleId: "EN-C1-55",
+    goal: "Finish three IELTS Reading passages in 60 minutes with high accuracy, using skimming, scanning and deliberate time control.",
+    body: `## The time problem, concretely
+
+Three passages, 40 questions, 60 minutes — that's 20 minutes per passage,
+including reading, answering, and transferring answers. Reading every
+word of every passage closely, the way you might read for pleasure,
+makes this nearly impossible to finish.
+
+## Skimming vs. scanning: two different moves
+
+- **Skimming** (for overall gist, used once per passage): read quickly for
+  structure — topic sentences, paragraph purposes — without pausing on
+  individual words. Used to orient before answering questions.
+- **Scanning** (for a specific detail, used per question): search for a
+  specific word, number, or name, ignoring everything else. Used once you
+  know what you're looking for.
+
+Mixing these up — skimming when you need one fact, or scanning
+word-by-word when you need the overall idea — wastes time on both.
+
+## A workable time allocation (60 minutes, 3 passages)
+
+1. **Skim passage** (2 min): get the gist and structure.
+2. **Answer questions, scanning as needed** (15 min): go question by
+   question, scanning for each answer rather than re-reading linearly.
+3. **Flag and move on** (ongoing): a genuinely stuck question gets a
+   best guess and a flag — never let one question eat several minutes.
+
+Repeat per passage: roughly 17 minutes each, leaving a small buffer.
+
+## Order of attack: not always passage 1 → 2 → 3
+
+Many strong candidates do the passage they find easiest first,
+regardless of its printed order — building confidence and banking sure
+points early, rather than getting stuck on a hard passage 1 and running
+out of time for an easier passage 3.`,
+    traps: `- Reading every passage closely from start to finish before looking at the questions — this is the single biggest time-waster; skim first, then target questions.
+- Spending five minutes on one genuinely difficult question instead of flagging it, guessing, and moving on — one question is never worth losing time needed for several others.
+- Always doing the passages in printed order even when passage 3 looks easier than passage 1 — tackling the easier passage first banks points and builds momentum.
+- Scanning without first skimming for overall structure — scanning blindly through unfamiliar structure is slower than scanning after a 2-minute orientation skim.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "You're on question 15 of 40 and have spent 4 minutes stuck on one question with no clear answer in sight. What should you do?",
+        reference: "Make a best guess, flag it, and move on immediately — spending more time risks running out of time for several easier questions later.",
+        points: ["recognizing that moving on, not persisting, is the right time-management call"],
+      },
+      {
+        kind: "transform",
+        prompt: "Rephrase this inefficient approach into a better one: 'I read the whole passage carefully first, then go back and answer each question one by one in order.'",
+        reference: "For example: *I skim the passage quickly for overall structure first, then go through the questions, scanning for each specific answer rather than re-reading the whole passage again.*",
+        points: ["replaces close full reading with a skim-then-scan strategy"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write a rough time budget (in minutes) for one IELTS Reading passage with roughly 13-14 questions, within an overall 60-minute, 3-passage limit.",
+        reference: "For example: *2 minutes to skim for structure, 15 minutes to answer the questions (scanning per question), leaving roughly 17 minutes total per passage with a small buffer across all three.*",
+        points: ["allocates a specific, reasonable time split between skimming and answering"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into English the strategy: «Я бегло просматриваю текст сначала, чтобы понять структуру, а затем ищу конкретные детали для каждого вопроса.»",
+        reference: "*I skim the text first to understand the structure, then scan for the specific detail each question needs.*",
+        points: ["skim for structure, then scan for detail — both terms used correctly"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 30-40 seconds, explain your time-management strategy for the IELTS Reading test to someone who says they always run out of time.",
+        reference: "For example: *The main thing is not reading every word closely from the start — skim each passage first just to get its structure, then go question by question and scan for the specific answer, rather than re-reading linearly. And if you're stuck on one question for more than a minute or so, guess, flag it, and move on — don't let one hard question cost you time for three easier ones later.*",
+        points: ["explains skim-then-scan clearly", "mentions flagging and moving on from stuck questions"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-55-skim-vs-scan", cardType: "grammar", prompt: "What's the difference between skimming and scanning, and when is each used?", shortAnswer: "Skimming: overall gist/structure, once per passage. Scanning: a specific detail, once per question.", answer: "Mixing these up wastes time: skimming when you need one specific fact misses it, while scanning word-by-word when you need the overall idea is far slower than a quick structural skim — matching the technique to the actual need is the core time-saving skill." },
+      { slug: "en-c1-55-flag-and-move-on", cardType: "grammar", prompt: "What should you do when stuck on one question for several minutes with no answer in sight?", shortAnswer: "Make a best guess, flag it, and move on immediately.", answer: "With 40 questions in 60 minutes, no single question is worth losing the time needed for several easier ones later — a flagged best guess preserves the chance to return if time allows, without risking the rest of the test." },
+      { slug: "en-c1-55-tackle-easiest-first", cardType: "grammar", prompt: "Why might a candidate do the passages out of printed order?", shortAnswer: "Tackling the easiest passage first banks sure points and builds momentum before a harder one.", answer: "Getting stuck on a difficult passage 1 can eat into the time needed for an easier passage 3; some candidates deliberately assess all three passages briefly first and start with whichever looks most manageable." },
+      { slug: "en-c1-55-skim-before-scan", cardType: "grammar", prompt: "Why skim a passage for 2 minutes before starting to scan for individual answers?", shortAnswer: "A quick orientation to the passage's structure makes later scanning faster and more targeted.", answer: "Scanning blind, with no sense of the passage's overall structure, is slower than scanning after knowing roughly where different kinds of information are likely to be — the brief upfront skim pays for itself across the following 13-14 questions." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-56
+  {
+    moduleId: "EN-C1-56",
+    goal: "Handle all four IELTS Listening sections and avoid the common spelling, number, and distractor traps.",
+    body: `## The four sections, what each tests
+
+1. **Section 1**: everyday conversation (booking, form-filling) — form
+   completion, often names/numbers/addresses.
+2. **Section 2**: a monologue on general, practical information (a tour,
+   facilities) — note/diagram/map completion.
+3. **Section 3**: academic conversation among up to four speakers —
+   multiple choice, matching.
+4. **Section 4**: an academic monologue — note/summary completion,
+   usually the hardest due to density and no speaker turns to "reset" on.
+
+## The distractor trap: the answer that's corrected mid-sentence
+
+IELTS Listening deliberately includes speakers who say a wrong answer
+first, then correct themselves — the test is whether you catch the
+correction, not just the first number or name you hear.
+
+*"The meeting's at 3... actually, sorry, we've had to move it to 4."* —
+the answer is 4, not 3; the speaker's self-correction is the whole point
+of the question.
+
+## Spelling and number precision
+
+Form completion requires exact spelling, including of names spelled
+aloud letter by letter ("that's B-R-A-D-S-H-A-W") — mishearing one
+letter is a wrong answer even if everything else is correct. Numbers
+said quickly (especially similar-sounding ones like "thirteen" vs.
+"thirty") are a classic trap.
+
+## Why Section 4 is hardest
+
+One long monologue, no second speaker to repeat or clarify anything,
+and dense academic content — the strategy here leans even more heavily
+on reading the question's gaps beforehand and predicting word class and
+likely content before the audio starts.`,
+    traps: `- Writing down the first number or name heard and moving on, missing a spoken self-correction later in the same sentence — IELTS deliberately tests whether you catch corrections, not just first-mention.
+- Mishearing a spelled-out name under time pressure, especially similar-sounding letters (B/P/V, M/N) — asking yourself to visualize the spelling as it's said helps.
+- Confusing similar-sounding numbers (thirteen/thirty, fourteen/forty) — the stress pattern differs (THIR-teen vs. thir-TY) and is the main distinguishing cue at speed.
+- Approaching Section 4 the same way as Section 1, without the extra upfront prediction that a dense, single-speaker academic monologue requires.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "A speaker says: 'The workshop starts at 10... oh wait, actually it's been moved to 10:30.' What's the correct answer for the start time?",
+        reference: "10:30 — the speaker's self-correction overrides the first-mentioned time; IELTS listening specifically tests catching this kind of correction.",
+        points: ["recognizing the corrected answer, not the first-mentioned one, as correct"],
+      },
+      {
+        kind: "transform",
+        prompt: "Explain what's wrong with this listening approach: 'I write down the first number I hear for each answer and move to the next question immediately.'",
+        reference: "For example: *This risks missing a self-correction later in the same sentence — IELTS speakers often correct themselves, and the corrected version is the actual answer, so staying with the sentence a moment longer before committing matters.*",
+        points: ["correctly identifies the risk of missing a later self-correction"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write a one-sentence strategy for distinguishing 'thirteen' from 'thirty' when heard quickly.",
+        reference: "For example: *Listen for the stress pattern — 'thirTEEN' stresses the second syllable, while 'THIRty' stresses the first — that's the main cue at natural speed.*",
+        points: ["correctly identifies stress pattern as the distinguishing cue"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into English: «Говорящий сначала называет неправильный ответ, а затем сам себя поправляет — важно услышать именно исправление.»",
+        reference: "*The speaker first gives the wrong answer, then corrects themselves — it's important to catch the correction itself.*",
+        points: ["corrects themselves as the key phrase", "captures the importance of catching the correction"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 30-40 seconds, explain to someone preparing for IELTS why Section 4 is usually considered the hardest, and one strategy for it.",
+        reference: "For example: *Section 4 is one long academic monologue with no second speaker to repeat or clarify anything, so if you miss something, there's no natural recovery point the way there might be in a conversation. The key strategy is reading the gaps in the questions beforehand and predicting what kind of word or number is likely to fill each one, so you're listening for something specific rather than trying to catch everything.*",
+        points: ["correctly explains why Section 4 is harder (single speaker, density, no recovery point)", "gives a concrete prediction-based strategy"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-56-self-correction-trap", cardType: "grammar", prompt: "What's the classic IELTS Listening distractor involving a speaker correcting themselves?", shortAnswer: "A speaker gives a wrong answer first, then corrects it — the corrected version is the actual answer.", answer: "This is a deliberately designed trap: writing down the first number or name heard and moving on misses the self-correction that often follows in the same sentence, which is the part the question is actually testing." },
+      { slug: "en-c1-56-four-sections", cardType: "grammar", prompt: "What does each of the four IELTS Listening sections test?", shortAnswer: "1: everyday conversation/forms. 2: a practical monologue. 3: academic multi-speaker discussion. 4: an academic monologue (hardest).", answer: "Each section's format calls for a different listening approach — form-filling precision in Section 1, note-taking in Section 2, tracking multiple speakers' views in Section 3, and dense single-speaker prediction-heavy listening in Section 4." },
+      { slug: "en-c1-56-number-stress", cardType: "grammar", prompt: "How do you distinguish 'thirteen' from 'thirty' at natural speaking speed?", shortAnswer: "Stress pattern: thirTEEN stresses the second syllable, THIRty stresses the first.", answer: "These number pairs (thirteen/thirty, fourteen/forty, etc.) sound dangerously similar at speed, and the stress pattern is the most reliable distinguishing cue — a trained ear listens for where the stress falls, not just the sounds themselves." },
+      { slug: "en-c1-56-section4-hardest", cardType: "grammar", prompt: "Why is Section 4 generally considered the hardest IELTS Listening section?", shortAnswer: "One long monologue, dense academic content, and no second speaker to repeat or clarify.", answer: "Unlike Sections 1-3, there's no conversational back-and-forth to provide a natural recovery point if you miss something — this makes upfront prediction from the question gaps even more important than in the other sections." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-57
+  {
+    moduleId: "EN-C1-57",
+    goal: "Answer IELTS Speaking Part 1 with developed short answers, and sustain a two-minute cue-card talk in Part 2.",
+    body: `## Part 1: short but not bare
+
+IELTS Part 1 (4-5 minutes, familiar topics) scores on the same four
+criteria as the rest of the test. A one-word or one-phrase answer to
+"Do you work or study?" gives the examiner almost nothing to assess —
+every answer should extend naturally with a reason, example, or brief
+elaboration (see the same pattern in EN-C1-48 for CAE, which transfers
+directly here).
+
+## Part 2: filling two minutes from a cue card
+
+The cue card gives a topic and 3-4 bullet points to cover, with one
+minute to prepare notes and then **two full minutes** to speak — notably
+longer than CAE's one minute, which means more structure is needed to
+avoid running dry.
+
+### A reliable shape for two minutes
+
+1. **Introduce the topic** (10-15s): directly answer "what/who/where."
+2. **Cover each bullet point** (roughly 25-30s each): the cue card's
+   bullets are a built-in structure — use them in order.
+3. **Add a reflection or feeling** (15-20s): cue cards often include an
+   implicit "how did you feel" angle even when not stated explicitly.
+
+### Using preparation time well
+
+The one minute of prep is for *notes*, not a memorized script — jotting
+one keyword per bullet point (not full sentences) keeps the talk
+natural rather than recited, which examiners can distinguish immediately.
+
+## Natural extension language for Part 1
+
+*"...which is one of the reasons I...", "...though to be honest, it
+depends on...", "...I'd say that's mainly because..."* — these extend an
+answer naturally rather than tacking on an unconnected extra fact.`,
+    traps: `- Answering Part 1 with one word and waiting for the next question — every answer should extend with a reason or brief example, the same principle as CAE Part 1.
+- Running out of things to say after 45 seconds in Part 2, having not used the cue card's bullet points as structure — the bullets exist specifically to help fill the two minutes.
+- Writing full sentences during the one-minute prep time and then reading them — this produces a recited, memorized-sounding delivery that examiners recognize and mark down.
+- Ignoring the implicit "how did you feel" angle that many cue cards carry even without stating it directly — this is often where the most natural, fluent language comes out.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Which Part 1 answer is stronger: A) 'Do you enjoy cooking?' — 'Yes.' B) 'Do you enjoy cooking?' — 'I do, especially trying out new recipes on weekends — it's one of the few things that really makes me switch off from work.'",
+        reference: "B — it extends with specifics and a brief reflection, giving the examiner language to assess; A gives nothing beyond a bare fact.",
+        points: ["recognizing the extended answer as stronger, consistent with the general Part 1 principle"],
+      },
+      {
+        kind: "transform",
+        prompt: "Extend this bare Part 1 answer: 'What's your favourite season?' — 'Summer.'",
+        reference: "For example: *Summer, definitely — mainly because I can be outdoors so much more, which makes a real difference to my mood.*",
+        points: ["extends with a reason beyond the bare fact"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write a one-sentence note (not a full sentence) you'd jot during prep time for a cue card bullet point 'describe a skill you'd like to learn — say why you want to learn it.'",
+        reference: "For example: a keyword-style note like: *pottery — always admired it, calming, want to try before next birthday*",
+        points: ["uses keyword-style notes, not full sentences, consistent with the 'notes not script' principle"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into English, as an extended Part-1-style answer: «Я бы сказал, что это в основном потому, что мне нравится учиться новому.»",
+        reference: "*I'd say that's mainly because I enjoy learning new things.*",
+        points: ["I'd say that's mainly because as a natural extension pattern"],
+      },
+      {
+        kind: "speak",
+        prompt: "In two minutes, talk about a cue card topic of your choice (e.g. describe a place you enjoy visiting), using the implicit bullet-point structure (what/where, why, how you feel about it) and a brief reflection at the end.",
+        reference: "For example: *I'd like to talk about a small café near where I live. It's not fancy, but I go there most weekends because it's quiet enough to read or think. The owner knows most regulars by name, which makes it feel more personal than most places. Honestly, it's become something I look forward to each week — a small, reliable bit of calm in an otherwise busy schedule.*",
+        points: ["sustains speech for close to the full two minutes", "covers what/where, a reason, and a reflection, in a natural structure"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-57-part1-extend", cardType: "grammar", prompt: "Why does a one-word IELTS Part 1 answer score poorly, even though the question seems casual?", shortAnswer: "It's scored on the same four criteria as the rest of the test, and gives nothing to assess.", answer: "Part 1 feels like warm-up small talk, but is scored identically to the rest of the speaking test — a bare 'yes' or 'summer' leaves almost no grammar, vocabulary, or fluency for the examiner to evaluate, regardless of how casual the topic is." },
+      { slug: "en-c1-57-cue-card-structure", cardType: "grammar", prompt: "What built-in structure should a Part 2 cue-card talk use to fill two minutes?", shortAnswer: "The cue card's own 3-4 bullet points, covered roughly in order.", answer: "Two minutes is long enough to run dry without structure; the cue card's bullet points exist precisely to give the talk a built-in shape, and following them in order is the most reliable way to sustain speech for the full time." },
+      { slug: "en-c1-57-notes-not-script", cardType: "grammar", prompt: "Why should the one-minute Part 2 prep time be used for keyword notes, not full sentences?", shortAnswer: "Full sentences read aloud sound recited; keyword notes keep the delivery natural.", answer: "Examiners can distinguish a memorized, recited delivery from natural spontaneous speech fairly easily — jotting one or two keywords per bullet point, rather than writing out full sentences, keeps the talk sounding like genuine speech rather than a read script." },
+      { slug: "en-c1-57-implicit-feeling", cardType: "grammar", prompt: "Why do many cue cards carry an implicit 'how did you feel about it' angle even when not stated directly?", shortAnswer: "This angle often produces the most natural, fluent language, and examiners expect it even when unstated.", answer: "A purely factual description (what/where/when) can sound flat; adding a genuine reflection or feeling about the topic — even when the cue card doesn't explicitly ask for it — tends to bring out more natural, developed language." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-58
+  {
+    moduleId: "EN-C1-58",
+    goal: "Discuss abstract Part 3 questions at band 8: sustained fluency, wide lexical resource, and a genuine range of structures.",
+    body: `## Part 3: abstract, not personal
+
+Part 3 extends Part 2's topic into broader, more abstract questions —
+"How has technology changed the way people [topic] in your country?",
+"Do you think this trend will continue?" These aren't about your own
+experience anymore; they ask for generalization, speculation, and
+evaluation.
+
+## What separates band 8 fluency from band 6-7 here
+
+- **Sustained development**: a band 8 answer develops an idea across
+  several sentences, with examples and a clear line of reasoning — not
+  a single short statement followed by silence.
+
+- **Lexical range for abstraction**: *tends to, is increasingly the case
+  that, there's a growing recognition that, this raises the question
+  of...* — abstract discussion needs its own register, distinct from
+  concrete, personal description.
+
+- **Structural range**: comfortably mixing conditionals, passive voice,
+  nominalisation and complex connectors, not just simple sentences
+  joined by "and" and "because."
+
+## A worked band-8 fragment
+
+*"I'd say that's increasingly the case, particularly among younger
+people — there's a growing reliance on technology for things that used
+to require more face-to-face interaction. That said, I don't think this
+is necessarily a bad thing; it's more that the *nature* of interaction
+has shifted, rather than disappeared altogether. If anything, I'd argue
+it's created new forms of connection that didn't exist before."*
+
+Notice the structural variety: a fronted evaluative phrase, a
+concessive *that said*, a nominalisation (*the nature of interaction*),
+and a conditional (*if anything, I'd argue*).
+
+## Avoiding the band 6-7 ceiling
+
+A common ceiling: answering with one reasonable sentence, then stopping
+("Yes, I think so, because people use their phones a lot.") — this is
+accurate but underdeveloped. Band 8 needs the idea pushed further.`,
+    traps: `- Answering a Part 3 question with one short, accurate sentence and then stopping — this is a band 6-7 ceiling; band 8 needs the idea developed across several connected sentences.
+- Treating Part 3 as personal rather than abstract/general — "I think technology is good because I like my phone" misses the question's actual scope, which asks about broader societal patterns, not personal preference.
+- Relying only on simple sentences joined with "and"/"because" instead of varying structure with conditionals, nominalisation, and concessive connectors.
+- Avoiding genuinely difficult or uncertain questions by giving a vague non-answer — band 8 rewards engaging with the difficulty, even with appropriate hedging ("it's hard to say definitively, but...").`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Which Part 3 answer demonstrates band 8 development: A) 'Yes, I think technology has changed things a lot.' B) 'I'd say it's increasingly the case, particularly among younger people — there's a growing reliance on technology for things that used to need face-to-face contact, though I wouldn't say that's necessarily negative.'",
+        reference: "B — it develops the idea across several connected clauses with a hedge and a nuanced evaluation; A is accurate but stops after one short sentence.",
+        points: ["recognizing sustained development as the key band-8 marker"],
+      },
+      {
+        kind: "transform",
+        prompt: "Develop this underdeveloped Part 3 answer further: 'I think this trend will continue because of the internet.'",
+        reference: "For example: *I'd say it's very likely to continue, mainly because the infrastructure enabling it — widespread internet access — isn't going anywhere, and if anything, it's only becoming more deeply embedded in daily routines.*",
+        points: ["extends the single-sentence claim with further development and nuance"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write a two-sentence Part-3-style answer to 'Do you think remote work will become the norm?' using at least one abstract lexical phrase (e.g. 'there's a growing recognition that...').",
+        reference: "For example: *There's a growing recognition that remote work suits certain roles better than others, so I'd expect a hybrid norm rather than a universal one. It raises the question of how companies will redefine collaboration going forward.*",
+        points: ["uses an abstract-register phrase", "develops beyond a single bare claim"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into English, using abstract register: «Всё чаще наблюдается тенденция к удалённой работе, особенно среди молодых специалистов.»",
+        reference: "*There's an increasing tendency toward remote work, particularly among younger professionals.*",
+        points: ["there's an increasing tendency toward as the abstract pattern", "particularly among as the specifying connector"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 40-50 seconds, answer an abstract question of your choice (e.g. 'how has social media changed the way people form friendships?') developing your answer across several sentences with at least one hedge and one structural variation (conditional, passive, or nominalisation).",
+        reference: "For example: *I'd say it's had a mixed effect. On one hand, there's a growing ease in staying loosely connected to a much wider circle of people. On the other, I think the depth of those connections may have suffered — if you have hundreds of 'friends', it's harder to invest deeply in any one relationship. That said, I wouldn't say this is purely negative; it's more a shift in what friendship means for this generation.*",
+        points: ["develops the idea across multiple connected sentences", "includes at least one hedge and one structural variation"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-58-sustained-development", cardType: "grammar", prompt: "What separates a band 8 Part 3 answer from a band 6-7 one?", shortAnswer: "Sustained development across several sentences with examples and reasoning, not one short accurate statement.", answer: "A band 6-7 ceiling often looks like a single reasonable, grammatically correct sentence followed by silence; band 8 requires pushing the same idea further — adding nuance, an example, or a counterpoint — across multiple connected sentences." },
+      { slug: "en-c1-58-abstract-not-personal", cardType: "grammar", prompt: "Why does answering Part 3 with purely personal reasoning ('I like my phone') miss the question?", shortAnswer: "Part 3 asks about broader societal/general patterns, not personal preference.", answer: "Part 3 deliberately extends Part 2's personal topic into generalization and speculation about trends or society — an answer grounded only in personal preference doesn't engage with the actual scope of what's being asked." },
+      { slug: "en-c1-58-abstract-lexis", cardType: "grammar", prompt: "Give two lexical phrases suited to abstract discussion, distinct from concrete/personal description.", shortAnswer: "There's a growing recognition that... / this raises the question of...", answer: "Abstract discussion calls for its own register — phrases that frame a generalization or a broader implication, which read as markedly more sophisticated than the simple present-tense statements suited to concrete, personal description." },
+      { slug: "en-c1-58-structural-range", cardType: "grammar", prompt: "Name three structures a band 8 answer should comfortably mix, beyond simple sentences joined with 'and'/'because'.", shortAnswer: "Conditionals, passive voice, nominalisation (and concessive connectors like 'that said').", answer: "A band 8 criterion is grammatical range, not just accuracy — an answer built entirely from simple sentences joined by basic connectors, even if error-free, demonstrates less range than one that naturally mixes conditionals, passives and nominalised phrases." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-59
+  {
+    moduleId: "EN-C1-59",
+    goal: "Know exactly what separates band 7 from band 8 in each IELTS criterion, and have a test-day plan across all four papers.",
+    body: `## Band 7 vs. band 8, criterion by criterion
+
+| Criterion | Band 7 | Band 8 |
+|---|---|---|
+| **Task Achievement/Response** | Addresses all parts, position may be unclear in places | Clear position throughout, well-extended and supported |
+| **Coherence & Cohesion** | Logically organized, some cohesion lapses | Logically sequenced, cohesion used naturally, rarely noticeable |
+| **Lexical Resource** | Sufficient range, some inaccuracy/inappropriacy | Wide range, used flexibly and precisely; rare minor errors |
+| **Grammatical Range & Accuracy** | Variety of structures, frequent error-free sentences | Wide range, majority error-free, only occasional slips |
+
+The pattern across all four: band 7 is *competent with noticeable gaps*;
+band 8 is *competent with gaps rare enough not to distract the reader/
+listener*. The jump isn't about perfection — it's about *consistency*.
+
+## The test-day plan
+
+- **Reading/Writing/Listening** (same day): manage time ruthlessly
+  (EN-C1-55's strategy); don't let one hard question or task eat time
+  needed elsewhere.
+- **Speaking** (same or different day, depending on test center): Part 1
+  warms up — extend every answer; Part 2's cue card gives built-in
+  structure; Part 3 needs sustained, developed abstract answers.
+
+## What actually moves band 7 to band 8
+
+Not new vocabulary or grammar learned the night before — **consistency**
+under time pressure: the same good habits (overview-first in Task 1,
+extended Part 1 answers, catching Listening self-corrections, Not-Given
+discipline in Reading) applied reliably across the whole test, not just
+when there's time to think carefully.`,
+    traps: `- Assuming band 8 requires flawless, error-free language — it requires the majority of sentences to be error-free and errors to be rare enough not to distract, not total perfection.
+- Treating the four papers as unrelated skills with no shared strategy — the core theme (clear position/overview stated early, sustained development, consistency under pressure) runs through all four.
+- Cramming new vocabulary the night before instead of consolidating consistent execution of what's already known — band 7→8 is mostly about reliability, not raw knowledge.
+- No test-day time plan, leading to rushing the last passage/task after spending too long on an earlier one — a rough time budget per section, decided in advance, prevents this.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "What's the core difference between band 7 and band 8 across the criteria: A) Band 8 requires flawless, error-free language in every sentence. B) Band 8 requires the same skills as band 7, applied consistently enough that gaps and errors become rare and non-distracting.",
+        reference: "B — band 8 descriptors specifically allow 'occasional' errors or lapses; the real jump is consistency and reliability, not perfection.",
+        points: ["recognizing that band 8 is about consistency, not flawlessness"],
+      },
+      {
+        kind: "transform",
+        prompt: "Reframe this band 7-level habit into a band 8 one: 'I usually give an overview in Task 1, but sometimes I forget when I'm running low on time.'",
+        reference: "For example: *I write the overview first, before any specific data, every single time — regardless of time pressure, since it's the single highest-leverage sentence in the response.*",
+        points: ["frames the fix as consistency under pressure, not a new skill"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write a one-sentence test-day time plan for the Reading paper, referencing a specific strategy from this track.",
+        reference: "For example: *I'll skim each passage for structure in about 2 minutes, then scan for each question's answer rather than reading linearly, flagging and guessing on anything that takes more than a minute.*",
+        points: ["references a concrete strategy (skim-then-scan, flag-and-move-on) rather than a vague intention"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into English: «Переход с 7 на 8 балл — это не про новую лексику, а про стабильное применение того, что уже умеешь, под давлением времени.»",
+        reference: "*Moving from band 7 to band 8 isn't about new vocabulary — it's about consistently applying what you already know, under time pressure.*",
+        points: ["consistently applying as the key phrase", "under time pressure as the condition"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 40-50 seconds, explain to someone at band 7 what specifically they should focus on to reach band 8, referencing at least two concrete habits from this track.",
+        reference: "For example: *Honestly, it's less about learning new grammar and more about doing the things you already know how to do, reliably, every single time — writing the Task 1 overview first even when you're short on time, extending every Part 1 speaking answer instead of giving one-word responses when you're nervous, and catching listening self-corrections instead of just writing the first number you hear. Band 8 is really about consistency under pressure, not some secret extra skill.*",
+        points: ["correctly frames band 8 as consistency, not new content", "references at least two specific concrete habits"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-59-consistency-not-perfection", cardType: "grammar", prompt: "What's the core difference between band 7 and band 8 descriptors?", shortAnswer: "Band 8 allows the same skill level as 7, but with gaps/errors rare enough not to distract — consistency, not perfection.", answer: "None of the band 8 descriptors demand flawless language; they describe the same competencies as band 7 applied reliably enough that lapses become occasional rather than frequent — the jump is about consistency under pressure, not acquiring an entirely new skill." },
+      { slug: "en-c1-59-shared-theme", cardType: "grammar", prompt: "What theme runs through band 8 performance across all four IELTS papers?", shortAnswer: "A clear position or overview stated early, sustained development, and reliability under time pressure.", answer: "Each paper's band 8 descriptor independently points to the same underlying habits — stating the point clearly and early, developing it rather than stopping short, and doing this reliably even when rushed — which is why practising one paper's discipline often transfers to the others." },
+      { slug: "en-c1-59-not-vocabulary", cardType: "grammar", prompt: "What's the most common misconception about moving from band 7 to band 8?", shortAnswer: "That it requires learning new vocabulary or grammar, rather than applying known skills more consistently.", answer: "Candidates often cram vocabulary lists before the test, but the actual gap between 7 and 8 is usually consistency — reliably doing things like stating the overview first or extending every Part 1 answer, even under time pressure, not having access to rarer words or structures." },
+      { slug: "en-c1-59-test-day-plan", cardType: "grammar", prompt: "Why does having a rough time plan for each paper, decided before test day, matter?", shortAnswer: "It prevents rushing the final section after over-spending time on an earlier, harder one.", answer: "Without a plan decided in advance, it's easy to lose track of time on a difficult early task and then rush the rest of the paper — a rough time budget per section, set before the test starts, is what keeps a hard question from costing points elsewhere." },
+    ],
+  },
 ];
