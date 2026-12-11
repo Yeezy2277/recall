@@ -35,8 +35,8 @@ export const syllabus = {
     {
       id: "en",
       title: "English C1+",
-      subtitle: "Cambridge B2 First, then C1 Advanced, IELTS 8.0 and the Staff-level interview",
-      span: "B1+ → C1+",
+      subtitle: "A Foundation check, then Cambridge B2 First, C1 Advanced, IELTS 8.0 and the Staff-level interview",
+      span: "A1 → C1+",
       exam: {
         family: "Cambridge English (B2 First → C1 Advanced)",
         skills: [
@@ -46,11 +46,31 @@ export const syllabus = {
           { id: "Listening", label: "Listening" },
           { id: "Speaking", label: "Speaking" },
         ],
-        standards: ["B2 First", "IELTS 6.5", "CAE C1", "IELTS 8.0", "Executive Tech"],
+        standards: ["Foundation", "B2 First", "IELTS 6.5", "CAE C1", "IELTS 8.0", "Executive Tech"],
       },
       groups: [
-        // The start is B1+ (academic grammar and writing), so the path opens with
-        // a B2 stage that closes on a B2 First mock before the C1 blocks.
+        // Conversational fluency and academic grammar control aren't the same
+        // skill, and a self-taught speaker's gaps between A1 and B2 are rarely
+        // even across topics (decided 2026-12-11, after some of them turned out
+        // noticeably weaker than the overall level suggested). This block closes
+        // on a diagnostic (EN-EXAM-6) whose items are each labelled by which
+        // module they test (assess.ts's brief for it), so the per-item feedback
+        // says exactly where a module can be marked done without its full
+        // lesson cycle, and where it's a genuine gap worth doing properly.
+        {
+          title: "Foundation check · closing the gaps before B2",
+          items: [
+            { id: "EN-A1-90", title: "Sentence backbone: subject–verb–object order, and do/does/did in questions and negatives", skills: ["Use of English", "Speaking"], standards: ["Foundation"], canDo: "I can form a basic English question or negative correctly with do/does/did, every time, without reverting to word-for-word translation." },
+            { id: "EN-A1-91", title: "Be, have and do: full verbs vs. auxiliaries, and the mix-ups they cause", skills: ["Use of English", "Writing"], standards: ["Foundation"], canDo: "I can tell when be/have/do are the main verb and when they're only helping another verb." },
+            { id: "EN-A1-92", title: "Present simple vs. present continuous: habits and facts vs. right now, and the verbs that resist -ing", skills: ["Use of English", "Speaking"], standards: ["Foundation"], canDo: "I can choose between present simple and present continuous correctly, including with stative verbs like know and want." },
+            { id: "EN-A2-90", title: "The 40 highest-frequency irregular past verbs, by pattern and by none", skills: ["Use of English", "Speaking"], standards: ["Foundation"], canDo: "I can produce the past form of the common irregular verbs without hesitating mid-sentence." },
+            { id: "EN-A2-91", title: "Comparatives and superlatives, regular and irregular, with than and the", skills: ["Use of English", "Writing"], standards: ["Foundation"], canDo: "I can compare two or more things correctly, including the irregular forms (good/better/best, far/further/furthest)." },
+            { id: "EN-A2-92", title: "Modal basics: can/could, must/have to, should, for ability, obligation and advice", skills: ["Use of English", "Speaking"], standards: ["Foundation"], canDo: "I can express basic ability, obligation and advice correctly, before B2's finer modal distinctions." },
+            { id: "EN-B1-90", title: "Reported speech: tense backshift, say vs. tell, and reporting a question", skills: ["Use of English", "Writing"], standards: ["Foundation"], canDo: "I can report what someone said or asked, with the tense correctly shifted back." },
+            { id: "EN-B1-91", title: "Basic passive voice: is done, was done, and when English actually prefers it", skills: ["Use of English", "Writing"], standards: ["Foundation"], canDo: "I can turn an active sentence into the passive and recognise when English prefers the passive to a vague 'they'." },
+            { id: "EN-EXAM-6", exam: { title: "Foundation Check: a personal diagnostic across A1–B2", parts: ["Use of English", "Speaking"], pass: 60 } },
+          ],
+        },
         {
           title: "B2 First · Grammar control & Use of English",
           items: [

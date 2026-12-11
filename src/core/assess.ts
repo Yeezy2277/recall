@@ -429,6 +429,12 @@ const OVERRIDES: Record<string, Briefs> = {
     Speaking:
       "IELTS Speaking (11-14 min, one-on-one with the examiner only — no partner candidate, no collaborative task): Part 1, an interview on familiar topics (4-5 min); Part 2, the cue card (one minute to prepare notes, then speak for one to two minutes without interruption, then possibly one follow-up question); Part 3, a two-way discussion of more abstract questions related to Part 2's topic (4-5 min).",
   },
+  "EN-EXAM-6": {
+    "Use of English":
+      "A personal A1-B2 diagnostic, not an exam format: one short item (choice or short) per Foundation module — EN-A1-90 (word order and do/does/did), EN-A1-91 (be/have/do as auxiliary vs. full verb), EN-A1-92 (present simple vs. continuous), EN-A2-90 (irregular past verbs), EN-A2-91 (comparatives/superlatives), EN-A2-92 (basic modals), EN-B1-90 (reported speech), EN-B1-91 (basic passive) — 8 items in total, each clearly labelled in its prompt with the module id it tests, so the per-item feedback says exactly which modules are already solid and which are genuine gaps.",
+    Speaking:
+      "A short spoken check of the same ground: 2 items (speak), each covering two or three of the Foundation modules at once in a natural 30-45 second answer (e.g. narrate a sequence of past events using irregular verbs and reported speech together), each item's prompt naming which module ids it covers.",
+  },
 };
 
 export function partBrief(m: Pick<LangModule, "id" | "track" | "level" | "exam">, part: string): string {
