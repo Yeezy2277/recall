@@ -8,5 +8,6 @@
 
 import { a1 } from "./fr/a1.mjs";
 import { a2 } from "./fr/a2.mjs";
+import { b1 } from "./fr/b1.mjs";
 
-export const frLessons = [...a1, ...a2];
+export const frLessons = [...a1, ...a2, ...b1];
