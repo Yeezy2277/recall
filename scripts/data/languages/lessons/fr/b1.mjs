@@ -2181,4 +2181,1110 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
       },
     ],
   },
+  // ------------------------------------------------------------------ FR-B1-88
+  {
+    moduleId: "FR-B1-88",
+    goal: "Понимать радиоинтервью и дебаты, отвечая на детальные вопросы (DELF B1 аудирование).",
+    body: `## Стратегия для интервью и дебатов
+
+1. Первое прослушивание: общая тема и участники.
+2. Второе прослушивание: детали (цифры, имена, мнения каждого участника).
+
+## Распознавание мнений в дебатах
+
+*Selon [имя], ... Pour sa part, [имя] pense que... Il/elle est pour/contre...*
+
+## Частые детальные вопросы DELF B1
+
+Вопросы часто спрашивают: конкретную причину, цифру, имя, или «почему X думает Y» — не только общую идею.
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| selon, pour sa part | по мнению, со своей стороны |
+| être pour/contre | быть за/против |`,
+    traps: `- **детальные вопросы DELF B1 требуют второго прослушивания** — не пытайтесь всё понять с первого раза.
+- **selon [имя] вводит чужое мнение**, не ваше собственное.
+- **être pour/contre без de**: *il est pour cette idée*, не *il est pour de cette idée*.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "В дебате «Selon Marie, il faut agir. Pour sa part, Paul pense que c'est trop tôt» определите позицию каждого.",
+        reference: "Marie — за немедленные действия. Paul — считает, что слишком рано.",
+        points: ["правильное распознавание позиций участников"],
+      },
+      {
+        kind: "transform",
+        prompt: "Перефразируйте: «Marie dit qu'il faut agir.» используя selon.",
+        reference: "*Selon Marie, il faut agir.*",
+        points: ["selon для введения чужого мнения"],
+      },
+      {
+        kind: "produce",
+        prompt: "Напишите короткий отрывок дебата (3-4 фразы) с двумя противоположными мнениями.",
+        reference: "Например: *Selon Marie, le télétravail est positif. Pour sa part, Paul pense que cela isole les employés.*",
+        points: ["правильная структура с противоположными мнениями"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «По мнению Марии, нужно действовать быстро. Поль, со своей стороны, думает, что это слишком рано.»",
+        reference: "*Selon Marie, il faut agir rapidement. Pour sa part, Paul pense que c'est trop tôt.*",
+        points: ["selon", "pour sa part"],
+      },
+      {
+        kind: "speak",
+        prompt: "Нажмите «Диктовать» и представьте мнение «за» и мнение «против» по теме.",
+        reference: "Например: *Certains sont pour le télétravail, d'autres sont contre, car cela peut isoler les employés.*",
+        points: ["правильное представление противоположных позиций"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b1-88-two-listens",
+        cardType: "grammar",
+        prompt: "Какая стратегия эффективна для дебатов/интервью на DELF B1?",
+        shortAnswer: "Первое прослушивание — общая тема; второе — детали (цифры, имена, мнения).",
+        answer: "Детальные вопросы DELF B1 почти всегда требуют второго прослушивания.",
+        say: "Premièrement, l'idée générale; ensuite, les détails.",
+        tags: ["delf-b1"],
+      },
+      {
+        slug: "fr-b1-88-selon",
+        cardType: "grammar",
+        prompt: "Что вводит выражение selon [имя]?",
+        shortAnswer: "Чужое мнение, не мнение говорящего: *Selon Marie, il faut agir.*",
+        answer: "Важно отличать это от собственного мнения говорящего в дебате.",
+        say: "Selon Marie, il faut agir rapidement.",
+        tags: ["delf-b1"],
+      },
+      {
+        slug: "fr-b1-88-pour-contre",
+        cardType: "grammar",
+        prompt: "Как сказать «он за эту идею» без ошибки в предлоге?",
+        shortAnswer: "*Il est pour cette idée* — без de после pour в этом значении.",
+        answer: "être pour/contre + существительное напрямую, без лишнего предлога.",
+        say: "Il est pour cette idée.",
+        tags: ["delf-b1"],
+      },
+      {
+        slug: "fr-b1-88-pour-sa-part",
+        cardType: "grammar",
+        prompt: "Что означает pour sa part?",
+        shortAnswer: "«Со своей стороны» — вводит мнение одного участника в сравнении с другим.",
+        answer: "Частая фраза для структурирования дебата с несколькими точками зрения.",
+        say: "Pour sa part, Paul pense que c'est trop tôt.",
+        tags: ["delf-b1"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B1-87
+  {
+    moduleId: "FR-B1-87",
+    goal: "Определить основную идею и позицию автора в статье мнения (DELF B1 чтение).",
+    body: `## Поиск тезиса автора
+
+Тезис часто в первом или последнем абзаце. Ищите глаголы мнения (*je pense, je crois, à mon avis*) и оценочные слова (*malheureusement, heureusement, il est essentiel*).
+
+## True/False с justification
+
+На DELF B1 нужно не только сказать true/false, но и **процитировать строку из текста**, подтверждающую ответ: *Vrai — «le texte dit que...»*
+
+## Распознавание позиции через тон
+
+Даже без прямого «je pense que», тон (положительные/отрицательные слова) часто выдаёт позицию автора: *Cette politique est un échec cuisant* («Эта политика — полный провал») — ясно отрицательная позиция, без явного «je pense».
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| à mon avis, malheureusement | по-моему, к сожалению |
+| vrai/faux avec justification | правда/ложь с обоснованием |`,
+    traps: `- **true/false без цитаты из текста не засчитывается на DELF B1** — обязательно нужна justification.
+- **тезис не всегда в первой фразе** — иногда автор строит аргумент постепенно к выводу в конце.
+- **оценочные слова выдают позицию автора**, даже без прямого «я думаю».`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Определите позицию автора по тону: «Cette politique est un échec cuisant.»",
+        reference: "Явно отрицательная позиция, выраженная через оценочное слово «échec cuisant» (полный провал).",
+        points: ["распознавание позиции через тон, не прямое мнение"],
+      },
+      {
+        kind: "transform",
+        prompt: "Обоснуйте ответ true/false цитатой: утверждение «L'auteur pense que cette politique est réussie» — определите true/false и процитируйте.",
+        reference: "Faux — «le texte dit que c'est un échec cuisant».",
+        points: ["правильное обоснование цитатой из текста"],
+      },
+      {
+        kind: "produce",
+        prompt: "Напишите короткий абзац мнения (3 фразы) с явным тезисом в начале.",
+        reference: "Например: *À mon avis, le télétravail est une avancée positive. Il permet plus de flexibilité. Cependant, il demande une bonne organisation.*",
+        points: ["ясный тезис в начале абзаца"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «По-моему, эта политика — полный провал.»",
+        reference: "*À mon avis, cette politique est un échec cuisant.*",
+        points: ["à mon avis", "échec cuisant"],
+      },
+      {
+        kind: "speak",
+        prompt: "Нажмите «Диктовать» и выразите позицию о теме с явной оценочной лексикой.",
+        reference: "Например: *À mon avis, cette décision est malheureusement une erreur.*",
+        points: ["ясное выражение позиции с оценочной лексикой"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b1-87-thesis-location",
+        cardType: "grammar",
+        prompt: "Где обычно находится тезис в статье мнения?",
+        shortAnswer: "Часто в первом или последнем абзаце, иногда выстраивается постепенно.",
+        answer: "Нужно читать весь текст внимательно, а не полагаться только на первую фразу.",
+        say: "À mon avis, le télétravail est une avancée positive.",
+        tags: ["delf-b1"],
+      },
+      {
+        slug: "fr-b1-87-justification",
+        cardType: "grammar",
+        prompt: "Что требуется для true/false на DELF B1?",
+        shortAnswer: "Цитата из текста, подтверждающая ответ (justification), не просто «vrai» или «faux».",
+        answer: "Без цитаты ответ не засчитывается полностью на этом экзамене.",
+        say: "Vrai — «le texte dit que...»",
+        tags: ["delf-b1"],
+      },
+      {
+        slug: "fr-b1-87-tone-position",
+        cardType: "grammar",
+        prompt: "Можно ли определить позицию автора без прямого «я думаю»?",
+        shortAnswer: "Да — через оценочные слова и тон: *Cette politique est un échec cuisant* выдаёт отрицательную позицию.",
+        answer: "Это требует внимания к коннотации слов, не только к прямым утверждениям мнения.",
+        say: "Cette politique est un échec cuisant.",
+        tags: ["delf-b1"],
+      },
+      {
+        slug: "fr-b1-87-opinion-verbs",
+        cardType: "grammar",
+        prompt: "Какие слова помогают найти мнение автора в тексте?",
+        shortAnswer: "je pense, je crois, à mon avis, malheureusement, heureusement, il est essentiel.",
+        answer: "Эти маркеры часто указывают прямо на позицию автора.",
+        say: "Malheureusement, cette décision aura des conséquences négatives.",
+        tags: ["delf-b1"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B1-82
+  {
+    moduleId: "FR-B1-82",
+    goal: "Аргументировать за и против технологии в короткой дискуссии.",
+    body: `## Лексика технологий и соцсетей
+
+| Слово | Значение |
+|---|---|
+| **les réseaux sociaux** | социальные сети |
+| **la vie privée** | личная жизнь, приватность |
+| **l'addiction aux écrans** | зависимость от экранов |
+| **rester connecté(e)** | оставаться на связи |
+
+## Структура короткого дебата
+
+**d'un côté... de l'autre côté...** («с одной стороны... с другой стороны...»): *D'un côté, les réseaux sociaux permettent de rester connecté. De l'autre côté, ils peuvent créer une addiction.*
+
+## Уступка перед контраргументом
+
+*Certes, c'est pratique, mais cela a aussi des inconvénients.* («Конечно, это удобно, но у этого есть и недостатки.»)
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| d'un côté, de l'autre côté | с одной стороны, с другой |
+| certes, mais | конечно, но |`,
+    traps: `- **certes признаёт точку противника перед тем, как её оспорить** — это не простое согласие, а риторический приём.
+- **d'un côté... de l'autre côté — симметричная структура**, обе части должны быть явно противопоставлены.
+- **vie privée, не vie privé** — прилагательное согласуется в роде с vie (ж.р.).`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Определите структуру аргумента: «Certes, les réseaux sociaux sont pratiques, mais ils créent une addiction.»",
+        reference: "Уступка (certes) + контраргумент (mais) — риторическая структура.",
+        points: ["распознавание структуры уступки и контраргумента"],
+      },
+      {
+        kind: "transform",
+        prompt: "Постройте симметричный аргумент d'un côté... de l'autre côté о социальных сетях.",
+        reference: "*D'un côté, les réseaux sociaux permettent de rester connecté. De l'autre côté, ils peuvent nuire à la vie privée.*",
+        points: ["правильная симметричная структура"],
+      },
+      {
+        kind: "produce",
+        prompt: "Напишите короткий дебат (4 фразы) за и против технологии, используя certes и mais.",
+        reference: "Например: *Certes, les smartphones sont très pratiques. Mais ils peuvent créer une véritable addiction aux écrans.*",
+        points: ["правильное использование уступки и контраргумента"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «С одной стороны, это удобно. С другой стороны, это может навредить приватности.»",
+        reference: "*D'un côté, c'est pratique. De l'autre côté, cela peut nuire à la vie privée.*",
+        points: ["d'un côté... de l'autre côté"],
+      },
+      {
+        kind: "speak",
+        prompt: "Нажмите «Диктовать» и аргументируйте за и против соцсетей, используя certes и mais.",
+        reference: "Например: *Certes, les réseaux sociaux nous permettent de rester connectés, mais ils prennent aussi beaucoup de temps.*",
+        points: ["правильное использование риторических конструкций"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b1-82-certes-mais",
+        cardType: "grammar",
+        prompt: "Какую риторическую функцию выполняет certes?",
+        shortAnswer: "Признаёт точку противника перед тем, как её оспорить через mais.",
+        answer: "Это делает аргумент более убедительным, показывая, что говорящий учёл противоположную точку зрения.",
+        say: "Certes, c'est pratique, mais cela a des inconvénients.",
+        tags: ["technology"],
+      },
+      {
+        slug: "fr-b1-82-dun-cote",
+        cardType: "grammar",
+        prompt: "Как построить симметричный аргумент за и против?",
+        shortAnswer: "d'un côté... de l'autre côté: *D'un côté, c'est pratique. De l'autre côté, cela a des inconvénients.*",
+        answer: "Эта структура помогает представить обе стороны дебата сбалансированно.",
+        say: "D'un côté, les réseaux sociaux connectent les gens.",
+        tags: ["technology"],
+      },
+      {
+        slug: "fr-b1-82-vie-privee",
+        cardType: "grammar",
+        prompt: "Почему говорят «vie privée», а не «vie privé»?",
+        shortAnswer: "Прилагательное согласуется в роде с vie (женский род): privée, не privé.",
+        answer: "Частая ошибка — забыть согласование прилагательного с существительным женского рода.",
+        say: "Il faut protéger sa vie privée.",
+        tags: ["technology"],
+      },
+      {
+        slug: "fr-b1-82-addiction",
+        cardType: "grammar",
+        prompt: "Как сказать «зависимость от экранов»?",
+        shortAnswer: "*l'addiction aux écrans* — addiction à/aux + объект зависимости.",
+        answer: "Частая тема в дискуссиях о технологиях и здоровье.",
+        say: "L'addiction aux écrans touche beaucoup de jeunes.",
+        tags: ["technology"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B1-83
+  {
+    moduleId: "FR-B1-83",
+    goal: "Написать рецензию (critique) на фильм, книгу или выставку с обоснованием.",
+    body: `## Структура рецензии
+
+1. **Présentation**: что это (фильм/книга/выставка), автор/режиссёр.
+2. **Résumé bref**: краткое содержание без спойлеров.
+3. **Avis argumenté**: мнение с конкретными причинами.
+4. **Recommandation**: рекомендовать или нет, кому.
+
+## Лексика оценки
+
+| Положительно | Отрицательно |
+|---|---|
+| **captivant, réussi** | **décevant, raté** |
+| **incontournable** | **ennuyeux** |
+| **à ne pas manquer** | **à éviter** |
+
+## Обоснование мнения
+
+*Ce film est captivant parce que l'intrigue est bien construite.* («Этот фильм захватывающий, потому что сюжет хорошо построен.»)
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| captivant, décevant | захватывающий, разочаровывающий |
+| incontournable, à éviter | обязательный к просмотру, нужно избегать |`,
+    traps: `- **рецензия должна обосновывать мнение конкретными причинами**, не только давать оценку без объяснения.
+- **incontournable — сильная положительная оценка** («обязательный», «не пропустите»), не нейтральное слово.
+- **избегайте спойлеров в résumé** — только общее представление сюжета.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Определите оценку: *Ce film est captivant. Ce livre est décevant. Cette exposition est incontournable.*",
+        reference: "положительная, отрицательная, сильно положительная.",
+        points: ["правильное понимание оценочной лексики"],
+      },
+      {
+        kind: "transform",
+        prompt: "Обоснуйте мнение: «Ce film est décevant» — добавьте причину.",
+        reference: "*Ce film est décevant parce que l'intrigue est trop prévisible.*",
+        points: ["обоснование мнения через parce que"],
+      },
+      {
+        kind: "produce",
+        prompt: "Напишите короткую рецензию (4-5 фраз) на фильм или книгу.",
+        reference: "Например: *J'ai vu le dernier film de ce réalisateur. L'histoire est captivante. Les acteurs jouent très bien. Je recommande ce film à tous ceux qui aiment les thrillers.*",
+        points: ["правильная структура рецензии с обоснованием"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Эта выставка потрясающая, не пропустите. Этот фильм разочаровывает.»",
+        reference: "*Cette exposition est incontournable, à ne pas manquer. Ce film est décevant.*",
+        points: ["incontournable", "décevant"],
+      },
+      {
+        kind: "speak",
+        prompt: "Нажмите «Диктовать» и дайте короткую оценку фильму или книге с обоснованием.",
+        reference: "Например: *Ce livre est vraiment captivant parce que l'auteur développe des personnages très riches.*",
+        points: ["правильное обоснование мнения"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b1-83-review-structure",
+        cardType: "grammar",
+        prompt: "Какая структура у рецензии (critique)?",
+        shortAnswer: "Présentation, résumé bref (без спойлеров), avis argumenté, recommandation.",
+        answer: "Эта структура применима к рецензиям на фильмы, книги и выставки.",
+        say: "Ce film est captivant parce que l'intrigue est bien construite.",
+        tags: ["culture"],
+      },
+      {
+        slug: "fr-b1-83-incontournable",
+        cardType: "grammar",
+        prompt: "Что означает incontournable в контексте рецензии?",
+        shortAnswer: "«Обязательный к просмотру/прочтению» — сильная положительная оценка.",
+        answer: "Это слово гораздо сильнее, чем просто «bon» или «intéressant».",
+        say: "Cette exposition est incontournable.",
+        tags: ["culture"],
+      },
+      {
+        slug: "fr-b1-83-argumented-opinion",
+        cardType: "grammar",
+        prompt: "Почему важно обосновывать мнение в рецензии?",
+        shortAnswer: "Простая оценка без причины («bon» или «mauvais») менее убедительна и информативна.",
+        answer: "Конкретная причина (parce que...) делает рецензию полезной для читателя.",
+        say: "Ce film est décevant parce que l'intrigue est trop prévisible.",
+        tags: ["culture"],
+      },
+      {
+        slug: "fr-b1-83-no-spoilers",
+        cardType: "grammar",
+        prompt: "Что нужно избегать в résumé рецензии?",
+        shortAnswer: "Спойлеров — только общее представление сюжета, без раскрытия ключевых поворотов.",
+        answer: "Это стандартное правило для рецензий, независимо от языка.",
+        say: "Sans révéler la fin, je peux dire que l'histoire est passionnante.",
+        tags: ["culture"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B1-84
+  {
+    moduleId: "FR-B1-84",
+    goal: "Написать письмо-жалобу и провести звонок в службу поддержки, требуя возврат средств.",
+    body: `## Структура lettre de réclamation
+
+1. **Référence**: номер заказа/даты покупки.
+2. **Problème**: описание проблемы.
+3. **Demande**: конкретное требование (возврат, замена).
+4. **Formule de politesse formelle**.
+
+*Je vous écris au sujet de ma commande n° [numéro], passée le [date]. Le produit reçu est défectueux. Je souhaiterais un remboursement complet.*
+
+## Звонок в службу поддержки
+
+*J'aimerais faire une réclamation. Le produit ne fonctionne pas correctement. Je voudrais un remboursement ou un échange.*
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| la réclamation, défectueux | жалоба, бракованный |
+| le remboursement, l'échange | возврат денег, обмен |`,
+    traps: `- **au sujet de + существительное** для указания темы письма, не à propos de в формальном письме (хотя оба верны, au sujet de чуть более формально в этом контексте).
+- **remboursement — возврат денег, échange — обмен товара** — не взаимозаменяемы, выбирайте точно, что требуете.
+- **défectueux согласуется по роду**: *le produit est défectueux* (м.р.), *la pièce est défectueuse* (ж.р.).`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Определите часть письма: *Je vous écris au sujet de ma commande n° 12345. Le produit reçu est défectueux. Je souhaiterais un remboursement.*",
+        reference: "референс, проблема, требование.",
+        points: ["правильное распознавание структуры письма-жалобы"],
+      },
+      {
+        kind: "transform",
+        prompt: "Сформулируйте требование конкретнее: «Je ne suis pas content.» → конкретное требование.",
+        reference: "*Je souhaiterais un remboursement complet ou un échange du produit.*",
+        points: ["конкретизация требования"],
+      },
+      {
+        kind: "produce",
+        prompt: "Напишите короткое письмо-жалобу (4-5 фраз) о бракованном товаре.",
+        reference: "Например: *Je vous écris au sujet de ma commande n° 456, reçue le 3 mars. Le produit est défectueux. Je souhaiterais un remboursement complet. Je vous prie d'agréer mes salutations distinguées.*",
+        points: ["правильная структура и формальный регистр"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Товар, который я получил, бракованный. Я хотел бы полный возврат средств.»",
+        reference: "*Le produit que j'ai reçu est défectueux. Je souhaiterais un remboursement complet.*",
+        points: ["défectueux", "remboursement complet"],
+      },
+      {
+        kind: "speak",
+        prompt: "Нажмите «Диктовать» и позвоните в службу поддержки, объяснив проблему и требование.",
+        reference: "Например: *J'aimerais faire une réclamation. Le produit que j'ai reçu ne fonctionne pas. Je voudrais un remboursement.*",
+        points: ["правильная структура звонка-жалобы"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b1-84-complaint-structure",
+        cardType: "grammar",
+        prompt: "Какая структура у lettre de réclamation?",
+        shortAnswer: "Référence (номер заказа), problème, demande (требование), formule de politesse.",
+        answer: "Эта структура делает жалобу чёткой и профессиональной.",
+        say: "Je vous écris au sujet de ma commande n° 12345.",
+        tags: ["consumer"],
+      },
+      {
+        slug: "fr-b1-84-remboursement-vs-echange",
+        cardType: "grammar",
+        prompt: "В чём разница между remboursement и échange?",
+        shortAnswer: "remboursement — возврат денег. échange — обмен товара.",
+        answer: "Важно точно указывать, какое из двух требований вы предъявляете.",
+        say: "Je souhaiterais un remboursement, pas un échange.",
+        tags: ["consumer"],
+      },
+      {
+        slug: "fr-b1-84-defectueux-agreement",
+        cardType: "grammar",
+        prompt: "Как согласуется défectueux?",
+        shortAnswer: "По роду: *le produit est défectueux* (м.р.), *la pièce est défectueuse* (ж.р.).",
+        answer: "Обычное прилагательное, следует стандартным правилам согласования.",
+        say: "Le produit est défectueux.",
+        tags: ["consumer"],
+      },
+      {
+        slug: "fr-b1-84-je-souhaiterais",
+        cardType: "grammar",
+        prompt: "Как вежливо выразить требование в письме-жалобе?",
+        shortAnswer: "*Je souhaiterais + существительное/infinitif* — conditionnel, смягчающий требование.",
+        answer: "Вежливая форма более эффективна, чем прямое «je veux», даже в жалобе.",
+        say: "Je souhaiterais un remboursement complet.",
+        tags: ["consumer"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B1-85
+  {
+    moduleId: "FR-B1-85",
+    goal: "Написать формальное письмо в мэрию, описывая проблему в районе и предлагая решения.",
+    body: `## Структура письма в мэрию
+
+1. **Objet**: тема письма.
+2. **Problème observé**: описание проблемы (транспорт, шум, безопасность).
+3. **Impact**: как это влияет на жителей.
+4. **Proposition(s)**: конкретные предложения решения.
+5. **Formule de politesse formelle**.
+
+*Je me permets de vous signaler un problème récurrent dans notre quartier: le manque d'éclairage public rend la rue dangereuse la nuit.*
+
+## Лексика городской жизни
+
+| Слово | Значение |
+|---|---|
+| **les transports en commun** | общественный транспорт |
+| **le quartier, les habitants** | район, жители |
+| **l'éclairage public** | уличное освещение |
+
+## Предложение решения в формальном письме
+
+*Je propose que la mairie installe davantage de lampadaires. Il serait souhaitable d'améliorer la fréquence des bus.*
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| signaler, récurrent | сообщать (о проблеме), повторяющийся |
+| il serait souhaitable que | было бы желательно, чтобы |`,
+    traps: `- **je me permets de vous signaler — формальная вступительная формула**, не используется в разговоре.
+- **il serait souhaitable que + subjonctif** — вежливое формальное предложение.
+- **transports en commun, не transports publics** в этом устойчивом словосочетании (хотя оба понятны, en commun — стандартная форма).`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Определите часть письма: *Je me permets de vous signaler un problème. Le manque d'éclairage rend la rue dangereuse. Je propose d'installer plus de lampadaires.*",
+        reference: "вступление, проблема/воздействие, предложение решения.",
+        points: ["правильное распознавание структуры письма в мэрию"],
+      },
+      {
+        kind: "transform",
+        prompt: "Сделайте предложение более формальным: «Il faut améliorer les bus.»",
+        reference: "*Il serait souhaitable d'améliorer la fréquence des bus.*",
+        points: ["более формальная и мягкая формулировка"],
+      },
+      {
+        kind: "produce",
+        prompt: "Напишите короткое письмо в мэрию (4-5 фраз) о проблеме в районе.",
+        reference: "Например: *Je me permets de vous signaler un problème dans notre quartier: les trottoirs sont en mauvais état. Cela rend la circulation difficile pour les personnes à mobilité réduite. Je propose que la mairie planifie des travaux de réparation.*",
+        points: ["правильная структура и формальный регистр"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Я хотел бы сообщить о проблеме в моём районе. Было бы желательно улучшить освещение.»",
+        reference: "*Je me permets de vous signaler un problème dans mon quartier. Il serait souhaitable d'améliorer l'éclairage.*",
+        points: ["je me permets de vous signaler", "il serait souhaitable"],
+      },
+      {
+        kind: "speak",
+        prompt: "Нажмите «Диктовать» и опишите проблему в своём районе, предложив решение.",
+        reference: "Например: *Dans mon quartier, il y a un problème de bruit la nuit. Je propose que la mairie limite les horaires des travaux.*",
+        points: ["правильное описание проблемы и предложение решения"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b1-85-formal-letter-structure",
+        cardType: "grammar",
+        prompt: "Какая структура у формального письма в мэрию?",
+        shortAnswer: "Objet, problème observé, impact, proposition(s), formule de politesse.",
+        answer: "Эта структура делает письмо убедительным и легко читаемым для чиновника.",
+        say: "Je me permets de vous signaler un problème récurrent.",
+        tags: ["city-society"],
+      },
+      {
+        slug: "fr-b1-85-il-serait-souhaitable",
+        cardType: "grammar",
+        prompt: "Как вежливо предложить решение в формальном письме?",
+        shortAnswer: "*Il serait souhaitable que + subjonctif* или + infinitif — вежливая формальная формула.",
+        answer: "Эта формула мягче прямого «il faut» и подходит для официальной переписки.",
+        say: "Il serait souhaitable d'améliorer l'éclairage public.",
+        tags: ["city-society"],
+      },
+      {
+        slug: "fr-b1-85-signaler",
+        cardType: "grammar",
+        prompt: "Что означает je me permets de vous signaler?",
+        shortAnswer: "Формальная формула «позвольте мне сообщить вам о...» для начала жалобы/предложения в письме.",
+        answer: "Используется только в формальной письменной речи, не в разговоре.",
+        say: "Je me permets de vous signaler un problème.",
+        tags: ["city-society"],
+      },
+      {
+        slug: "fr-b1-85-transports-en-commun",
+        cardType: "grammar",
+        prompt: "Как сказать «общественный транспорт» по-французски?",
+        shortAnswer: "*les transports en commun* — стандартное устойчивое словосочетание.",
+        answer: "Частый термин в обсуждениях городской жизни.",
+        say: "Il faut améliorer les transports en commun.",
+        tags: ["city-society"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B1-86
+  {
+    moduleId: "FR-B1-86",
+    goal: "Сравнить культуры и рассказать о жизни в другой стране.",
+    body: `## Лексика культурного шока и стереотипов
+
+| Слово | Значение |
+|---|---|
+| **le choc culturel** | культурный шок |
+| **un stéréotype, une généralisation** | стереотип, обобщение |
+| **s'adapter à** | адаптироваться к |
+| **le mode de vie** | образ жизни |
+
+## Сравнение культур
+
+*En France, on... alors qu'en Russie, on...* («Во Франции... тогда как в России...») *Contrairement à ce que je pensais,...* («В отличие от того, что я думал,...»)
+
+## Избегание чрезмерного обобщения
+
+*Certains Français... mais ce n'est pas vrai pour tout le monde.* («Некоторые французы... но это не верно для всех.») Это помогает говорить о культуре, не впадая в стереотипы.
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| le choc culturel, s'adapter à | культурный шок, адаптироваться к |
+| contrairement à, le mode de vie | в отличие от, образ жизни |`,
+    traps: `- **stéréotype и généralisation близки, но stéréotype подчёркивает упрощённое, часто ложное представление** — используйте осторожно, с нюансом.
+- **s'adapter à, не s'adapter avec**: правильный предлог à.
+- **certains... mais ce n'est pas vrai pour tout le monde — хорошая стратегия избегать чрезмерных обобщений** при сравнении культур.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Определите функцию: *Contrairement à ce que je pensais, les gens sont très accueillants. Certains Français aiment le fromage, mais ce n'est pas vrai pour tout le monde.*",
+        reference: "1) противопоставление ожидания и реальности. 2) избегание обобщения.",
+        points: ["правильное понимание риторических приёмов"],
+      },
+      {
+        kind: "transform",
+        prompt: "Избегайте обобщения: «Les Français sont toujours en retard.»",
+        reference: "*Certains Français sont en retard, mais ce n'est pas vrai pour tout le monde.*",
+        points: ["смягчение чрезмерного обобщения"],
+      },
+      {
+        kind: "produce",
+        prompt: "Сравните две культуры (3-4 фразы), используя alors que и contrairement à.",
+        reference: "Например: *En France, les repas durent longtemps, alors qu'en Russie, on mange souvent plus vite. Contrairement à ce que je pensais, les Français parlent beaucoup pendant les repas.*",
+        points: ["правильное сравнение культур"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Культурный шок был сильным в первый месяц. Мне пришлось адаптироваться к новому образу жизни.»",
+        reference: "*Le choc culturel a été fort le premier mois. J'ai dû m'adapter à un nouveau mode de vie.*",
+        points: ["le choc culturel", "s'adapter à"],
+      },
+      {
+        kind: "speak",
+        prompt: "Нажмите «Диктовать» и сравните культуру своей страны с другой, избегая чрезмерных обобщений.",
+        reference: "Например: *En Russie, certaines personnes sont réservées au début, mais ce n'est pas vrai pour tout le monde.*",
+        points: ["правильное сравнение культур без чрезмерного обобщения"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b1-86-choc-culturel",
+        cardType: "grammar",
+        prompt: "Что означает le choc culturel?",
+        shortAnswer: "«Культурный шок» — дезориентация при столкновении с новой культурой.",
+        answer: "Частый термин в обсуждениях жизни за границей.",
+        say: "Le choc culturel a été fort le premier mois.",
+        tags: ["living-abroad"],
+      },
+      {
+        slug: "fr-b1-86-sadapter-a",
+        cardType: "grammar",
+        prompt: "Какой предлог требует s'adapter?",
+        shortAnswer: "à: *s'adapter à un nouveau mode de vie*, не s'adapter avec.",
+        answer: "Частая ошибка — использовать avec по аналогии с другими глаголами.",
+        say: "J'ai dû m'adapter à un nouveau mode de vie.",
+        tags: ["living-abroad"],
+      },
+      {
+        slug: "fr-b1-86-avoiding-generalization",
+        cardType: "grammar",
+        prompt: "Как избежать чрезмерного обобщения при сравнении культур?",
+        shortAnswer: "«Certains... mais ce n'est pas vrai pour tout le monde» — признание разнообразия внутри культуры.",
+        answer: "Это помогает говорить о культурных различиях без скатывания в стереотипы.",
+        say: "Certains Français aiment le fromage, mais ce n'est pas vrai pour tout le monde.",
+        tags: ["living-abroad"],
+      },
+      {
+        slug: "fr-b1-86-contrairement-a",
+        cardType: "grammar",
+        prompt: "Как ввести контраст между ожиданием и реальностью?",
+        shortAnswer: "*Contrairement à ce que je pensais,...* («В отличие от того, что я думал,...»)",
+        answer: "Частая фраза для рассказов о культурном опыте и неожиданных открытиях.",
+        say: "Contrairement à ce que je pensais, les gens sont très accueillants.",
+        tags: ["living-abroad"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B1-89
+  {
+    moduleId: "FR-B1-89",
+    goal: "Написать письмо или email в правильном регистре, с подходящими формулами открытия и закрытия.",
+    body: `## Формулы открытия
+
+| Регистр | Формула |
+|---|---|
+| **очень формальный** | *Madame, Monsieur,* |
+| **формальный, с именем** | *Cher Monsieur Dupont,* |
+| **неформальный** | *Salut [prénom],* |
+
+## Формулы закрытия
+
+| Регистр | Формула |
+|---|---|
+| **очень формальный** | *Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées.* |
+| **формальный, менее строгий** | *Cordialement,* |
+| **неформальный** | *À bientôt! / Bises,* |
+
+## Email уровня B1: баланс между формальным и естественным
+
+B1 email часто полуформален: достаточно вежлив, но не перегружен сложными формулами. *Bonjour, Je me permets de vous contacter au sujet de... Je reste à votre disposition. Cordialement,*
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| cordialement, bien à vous | с уважением (формулы закрытия) |
+| je reste à votre disposition | я к вашим услугам |`,
+    traps: `- **выбор формулы открытия/закрытия зависит от регистра и известности адресата** — не смешивайте Madame/Monsieur с Bises.
+- **cordialement — универсальная формула закрытия** для полуформальной переписки, безопасный выбор.
+- **je reste à votre disposition — формальная формула перед закрытием**, показывающая готовность помочь дальше.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Определите регистр: *Madame, Monsieur, Cher Monsieur Dupont, Salut Paul,*",
+        reference: "очень формальный, формальный с именем, неформальный.",
+        points: ["правильное распознавание регистра по формуле открытия"],
+      },
+      {
+        kind: "transform",
+        prompt: "Подберите подходящее закрытие для полуформального email коллеге.",
+        reference: "*Cordialement,*",
+        points: ["cordialement для полуформального регистра"],
+      },
+      {
+        kind: "produce",
+        prompt: "Напишите короткий полуформальный email (3-4 фразы) коллеге с вопросом.",
+        reference: "Например: *Bonjour, Je me permets de vous contacter au sujet du projet. Pourriez-vous m'envoyer les derniers documents? Cordialement, [Nom]*",
+        points: ["правильный полуформальный регистр от начала до конца"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Я остаюсь в вашем распоряжении. С уважением.»",
+        reference: "*Je reste à votre disposition. Cordialement.*",
+        points: ["je reste à votre disposition", "cordialement"],
+      },
+      {
+        kind: "speak",
+        prompt: "Нажмите «Диктовать» и произнесите открытие и закрытие формального письма.",
+        reference: "Например: *Madame, Monsieur, ... Je vous prie d'agréer mes salutations distinguées.*",
+        points: ["правильные формальные формулы"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b1-89-opening-formulas",
+        cardType: "grammar",
+        prompt: "Какие формулы открытия соответствуют разным регистрам письма?",
+        shortAnswer: "Madame, Monsieur (очень формально), Cher Monsieur [Nom] (формально), Salut [prénom] (неформально).",
+        answer: "Выбор формулы сразу сигнализирует об уровне формальности всего письма.",
+        say: "Madame, Monsieur, (очень формально)",
+        tags: ["writing-register"],
+      },
+      {
+        slug: "fr-b1-89-cordialement",
+        cardType: "grammar",
+        prompt: "Когда уместно использовать cordialement как закрытие?",
+        shortAnswer: "В полуформальной переписке — универсальный безопасный выбор.",
+        answer: "Менее строго, чем je vous prie d'agréer..., но вежливее, чем bises.",
+        say: "Cordialement, [Nom]",
+        tags: ["writing-register"],
+      },
+      {
+        slug: "fr-b1-89-je-reste-a-disposition",
+        cardType: "grammar",
+        prompt: "Что означает je reste à votre disposition?",
+        shortAnswer: "«Я остаюсь в вашем распоряжении» — формула готовности помочь дальше, перед закрытием письма.",
+        answer: "Частая вежливая формула в деловой переписке на уровне B1 и выше.",
+        say: "Je reste à votre disposition pour toute question.",
+        tags: ["writing-register"],
+      },
+      {
+        slug: "fr-b1-89-b1-email-balance",
+        cardType: "grammar",
+        prompt: "Какой баланс характерен для email уровня B1?",
+        shortAnswer: "Достаточно вежливый, но не перегруженный сложными формальными конструкциями.",
+        answer: "Это промежуточный регистр между полностью формальным и разговорным письмом.",
+        say: "Bonjour, je me permets de vous contacter au sujet de...",
+        tags: ["writing-register"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B1-23
+  {
+    moduleId: "FR-B1-23",
+    goal: "Написать структурированный текст на 160-180 слов, рассказав личный опыт и аргументировав мнение.",
+    body: `## Структура эссе/письма/форумного поста B1
+
+1. **Introduction**: тема и личный опыт, который будет рассказан.
+2. **Développement**: рассказ об опыте (прошедшее время) + аргументированное мнение (с коннекторами).
+3. **Conclusion**: резюме позиции.
+
+## Баланс рассказа и аргументации
+
+Задание требует **и** личный опыт (рассказ, imparfait/passé composé), **и** аргументированное мнение (présent, коннекторы логики: *d'abord, ensuite, de plus, enfin*).
+
+## Пример структуры (160-180 слов)
+
+Абзац 1: введение темы + личный опыт. Абзац 2: развитие аргумента с 2-3 причинами. Абзац 3: заключение, резюмирующее позицию.
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| d'abord, ensuite, de plus, enfin | сначала, затем, кроме того, наконец |`,
+    traps: `- **задание требует и рассказ, и аргументацию** — только личный опыт без мнения или только мнение без опыта не выполняет задачу полностью.
+- **160-180 слов — довольно строгий лимит**, нужно быть лаконичным в обеих частях.
+- **используйте коннекторы логики, чтобы структура была ясна читателю** — d'abord, ensuite, de plus, enfin.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Определите часть эссе: *Quand j'ai déménagé dans une nouvelle ville, j'ai dû m'adapter. D'abord, j'ai cherché un travail. En résumé, cette expérience m'a beaucoup appris.*",
+        reference: "личный опыт (введение/развитие), аргументация (d'abord), заключение (en résumé).",
+        points: ["правильное распознавание структуры эссе"],
+      },
+      {
+        kind: "transform",
+        prompt: "Добавьте коннектор для структурирования: «J'ai cherché un travail. J'ai rencontré de nouvelles personnes.»",
+        reference: "*D'abord, j'ai cherché un travail. Ensuite, j'ai rencontré de nouvelles personnes.*",
+        points: ["d'abord, ensuite для структурирования"],
+      },
+      {
+        kind: "produce",
+        prompt: "Напишите план эссе на 160-180 слов о личном опыте и аргументированном мнении по теме «изменения в жизни».",
+        reference: "Введение с темой, развитие с личным опытом и 2-3 аргументами структурированными коннекторами, заключение.",
+        points: ["полная структура, баланс рассказа и аргументации"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Сначала я искал работу. Затем я встретил новых людей. Кроме того, я выучил язык.»",
+        reference: "*D'abord, j'ai cherché un travail. Ensuite, j'ai rencontré de nouvelles personnes. De plus, j'ai appris la langue.*",
+        points: ["d'abord, ensuite, de plus"],
+      },
+      {
+        kind: "speak",
+        prompt: "Нажмите «Диктовать» и структурируйте короткий рассказ с личным опытом, используя d'abord и ensuite.",
+        reference: "Например: *D'abord, j'ai eu peur du changement. Ensuite, je me suis habitué(e) petit à petit.*",
+        points: ["правильное структурирование рассказа"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b1-23-essay-structure",
+        cardType: "grammar",
+        prompt: "Какая структура нужна для эссе B1 на 160-180 слов?",
+        shortAnswer: "Introduction (тема + опыт), développement (рассказ + аргументы), conclusion (резюме позиции).",
+        answer: "Задание требует обе части — личный опыт и аргументированное мнение.",
+        say: "Quand j'ai déménagé, j'ai dû m'adapter à une nouvelle vie.",
+        tags: ["delf-b1-writing"],
+      },
+      {
+        slug: "fr-b1-23-both-required",
+        cardType: "grammar",
+        prompt: "Достаточно ли рассказать только личный опыт для этого задания?",
+        shortAnswer: "Нет — задание требует и рассказ, и аргументированное мнение вместе.",
+        answer: "Без аргументации задача выполнена лишь частично.",
+        say: "Cette expérience m'a appris que le changement peut être positif.",
+        tags: ["delf-b1-writing"],
+      },
+      {
+        slug: "fr-b1-23-logical-connectors",
+        cardType: "grammar",
+        prompt: "Какие коннекторы структурируют аргумент в эссе?",
+        shortAnswer: "d'abord, ensuite, de plus, enfin.",
+        answer: "Эти коннекторы делают структуру ясной и легко читаемой.",
+        say: "D'abord... Ensuite... De plus... Enfin...",
+        tags: ["delf-b1-writing"],
+      },
+      {
+        slug: "fr-b1-23-word-limit",
+        cardType: "grammar",
+        prompt: "Какой лимит слов типичен для этого задания DELF B1?",
+        shortAnswer: "160-180 слов — довольно строгий лимит, требующий лаконичности.",
+        answer: "Нужно быть кратким, не упуская обе требуемые части (опыт и мнение).",
+        say: "160 à 180 mots.",
+        tags: ["delf-b1-writing"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B1-24
+  {
+    moduleId: "FR-B1-24",
+    goal: "Справиться с неожиданной ситуацией в диалоге и представить точку зрения из короткого текста (3-4 минуты).",
+    body: `## Взаимодействие без подготовки: неловкая ситуация
+
+Типичный формат: партнёр (экзаменатор) создаёт проблему (отменённая встреча, испорченный товар, недопонимание), и нужно реагировать спонтанно, предлагая решение.
+
+*Je suis vraiment désolé(e) pour la confusion. Qu'est-ce qu'on peut faire pour arranger ça?*
+
+## Монолог от короткого текста (3-4 минуты)
+
+1. Прочитать текст (короткая статья/объявление).
+2. Представить **главную идею** своими словами.
+3. Высказать **своё мнение** по теме, с аргументами.
+4. (Часто) ответить на вопросы экзаменатора по теме.
+
+## Структура презентации мнения
+
+*Ce texte parle de... L'idée principale est que... Personnellement, je pense que... parce que...*
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| arranger ça, la confusion | уладить это, путаница |
+| l'idée principale, personnellement | главная идея, лично |`,
+    traps: `- **в неожиданной ситуации важно и извиниться/признать проблему, и предложить решение** — не только одно из двух.
+- **монолог от текста требует и резюме, и собственное мнение** — не просто пересказ без личной позиции.
+- **personnellement подчёркивает, что это ваше мнение**, отличное от содержания текста.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Определите, что должно быть в ответе на неожиданную ситуацию: отмена встречи партнёром.",
+        reference: "Извинение/признание проблемы + предложение решения.",
+        points: ["правильное понимание требований к спонтанному диалогу"],
+      },
+      {
+        kind: "transform",
+        prompt: "Превратите пересказ в анализ с мнением: «Le texte parle du télétravail.»",
+        reference: "*Le texte parle du télétravail. Personnellement, je pense que c'est une bonne chose parce que cela donne plus de flexibilité.*",
+        points: ["добавление личного мнения к пересказу"],
+      },
+      {
+        kind: "produce",
+        prompt: "Напишите короткий план монолога (резюме + мнение) по теме «работа из дома».",
+        reference: "Например: *Le texte parle des avantages et inconvénients du télétravail. Personnellement, je pense que c'est positif, car cela permet plus de flexibilité, même si cela demande de la discipline.*",
+        points: ["правильная структура резюме + мнение"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Мне очень жаль за путаницу. Что мы можем сделать, чтобы это уладить?»",
+        reference: "*Je suis vraiment désolé(e) pour la confusion. Qu'est-ce qu'on peut faire pour arranger ça?*",
+        points: ["désolé(e) pour la confusion", "arranger ça"],
+      },
+      {
+        kind: "speak",
+        prompt: "Нажмите «Диктовать» и отреагируйте на неожиданную проблему (отменённую встречу), предложив решение.",
+        reference: "Например: *Je suis désolé(e) pour cette confusion. On pourrait reprogrammer la réunion pour demain?*",
+        points: ["правильная реакция и предложение решения"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b1-24-unexpected-situation",
+        cardType: "grammar",
+        prompt: "Что требуется в ответе на неожиданную ситуацию на DELF B1?",
+        shortAnswer: "И признание проблемы (извинение), и предложение конкретного решения.",
+        answer: "Одного из двух элементов недостаточно для полного ответа.",
+        say: "Je suis désolé(e) pour la confusion. Qu'est-ce qu'on peut faire?",
+        tags: ["delf-b1-speaking"],
+      },
+      {
+        slug: "fr-b1-24-monologue-from-text",
+        cardType: "grammar",
+        prompt: "Что требует монолог от короткого текста?",
+        shortAnswer: "Резюме главной идеи текста + личное мнение с аргументами.",
+        answer: "Простой пересказ без собственной позиции не выполняет задачу полностью.",
+        say: "Le texte parle de... Personnellement, je pense que...",
+        tags: ["delf-b1-speaking"],
+      },
+      {
+        slug: "fr-b1-24-personnellement",
+        cardType: "grammar",
+        prompt: "Какую функцию выполняет personnellement в монологе?",
+        shortAnswer: "Подчёркивает переход от резюме текста к собственному мнению говорящего.",
+        answer: "Это ясный маркер, отделяющий содержание текста от позиции говорящего.",
+        say: "Personnellement, je pense que c'est une bonne chose.",
+        tags: ["delf-b1-speaking"],
+      },
+      {
+        slug: "fr-b1-24-arranger-ca",
+        cardType: "grammar",
+        prompt: "Что означает arranger ça в контексте решения проблемы?",
+        shortAnswer: "«Уладить это» — найти способ исправить неловкую ситуацию.",
+        answer: "Частое разговорное выражение для предложения решения.",
+        say: "Qu'est-ce qu'on peut faire pour arranger ça?",
+        tags: ["delf-b1-speaking"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B1-90
+  {
+    moduleId: "FR-B1-90",
+    goal: "Понять формат и систему оценки каждой части экзамена DELF B1.",
+    body: `## Структура DELF B1
+
+| Часть | Что проверяет | Время/баллы |
+|---|---|---|
+| **Compréhension de l'oral** | понимание аудио (объявления, интервью) | 25 мин, 25 баллов |
+| **Compréhension des écrits** | понимание письменных текстов (статьи мнения) | 35 мин, 25 баллов |
+| **Production écrite** | эссе/письмо/форумный пост (160-180 слов) | 45 мин, 25 баллов |
+| **Production orale** | устная часть (три подзадачи) | ~15 мин, 25 баллов |
+
+## Три устные подзадачи B1
+
+1. **Entretien dirigé**: вопросы о себе (без подготовки).
+2. **Exercice en interaction**: неожиданная ситуация, диалог-ролевая игра (без подготовки).
+3. **Expression d'un point de vue à partir d'un document déclencheur**: монолог от текста + вопросы (с подготовкой, 10 минут).
+
+## Отличие от DELF A2
+
+B1 требует более развёрнутых аргументов, работы с текстами мнения (не только фактическими), и самостоятельного структурирования мысли — не просто ответы на прямые вопросы.
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| le document déclencheur | текст-стимул (для монолога) |
+| le point de vue | точка зрения |`,
+    traps: `- **DELF B1 состоит из четырёх частей с равным весом**, как и A2, но задания сложнее и требуют более развёрнутых ответов.
+- **третья устная подзадача даётся с подготовкой (10 минут)** — в отличие от первых двух, которые без подготовки.
+- **проходной балл — 50/100 суммарно**, как и на A2.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Определите часть экзамена: «Écoutez une interview et répondez aux questions.» «Exprimez votre point de vue à partir de ce texte.»",
+        reference: "1) Compréhension de l'oral. 2) Production orale, третья подзадача.",
+        points: ["правильное распознавание частей экзамена B1"],
+      },
+      {
+        kind: "transform",
+        prompt: "Сопоставьте подзадачу устной части с описанием: Entretien dirigé, Exercice en interaction, Expression d'un point de vue.",
+        reference: "Entretien dirigé — вопросы о себе. Exercice en interaction — неожиданная ситуация. Expression d'un point de vue — монолог от текста.",
+        points: ["правильное сопоставление трёх подзадач B1"],
+      },
+      {
+        kind: "produce",
+        prompt: "Опишите своими словами, в чём B1 сложнее, чем A2.",
+        reference: "Например: *Au B1, il faut développer des arguments plus longs et travailler avec des textes d'opinion, pas seulement des faits.*",
+        points: ["правильное понимание различий между уровнями"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Третья часть устного экзамена даётся с подготовкой в десять минут.»",
+        reference: "*La troisième partie de l'examen oral est donnée avec dix minutes de préparation.*",
+        points: ["правильный перевод терминов экзамена"],
+      },
+      {
+        kind: "speak",
+        prompt: "Нажмите «Диктовать» и объясните, какой проходной балл нужен на DELF B1.",
+        reference: "Например: *Il faut obtenir cinquante points sur cent au total pour réussir le DELF B1.*",
+        points: ["правильное объяснение системы оценки"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b1-90-four-parts",
+        cardType: "grammar",
+        prompt: "Какие четыре части составляют экзамен DELF B1?",
+        shortAnswer: "Compréhension de l'oral, Compréhension des écrits, Production écrite, Production orale — по 25 баллов каждая.",
+        answer: "Та же структура, что у A2, но с более сложными заданиями.",
+        say: "Les quatre parties du DELF B1.",
+        tags: ["delf-b1"],
+      },
+      {
+        slug: "fr-b1-90-three-oral-tasks",
+        cardType: "grammar",
+        prompt: "Какие три подзадачи входят в Production orale на DELF B1?",
+        shortAnswer: "Entretien dirigé, Exercice en interaction, Expression d'un point de vue à partir d'un document déclencheur.",
+        answer: "Третья подзадача даётся с 10 минутами подготовки, в отличие от первых двух.",
+        say: "L'entretien dirigé, l'exercice en interaction, l'expression d'un point de vue.",
+        tags: ["delf-b1"],
+      },
+      {
+        slug: "fr-b1-90-vs-a2-difficulty",
+        cardType: "grammar",
+        prompt: "Чем DELF B1 сложнее DELF A2?",
+        shortAnswer: "Требует развёрнутых аргументов, работы с текстами мнения, самостоятельного структурирования мысли.",
+        answer: "A2 больше фокусируется на фактической информации и простых обменах.",
+        say: "Au B1, il faut argumenter de façon plus développée.",
+        tags: ["delf-b1"],
+      },
+      {
+        slug: "fr-b1-90-passing-score",
+        cardType: "grammar",
+        prompt: "Какой проходной балл нужен для сдачи DELF B1?",
+        shortAnswer: "50 из 100 баллов суммарно, как и на A2.",
+        answer: "Слабый результат в одной части можно компенсировать сильным в другой.",
+        say: "Il faut cinquante points sur cent pour réussir.",
+        tags: ["delf-b1"],
+      },
+    ],
+  },
 ];
