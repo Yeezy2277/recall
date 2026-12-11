@@ -1089,4 +1089,1096 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
       },
     ],
   },
+  // ------------------------------------------------------------------ FR-B1-73
+  {
+    moduleId: "FR-B1-73",
+    goal: "Рассказать запомнившуюся историю, передав чувства в каждый момент.",
+    body: `## Лексика чувств
+
+| Слово | Значение |
+|---|---|
+| **la joie, être ravi(e)** | радость, быть в восторге |
+| **la surprise, être étonné(e)** | удивление, быть удивлённым |
+| **la déception, être déçu(e)** | разочарование, быть разочарованным |
+| **la colère, être énervé(e)** | гнев, быть раздражённым |
+
+## Структура рассказа с чувствами
+
+Фон (imparfait) + событие (passé composé) + реакция (être + прилагательное чувства): *J'étais très content(e). Soudain, j'ai appris la nouvelle. J'étais choqué(e).*
+
+## Усиление чувства
+
+*tellement, tant*: *J'étais tellement content(e) que j'ai pleuré.* («Я был так рад, что заплакал.»)
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| ravi(e), étonné(e) | в восторге, удивлённый |
+| déçu(e), tellement | разочарованный, настолько |`,
+    traps: `- **чувства описываются через être + прилагательное**, не глагол действия: *j'étais déçu(e)*, не *je décevais*.
+- **прилагательные чувств согласуются по роду**: déçu/déçue, étonné/étonnée.
+- **tellement... que вводит следствие от силы чувства** — не просто усиление без связи.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Определите чувство: *J'étais ravi(e). J'étais déçu(e). J'étais étonné(e).*",
+        reference: "восторг, разочарование, удивление.",
+        points: ["правильное распознавание чувств"],
+      },
+      {
+        kind: "transform",
+        prompt: "Согласуйте прилагательное: *Elle était (déçu). Ils étaient (surpris).*",
+        reference: "*Elle était déçue. Ils étaient surpris.*",
+        points: ["déçue (ж.р.), surpris (мн.ч.)"],
+      },
+      {
+        kind: "produce",
+        prompt: "Расскажите короткую историю (3-4 фразы), передав чувство в конце.",
+        reference: "Например: *J'attendais les résultats depuis une semaine. Quand j'ai vu la note, j'étais tellement content(e) que j'ai appelé toute ma famille.*",
+        points: ["правильная структура с фоном, событием и чувством"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Я была так рада, что заплакала. Он был разочарован результатом.»",
+        reference: "*J'étais tellement contente que j'ai pleuré. Il était déçu du résultat.*",
+        points: ["tellement... que", "déçu"],
+      },
+      {
+        kind: "speak",
+        prompt: "Нажмите «Диктовать» и расскажите о запомнившемся моменте, передав ваше чувство.",
+        reference: "Например: *Le jour où j'ai reçu mon diplôme, j'étais tellement fier/fière que j'ai pleuré de joie.*",
+        points: ["правильное использование лексики чувств"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b1-73-etre-feeling",
+        cardType: "grammar",
+        prompt: "Как описать чувство во французском?",
+        shortAnswer: "être + прилагательное чувства: *j'étais déçu(e), ravi(e), étonné(e).*",
+        answer: "Прилагательные согласуются по роду с говорящим.",
+        say: "J'étais ravi(e) d'apprendre la nouvelle.",
+        tags: ["feelings"],
+      },
+      {
+        slug: "fr-b1-73-tellement-que",
+        cardType: "grammar",
+        prompt: "Что означает конструкция tellement... que?",
+        shortAnswer: "«Настолько... что»: *J'étais tellement content(e) que j'ai pleuré.*",
+        answer: "Вводит следствие от силы описанного чувства.",
+        say: "J'étais tellement content(e) que j'ai pleuré.",
+        tags: ["feelings"],
+      },
+      {
+        slug: "fr-b1-73-story-structure",
+        cardType: "grammar",
+        prompt: "Какая структура эффективна для рассказа о памятном моменте?",
+        shortAnswer: "Фон (imparfait) + событие (passé composé) + реакция (être + прилагательное чувства).",
+        answer: "Эта структура делает рассказ живым и показывает, как менялось состояние рассказчика.",
+        say: "J'étais nerveux. Soudain, j'ai appris la nouvelle. J'étais choqué(e).",
+        tags: ["feelings"],
+      },
+      {
+        slug: "fr-b1-73-decu-agreement",
+        cardType: "grammar",
+        prompt: "Как согласуется прилагательное déçu?",
+        shortAnswer: "По роду/числу: déçu (м.р.), déçue (ж.р.), déçus (мн.ч. м.р.), déçues (мн.ч. ж.р.).",
+        answer: "Как и обычное прилагательное, оно следует стандартным правилам согласования.",
+        say: "Elle était déçue du résultat.",
+        tags: ["feelings"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B1-68
+  {
+    moduleId: "FR-B1-68",
+    goal: "Использовать gérondif для одновременности и participe présent в письменной речи.",
+    body: `## Gérondif: en + participe présent
+
+**en** + причастие на -ant: *en travaillant, en mangeant.* Выражает способ или одновременность: *Il travaille en écoutant de la musique.* («Он работает, слушая музыку.»)
+
+## Participe présent без en: более формально, письменно
+
+Без **en**, participe présent функционирует как причастие, часто заменяя относительное предложение в письменном стиле: *Les étudiants ayant réussi l'examen...* («Студенты, успешно сдавшие экзамен...» = qui ont réussi.)
+
+## Образование
+
+От nous + présent, убираем -ons, добавляем -ant: *nous parlons → parlant.* Неправильные: être → étant, avoir → ayant, savoir → sachant.
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| en travaillant, en mangeant | работая, (по)евши |
+| ayant, étant | имея, будучи |`,
+    traps: `- **en + gérondif выражает одновременность/способ**, без en — формальное причастие, заменяющее придаточное.
+- **неправильные participe présent**: être → étant, avoir → ayant, savoir → sachant — не выводятся из nous-формы напрямую.
+- **испанский gerundio похож, но не идентичен** по частоте использования — французский gérondif используется более ограниченно, чем испанский estar + gerundio.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Определите функцию: *Il travaille en écoutant de la musique. Les étudiants ayant réussi l'examen sont contents.*",
+        reference: "1) одновременность (gérondif). 2) формальное причастие (= qui ont réussi).",
+        points: ["различие gérondif и participe présent без en"],
+      },
+      {
+        kind: "transform",
+        prompt: "Образуйте gérondif: *travailler, manger, être, avoir.*",
+        reference: "*en travaillant, en mangeant, en étant, en ayant.*",
+        points: ["правильное образование gérondif"],
+      },
+      {
+        kind: "produce",
+        prompt: "Напишите фразу о способе выполнения действия, используя gérondif.",
+        reference: "Например: *J'ai appris le français en regardant des films.*",
+        points: ["правильное использование gérondif для способа"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Он работает, слушая музыку. Я учусь, читая много книг.»",
+        reference: "*Il travaille en écoutant de la musique. J'apprends en lisant beaucoup de livres.*",
+        points: ["en écoutant", "en lisant"],
+      },
+      {
+        kind: "speak",
+        prompt: "Нажмите «Диктовать» и опишите, как вы учите французский, используя gérondif.",
+        reference: "Например: *J'apprends le français en écoutant des podcasts et en parlant avec des amis.*",
+        points: ["правильное использование gérondif для способа действия"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b1-68-gerondif",
+        cardType: "grammar",
+        prompt: "Как образуется gérondif, и что он выражает?",
+        shortAnswer: "en + participe présent (-ant): *en travaillant* — выражает одновременность или способ.",
+        answer: "Используется более ограниченно, чем испанский estar + gerundio.",
+        say: "Il travaille en écoutant de la musique.",
+        tags: ["gerondif"],
+      },
+      {
+        slug: "fr-b1-68-participe-present-formal",
+        cardType: "grammar",
+        prompt: "Чем participe présent без en отличается от gérondif?",
+        shortAnswer: "Это более формальная письменная конструкция, заменяющая относительное предложение: *les étudiants ayant réussi* (= qui ont réussi).",
+        answer: "gérondif (с en) выражает способ/одновременность, participe présent без en работает как причастие.",
+        say: "Les étudiants ayant réussi l'examen sont contents.",
+        tags: ["gerondif"],
+      },
+      {
+        slug: "fr-b1-68-irregular-forms",
+        cardType: "grammar",
+        prompt: "Какие глаголы неправильны в participe présent?",
+        shortAnswer: "être → étant, avoir → ayant, savoir → sachant.",
+        answer: "Эти формы не выводятся из nous-формы напрямую, как регулярные.",
+        say: "En étant fatigué, j'ai continué à travailler.",
+        tags: ["gerondif"],
+      },
+      {
+        slug: "fr-b1-68-formation",
+        cardType: "grammar",
+        prompt: "Как образуется регулярный participe présent?",
+        shortAnswer: "От nous + présent, убираем -ons, добавляем -ant: *nous parlons → parlant.*",
+        answer: "Этот же корень используется и для gérondif (en parlant), и для формального причастия.",
+        say: "En parlant, en mangeant, en partant.",
+        tags: ["gerondif"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B1-75
+  {
+    moduleId: "FR-B1-75",
+    goal: "Выделить важную часть фразы, используя c'est... qui/que и ce qui/ce que.",
+    body: `## C'est... qui/que: выделение
+
+**c'est + элемент + qui** (если выделенный элемент — подлежащее): *C'est Marie qui a téléphoné.* («Именно Мари позвонила.»)
+**c'est + элемент + que** (если выделенный элемент — дополнение): *C'est ce livre que je préfère.* («Именно эту книгу я предпочитаю.»)
+
+## Ce qui / ce que: «то, что»
+
+**ce qui** (подлежащее): *Ce qui m'intéresse, c'est l'histoire.* («То, что меня интересует — история.»)
+**ce que** (дополнение): *Ce que je préfère, c'est le cinéma.* («То, что я предпочитаю — кино.»)
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| c'est... qui/que | именно... (выделение) |
+| ce qui, ce que | то, что (подлежащее/дополнение) |`,
+    traps: `- **выбор qui/que зависит от роли выделенного элемента** (подлежащее → qui, дополнение → que), не от того, человек это или вещь.
+- **ce qui/ce que работают по той же логике**, что qui/que в обычных относительных предложениях.
+- **c'est... qui/que используется для акцента**, не как обычное описательное предложение.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Определите роль выделенного элемента: *C'est Marie qui a téléphoné. C'est ce livre que je préfère.*",
+        reference: "1) подлежащее (qui). 2) дополнение (que).",
+        points: ["правильное определение роли и выбор qui/que"],
+      },
+      {
+        kind: "transform",
+        prompt: "Выделите элемент: *Marie a téléphoné.* (выделить Marie)",
+        reference: "*C'est Marie qui a téléphoné.*",
+        points: ["c'est... qui для подлежащего"],
+      },
+      {
+        kind: "produce",
+        prompt: "Напишите две фразы с ce qui и ce que.",
+        reference: "Например: *Ce qui m'intéresse, c'est l'histoire. Ce que je préfère, c'est le cinéma.*",
+        points: ["правильное использование ce qui/ce que"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Именно Пьер приготовил обед. То, что меня интересует — музыка.»",
+        reference: "*C'est Pierre qui a préparé le déjeuner. Ce qui m'intéresse, c'est la musique.*",
+        points: ["c'est... qui", "ce qui"],
+      },
+      {
+        kind: "speak",
+        prompt: "Нажмите «Диктовать» и выделите важную часть фразы, используя c'est... qui.",
+        reference: "Например: *C'est mon frère qui m'a appris à jouer de la guitare.*",
+        points: ["правильное использование конструкции выделения"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b1-75-cest-qui",
+        cardType: "grammar",
+        prompt: "Когда используется c'est... qui?",
+        shortAnswer: "Когда выделенный элемент — подлежащее: *C'est Marie qui a téléphoné.*",
+        answer: "Это главная конструкция для акцентирования подлежащего во французском.",
+        say: "C'est Marie qui a téléphoné.",
+        tags: ["focus"],
+      },
+      {
+        slug: "fr-b1-75-cest-que",
+        cardType: "grammar",
+        prompt: "Когда используется c'est... que?",
+        shortAnswer: "Когда выделенный элемент — дополнение: *C'est ce livre que je préfère.*",
+        answer: "Выбор между qui и que зависит от роли, не от того, человек это или вещь.",
+        say: "C'est ce livre que je préfère.",
+        tags: ["focus"],
+      },
+      {
+        slug: "fr-b1-75-ce-qui",
+        cardType: "grammar",
+        prompt: "Что означает ce qui?",
+        shortAnswer: "«То, что» — когда это подлежащее: *Ce qui m'intéresse, c'est l'histoire.*",
+        answer: "Параллельно использованию qui как подлежащего в обычных относительных предложениях.",
+        say: "Ce qui m'intéresse, c'est l'histoire.",
+        tags: ["focus"],
+      },
+      {
+        slug: "fr-b1-75-ce-que",
+        cardType: "grammar",
+        prompt: "Что означает ce que?",
+        shortAnswer: "«То, что» — когда это дополнение: *Ce que je préfère, c'est le cinéma.*",
+        answer: "Параллельно использованию que как дополнения в обычных относительных предложениях.",
+        say: "Ce que je préfère, c'est le cinéma.",
+        tags: ["focus"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B1-76
+  {
+    moduleId: "FR-B1-76",
+    goal: "Говорить о количестве точно, используя неопределённые местоимения.",
+    body: `## Неопределённые местоимения
+
+| Местоимение | Значение | Пример |
+|---|---|---|
+| **quelqu'un** | кто-то | *Quelqu'un a appelé.* |
+| **chacun(e)** | каждый | *Chacun a son avis.* |
+| **aucun(e)** | никакой | *Aucun de mes amis n'est venu.* |
+| **plusieurs** | несколько | *J'ai plusieurs questions.* |
+| **certains/certaines** | некоторые | *Certains préfèrent le thé.* |
+| **tout/tous/toute/toutes** | весь/все | *Tout est prêt. Tous sont venus.* |
+
+## Aucun требует ne
+
+**aucun** работает как отрицательная конструкция с **ne**: *Aucun de mes amis n'est venu* («Никто из моих друзей не пришёл» — буквально «ни один... не пришёл»).
+
+## Tout: четыре формы
+
+*tout le monde* (все, все люди — ед.ч. грамматически), *tous les jours* (каждый день, м.р. мн.ч.), *toute la journée* (весь день, ж.р. ед.ч.), *toutes les filles* (все девочки, ж.р. мн.ч.).
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| quelqu'un, chacun | кто-то, каждый |
+| aucun, plusieurs | никакой, несколько |
+| tout, tous | весь, все |`,
+    traps: `- **aucun требует ne перед глаголом**: *Aucun n'est venu*, не просто *Aucun est venu*.
+- **tout le monde грамматически единственное число**: *Tout le monde est content*, не *sont contents*.
+- **tout/tous/toute/toutes согласуются по роду и числу** с существительным, которое определяют.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Определите значение: *Quelqu'un a appelé. Aucun de mes amis n'est venu. Plusieurs questions restent.*",
+        reference: "кто-то, никто (из друзей), несколько.",
+        points: ["правильное понимание неопределённых местоимений"],
+      },
+      {
+        kind: "transform",
+        prompt: "Согласуйте tout: *(Tout) les filles sont venues. (Tout) le monde est content.*",
+        reference: "*Toutes les filles sont venues. Tout le monde est content.*",
+        points: ["toutes (ж.р. мн.ч.)", "tout le monde (ед.ч.)"],
+      },
+      {
+        kind: "produce",
+        prompt: "Напишите три фразы, используя chacun, aucun и certains.",
+        reference: "Например: *Chacun a son opinion. Aucun de nous n'est parfait. Certains préfèrent voyager seuls.*",
+        points: ["правильное использование трёх местоимений"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Кто-то позвонил. Никто из моих друзей не пришёл. У каждого своё мнение.»",
+        reference: "*Quelqu'un a appelé. Aucun de mes amis n'est venu. Chacun a son avis.*",
+        points: ["quelqu'un", "aucun... ne", "chacun"],
+      },
+      {
+        kind: "speak",
+        prompt: "Нажмите «Диктовать» и используйте chacun и plusieurs в естественной фразе.",
+        reference: "Например: *Chacun a plusieurs raisons de voyager.*",
+        points: ["правильное использование неопределённых местоимений"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b1-76-aucun-ne",
+        cardType: "grammar",
+        prompt: "Какую конструкцию требует aucun?",
+        shortAnswer: "ne перед глаголом: *Aucun de mes amis n'est venu.*",
+        answer: "aucun работает как часть отрицательной конструкции, параллельно personne/rien.",
+        say: "Aucun de mes amis n'est venu.",
+        tags: ["indefinites"],
+      },
+      {
+        slug: "fr-b1-76-tout-le-monde",
+        cardType: "grammar",
+        prompt: "Какого числа грамматически tout le monde?",
+        shortAnswer: "Единственного: *Tout le monde est content*, не sont contents.",
+        answer: "Хотя по смыслу речь обо всех, грамматически это ед.ч., как русское «все» часто ведёт себя во мн.ч., а здесь — наоборот.",
+        say: "Tout le monde est content.",
+        tags: ["indefinites"],
+      },
+      {
+        slug: "fr-b1-76-tout-forms",
+        cardType: "grammar",
+        prompt: "Как согласуется tout/tous/toute/toutes?",
+        shortAnswer: "По роду и числу существительного: tous les jours (м.р. мн.ч.), toute la journée (ж.р. ед.ч.).",
+        answer: "Четыре формы покрывают все комбинации рода и числа.",
+        say: "Toute la journée, tous les jours.",
+        tags: ["indefinites"],
+      },
+      {
+        slug: "fr-b1-76-chacun",
+        cardType: "grammar",
+        prompt: "Что означает chacun(e)?",
+        shortAnswer: "«Каждый/каждая» — согласуется по роду, если известен род группы: *chacune des filles.*",
+        answer: "В общем смысле обычно используется мужская форма chacun.",
+        say: "Chacun a son avis.",
+        tags: ["indefinites"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B1-74
+  {
+    moduleId: "FR-B1-74",
+    goal: "Понимать и использовать пассивный залог в новостях и формальных текстах.",
+    body: `## Пассив: être + причастие
+
+*Le président a été élu.* («Президент был избран.») Причастие согласуется с подлежащим по роду/числу: *La loi a été votée.*
+
+## Деятель: par или de
+
+**par** для конкретного, активного деятеля: *Le livre a été écrit par Camus.* **de** для менее активного, более описательного отношения, часто с глаголами чувства/восприятия: *Il est aimé de tous.* («Он любим всеми.»)
+
+## On: разговорная альтернатива пассиву
+
+В разговорной речи часто предпочитают **on** + активная конструкция вместо пассива: *On a construit ce pont en 1920* вместо *Ce pont a été construit en 1920.* Обе формы верны, но on более разговорно.
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| a été élu, a été écrit | был избран, был написан |
+| par, de | (деятель) |
+| on a construit | построили (разговорно) |`,
+    traps: `- **par для активного деятеля, de для более описательного/эмоционального отношения** — не взаимозаменяемы без изменения оттенка.
+- **on + активная форма — частая разговорная альтернатива пассиву**, особенно когда деятель не важен.
+- **причастие в пассиве согласуется с подлежащим**: *la loi a été votée* (ж.р.), *les lois ont été votées* (мн.ч.).`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Определите деятеля (par или de) и согласование: *Le livre a été écrit par Camus. Il est aimé de tous.*",
+        reference: "par — конкретный деятель (Camus). de — описательное отношение (tous).",
+        points: ["правильное различие par и de"],
+      },
+      {
+        kind: "transform",
+        prompt: "Переформулируйте пассив разговорно с on: *Ce pont a été construit en 1920.*",
+        reference: "*On a construit ce pont en 1920.*",
+        points: ["on + активная форма вместо пассива"],
+      },
+      {
+        kind: "produce",
+        prompt: "Напишите новость в пассивном залоге, используя être + причастие и par.",
+        reference: "Например: *Le nouveau musée a été inauguré par le maire hier.*",
+        points: ["правильное согласование и использование par"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Президент был избран. Эту песню любят все.»",
+        reference: "*Le président a été élu. Cette chanson est aimée de tous.*",
+        points: ["a été élu", "est aimée de"],
+      },
+      {
+        kind: "speak",
+        prompt: "Нажмите «Диктовать» и расскажите новость в пассивном залоге.",
+        reference: "Например: *Un nouveau pont a été construit par la ville cette année.*",
+        points: ["правильное использование пассива"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b1-74-passive-formation",
+        cardType: "grammar",
+        prompt: "Как образуется пассивный залог во французском?",
+        shortAnswer: "être + причастие, согласованное по роду/числу с подлежащим: *la loi a été votée.*",
+        answer: "Частотен в новостях и формальных текстах.",
+        say: "Le président a été élu.",
+        tags: ["passive-voice"],
+      },
+      {
+        slug: "fr-b1-74-par-vs-de",
+        cardType: "grammar",
+        prompt: "В чём разница между par и de как предлогами деятеля в пассиве?",
+        shortAnswer: "par — конкретный активный деятель. de — описательное/эмоциональное отношение.",
+        answer: "*écrit par Camus* (конкретный автор) vs. *aimé de tous* (общее отношение).",
+        say: "Le livre a été écrit par Camus. Il est aimé de tous.",
+        tags: ["passive-voice"],
+      },
+      {
+        slug: "fr-b1-74-on-alternative",
+        cardType: "grammar",
+        prompt: "Какая разговорная альтернатива пассиву существует во французском?",
+        shortAnswer: "on + активная форма: *On a construit ce pont* вместо *Ce pont a été construit.*",
+        answer: "Обе формы правильны, но on более частотно в разговорной речи.",
+        say: "On a construit ce pont en 1920.",
+        tags: ["passive-voice"],
+      },
+      {
+        slug: "fr-b1-74-agreement",
+        cardType: "grammar",
+        prompt: "Как согласуется причастие в пассивном залоге?",
+        shortAnswer: "По роду и числу с подлежащим: *la loi a été votée, les lois ont été votées.*",
+        answer: "Тот же принцип согласования, что у être-глаголов в passé composé.",
+        say: "La loi a été votée hier.",
+        tags: ["passive-voice"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B1-22
+  {
+    moduleId: "FR-B1-22",
+    goal: "Расшифровывать незнакомые французские слова через латинские звуковые законы.",
+    body: `## ca → cha (палатализация)
+
+Латинское **ca-** во французском перешло в **cha-**: лат. *cantare* → фр. *chanter* («петь»), лат. *camera* → фр. *chambre* («комната»), лат. *caballus* → фр. *cheval* («лошадь»). Испанский/португальский сохранили звук [k] (*cantar, cámara, caballo*) — это систематическое отличие помогает узнавать родственные слова.
+
+## Выпадение интервокального согласного
+
+Согласная между гласными часто выпадала: лат. *maturus* → фр. *mûr* (испанский сохранил: *maduro*). Лат. *vita* → фр. *vie* (исп. *vida*).
+
+## s + согласная → é- (протеза) или ^
+
+Начальное **s + согласная** в старофранцузском превратилось в **é-**: лат. *schola* → фр. *école* (исп. *escuela*). Внутри слова s перед согласной часто исчезла, оставив циркумфлекс: лат. *hospitalis* → фр. *hôpital* (исп. *hospital*).
+
+## Слова урока
+
+| Слово | От латинского | Испанский эквивалент |
+|---|---|---|
+| chanter, chambre, cheval | cantare, camera, caballus | cantar, cámara, caballo |
+| mûr, vie | maturus, vita | maduro, vida |
+| école, hôpital | schola, hospitalis | escuela, hospital |`,
+    traps: `- **ca → cha — систематический звуковой закон**, не случайность — помогает расшифровать десятки слов.
+- **циркумфлекс (^) часто сигнализирует об исчезнувшей s** — сравнение с испанским (hospital → hôpital) подтверждает это.
+- **не все слова следуют этим законам одинаково** — это тенденции, а не абсолютные правила без исключений.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Используя закон ca → cha, угадайте французское слово от латинского *campus* (поле) — сравните с испанским *campo*.",
+        reference: "*champ* — ca → cha, как в chanter/cantar.",
+        points: ["применение закона ca → cha к новому слову"],
+      },
+      {
+        kind: "transform",
+        prompt: "Используя циркумфлекс как след s, угадайте французское слово от латинского *insula* (остров) — испанское *isla*.",
+        reference: "*île* — выпадение s, циркумфлекс на месте.",
+        points: ["применение закона выпадения s"],
+      },
+      {
+        kind: "produce",
+        prompt: "Найдите в тексте слово с циркумфлексом и предложите его испанский родственник.",
+        reference: "Например: *forêt* (лес) — испанское *floresta* (менее очевидная связь, но оба от латинского корня с выпавшей/изменённой согласной).",
+        points: ["применение звуковых законов для расшифровки"],
+      },
+      {
+        kind: "translate",
+        prompt: "Зная закон ca → cha, определите, что значит *château* (сравните с испанским *castillo*).",
+        reference: "«Замок» — château от лат. castellum,ca → cha.",
+        points: ["применение закона для расшифровки значения"],
+      },
+      {
+        kind: "speak",
+        prompt: "Нажмите «Диктовать» и произнесите три слова с ca → cha: chanter, chambre, cheval.",
+        reference: "*chanter, chambre, cheval.*",
+        points: ["правильное произношение"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b1-22-ca-cha",
+        cardType: "etymology",
+        prompt: "Что случилось с латинским ca- во французском?",
+        shortAnswer: "Перешло в cha-: *cantare → chanter*, *caballus → cheval*. Испанский сохранил [k]: cantar, caballo.",
+        answer: "Этот систематический звуковой закон помогает узнавать десятки родственных слов.",
+        say: "Chanter, chambre, cheval.",
+        tags: ["sound-laws"],
+      },
+      {
+        slug: "fr-b1-22-intervocalic-loss",
+        cardType: "etymology",
+        prompt: "Что случилось с согласной между гласными во французском?",
+        shortAnswer: "Часто выпадала: *maturus → mûr*, *vita → vie*. Испанский сохранил: maduro, vida.",
+        answer: "Циркумфлекс часто отмечает место исчезнувшей согласной.",
+        say: "Mûr, vie.",
+        tags: ["sound-laws"],
+      },
+      {
+        slug: "fr-b1-22-s-protese",
+        cardType: "etymology",
+        prompt: "Что случилось с начальным s + согласная во французском?",
+        shortAnswer: "Превратилось в é-: *schola → école*. Испанский сохранил: escuela.",
+        answer: "Это протетическая гласная, добавленная перед трудным для произношения сочетанием.",
+        say: "École, (lat. schola, esp. escuela).",
+        tags: ["sound-laws"],
+      },
+      {
+        slug: "fr-b1-22-circonflexe-s",
+        cardType: "etymology",
+        prompt: "Что часто означает циркумфлекс в середине французского слова?",
+        shortAnswer: "След исчезнувшей s: *hospitalis → hôpital* (исп. hospital).",
+        answer: "Сравнение с испанским, сохранившим s, подтверждает эту закономерность.",
+        say: "Hôpital, (esp. hospital).",
+        tags: ["sound-laws"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B1-77
+  {
+    moduleId: "FR-B1-77",
+    goal: "Пройти собеседование и написать сопроводительное письмо (lettre de motivation).",
+    body: `## Структура lettre de motivation
+
+1. **Introduction**: почему вы пишете, на какую позицию.
+2. **Corps**: ваш опыт/навыки, релевантные для позиции.
+3. **Motivation**: почему именно эта компания/позиция.
+4. **Conclusion**: готовность к собеседованию, формула вежливости.
+
+*Je me permets de vous écrire pour vous proposer ma candidature au poste de...*
+
+## Частые вопросы на собеседовании
+
+*Parlez-moi de vous. Quelles sont vos qualités/défauts? Pourquoi voulez-vous ce poste? Où vous voyez-vous dans cinq ans?*
+
+## Формулы вежливости для письма
+
+*Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées.* (очень формальное закрытие)
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| la candidature, le poste | кандидатура, должность |
+| les qualités, les défauts | достоинства, недостатки |`,
+    traps: `- **je me permets de + infinitif — формальная вежливая формула** для начала письма, не используется в разговорной речи.
+- **формулы закрытия письма фиксированы** (je vous prie d'agréer...) — их нельзя сокращать или менять порядок слов произвольно.
+- **défauts на собеседовании нужно формулировать конструктивно**, не как простое признание слабости.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Определите часть письма: *Je me permets de vous écrire... Je vous prie d'agréer mes salutations distinguées.*",
+        reference: "1) введение. 2) закрытие.",
+        points: ["правильное распознавание структуры письма"],
+      },
+      {
+        kind: "transform",
+        prompt: "Переформулируйте более формально: «Je veux ce poste parce que c'est intéressant.»",
+        reference: "*Je souhaite ce poste parce qu'il correspond à mes compétences et à mes objectifs professionnels.*",
+        points: ["более формальная и развёрнутая формулировка"],
+      },
+      {
+        kind: "produce",
+        prompt: "Напишите короткое сопроводительное письмо (4-5 фраз) для вакансии разработчика.",
+        reference: "Например: *Je me permets de vous écrire pour vous proposer ma candidature au poste de développeur. Mon expérience en programmation correspond à vos besoins. Je suis motivé(e) par les projets de votre entreprise. Je reste à votre disposition pour un entretien.*",
+        points: ["правильная структура и формальный регистр"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Расскажите о себе. Почему вы хотите эту должность?»",
+        reference: "*Parlez-moi de vous. Pourquoi voulez-vous ce poste?*",
+        points: ["частые вопросы собеседования"],
+      },
+      {
+        kind: "speak",
+        prompt: "Нажмите «Диктовать» и ответьте на вопрос «Parlez-moi de vous» за 30 секунд.",
+        reference: "Например: *Je m'appelle [prénom], j'ai [âge] ans et je travaille dans le développement depuis cinq ans.*",
+        points: ["правильный и профессиональный ответ"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b1-77-letter-structure",
+        cardType: "grammar",
+        prompt: "Какая структура у lettre de motivation?",
+        shortAnswer: "Introduction, corps (опыт/навыки), motivation, conclusion.",
+        answer: "Эта структура стандартна для французских сопроводительных писем.",
+        say: "Je me permets de vous écrire pour vous proposer ma candidature.",
+        tags: ["job-search"],
+      },
+      {
+        slug: "fr-b1-77-je-me-permets",
+        cardType: "grammar",
+        prompt: "Что означает формула je me permets de + infinitif?",
+        shortAnswer: "Формальная вежливая формула для начала письма — «позвольте мне...».",
+        answer: "Используется только в письменной формальной речи, не в разговоре.",
+        say: "Je me permets de vous écrire.",
+        tags: ["job-search"],
+      },
+      {
+        slug: "fr-b1-77-closing-formula",
+        cardType: "grammar",
+        prompt: "Какая формула используется для закрытия очень формального письма?",
+        shortAnswer: "*Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées.*",
+        answer: "Эта формула фиксирована и не должна изменяться произвольно.",
+        say: "Je vous prie d'agréer mes salutations distinguées.",
+        tags: ["job-search"],
+      },
+      {
+        slug: "fr-b1-77-interview-questions",
+        cardType: "grammar",
+        prompt: "Какие частые вопросы задают на собеседовании?",
+        shortAnswer: "Parlez-moi de vous. Quelles sont vos qualités/défauts? Pourquoi voulez-vous ce poste?",
+        answer: "Подготовка ответов на эти вопросы — стандартная часть подготовки к собеседованию.",
+        say: "Parlez-moi de vous.",
+        tags: ["job-search"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B1-78
+  {
+    moduleId: "FR-B1-78",
+    goal: "Говорить об образовании и понимать описание курса.",
+    body: `## Французская система образования
+
+| Уровень | Название |
+|---|---|
+| начальная школа | **école primaire** |
+| средняя школа (младшая) | **collège** |
+| средняя школа (старшая) | **lycée** |
+| университет | **université** |
+| диплом бакалавра (3 года) | **licence** |
+| диплом магистра (2 года) | **master** |
+
+## Учёба за границей
+
+*J'ai étudié à l'étranger pendant un an. J'ai fait un échange universitaire.* («Я учился за границей год. Я участвовал в университетском обмене.»)
+
+## Чтение описания курса
+
+Частые элементы: **objectifs** (цели курса), **prérequis** (необходимые предварительные знания), **durée** (продолжительность), **modalités d'évaluation** (способ оценки).
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| le collège, le lycée | средняя школа (младшая/старшая) |
+| la licence, le master | бакалавр, магистр |
+| les prérequis | предварительные требования |`,
+    traps: `- **collège ≠ колледж в русском смысле** — это именно младшая средняя школа во Франции, не высшее образование.
+- **licence — степень бакалавра (3 года)**, не «лицензия» в русском смысле.
+- **французская система отличается от англо-американской** — не путайте college/collège.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Определите уровень: collège, lycée, université.",
+        reference: "младшая средняя школа, старшая средняя школа, университет.",
+        points: ["правильное понимание французской системы образования"],
+      },
+      {
+        kind: "transform",
+        prompt: "Исправьте ложный друг: «J'ai étudié dans un collège» (имея в виду высшее учебное заведение).",
+        reference: "*J'ai étudié dans une université.* (collège — не высшее образование во французской системе)",
+        points: ["правильное использование université вместо collège"],
+      },
+      {
+        kind: "produce",
+        prompt: "Опишите своё образование (3 фразы), используя термины французской системы.",
+        reference: "Например: *J'ai étudié au lycée, puis j'ai fait une licence en informatique à l'université.*",
+        points: ["правильное использование терминов французской системы"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Я учился за границей год. У меня диплом магистра.»",
+        reference: "*J'ai étudié à l'étranger pendant un an. J'ai un master.*",
+        points: ["à l'étranger", "un master"],
+      },
+      {
+        kind: "speak",
+        prompt: "Нажмите «Диктовать» и расскажите о своём образовании.",
+        reference: "Например: *J'ai fait ma licence en économie, puis un master en gestion.*",
+        points: ["правильное использование терминов образования"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b1-78-college-false-friend",
+        cardType: "false-friend",
+        prompt: "Что означает collège во французской системе образования?",
+        shortAnswer: "Младшая средняя школа, не высшее учебное заведение.",
+        answer: "Это ложный друг для англо- и русскоговорящих, ожидающих «колледж» как высшее образование.",
+        say: "J'ai étudié au collège, puis au lycée.",
+        tags: ["education", "false-friend"],
+      },
+      {
+        slug: "fr-b1-78-licence",
+        cardType: "false-friend",
+        prompt: "Что означает licence в контексте образования?",
+        shortAnswer: "Диплом бакалавра (3 года), не «лицензия» в обычном смысле.",
+        answer: "Этот термин специфичен для французской системы высшего образования.",
+        say: "J'ai une licence en informatique.",
+        tags: ["education", "false-friend"],
+      },
+      {
+        slug: "fr-b1-78-system-levels",
+        cardType: "grammar",
+        prompt: "Какие основные уровни французской системы образования?",
+        shortAnswer: "école primaire, collège, lycée, université (licence, master).",
+        answer: "Знание этой последовательности помогает понимать описания образования и курсов.",
+        say: "École primaire, collège, lycée, université.",
+        tags: ["education"],
+      },
+      {
+        slug: "fr-b1-78-course-description",
+        cardType: "grammar",
+        prompt: "Какие элементы обычно включает описание курса?",
+        shortAnswer: "objectifs (цели), prérequis (требования), durée (продолжительность), modalités d'évaluation (оценка).",
+        answer: "Знание этих терминов помогает быстро понять суть курса.",
+        say: "Quels sont les prérequis pour ce cours?",
+        tags: ["education"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B1-79
+  {
+    moduleId: "FR-B1-79",
+    goal: "Обсудить экологическую проблему, высказать мнение и предложить решения.",
+    body: `## Лексика экологии
+
+| Слово | Значение |
+|---|---|
+| **le réchauffement climatique** | глобальное потепление |
+| **les déchets, recycler** | отходы, перерабатывать |
+| **les énergies renouvelables** | возобновляемая энергия |
+| **l'empreinte carbone** | углеродный след |
+
+## Высказывание мнения о проблеме
+
+*Je pense qu'il faut agir rapidement. C'est un problème urgent.*
+
+## Предложение решений
+
+**il faudrait** (условное от il faut, мягче) + инфинитив: *Il faudrait réduire notre consommation d'énergie.* **on devrait**: *On devrait recycler plus.*
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| le réchauffement climatique, recycler | глобальное потепление, перерабатывать |
+| il faudrait, on devrait | следовало бы, нам стоило бы |`,
+    traps: `- **il faudrait мягче, чем il faut** — предложение, а не требование.
+- **énergies renouvelables, не énergies renouvelées** — «обновляемая» не то же, что «возобновляемая».
+- **empreinte carbone — устойчивое словосочетание**, не переводится буквально по частям.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Определите тему: *le réchauffement climatique, les énergies renouvelables, l'empreinte carbone.*",
+        reference: "глобальное потепление, возобновляемая энергия, углеродный след.",
+        points: ["правильное понимание экологической лексики"],
+      },
+      {
+        kind: "transform",
+        prompt: "Смягчите требование: *Il faut recycler plus.*",
+        reference: "*Il faudrait recycler plus.*",
+        points: ["il faudrait вместо il faut для мягкого предложения"],
+      },
+      {
+        kind: "produce",
+        prompt: "Предложите два решения экологической проблемы, используя il faudrait и on devrait.",
+        reference: "Например: *Il faudrait développer plus les énergies renouvelables. On devrait réduire nos déchets.*",
+        points: ["правильное использование условных предложений решения"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Нужно действовать быстро. Нам следовало бы сократить потребление энергии.»",
+        reference: "*Il faut agir rapidement. Il faudrait réduire notre consommation d'énergie.*",
+        points: ["il faut (прямое)", "il faudrait (мягкое предложение)"],
+      },
+      {
+        kind: "speak",
+        prompt: "Нажмите «Диктовать» и предложите решение экологической проблемы.",
+        reference: "Например: *On devrait tous essayer de recycler plus et de consommer moins d'énergie.*",
+        points: ["правильное предложение решения"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b1-79-il-faudrait",
+        cardType: "grammar",
+        prompt: "Чем il faudrait мягче, чем il faut?",
+        shortAnswer: "il faudrait — conditionnel, предложение. il faut — présent, прямое требование.",
+        answer: "Эта мягкость полезна при предложении решений, не навязывая их.",
+        say: "Il faudrait réduire notre consommation d'énergie.",
+        tags: ["environment"],
+      },
+      {
+        slug: "fr-b1-79-energies-renouvelables",
+        cardType: "false-friend",
+        prompt: "Что означает énergies renouvelables?",
+        shortAnswer: "«Возобновляемая энергия», не «обновляемая/обновлённая».",
+        answer: "renouvelable означает «то, что можно возобновить», специфичный термин экологии.",
+        say: "Il faudrait développer les énergies renouvelables.",
+        tags: ["environment", "false-friend"],
+      },
+      {
+        slug: "fr-b1-79-empreinte-carbone",
+        cardType: "grammar",
+        prompt: "Что означает l'empreinte carbone?",
+        shortAnswer: "«Углеродный след» — устойчивое словосочетание, не переводится по частям.",
+        answer: "Частый термин в экологических дискуссиях и новостях.",
+        say: "Réduire son empreinte carbone.",
+        tags: ["environment"],
+      },
+      {
+        slug: "fr-b1-79-on-devrait",
+        cardType: "grammar",
+        prompt: "Как предложить решение, используя on devrait?",
+        shortAnswer: "*On devrait recycler plus* — on + devoir в conditionnel, мягкое коллективное предложение.",
+        answer: "on обобщает предложение на всех, не указывая конкретно, кто должен действовать.",
+        say: "On devrait recycler plus.",
+        tags: ["environment"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B1-80
+  {
+    moduleId: "FR-B1-80",
+    goal: "Обсудить здоровый образ жизни и дать совет, используя conditionnel и subjonctif.",
+    body: `## Лексика здоровья и образа жизни
+
+| Слово | Значение |
+|---|---|
+| **le stress, se détendre** | стресс, расслабляться |
+| **une alimentation équilibrée** | сбалансированное питание |
+| **faire du sport, l'exercice** | заниматься спортом, упражнение |
+| **le sommeil, dormir suffisamment** | сон, спать достаточно |
+
+## Совет с conditionnel
+
+*Tu devrais faire plus de sport. À ta place, je dormirais plus.*
+
+## Совет с subjonctif (после il est important que, il vaut mieux que)
+
+*Il est important que tu te reposes. Il vaut mieux que vous mangiez équilibré.*
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| se détendre, une alimentation équilibrée | расслабляться, сбалансированное питание |
+| il vaut mieux que | лучше, чтобы |`,
+    traps: `- **il vaut mieux que + subjonctif** (разные субъекты), но **il vaut mieux + infinitif** (общий совет без конкретного субъекта).
+- **se détendre — возвратный глагол**: *je me détends*, не *je détends*.
+- **alimentation équilibrée, не nourriture équilibrée** в этом устойчивом словосочетании.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Определите форму совета: *Tu devrais faire plus de sport. Il est important que tu te reposes.*",
+        reference: "1) conditionnel (devrais). 2) subjonctif после il est important que.",
+        points: ["правильное распознавание форм совета"],
+      },
+      {
+        kind: "transform",
+        prompt: "Поставьте в subjonctif: *Il vaut mieux que tu (manger) équilibré. Il est important que vous (dormir) suffisamment.*",
+        reference: "*Il vaut mieux que tu manges équilibré. Il est important que vous dormiez suffisamment.*",
+        points: ["manges, dormiez — subjonctif"],
+      },
+      {
+        kind: "produce",
+        prompt: "Дайте два совета о здоровом образе жизни: один с conditionnel, один с subjonctif.",
+        reference: "Например: *Tu devrais dormir plus. Il est important que tu fasses de l'exercice régulièrement.*",
+        points: ["правильное использование обеих форм совета"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Тебе следовало бы заниматься спортом. Важно, чтобы ты отдыхал.»",
+        reference: "*Tu devrais faire du sport. Il est important que tu te reposes.*",
+        points: ["devrais", "il est important que tu te reposes"],
+      },
+      {
+        kind: "speak",
+        prompt: "Нажмите «Диктовать» и дайте совет о здоровом образе жизни.",
+        reference: "Например: *Il vaut mieux que tu manges équilibré et que tu dormes suffisamment.*",
+        points: ["правильное использование subjonctif в совете"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b1-80-il-vaut-mieux-que",
+        cardType: "grammar",
+        prompt: "Какое наклонение требует il vaut mieux que?",
+        shortAnswer: "Subjonctif: *Il vaut mieux que tu manges équilibré.*",
+        answer: "Без que, с инфинитивом, субъект не указан: *Il vaut mieux manger équilibré* (общий совет).",
+        say: "Il vaut mieux que tu manges équilibré.",
+        tags: ["health-lifestyle"],
+      },
+      {
+        slug: "fr-b1-80-se-detendre",
+        cardType: "grammar",
+        prompt: "Является ли détendre возвратным глаголом?",
+        shortAnswer: "Да, в значении «расслабляться»: *je me détends*, не *je détends* (это значило бы «я расслабляю [что-то]»).",
+        answer: "Без se глагол означал бы, что субъект расслабляет что-то другое, а не себя.",
+        say: "Je me détends en lisant.",
+        tags: ["health-lifestyle"],
+      },
+      {
+        slug: "fr-b1-80-alimentation-equilibree",
+        cardType: "grammar",
+        prompt: "Как сказать «сбалансированное питание»?",
+        shortAnswer: "*une alimentation équilibrée* — устойчивое словосочетание, не nourriture équilibrée.",
+        answer: "alimentation относится к питанию как процессу/рациону, nourriture — к самой еде.",
+        say: "Une alimentation équilibrée est importante.",
+        tags: ["health-lifestyle"],
+      },
+      {
+        slug: "fr-b1-80-advice-forms",
+        cardType: "grammar",
+        prompt: "Какие две формы совета рассмотрены в этом уроке?",
+        shortAnswer: "conditionnel (tu devrais) и subjonctif после il est important que / il vaut mieux que.",
+        answer: "Обе формы работают для совета, но с разной грамматической структурой.",
+        say: "Tu devrais te reposer. Il est important que tu te reposes.",
+        tags: ["health-lifestyle"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B1-81
+  {
+    moduleId: "FR-B1-81",
+    goal: "Следить за основными темами новости по радио или в интернете, узнавая язык заголовков.",
+    body: `## Язык заголовков
+
+Заголовки часто опускают артикли и используют настоящее время даже для прошлых событий (présent de narration): *Le président annonce de nouvelles mesures.* («Президент объявляет новые меры» — даже если это уже произошло.)
+
+## Введение в номинальный стиль
+
+Новости часто используют существительные вместо глаголов для компактности: *L'augmentation des prix inquiète les consommateurs.* («Рост цен беспокоит потребителей» — вместо «Les prix augmentent et cela inquiète...»)
+
+## Структура новости
+
+**lead** (первая фраза с ключевыми фактами) → развитие → контекст/реакции.
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| annoncer, les mesures | объявлять, меры |
+| l'augmentation, inquiéter | рост, беспокоить |`,
+    traps: `- **présent de narration в заголовках не означает, что событие происходит сейчас** — это стилистический приём для живости.
+- **номинальный стиль (существительные вместо глаголов) компактнее, но требует привыкания** при чтении.
+- **первая фраза новости почти всегда содержит главную информацию** — так же, как в других языках.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Определите время события: *Le président annonce de nouvelles mesures.* (заголовок о прошедшем событии)",
+        reference: "Présent de narration — событие уже произошло, но описано в настоящем для живости.",
+        points: ["понимание présent de narration в заголовках"],
+      },
+      {
+        kind: "transform",
+        prompt: "Преобразуйте в номинальный стиль: «Les prix augmentent et cela inquiète les gens.»",
+        reference: "*L'augmentation des prix inquiète les gens.*",
+        points: ["номинализация для компактности"],
+      },
+      {
+        kind: "produce",
+        prompt: "Напишите короткий заголовок новости (présent de narration) о вымышленном событии.",
+        reference: "Например: *La ville inaugure un nouveau parc.*",
+        points: ["правильное использование présent de narration"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите заголовок: «Правительство объявляет новые меры по экологии.»",
+        reference: "*Le gouvernement annonce de nouvelles mesures écologiques.*",
+        points: ["présent de narration в заголовке"],
+      },
+      {
+        kind: "speak",
+        prompt: "Нажмите «Диктовать» и передайте основную идею вымышленной новости.",
+        reference: "Например: *La nouvelle dit que le gouvernement va investir dans les transports publics.*",
+        points: ["правильное извлечение основной идеи"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b1-81-present-narration",
+        cardType: "grammar",
+        prompt: "Что такое présent de narration в заголовках новостей?",
+        shortAnswer: "Использование настоящего времени для уже произошедшего события, для живости: *Le président annonce...*",
+        answer: "Это стилистический приём, а не указание на то, что событие происходит прямо сейчас.",
+        say: "Le président annonce de nouvelles mesures.",
+        tags: ["news"],
+      },
+      {
+        slug: "fr-b1-81-nominal-style",
+        cardType: "grammar",
+        prompt: "Что такое номинальный стиль в новостях?",
+        shortAnswer: "Использование существительных вместо глаголов для компактности: *l'augmentation des prix* вместо *les prix augmentent*.",
+        answer: "Этот стиль часто встречается в заголовках и начале статей.",
+        say: "L'augmentation des prix inquiète les consommateurs.",
+        tags: ["news"],
+      },
+      {
+        slug: "fr-b1-81-headline-articles",
+        cardType: "grammar",
+        prompt: "Что часто опускается в заголовках французских новостей?",
+        shortAnswer: "Артикли — для компактности и стилистического эффекта.",
+        answer: "Это делает заголовки короче, но иногда труднее для понимания на первый взгляд.",
+        say: "Président annonce mesures. (упрощённый стиль заголовка)",
+        tags: ["news"],
+      },
+      {
+        slug: "fr-b1-81-news-structure",
+        cardType: "grammar",
+        prompt: "Где обычно находится ключевая информация в новости?",
+        shortAnswer: "В первой фразе (lead) — кто, что, когда.",
+        answer: "Это помогает быстро понять суть новости без чтения всего текста.",
+        say: "Le gouvernement annonce de nouvelles mesures écologiques.",
+        tags: ["news"],
+      },
+    ],
+  },
 ];
