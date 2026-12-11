@@ -2100,4 +2100,151 @@ export const a1 = [
       },
     ],
   },
+  // ------------------------------------------------------------------ DE-A1-47
+  {
+    moduleId: "DE-A1-47",
+    goal: "Договориться о встрече: разговорное время, дни недели и месяцы, предлоги am / um / im.",
+    body: `## Разговорное время
+
+Модуль 03 дал официальное время (*14 Uhr 30*). В разговоре немцы называют час по-другому — **через следующий час**, как в русском «половина пятого» (= 4:30):
+
+| | |
+|---|---|
+| 3:00 | **drei** (Uhr) |
+| 3:15 | **Viertel nach drei** |
+| 3:30 | **halb vier** — буквально «половина четвёртого» |
+| 3:45 | **Viertel vor vier** |
+
+*halb vier* = половина **четвёртого**, то есть 3:30 — так же, как в русском «половина четвёртого», а не «половина третьего». В этом немецкий и русский совпадают, а не как EN *half past three*.
+
+*Viertel* — «четверть» (от *vier* «четыре»). *vor* — «до», *nach* — «после».
+
+## Дни недели и месяцы
+
+| Дни | |
+|---|---|
+| Montag, Dienstag, Mittwoch | понедельник, вторник, среда |
+| Donnerstag, Freitag | четверг, пятница |
+| Samstag (Sonnabend), Sonntag | субботы, воскресенье |
+
+*Montag* — «день Луны» (Mond + Tag), как и в русском «понедельник» (после недели = воскресенья). *Mittwoch* — буквально «середина недели»: единственный день недели без имени бога или светила.
+
+Месяцы почти как в русском: *Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember* — из того же латинского календаря.
+
+## am, um, im
+
+| Предлог | Когда | Пример |
+|---|---|---|
+| **am** | день недели, дата | *am Montag, am 3. Mai* |
+| **um** | точное время | *um drei Uhr, um halb vier* |
+| **im** | месяц | *im Mai, im Winter* |
+
+*am* = *an + dem* (слитно), *im* = *in + dem*: предлог и артикль Dativ слиплись — дальше вы разберёте это подробно, сейчас просто запомните эти три формулы.
+
+## Договориться о встрече
+
+- *Haben Sie am Montag Zeit?* — У вас есть время в понедельник?
+- *Wann passt es Ihnen?* — Когда вам удобно?
+- *Passt es um drei Uhr?* — Удобно в три?
+- *Das passt mir gut. / Das passt mir nicht.*
+- *Können wir den Termin verschieben?* — Можем перенести встречу?
+- *Bis Montag!* — До понедельника!
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| Montag … Sonntag | дни недели |
+| Januar … Dezember | месяцы |
+| halb, Viertel vor / nach | половина, четверть до / после |
+| am, um, im | предлоги времени |
+| der Termin | встреча, приём (назначенный) |
+| passen | подходить (по времени) |
+| verschieben | перенести |
+| Wann passt es Ihnen? | Когда вам удобно? |
+| Bis Montag! | До понедельника! |`,
+    traps: `- **halb vier = 3:30**, не 4:30: немецкий считает к следующему часу, как русское «половина четвёртого».
+- **am Montag**, но **um drei Uhr**, но **im Mai** — три разных предлога, не один универсальный «в».
+- **der Termin** — не «термин» (слово), а назначенная встреча, приём у врача.
+- **Mittwoch** — без бога и планеты, просто «середина недели».
+- **Samstag / Sonnabend** — то же слово; на юге и западе — *Samstag*, на севере и востоке — *Sonnabend*.
+- **passen** требует Dativ лица: *Das passt **mir**.*, не ~~mich~~ — запомните эту фразу целиком, падеж разберёте позже.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Переведите время: *halb fünf, Viertel nach zwei, Viertel vor acht, halb zehn*.",
+        reference: "*halb fünf* — 4:30; *Viertel nach zwei* — 2:15; *Viertel vor acht* — 7:45; *halb zehn* — 9:30.",
+        points: ["halb — к следующему часу", "vor / nach"],
+      },
+      {
+        kind: "transform",
+        prompt: "Вставьте am, um или im: 1) Der Termin ist ___ Montag. 2) Wir kommen ___ drei Uhr. 3) ___ Winter ist es kalt. 4) Ich habe ___ 5. Mai Geburtstag.",
+        reference: "1) *am Montag*; 2) *um drei Uhr*; 3) *Im Winter*; 4) *am 5. Mai*.",
+        points: ["am — день и дата", "um — точное время", "im — месяц, сезон"],
+      },
+      {
+        kind: "produce",
+        prompt: "Договоритесь о встрече в 4 фразах: спросите, когда удобно, предложите день и время, подтвердите.",
+        reference: "Например: *Wann passt es Ihnen? Haben Sie am Dienstag Zeit? Passt es um halb vier? — Ja, das passt mir gut.*",
+        points: ["Wann passt es Ihnen?", "am + день, um + время", "passt mir"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «У вас есть время в среду? Удобно в половине третьего? Можем перенести на четверг? До среды!»",
+        reference: "*Haben Sie am Mittwoch Zeit? Passt es um halb drei? Können wir auf Donnerstag verschieben? Bis Mittwoch!*",
+        points: ["am Mittwoch", "halb drei", "verschieben"],
+      },
+      {
+        kind: "speak",
+        prompt: "Goethe A1, Sprechen, Teil 3 (просьба и реакция). Нажмите «Диктовать»: предложите встречу коллеге на конкретный день и время, затем перенесите её.",
+        reference: "*Haben Sie am Freitag Zeit? Passt es um zwei Uhr? — Das passt mir nicht. Können wir auf Montag verschieben? — Ja, das passt.*",
+        points: ["предложение дня и времени", "реакция passt / passt nicht", "перенос на другой день"],
+      },
+    ],
+    cards: [
+      {
+        slug: "de-a1-47-halb",
+        cardType: "grammar",
+        prompt: "Сколько времени — «halb vier»?",
+        shortAnswer: "3:30 — «половина **четвёртого**», как в русском: считают к следующему часу.",
+        answer: `*Viertel nach drei* — 3:15, *halb vier* — 3:30, *Viertel vor vier* — 3:45.
+
+В EN это *half past three* (к прошедшему часу) — противоположная логика.`,
+        say: "halb vier, Viertel nach drei, Viertel vor vier",
+        tags: ["time"],
+      },
+      {
+        slug: "de-a1-47-am-um-im",
+        cardType: "grammar",
+        prompt: "Какой предлог: день, время, месяц?",
+        shortAnswer: "*am Montag, um drei Uhr, im Mai*.",
+        answer: `*am* = *an + dem*, *im* = *in + dem* — предлог слился с артиклем Dativ.`,
+        say: "am Montag, um drei Uhr, im Mai",
+        tags: ["prepositions", "time"],
+      },
+      {
+        slug: "de-a1-47-montag",
+        cardType: "etymology",
+        prompt: "Откуда название «Montag»?",
+        shortAnswer: "«День Луны» — *Mond + Tag*, как и в русском «понедельник» дни недели называли по-разному, но оба восходят к общей недельной системе.",
+        answer: `*Dienstag* — день бога Тиу (германский аналог Марса); *Mittwoch* — просто «середина недели», без бога.
+
+Романские языки сохранили римских богов: франц. *mardi* (Марс), *mercredi* (Меркурий).`,
+        etymologyBridge: { root: "Mond + Tag", ru: "понедельник (после недели)" },
+        say: "Montag, Dienstag, Mittwoch",
+        tags: ["etymology"],
+      },
+      {
+        slug: "de-a1-47-termin",
+        cardType: "dialogue",
+        prompt: "Как договориться о встрече?",
+        shortAnswer: "*Wann passt es Ihnen? Passt es um drei Uhr? Das passt mir gut.*",
+        answer: `*der Termin* — назначенная встреча, не «термин».
+
+Отказ: *Das passt mir nicht. Können wir verschieben?*`,
+        say: "Wann passt es Ihnen? Das passt mir gut.",
+        tags: ["appointments"],
+      },
+    ],
+  },
 ];
