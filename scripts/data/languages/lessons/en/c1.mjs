@@ -2073,4 +2073,722 @@ period. Happy to set up a call if that's easier than email."*`,
       { slug: "en-c1-18-ip-assignment", cardType: "grammar", prompt: "Why is the scope of an IP assignment clause worth checking carefully?", shortAnswer: "It can cover all work during the engagement period, not just the specific deliverables — worth narrowing explicitly.", answer: "A broadly worded IP clause can assign rights to anything a contractor produces during the engagement, even work unrelated to the contracted deliverables — negotiating it to cover only the specific work product is a common and reasonable ask." },
     ],
   },
+
+  // ------------------------------------------------------------------ EN-C1-19
+  {
+    moduleId: "EN-C1-19",
+    goal: "Compare and evaluate two options for a full minute without pausing, in the CAE Speaking Part 2 long-turn format.",
+    body: `## The long turn's actual task
+
+CAE Speaking Part 2 shows two pictures and asks you to compare them and
+answer a specific question about them — for one minute, uninterrupted.
+The examiner gives no feedback and asks no follow-up until the minute is
+up, which is exactly what makes it hard: there's no one to rescue a pause.
+
+## The shape that fills a minute without drying up
+
+1. **Compare** (15–20s): what's similar/different between the two —
+   *"Both pictures show people working, but..."*
+2. **Speculate** (15–20s): why, what might be happening, how people might
+   feel — *"The person in the first picture might be feeling..."*
+3. **Answer the specific question** (20–25s): the examiner's actual prompt,
+   e.g. *"which situation is more challenging"* — commit to one.
+
+## Speculation language that buys time without sounding evasive
+
+| Weak filler | C1 speculation |
+|---|---|
+| Um, I think maybe... | **It looks like... / I'd imagine... / This might suggest...** |
+| I'm not sure, but... | **Judging by [detail], I'd guess...** |
+
+Speculation language is doing real work here: it lets you keep talking
+about something you genuinely can't know for certain (a stranger's
+feelings in a photo) while sounding confident, not hesitant.
+
+## Keeping it moving when you don't know what to say next
+
+The long turn rewards *continuing*, even into a weaker point, over
+pausing to find the perfect word. A natural bridge phrase — *"What's
+also interesting is..." / "Another thing I notice is..."* — buys a
+second to think while still producing language.`,
+    traps: `- Describing each picture separately, in full, before comparing them — this burns 40 seconds on description with no comparison, which is the actual task.
+- Going silent to search for a precise word — a bridge phrase ("what's also interesting is...") keeps the minute moving while you think, instead of creating a dead pause.
+- Forgetting to answer the examiner's specific question at the end, after spending the whole minute comparing — the question is the task's actual target, not an afterthought.
+- Speaking in short, disconnected sentences with no linking language — "Both pictures show work. People look busy. One is outside." reads as a list, not a fluent comparison.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Which approach better fills a CAE long turn: A) Describe picture 1 fully (30s), then picture 2 fully (30s). B) Compare the two throughout, speculate on feelings/context, then answer the specific question in the last 20 seconds.",
+        reference: "B — the task specifically asks for comparison and a judgment, not two separate descriptions; A leaves no time for the actual task.",
+        points: ["recognizing that comparison, not sequential description, is the task"],
+      },
+      {
+        kind: "transform",
+        prompt: "Replace the weak filler with C1 speculation language: 'Um, I think maybe she's feeling stressed, I'm not sure.'",
+        reference: "For example: *Judging by her expression, I'd guess she's feeling under pressure.*",
+        points: ["removes 'um' and 'I'm not sure' hedging", "uses a confident speculation pattern (judging by / I'd guess)"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write a one-sentence bridge phrase you could use to move from comparing two images to speculating about one of them.",
+        reference: "For example: *What's also interesting is what might be going through her mind at that moment.*",
+        points: ["functions as a natural transition, not an abrupt topic change"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into English, using speculation language: «Судя по его позе, я бы предположил, что он чувствует себя уверенно.»",
+        reference: "*Judging by his posture, I'd guess he's feeling confident.*",
+        points: ["judging by as the evidence-based speculation opener", "I'd guess as the speculation verb"],
+      },
+      {
+        kind: "speak",
+        prompt: "In exactly one minute, without pausing, compare two work situations you can imagine (e.g. working from home vs. in an office) and say which you find more challenging and why.",
+        reference: "For example: *Both situations involve staying focused, but they demand different things. Working from home might mean fewer distractions from colleagues, but more from the home itself — judging by how often I lose focus at home, I'd say office work demands less self-discipline. On balance, I find working from home more challenging, because the responsibility for staying on task falls entirely on you.*",
+        points: ["compares throughout rather than describing separately", "answers the specific comparative question at the end", "fills close to the full minute without long pauses"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-19-long-turn-shape", cardType: "grammar", prompt: "What three things does a CAE Speaking Part 2 long turn need to do in one minute?", shortAnswer: "Compare the two images, speculate on context/feelings, answer the specific question asked.", answer: "The task is explicitly comparative and evaluative, not descriptive — spending the minute describing each picture separately leaves no time for the comparison and judgment the task actually asks for." },
+      { slug: "en-c1-19-speculation-lang", cardType: "grammar", prompt: "What's a confident way to speculate about something you can't know for certain (like a stranger's feelings in a photo)?", shortAnswer: "Judging by... / It looks like... / I'd imagine... / I'd guess...", answer: "These phrases let you commit to a guess without claiming certainty you don't have — they sound confident and fluent, unlike hedges like 'um, I think maybe' which signal hesitation rather than reasoned speculation." },
+      { slug: "en-c1-19-bridge-phrase", cardType: "grammar", prompt: "What's the purpose of a bridge phrase like 'what's also interesting is...' in a long turn?", shortAnswer: "It buys a second to think while still producing language, avoiding a silent pause.", answer: "The long turn rewards continuous speech; a bridge phrase keeps the minute moving even when you haven't yet decided exactly what to say next, which reads as fluent rather than hesitant." },
+      { slug: "en-c1-19-answer-the-question", cardType: "grammar", prompt: "Why must the long turn's final seconds answer the examiner's specific question, not just end the comparison?", shortAnswer: "The specific question (e.g. 'which is more challenging') is the actual task target, not a formality.", answer: "A long turn that compares well but never commits to an answer to the examiner's specific question misses the task's real point — comparison is the vehicle, but the judgment at the end is what's being assessed." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-48
+  {
+    moduleId: "EN-C1-48",
+    goal: "Handle the CAE Advanced Speaking interview (Part 1) and the three-picture long turn (Part 2) as a connected whole.",
+    body: `## Part 1: the interview — more than small talk
+
+CAE Speaking Part 1 asks personal questions (work, study, free time,
+future plans) for about two minutes. It's scored on the same four
+criteria as the rest of the test, so monosyllabic answers cost marks even
+here — a one-word answer gives the examiner nothing to assess.
+
+**Weak**: *"Do you enjoy your job?" — "Yes."*
+**C1**: *"Do you enjoy your job?" — "I do, particularly the problem-solving
+side of it — I find it satisfying to untangle something that's been
+broken for a while."*
+
+## Part 2: three pictures, not two — same shape, different setup
+
+The three-picture long turn (used in some CAE formats) follows the same
+compare-speculate-answer shape as the standard two-picture version, but
+with three images to juggle. The move: group two of the three quickly
+("these two have X in common"), then contrast the third, rather than
+treating all three as separate.
+
+## Connecting Part 1 to Part 2
+
+A strong Part 1 interview and a strong Part 2 long turn use the same
+underlying skill: extending a short answer into a developed one with a
+reason or example. Part 1 practises this in short bursts (10–15 seconds
+per answer); Part 2 sustains it for a full minute.`,
+    traps: `- Answering Part 1 questions with one word or a short phrase and waiting for the next question — every answer should extend with a reason, example, or brief elaboration.
+- Treating all three pictures in Part 2 as separate, giving each exactly one-third of the time — grouping two and contrasting the third produces a more natural, structured response.
+- Losing track of time across three images and running out of time before answering the specific question — budget roughly 15s per grouped comparison, leaving 20-25s for the answer.
+- Over-rehearsing Part 1 answers so they sound memorized rather than responsive to the actual question asked.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Which Part 1 answer is C1-appropriate: A) 'What do you do in your free time?' — 'Reading.' B) 'What do you do in your free time?' — 'Mostly reading — I've been working through a lot of science fiction lately, which is a nice contrast to the technical reading I do at work.'",
+        reference: "B — it extends the answer with specifics and a small reflection, giving the examiner something to assess; A gives nothing beyond the bare fact.",
+        points: ["recognizing the extended, developed answer as stronger"],
+      },
+      {
+        kind: "transform",
+        prompt: "Extend this bare Part 1 answer: 'Do you prefer working alone or in a team?' — 'In a team.'",
+        reference: "For example: *In a team, generally — I find I catch my own blind spots faster when someone else is looking at the same problem.*",
+        points: ["extends beyond the bare preference", "adds a reason or example"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write a one-sentence move for grouping two of three pictures together before contrasting the third, in a three-picture long turn about different types of workspaces.",
+        reference: "For example: *The first two both show shared, open-plan spaces, whereas the third is a private office — which immediately raises the question of focus versus collaboration.*",
+        points: ["explicitly groups two images and signals the contrast with the third"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into English, as an extended Part-1-style answer: «Обычно по выходным я занимаюсь спортом, потому что это помогает мне переключиться после рабочей недели.»",
+        reference: "*I usually do some sport at weekends, because it helps me switch off after the working week.*",
+        points: ["extends with a reason (because)", "natural, conversational register"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 90 seconds, answer three short interview-style questions about your work or studies, each with a developed answer (not one word), then give a 20-second grouped comparison of two imagined workspaces versus a third.",
+        reference: "For example: *I work mostly on backend systems — I like it because it's close to the actual mechanics of how things work. [...] Looking at these three workspaces, the first two are both fairly minimal and quiet, while the third looks much more collaborative, with people clearly interacting throughout the day.*",
+        points: ["Part-1-style answers are developed, not one-word", "the three-image comparison groups two before contrasting the third"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-48-extend-answers", cardType: "grammar", prompt: "Why does a one-word answer in the CAE Part 1 interview cost marks, even though the question seems casual?", shortAnswer: "It gives the examiner nothing to assess — every answer is scored on the same criteria as the rest of the test.", answer: "Part 1 feels like small talk but is marked on the same four criteria (grammar, vocabulary, discourse management, pronunciation) as the rest of the speaking test — a bare 'yes' or 'reading' leaves almost nothing for the examiner to evaluate." },
+      { slug: "en-c1-48-three-picture-move", cardType: "grammar", prompt: "What's the move for handling three pictures in a long turn, instead of treating them as three separate descriptions?", shortAnswer: "Group two that share something, then contrast the third.", answer: "Grouping two images and contrasting the third produces a structured, comparative response in the time available, rather than three disconnected one-third-length descriptions that never actually compare anything." },
+      { slug: "en-c1-48-shared-skill", cardType: "grammar", prompt: "What skill connects Part 1 (interview) and Part 2 (long turn) of the CAE Speaking test?", shortAnswer: "Extending a short answer into a developed one with a reason or example.", answer: "Part 1 practises this skill in short bursts of 10-15 seconds per answer; Part 2 sustains the same underlying move — never stopping at the bare fact — for a full uninterrupted minute." },
+      { slug: "en-c1-48-time-budget", cardType: "grammar", prompt: "Roughly how should time be budgeted across a three-picture long turn?", shortAnswer: "About 15s per grouped comparison, leaving 20-25s to answer the specific question.", answer: "Without a rough budget it's easy to spend the whole minute comparing images and never reach the examiner's actual question — leaving a clear chunk of time at the end for the answer avoids running out of time on the task's real target." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-20
+  {
+    moduleId: "EN-C1-20",
+    goal: "Think aloud through a system design problem: framing the problem, stating assumptions, rough numbers, and trade-offs.",
+    body: `## Why "thinking aloud" is its own skill
+
+In a system design interview, staying silent while you think is the
+single biggest signal-killer — the interviewer is evaluating your
+*process*, not just your final answer, and silence hides exactly that.
+
+## The four moves, in order
+
+1. **Frame**: restate the problem in your own words, and ask or state the
+   scope. *"So we're designing a URL shortener — I'll assume we need to
+   handle reads much more than writes, is that fair?"*
+2. **Assumptions**: state the numbers you're assuming, out loud, before
+   calculating anything. *"Let's say 100 million URLs a day, mostly reads —
+   call it a 100:1 read/write ratio."*
+3. **Back-of-envelope**: rough math, spoken as you do it, not silently.
+   *"100 million writes a day is roughly 1,200 a second — that's
+   comfortably within a single database's write capacity, so the
+   bottleneck is more likely to be reads."*
+4. **Trade-offs**: name the choice and both sides, out loud, before
+   picking. *"We could cache aggressively or shard the database — caching
+   is simpler to start with, so I'd lean that way unless reads outgrow
+   what a cache can hold."*
+
+## Framing phrases that buy structure, not just time
+
+| Weak | C1 framing |
+|---|---|
+| So, let me think... | **Let me first make sure I understand the scope...** |
+| I guess we'd need a database. | **Given the read-heavy pattern, I'd reach for a cache in front of the database first.** |
+
+## Narrating the back-of-envelope math
+
+The actual numbers matter less than narrating them clearly: *"if"*,
+*"that works out to"*, *"roughly"*, *"call it"* are the connective
+tissue that turns silent arithmetic into a followable argument.`,
+    traps: `- Doing the math silently and only announcing the final number — the interviewer can't follow or correct your reasoning if they never hear it.
+- Jumping straight to a solution without stating assumptions first — two candidates can reach different (both reasonable) designs because they assumed different scale, and not stating the assumption hides that.
+- Presenting only one option as if it were the only possibility — naming the trade-off, even briefly, shows you know there was a choice to make.
+- Using "I guess" and "maybe" throughout instead of confident framing language — this undersells reasoning that may actually be solid.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Which approach demonstrates stronger system-design thinking aloud: A) (long silence) 'Okay, I think we need about 50 servers.' B) 'If we're seeing 100,000 requests per second and each server handles roughly 2,000, that works out to about 50 servers — though I'd want some headroom, so call it 65-70.'",
+        reference: "B — it narrates the assumption, the math, and adds a reasoned adjustment; A gives a number with no visible reasoning to evaluate or correct.",
+        points: ["recognizing narrated reasoning as the stronger signal"],
+      },
+      {
+        kind: "transform",
+        prompt: "Turn this silent-then-announce approach into narrated reasoning: '[silence] ...so yeah, I think we'd need a cache.'",
+        reference: "For example: *Given how read-heavy this looks, I'd expect a cache in front of the database to absorb most of that traffic — let's add one and see if it changes the bottleneck.*",
+        points: ["states the reasoning that leads to the conclusion", "doesn't just announce the decision"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write a one-sentence framing statement to open a system design answer for 'design a chat application', stating a scope assumption.",
+        reference: "For example: *I'll assume we need to support one-on-one and small group chats, with a focus on message delivery reliability over, say, read receipts — does that match what you had in mind?*",
+        points: ["restates the problem", "states an explicit scope assumption, inviting correction"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into English, as narrated back-of-envelope reasoning: «Если у нас 10 миллионов пользователей и каждый делает 5 запросов в день, это получается около 580 запросов в секунду.»",
+        reference: "*If we have 10 million users and each makes 5 requests a day, that works out to roughly 580 requests per second.*",
+        points: ["if as the assumption marker", "that works out to / roughly as the narration connectors"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 60–90 seconds, think aloud through the first two steps (frame, assumptions) of designing a simple system of your choice (e.g. a note-taking app's sync feature), narrating your reasoning throughout.",
+        reference: "For example: *So we're designing sync for a note-taking app — I'll assume most users are on one or two devices, not dozens, which simplifies conflict handling. Let's say 1 million active users, each syncing maybe 20 times a day — that's around 230 sync requests a second, which isn't huge, so I wouldn't over-engineer this early on.*",
+        points: ["frames the problem explicitly", "narrates assumptions and rough numbers aloud rather than silently"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-20-think-aloud", cardType: "grammar", prompt: "Why is staying silent while thinking the biggest signal-killer in a system design interview?", shortAnswer: "The interviewer evaluates your process, not just the final answer — silence hides exactly that.", answer: "A silent candidate who arrives at a good answer gives the interviewer nothing to assess except the end result; narrating the reasoning is what actually demonstrates the thinking the interview is designed to evaluate." },
+      { slug: "en-c1-20-four-moves", cardType: "grammar", prompt: "What are the four moves of thinking aloud through a system design problem, in order?", shortAnswer: "Frame the problem, state assumptions, back-of-envelope math (narrated), name trade-offs.", answer: "This order matters: framing sets scope before any numbers are guessed, stated assumptions make the later math followable and correctable, and trade-offs show awareness that the chosen design wasn't the only option." },
+      { slug: "en-c1-20-narration-connectors", cardType: "grammar", prompt: "Name three connective phrases that turn silent arithmetic into followable narrated reasoning.", shortAnswer: "If, that works out to, roughly / call it.", answer: "These phrases are the connective tissue of narrated math: 'if' states the assumption, 'that works out to' signals a calculation step, and 'roughly / call it' flags a deliberate rounding rather than a guess." },
+      { slug: "en-c1-20-state-assumptions", cardType: "grammar", prompt: "Why does stating a scale assumption out loud matter, even if the final design would be the same either way?", shortAnswer: "It lets the interviewer correct a wrong assumption early, and shows the reasoning behind later choices.", answer: "Two candidates can reach different, both-reasonable designs because they silently assumed different scale — stating the assumption out loud lets the interviewer catch a mismatch immediately instead of only at the end, when it's too late to redirect." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-21
+  {
+    moduleId: "EN-C1-21",
+    goal: "Build on what someone else said, disagree politely but clearly, and help a discussion reach a decision (CAE Speaking Parts 3-4).",
+    body: `## The collaborative task (Part 3): building, not just stating
+
+CAE Part 3 asks two candidates to discuss and reach some agreement.
+The skill tested isn't having good ideas alone — it's *engaging with the
+other person's ideas*: agreeing, building on, or disagreeing with what
+they just said, not just taking turns delivering separate monologues.
+
+## Building on what someone said
+
+| Just stating your own point | Building on theirs |
+|---|---|
+| *I think option A is better because it's cheaper.* | **That's a fair point about the cost — though I'd add that option A is also faster to set up, which matters if we're on a deadline.** |
+
+## Disagreeing politely but clearly
+
+Politeness doesn't mean vagueness — a disagreement needs to actually
+register as disagreement, or the discussion never resolves anything.
+
+| Too soft (doesn't register) | Clear and polite |
+|---|---|
+| Maybe, I don't know, perhaps not? | **I see where you're coming from, but I'd actually push back on that — here's why...** |
+| (silently going along) | **I'm not sure I agree, actually — doesn't that assume we have the budget for it?** |
+
+## Moving a discussion to a decision (Part 4)
+
+Part 4 extends the discussion more generally; the skill here is
+*converging*, not just generating more points. Phrases that explicitly
+move toward closing: *"So it sounds like we're both leaning toward...",
+"Should we go with... then?", "I think we've covered the main options —
+shall we settle on...?"*`,
+    traps: `- Delivering your own point without acknowledging what the other person just said — this reads as two parallel monologues, not a discussion, and costs marks on "interactive communication".
+- Disagreeing so softly ("maybe, perhaps not, I don't know") that it doesn't actually register as a different position — the examiner needs to hear a real difference of view somewhere in the discussion.
+- Never moving toward a decision in Part 4, generating points indefinitely — the task rewards converging, not just talking longer.
+- Interrupting or talking over the other candidate to disagree — building in a brief acknowledgment first ("that's fair, but...") keeps the disagreement collaborative rather than combative.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Which response better demonstrates interactive communication: A) 'I think we should go with the online course. It's cheaper.' (ignoring the partner's point about pacing). B) 'That's a good point about pacing — though I'd still lean toward the online course, mainly because of the cost difference.'",
+        reference: "B — it acknowledges the partner's point before adding a differing view, which is exactly what the collaborative task is assessing; A ignores what was just said.",
+        points: ["recognizing the response that builds on the partner's point"],
+      },
+      {
+        kind: "transform",
+        prompt: "Strengthen this too-soft disagreement so it actually registers: 'Maybe, I don't know, perhaps that's not quite right?'",
+        reference: "For example: *I see your point, but I'd actually push back on that — doesn't it assume we have more time than we actually do?*",
+        points: ["clearly signals disagreement rather than hedging it away", "stays polite (I see your point, but)"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write a two-sentence exchange: your partner suggests hiring a freelancer for a project; build on their point, then add a concern.",
+        reference: "For example: *That's a good idea — a freelancer would get us moving faster than hiring full-time. I'd just want to check they can commit to the whole timeline, though, since a mid-project handoff would cost us more than the delay would.*",
+        points: ["builds on the partner's idea before adding the concern", "concern is stated clearly, not buried"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into English, as a polite but clear disagreement: «Я понимаю твою точку зрения, но мне кажется, это не учитывает стоимость.»",
+        reference: "*I see where you're coming from, but I don't think that accounts for the cost.*",
+        points: ["I see where you're coming from as the acknowledgment", "but as the clear pivot to disagreement"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 40-50 seconds, imagine a discussion partner has just proposed one option for a decision (your choice of topic); respond by building on their point, then raising a polite but clear disagreement, then moving toward a decision.",
+        reference: "For example: *That's a fair point about speed — I agree that matters. That said, I'd push back slightly: if we rush this, we might end up redoing it later, which costs more time overall. So maybe we go with the slower, more careful option after all — does that work for you?*",
+        points: ["acknowledges an imagined partner's point", "disagrees clearly, not just softly", "moves toward closing the discussion"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-21-build-on", cardType: "grammar", prompt: "What's the difference between stating your own point and 'building on' someone else's in a discussion?", shortAnswer: "Building on acknowledges or extends what they said, rather than delivering an unconnected point.", answer: "The collaborative task is scored partly on interactive communication — two candidates each delivering separate, unconnected points reads as parallel monologues, not a discussion, even if both points are individually good." },
+      { slug: "en-c1-21-clear-disagreement", cardType: "grammar", prompt: "Why can disagreeing 'too politely' actually hurt in the collaborative task?", shortAnswer: "If it's hedged so much it doesn't register as disagreement, the discussion never shows a real exchange of views.", answer: "'Maybe, I don't know, perhaps not' is so soft it can pass as agreement — the examiner needs to actually hear a different position stated somewhere, which requires disagreeing clearly even while staying polite." },
+      { slug: "en-c1-21-disagree-politely", cardType: "grammar", prompt: "What's a pattern for disagreeing that's both clear and polite?", shortAnswer: "I see where you're coming from, but I'd push back on that — [reason].", answer: "Acknowledging the other view first, then pivoting with «but» to a clearly stated disagreement, keeps the exchange collaborative rather than combative while still making the different position unmistakable." },
+      { slug: "en-c1-21-converge", cardType: "grammar", prompt: "What does Part 4 of the collaborative task reward that Part 3 doesn't necessarily require?", shortAnswer: "Converging toward a decision, not just generating more points.", answer: "Part 4 extends the discussion, but the skill being tested shifts toward closing it out — phrases like 'should we go with... then?' or 'shall we settle on...?' show the ability to move a discussion to an actual conclusion rather than talking indefinitely." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-22
+  {
+    moduleId: "EN-C1-22",
+    goal: "Tell a Staff-level STAR story in two minutes: scope, the trade-off made, a measurable result, and what you'd change.",
+    body: `## Why "Staff-level" STAR is different from junior STAR
+
+A junior-level STAR answer (Situation, Task, Action, Result) can
+legitimately be about a well-defined task someone assigned you. A
+Staff-level STAR answer needs to show *scope you defined or expanded
+yourself*, a *genuine trade-off* you made under ambiguity, and a result
+you can actually measure — plus the self-awareness to say what you'd do
+differently.
+
+## The four-part shape
+
+1. **Scope** (15–20s): the problem, and — critically — how big a scope you
+   took on. *"The checkout flow was failing intermittently, and I ended up
+   owning the investigation across three teams, since the root cause
+   turned out to span all of them."*
+2. **Trade-off** (20–30s): a real choice with a real cost on each side.
+   *"I had to choose between a quick patch that would hold for a few weeks,
+   or a proper fix that would take a sprint — I went with the patch, given
+   we had a major launch in four days."*
+3. **Measurable result** (15–20s): a number, not just "it went well."
+   *"The patch held, the launch went ahead, and the proper fix shipped two
+   weeks later, cutting that error rate from 4% to under 0.1%."*
+4. **What I'd change** (15–20s): genuine reflection, not false modesty.
+   *"If I did it again, I'd have looped in the other two teams a day
+   earlier — we lost almost a full day to the hand-off."*
+
+## Why "what I'd change" matters at Staff level
+
+A junior answer often stops at the result. A Staff-level answer shows
+the candidate can critique their own decisions — this signals judgment
+under uncertainty, which is exactly what the level is being evaluated for.`,
+    traps: `- Describing a task that was clearly assigned with a predetermined solution, with no real ambiguity or choice — this reads as execution, not the ownership a Staff-level story needs to demonstrate.
+- A vague result ("it went well", "the team was happy") instead of a number — "it improved performance" says nothing an interviewer can evaluate; "cut latency from 800ms to 150ms" does.
+- Skipping "what I'd change" entirely, or answering with false modesty ("honestly I think I did everything right") — genuine reflection is part of what's being assessed.
+- Letting the story run past two minutes with excessive scene-setting — the four parts above should each stay roughly to their time budget.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Which STAR answer demonstrates Staff-level scope: A) 'My manager asked me to fix a bug, so I debugged it and fixed it in two days.' B) 'The bug turned out to span three services I didn't own, so I pulled in two other teams, made the call to ship a stopgap fix given our launch deadline, and coordinated the real fix afterward.'",
+        reference: "B — it shows self-expanded scope across teams, a real trade-off made under a deadline, and ownership beyond a single assigned task; A describes straightforward execution of an assigned task.",
+        points: ["recognizing self-expanded scope and a real trade-off as the Staff-level signal"],
+      },
+      {
+        kind: "transform",
+        prompt: "Strengthen this vague result into a measurable one: 'After my change, things were a lot more stable.'",
+        reference: "For example: *After the change, the error rate dropped from 4% to under 0.1%, and we had zero related incidents in the following month.*",
+        points: ["replaces the vague claim with a specific number or comparison"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write a two-sentence 'what I'd change' reflection for a project where you (imagine) made a reasonable but imperfect trade-off.",
+        reference: "For example: *If I did it again, I'd have flagged the risk to stakeholders earlier instead of trying to absorb it myself. It would have cost a slightly awkward conversation up front, but saved the confusion we had when the delay became visible later.*",
+        points: ["genuine, specific reflection, not false modesty or empty praise of the original decision"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into English, as a Staff-level trade-off statement: «Мне пришлось выбирать между быстрым временным решением и правильным, но долгим фиксом — я выбрал временное, учитывая срок запуска.»",
+        reference: "*I had to choose between a quick stopgap and a proper but slower fix — I went with the stopgap, given the launch deadline.*",
+        points: ["had to choose between as the trade-off framing", "given as the reason connector"],
+      },
+      {
+        kind: "speak",
+        prompt: "In two minutes, tell a Staff-level STAR story (real or imagined): scope you took on, a genuine trade-off, a measurable result, and what you'd change.",
+        reference: "For example: *A recurring outage kept getting patched without anyone owning the root cause, so I took it on even though it crossed two teams I wasn't on. The trade-off was whether to pause other work for a week to fix it properly, or keep patching — I chose to pause, since the patches were costing more engineering time overall than a proper fix would. It worked: incidents related to that system dropped from roughly weekly to zero over the next quarter. What I'd change is how I communicated the pause — I should have looped in my manager before committing the week, not after.*",
+        points: ["shows self-expanded or claimed scope", "states a genuine trade-off with a real cost on each side", "gives a measurable result and a specific reflection"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-22-staff-star", cardType: "grammar", prompt: "What four elements does a Staff-level STAR story need, beyond a basic junior-level answer?", shortAnswer: "Self-expanded scope, a genuine trade-off, a measurable result, and genuine reflection on what you'd change.", answer: "A junior answer can be about executing a well-defined assigned task; Staff level needs to show the candidate took on or expanded scope themselves, made a real choice under ambiguity, measured the outcome, and can critique their own decision afterward." },
+      { slug: "en-c1-22-measurable-result", cardType: "grammar", prompt: "Why does 'it went well' fail as a STAR result at Staff level?", shortAnswer: "It gives the interviewer nothing to evaluate — a number or comparison is needed.", answer: "«It went well» or «the team was happy» can't be assessed for actual impact; a stated before/after number («error rate dropped from 4% to under 0.1%») is concrete evidence the story's claimed impact was real." },
+      { slug: "en-c1-22-what-id-change", cardType: "grammar", prompt: "Why does 'what I'd change' matter specifically at Staff level, not just as a nice-to-have?", shortAnswer: "It demonstrates self-critique and judgment under uncertainty, which is what the level evaluates.", answer: "A junior answer often stops at the result; being able to name a genuine, specific thing you'd do differently — not false modesty — shows the self-awareness and judgment that Staff-level roles specifically require." },
+      { slug: "en-c1-22-real-tradeoff", cardType: "grammar", prompt: "What makes a trade-off in a STAR story 'genuine' rather than just decorative?", shortAnswer: "A real cost on each side of the choice, under actual ambiguity — not an obviously correct decision dressed up as hard.", answer: "A trade-off where one option was clearly better isn't really a trade-off; a genuine one shows a cost on both sides (e.g. speed vs. correctness) that the candidate had to actually weigh, which is what demonstrates judgment rather than just execution." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-47
+  {
+    moduleId: "EN-C1-47",
+    goal: "Handle the four CAE Advanced Listening task types: short extracts, sentence completion, a long interview, and multiple matching.",
+    body: `## The four parts, and what each actually tests
+
+1. **Part 1 — short extracts** (3 unrelated recordings, multiple choice,
+   2 questions each): tests overall gist and specific detail across
+   quick topic switches. Each extract is short, so the first few seconds
+   matter disproportionately.
+2. **Part 2 — sentence completion** (one long monologue, gaps to fill
+   with the exact word/phrase heard): tests precise detail, often numbers,
+   names or technical terms. The gap tells you the grammatical shape of
+   what's missing — use that to predict before you hear it.
+3. **Part 3 — long interview or discussion** (multiple choice, 6
+   questions): tests following an extended argument or opinion across
+   speaker turns — questions often hinge on *attitude*, not just fact.
+4. **Part 4 — multiple matching** (5 short monologues on a theme, matched
+   to statements): tests distinguishing similar-sounding speakers whose
+   opinions differ in a specific, often subtle way.
+
+## The core skill across all four: predicting before you hear
+
+CAE listening gives you the questions before the audio starts. Reading
+them first and predicting *what kind of answer* is expected (a number? a
+name? an opinion word?) focuses your listening far more than hearing the
+whole thing cold.
+
+## Why Part 4 is hardest, and how to approach it
+
+Multiple matching's five speakers often share a topic but diverge on one
+specific point — the task is designed so that a superficial read ("they
+all seem positive about it") fails. Listen for each speaker's *specific*
+angle, not just their general tone.`,
+    traps: `- Reading the questions only after the audio starts playing — CAE questions are printed in advance specifically so you can predict before listening; skipping this loses a real advantage.
+- In sentence completion, writing a paraphrase instead of the exact word/phrase heard — the task usually requires the precise wording from the recording, not a synonym.
+- In multiple matching, matching speakers by general topic or tone alone — the correct match usually hinges on one specific detail that distinguishes otherwise-similar speakers.
+- Panicking and losing the thread after missing one answer — each part's audio plays once; staying with the current question matters more than dwelling on a missed one.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Before Part 2 (sentence completion) starts, you see a gap: 'The project was delayed due to a shortage of ___.' What should you predict before listening?",
+        reference: "A noun — likely something concrete that can be 'short of' (materials, staff, funding, time) — predicting the grammatical and semantic shape narrows what to listen for.",
+        points: ["recognizing the value of predicting the gap's likely content before hearing the audio"],
+      },
+      {
+        kind: "transform",
+        prompt: "A Part 2 gap asks for the exact reason given; you heard 'a lack of qualified engineers' but want to write a shorter answer. What should you write?",
+        reference: "The exact phrase heard — 'a lack of qualified engineers' (or the precise wording used), not a paraphrase like 'not enough staff', unless the task explicitly allows paraphrase.",
+        points: ["recognizing that sentence completion usually requires the exact heard wording"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write one prediction you'd make before listening to a Part 1 short extract titled 'A conversation about a job interview', for a multiple-choice question asking about the speaker's overall feeling.",
+        reference: "For example: *I'd predict the answer hinges on an attitude word (nervous, confident, relieved) rather than a specific fact, so I'd listen for tone and evaluative language throughout, not just one detail.*",
+        points: ["correctly identifies that the question type (attitude) requires listening for tone, not isolated facts"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into English the kind of note you'd make while predicting a Part 4 multiple-matching task: «Этот спикер, похоже, в целом позитивен, но конкретно обеспокоен сроками.»",
+        reference: "*This speaker seems generally positive, but specifically concerned about the timeline.*",
+        points: ["captures the general-vs-specific distinction useful for multiple matching"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 30-40 seconds, explain your strategy for approaching CAE Listening Part 4 (multiple matching) to someone preparing for the exam.",
+        reference: "For example: *The key with Part 4 is that the five speakers usually sound similar in general tone, so you can't just match by 'this one sounds positive'. You need to listen for the one specific point each speaker makes that's actually different from the others, and match on that detail, not the overall impression.*",
+        points: ["explains the general-vs-specific distinction clearly", "gives an actionable strategy, not just a description of the task"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-47-four-parts", cardType: "grammar", prompt: "What does each of the four CAE Listening parts test?", shortAnswer: "Part 1: gist/detail across short extracts. Part 2: precise detail via gaps. Part 3: following an extended argument. Part 4: distinguishing similar speakers' specific differences.", answer: "Recognizing which skill each part tests lets you adjust your listening strategy per part — gist-scanning for Part 1, precise word-catching for Part 2, attitude-tracking for Part 3, and specific-detail matching for Part 4." },
+      { slug: "en-c1-47-predict-first", cardType: "grammar", prompt: "Why read the questions before the audio starts in CAE Listening?", shortAnswer: "To predict the kind of answer expected (a number, a name, an opinion word), which focuses the listening.", answer: "CAE prints the questions in advance specifically so candidates can predict — reading them first and guessing the grammatical/semantic shape of each answer turns passive listening into targeted listening." },
+      { slug: "en-c1-47-exact-wording", cardType: "grammar", prompt: "In sentence completion (Part 2), should you write the exact wording heard or a paraphrase?", shortAnswer: "The exact wording heard, unless the task explicitly allows paraphrase.", answer: "Sentence completion usually requires the precise word or phrase from the recording — a synonym or paraphrase, even if accurate in meaning, is often marked wrong because the task is testing precise listening, not comprehension alone." },
+      { slug: "en-c1-47-specific-not-general", cardType: "grammar", prompt: "Why is matching speakers by general tone alone a common mistake in Part 4 (multiple matching)?", shortAnswer: "The five speakers often share a similar general tone but diverge on one specific point — that's what the match hinges on.", answer: "Part 4 is designed so a superficial read fails: if all five speakers sound broadly positive, the match depends on each speaker's specific angle or concern, not their overall tone, which a quick listen can easily miss." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-49
+  {
+    moduleId: "EN-C1-49",
+    goal: "Follow fast natural speech across British, American and international English accents without losing the thread.",
+    body: `## Why accent variety matters at C1
+
+Real workplace listening isn't one accent at one speed — a C1 listener
+needs to follow a British colleague, an American client, and a
+non-native-English-speaking teammate, often in the same meeting, without
+re-adjusting from scratch each time.
+
+## The main accent differences that trip up learners
+
+| Feature | British (RP-ish) | American (General American) |
+|---|---|---|
+| **r after vowels** | Often dropped (*car* → "cah") | Pronounced (*car* → "cahr") |
+| **t between vowels** | Often a clear /t/ (*water*) | Often a flap, close to /d/ (*water* → "wadder") |
+| **vowel in "dance", "can't"** | Longer "ah" sound | Shorter "a" sound |
+
+## International English: a different challenge
+
+Non-native speakers (an Indian, German, or Brazilian colleague speaking
+English) bring their own rhythm and stress patterns, often more evenly
+stressed than native speech's heavy stress-timing. The skill here isn't
+"decoding an accent" so much as *not expecting native-speaker rhythm* and
+listening for content words rather than relying on stress cues that may
+not be where a native speaker would put them.
+
+## A practical strategy: anchor on content words
+
+Regardless of accent, content words (nouns, verbs, key adjectives) carry
+the meaning; function words (articles, prepositions, auxiliary verbs) are
+the first to blur or disappear at speed, in every accent. Training
+yourself to anchor on content words and infer the rest is more robust
+than trying to memorize every accent's specific sound changes.`,
+    traps: `- Assuming one "correct" accent (usually whichever was taught first) and treating every other accent as a deviation to decode from scratch — all major accents are equally valid targets for comprehension, not corruptions of one standard.
+- Expecting non-native English speech to follow native stress-timing patterns, then losing the thread when it doesn't — the skill is adjusting expectations, not "fixing" the other speaker's accent in your head.
+- Panicking at the first unfamiliar sound and losing the next several seconds trying to place it — staying anchored on content words carries you through even when one specific sound is unclear.
+- Only practising listening to one accent (often American, from media exposure) and assuming it transfers automatically to British or international speech at the same speed.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "A British speaker says 'the car's over there' and the 'r' in 'car' isn't clearly audible. What should a trained C1 listener do?",
+        reference: "Recognize this as a normal feature of many British accents (r-dropping after vowels), not a sign of unclear speech, and continue following the sentence rather than getting stuck on the missing sound.",
+        points: ["recognizing r-dropping as a normal accent feature, not an error to decode"],
+      },
+      {
+        kind: "transform",
+        prompt: "Rephrase this unhelpful listening strategy into a more robust one: 'I try to catch every single word clearly before moving on.'",
+        reference: "For example: *I anchor on the content words — nouns, verbs, key adjectives — and let the function words fill in from context, even if I don't catch every one clearly.*",
+        points: ["shifts from catching every word to anchoring on content words"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write a two-sentence explanation of why international English (a non-native speaker's English) can be harder to follow than native speech, even at the same speaking speed.",
+        reference: "For example: *Non-native speech often has more evenly distributed stress, rather than the heavy stress-timing native English uses to signal which words matter most. Without that cue, a listener trained only on native rhythm can lose track of which words carry the meaning.*",
+        points: ["correctly identifies stress-timing differences, not just pronunciation, as the challenge"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into English: «Независимо от акцента, ключевые слова — существительные и глаголы — несут смысл, а служебные слова теряются первыми на скорости.»",
+        reference: "*Regardless of accent, the key words — nouns and verbs — carry the meaning, while function words are the first to blur at speed.*",
+        points: ["regardless of as the concessive connector", "carry the meaning as the pattern for content words' role"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 30-40 seconds, describe one specific accent feature (British, American, or an international English pattern) that you personally find hardest to follow, and one strategy you use for it.",
+        reference: "For example: *I find American flapped t's the hardest — 'water' sounding almost like 'wadder' used to throw me off completely. What's helped is not expecting a clear t sound at all in that position, and instead anchoring on the surrounding content words to confirm what was said.*",
+        points: ["names a specific, real accent feature, not a vague generalization", "describes an actual listening strategy, not just a complaint"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-49-content-words-anchor", cardType: "grammar", prompt: "What's the most robust listening strategy across all accents, rather than memorizing each accent's sound changes?", shortAnswer: "Anchor on content words (nouns, verbs, key adjectives); function words blur first at speed, in every accent.", answer: "Function words (articles, prepositions, auxiliaries) are the first casualties of fast speech in every accent, while content words carry the actual meaning — training yourself to anchor on them is more transferable than memorizing accent-specific sound rules." },
+      { slug: "en-c1-49-no-standard-accent", cardType: "grammar", prompt: "Why is it a mistake to treat one accent as 'correct' and others as deviations to decode?", shortAnswer: "All major English accents are equally valid targets for comprehension, not corruptions of one standard.", answer: "Treating, say, American English as the baseline and British or international English as deviations from it sets up every other accent as an error to fix in your head, rather than simply a different, equally legitimate system to get comfortable with." },
+      { slug: "en-c1-49-intl-stress", cardType: "grammar", prompt: "Why can non-native English speech be harder to follow than native speech at the same speed?", shortAnswer: "It often has more evenly distributed stress than native stress-timing, removing a cue listeners rely on.", answer: "Native English speech is heavily stress-timed, with stressed syllables signalling the words that carry meaning; many non-native speech patterns distribute stress more evenly, which removes that shortcut and requires a different listening approach." },
+      { slug: "en-c1-49-rt-feature", cardType: "grammar", prompt: "Name one concrete sound difference between British and American English that commonly trips up learners.", shortAnswer: "R after vowels (often dropped in British, pronounced in American) — e.g. 'car'.", answer: "British accents (broadly, RP-influenced ones) often drop the r sound after a vowel, while General American pronounces it clearly — a learner trained mostly on one accent can genuinely miss words in the other until this specific feature is explicitly noticed." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-23
+  {
+    moduleId: "EN-C1-23",
+    goal: "Follow and produce connected speech: linking, weak forms and natural stress, and use strategic pauses instead of fillers.",
+    body: `## Connected speech: why words blur together
+
+Native English speech links words together, dropping and merging sounds
+at word boundaries — this is normal, fluent speech, not sloppiness, and
+not recognizing it is a major source of listening difficulty.
+
+## The three core features
+
+1. **Linking**: a consonant at the end of one word joins the vowel at the
+   start of the next. *"turn it off"* → "turni-toff".
+2. **Weak forms**: unstressed function words shrink. *"to"* often becomes
+   /tə/, *"and"* becomes /ən/, *"for"* becomes /fə/ — *"bread and butter"*
+   sounds like "bread-n-butter".
+3. **Sentence stress**: content words get stress; function words don't.
+   *"I WANT to SEE the MANager"* — the capitalized words carry the
+   sentence's meaning and rhythm.
+
+## Producing it yourself (not just hearing it)
+
+A learner who speaks every word with equal, careful stress sounds
+unnatural, even if grammatically perfect. Practising weak forms and
+linking in your own speech (not over-enunciating "and", saying "gonna" in
+casual contexts) moves speech from "correct but robotic" to natural.
+
+## Strategic pauses vs. fillers
+
+A filled pause ("um", "like", "you know" used purely as a stall) sounds
+hesitant when overused. A **strategic silent pause** — simply stopping
+for a beat before a key word — can sound *more* confident, not less: it
+signals you're choosing your words deliberately, not scrambling for them.
+
+*"The real issue — [pause] — is that we never defined what success
+actually meant."*`,
+    traps: `- Expecting every word to be pronounced fully and separately, then being confused when natural speech merges them — this is the single biggest listening barrier for learners used only to careful, word-by-word speech.
+- Over-enunciating function words in your own speech ("I want TO see") instead of using natural weak forms — this is a strong marker of non-native speech, even when grammar is flawless.
+- Filling every pause with "um" or "like" — a well-placed silent pause before a key word reads as confident; constant filled pauses read as hesitant.
+- Trying to eliminate pauses entirely by rushing — a complete absence of pauses can sound as unnatural as too many filled ones.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "In fast natural speech, 'turn it off' is likely to sound like: A) three clearly separate words. B) something closer to 'turni-toff', with the words linked together.",
+        reference: "B — linking joins the final consonant of one word to the vowel starting the next, which is how this phrase is normally produced at natural speed, not three separate, careful words.",
+        points: ["recognizing linking as normal connected speech, not sloppy pronunciation"],
+      },
+      {
+        kind: "transform",
+        prompt: "Rewrite this over-enunciated phrase to show its natural weak form: 'I want to see the manager' (every word given equal, careful stress).",
+        reference: "For example: naturally spoken, it's *I WANT ta SEE the MANager* — 'to' weakens to a quick /tə/, and only the capitalized content words carry real stress.",
+        points: ["identifies which words weaken (function words) and which keep stress (content words)"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write one sentence where you deliberately place a strategic silent pause (marked with —) before the key word, instead of a filler.",
+        reference: "For example: *The actual bottleneck — was never the server. It was the database.*",
+        points: ["uses a dash or similar marker to show a deliberate pause before a key word, not a filler word"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into English, noting where natural weak forms would occur: «Я хочу увидеть менеджера сегодня.»",
+        reference: "*I want to see the manager today.* (naturally: 'want ta see the manager', with 'to' weakened)",
+        points: ["correct translation", "awareness that 'to' would weaken in natural speech"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 30-40 seconds, say a short statement about a work topic, deliberately using at least one strategic silent pause before a key word instead of a filler like 'um'.",
+        reference: "For example: *We looked at three options for this... and honestly, the simplest one — turned out to be the right one. Sometimes the obvious answer really is the answer.*",
+        points: ["includes at least one deliberate silent pause before a key word", "avoids filling every hesitation with um/like"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-23-linking", cardType: "grammar", prompt: "What is 'linking' in connected speech, and why does it matter for listening?", shortAnswer: "A consonant at the end of one word joins the vowel starting the next ('turn it off' → 'turni-toff') — expecting separate words causes listening confusion.", answer: "Linking is normal, fluent native speech, not sloppiness — a listener trained only on careful, word-by-word pronunciation will genuinely struggle with natural speech until they recognize this as a standard feature, not noise to filter out." },
+      { slug: "en-c1-23-weak-forms", cardType: "grammar", prompt: "What are weak forms, and which words get them?", shortAnswer: "Unstressed function words shrink (to → /tə/, and → /ən/) — content words keep full stress.", answer: "Function words (to, and, for, a) are rarely stressed in natural speech and shrink to quick, unstressed forms, while content words (nouns, verbs, key adjectives) keep their full pronunciation and carry the sentence's stress pattern." },
+      { slug: "en-c1-23-strategic-pause", cardType: "grammar", prompt: "Why can a silent pause before a key word sound more confident than filling it with 'um'?", shortAnswer: "It signals deliberate word choice, not scrambling to think of what to say.", answer: "A filled pause overused reads as hesitation, while a well-placed silent pause before an important word — especially combined with slightly slower delivery of that word — signals that the pause was intentional, for emphasis, rather than a sign of not knowing what to say." },
+      { slug: "en-c1-23-own-speech", cardType: "grammar", prompt: "Why does over-enunciating function words in your own speech ('I want TO see') sound non-native, even with perfect grammar?", shortAnswer: "Natural speech weakens function words; stressing them fully is a strong non-native marker regardless of grammatical accuracy.", answer: "Grammar and pronunciation accuracy are separate from naturalness — giving every word equal, careful stress is immediately recognizable as non-native rhythm, even when every individual sound is pronounced correctly." },
+    ],
+  },
+
+  // ------------------------------------------------------------------ EN-C1-24
+  {
+    moduleId: "EN-C1-24",
+    goal: "Deliver a confident 60-second pitch and handle a rate conversation, without Russian sentence patterns showing through.",
+    body: `## The 60-second pitch's shape
+
+An interview opener or an elevator pitch needs to land in under a
+minute: who you are, what you do, and one thing that makes the listener
+want to know more — not a full chronological biography.
+
+1. **Who/what** (10-15s): role and domain, briefly.
+2. **The interesting thing** (25-35s): one specific, well-chosen
+   accomplishment or angle — not a list of five.
+3. **Why this conversation** (10-15s): why you're talking to this
+   person/company specifically, briefly.
+
+## Russian syntax patterns that leak into English pitches
+
+| Russian-influenced | Natural English |
+|---|---|
+| *I am working as a backend developer since 3 years.* | **I've been working as a backend developer for three years.** |
+| *I have experience in developing of scalable systems.* | **I have experience developing scalable systems.** |
+| *It was me who implemented this feature.* (over-literal emphasis) | **I implemented this feature.** (plain statement is usually enough; emphasis is overused) |
+
+The *since* + duration pattern and the *of* after a gerund are the two
+most common giveaways — both come directly from mapping Russian
+structures onto English.
+
+## Closing a rate conversation with confidence
+
+A rate conversation needs the same plain, declarative confidence as the
+pitch — not over-qualifying with "maybe" or "if that's okay" on a number
+you've already decided on.
+
+**Weak**: *"Um, so maybe my rate is like, I don't know, around $80 an hour,
+if that works?"*
+**C1**: *"My rate is $80 an hour for this scope of work."*
+
+Stating the number plainly, then pausing, often works better than
+explaining or justifying it unprompted — over-explaining a rate can read
+as apologizing for it.`,
+    traps: `- '...since [duration]' instead of 'for [duration]' — a direct calque from Russian «с» used with a time span; English uses 'for' with a duration and 'since' only with a starting point.
+- A gerund followed by 'of' ('developing of systems') — English gerunds used as verbs don't take 'of'; only when the gerund is used as a pure noun might 'of' appear, and even then it's often avoidable.
+- Over-qualifying a rate or a stated fact with unnecessary hedges ('maybe', 'I don't know', 'if that's okay') when the speaker has actually already decided — this undercuts confidence that the content doesn't call for undercutting.
+- A pitch that lists every accomplishment chronologically instead of picking one specific, interesting angle — breadth without a clear highlight is forgettable.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Which is correct English: A) 'I have been working here since five years.' B) 'I have been working here for five years.'",
+        reference: "B — 'for' is used with a duration (five years); 'since' is used with a starting point in time (since 2019, since March), not a span.",
+        points: ["recognizing 'for + duration' vs. 'since + starting point' correctly"],
+      },
+      {
+        kind: "transform",
+        prompt: "Fix the Russian-influenced structure: 'I have experience in managing of distributed teams.'",
+        reference: "*I have experience managing distributed teams.*",
+        points: ["removes the unnecessary 'of' after the gerund", "removes 'in' before the gerund phrase"],
+      },
+      {
+        kind: "produce",
+        prompt: "Write a 2-sentence 60-second-pitch opener for yourself (or an imagined role): who/what, and one specific interesting angle.",
+        reference: "For example: *I'm a backend engineer focused on payment systems. The project I'm most proud of cut transaction failures by 90% by rebuilding our retry logic from scratch — something most teams patch around rather than fix properly.*",
+        points: ["states role/domain briefly", "picks one specific accomplishment rather than listing several"],
+      },
+      {
+        kind: "translate",
+        prompt: "Translate into natural English (avoiding the Russian calque): «Я работаю в этой компании уже три года.»",
+        reference: "*I've been working at this company for three years.*",
+        points: ["for + duration, not since + duration", "present perfect continuous (have been working), matching the ongoing sense of «уже»"],
+      },
+      {
+        kind: "speak",
+        prompt: "In 50–60 seconds, deliver a pitch: who you are, one specific interesting thing about your work, and why you're having this conversation — then state a rate or number plainly, with no unnecessary hedging.",
+        reference: "For example: *I'm a product engineer who's spent the last few years building internal tools for engineering teams. The project I'd highlight is a deploy dashboard that cut our incident response time roughly in half, just by surfacing the right logs automatically instead of requiring someone to dig for them. I'm talking to you because this role's focus on developer experience is exactly the kind of work I want to keep doing. For this scope, my rate is $90 an hour.*",
+        points: ["clear who/what, one specific angle, and a reason for the conversation", "states any number plainly, without hedging"],
+      },
+    ],
+    cards: [
+      { slug: "en-c1-24-for-vs-since", cardType: "grammar", prompt: "What's the rule for 'for' vs. 'since' with time expressions?", shortAnswer: "For + duration (for three years); since + starting point (since 2021).", answer: "This is one of the most common Russian-speaker errors in English, from mapping «с» (used with both durations and starting points in Russian) onto English, which strictly separates the two: a span of time takes 'for', a fixed starting point takes 'since'." },
+      { slug: "en-c1-24-gerund-of", cardType: "grammar", prompt: "Why is 'experience in developing of systems' wrong, and what's the fix?", shortAnswer: "Drop 'of' — 'experience developing systems' (the gerund acts as a verb here, not a noun needing 'of').", answer: "English gerunds used verbally («developing systems») don't take «of» the way a true noun would («the development of systems») — this is a direct calque from Russian genitive-case patterns onto a gerund that doesn't need one." },
+      { slug: "en-c1-24-pitch-shape", cardType: "grammar", prompt: "What are the three parts of a 60-second pitch?", shortAnswer: "Who/what (brief), one specific interesting thing, why this conversation.", answer: "A pitch that lists every accomplishment chronologically is forgettable; picking one specific, well-chosen angle and stating clearly why you're having this particular conversation is what makes a 60-second pitch land." },
+      { slug: "en-c1-24-state-rate-plainly", cardType: "grammar", prompt: "Why does over-qualifying a rate ('maybe, I don't know, around $80, if that's okay?') undercut confidence?", shortAnswer: "It signals uncertainty about a number you've actually already decided on, which reads as apologizing for it.", answer: "Hedging language is appropriate when there's genuine uncertainty; applying it to a number you've already settled on just signals discomfort with stating it, which a plain, declarative statement of the rate avoids entirely." },
+    ],
+  },
 ];
