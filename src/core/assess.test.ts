@@ -226,6 +226,21 @@ describe("what Claude gets", () => {
     expect(pe).toContain('words="40-50" written="3"');
   });
 
+  it("marks A1-B1 answers on the cheaper grader model, with no server-side fallback", () => {
+    const body = gradeBody(exam, EXAM_PAPER.sections[0]!, ["0", "1", "neuf"]);
+    expect(body.model).toBe("claude-haiku-5-5");
+    expect(body).not.toHaveProperty("fallbacks");
+  });
+
+  it("marks B2 and C1 answers (longer, more subjective) on the stronger model, with its fallback", () => {
+    const b2 = gradeBody({ ...exam, level: "B2" }, EXAM_PAPER.sections[0]!, ["0", "1", "neuf"]);
+    expect(b2).toMatchObject({ model: "claude-sonnet-5-5", fallbacks: "default" });
+    const c1 = gradeBody({ ...exam, level: "C1" }, EXAM_PAPER.sections[0]!, ["0", "1", "neuf"]);
+    expect(c1.model).toBe("claude-sonnet-5-5");
+    // Paper writing always stays on the strongest model, whatever the level.
+    expect(paperBody({ module: exam, family: "DELF / DALF", covered: "" }).model).toBe("claude-opus-5-5");
+  });
+
   it("keeps the covered material inside its budget, aims and cards first", () => {
     const mod = (i: number) => ({
       id: `FR-A1-0${i}`,

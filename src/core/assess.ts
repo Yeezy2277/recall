@@ -1,4 +1,6 @@
 import { z } from "zod";
+import type { CefrLevel } from "./content";
+import { GRADER_MODEL } from "./grading";
 import { AUDIT_PASS, AUDIT_STRONG, scoreExam, type Exam, type ExamVerdict, type LangModule } from "./languages";
 import { TUTOR_MODEL, explainIn, readStructured } from "./tutor";
 
@@ -614,6 +616,20 @@ export function paperBody(c: PaperContext) {
   };
 }
 
+const STRONGER_LEVELS: readonly CefrLevel[] = ["B2", "C1"];
+
+/**
+ * A1-B1 answers are short and mechanical enough for the cheaper grader
+ * model; B2 and C1 (CAE, DALF C1, Goethe C1/TestDaF, and the EN track's
+ * B1+ writing and speaking parts, which carry a B2 level on the syllabus)
+ * are essays or spoken turns, long and subjective enough to need the
+ * stronger model, with its server-side fallback. Mirrors practiceModel in
+ * tutor.ts for the lesson-practice grader.
+ */
+export function gradeModel(level: CefrLevel): { model: string; fallbacks?: "default" } {
+  return STRONGER_LEVELS.includes(level) ? { model: "claude-sonnet-5-5", fallbacks: "default" } : { model: GRADER_MODEL };
+}
+
 const GRADE_SYSTEM = `You mark a language learner's answers to one part of a checkpoint or mock exam in Recall. You get each open item with its task, its key and its criteria, and the learner's answer.
 
 - "short" items: score 0 to the item's points in half points. Full marks for any valid wording that does what the key does; half for a partly right answer (one of two points, a small slip in the form being tested); 0 when the tested point is wrong or missing.
@@ -668,11 +684,10 @@ export function gradeBody(m: Pick<LangModule, "id" | "track" | "level" | "title"
     s.recordings.length ? `<transcripts>\n${s.recordings.map((r) => `${r.label}:\n${r.lines.map((l) => `${l.speaker}: ${l.text}`).join("\n")}`).join("\n\n")}\n</transcripts>` : null,
   ].filter(Boolean);
   return {
-    model: TUTOR_MODEL,
+    ...gradeModel(m.level),
     max_tokens: 16000,
     system: GRADE_SYSTEM,
     output_config: { effort: "medium", format: { type: "json_schema", schema: gradeSchema } },
-    fallbacks: "default",
     messages: [
       {
         role: "user",
