@@ -35,6 +35,8 @@ describe("syllabus", () => {
       ["en", "Cambridge English (B2 First → C1 Advanced)", 71, 3, 6],
       ["fr", "DELF / DALF", 142, 13, 5],
       ["de", "Goethe-Zertifikat / TestDaF", 145, 13, 5],
+      ["es", "Repaso personal (sin examen oficial)", 52, 4, 0],
+      ["pt", "Repasso pessoal (sem exame oficial)", 52, 4, 0],
     ]);
     const certified = (id: "en" | "fr" | "de") => track(id).modules.filter((m) => m.exam?.certifies).map((m) => [m.id, m.title]);
     expect(certified("fr")).toEqual([
@@ -49,9 +51,11 @@ describe("syllabus", () => {
       ["EN-EXAM-B2", "Cambridge B2 First mock"],
       ["EN-EXAM-C1", "Cambridge C1 Advanced (CAE) & Executive Mock"],
     ]);
-    // Every level's last item is its exam, and every module says what it trains and what it unlocks.
+    // Every level's last item is its exam (for tracks that have one — es/pt are a self-check-only
+    // review track), and every module says what it trains and what it unlocks.
     for (const t of syllabus.tracks) {
-      for (const g of t.groups) expect(t.modules.filter((m) => m.group === g).at(-1)?.kind).toBe("exam");
+      const hasExams = t.modules.some((m) => m.kind === "exam");
+      for (const g of t.groups) expect(t.modules.filter((m) => m.group === g).at(-1)?.kind).toBe(hasExams ? "exam" : "audit");
       for (const m of t.modules.filter((x) => x.kind === "module")) expect(m.align?.skills.length && m.align.canDo.length).toBeTruthy();
     }
   });
@@ -213,7 +217,7 @@ describe("media and schedule", () => {
 describe("module places", () => {
   const raw = (items: unknown[]) => ({
     started: "2026-12-07",
-    tracks: ["en", "fr", "de"].map((id) => ({
+    tracks: ["en", "fr", "de", "es", "pt"].map((id) => ({
       id,
       title: id,
       subtitle: "x",

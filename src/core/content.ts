@@ -19,10 +19,10 @@ export type Topic = { slug: string; title: string; description: string; order: n
  * every card written before the languages module keeps its meaning without a
  * field; language cards carry their track and the metadata below.
  */
-export const DOMAINS = ["interview", "en", "fr", "de"] as const;
+export const DOMAINS = ["interview", "en", "fr", "de", "es", "pt"] as const;
 export type Domain = (typeof DOMAINS)[number];
 export type LangDomain = Exclude<Domain, "interview">;
-export const LANG_DOMAINS = ["en", "fr", "de"] as const satisfies readonly LangDomain[];
+export const LANG_DOMAINS = ["en", "fr", "de", "es", "pt"] as const satisfies readonly LangDomain[];
 export const CEFR_LEVELS = ["A1", "A2", "B1", "B2", "C1"] as const;
 export type CefrLevel = (typeof CEFR_LEVELS)[number];
 export const CARD_TYPES = ["etymology", "grammar", "false-friend", "en-upgrade", "dialogue", "pronunciation"] as const;
@@ -44,7 +44,7 @@ export type EtymologyBridge = z.infer<typeof EtymologyBridge>;
 export const Upgrade = z.object({ b2: z.string().min(1), c1: z.string().min(1), context: z.string().min(1) });
 export type Upgrade = z.infer<typeof Upgrade>;
 
-export const MODULE_ID = /^(EN|FR|DE)-(A1|A2|B1|B2|C1)-\d{2,3}$/;
+export const MODULE_ID = /^(EN|FR|DE|ES|PT)-(A1|A2|B1|B2|C1)-\d{2,3}$/;
 
 export type LangFields = {
   cefrLevel: CefrLevel;

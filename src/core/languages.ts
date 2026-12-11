@@ -28,16 +28,16 @@ const ExamSpec = z.object({
 const ModuleItem = z.object({
   // Numbers run on per track and are never reused; a module added later takes
   // the next free number and gets its place from where it sits in the list.
-  id: z.string().regex(/^(EN|FR|DE)-(A1|A2|B1|B2|C1)-\d{2,3}$/),
+  id: z.string().regex(/^(EN|FR|DE|ES|PT)-(A1|A2|B1|B2|C1)-\d{2,3}$/),
   title: z.string().min(3),
   bridge: z.string().min(2).optional(),
   skills: z.array(z.string()).min(1),
   canDo: z.string().min(10),
   standards: z.array(z.string()).optional(),
 });
-const AuditItem = z.object({ id: z.string().regex(/^(EN|FR|DE)-AUDIT-\d{1,2}$/), audit: z.literal(true) });
+const AuditItem = z.object({ id: z.string().regex(/^(EN|FR|DE|ES|PT)-AUDIT-\d{1,2}$/), audit: z.literal(true) });
 const ExamItem = z.object({
-  id: z.string().regex(/^(EN|FR|DE)-EXAM-(A1|A2|B1|B2|C1|\d)$/),
+  id: z.string().regex(/^(EN|FR|DE|ES|PT)-EXAM-(A1|A2|B1|B2|C1|\d)$/),
   exam: z.object({
     title: z.string().min(3),
     /** The papers scored, each out of 100 / parts.length; the total is out of 100. */
@@ -215,7 +215,7 @@ export function commandFor(m: LangModule): string {
 export function moduleCode(m: Pick<LangModule, "kind" | "level" | "place" | "id">): string {
   if (m.kind === "module") return `${m.level}·${String(m.place).padStart(2, "0")}`;
   if (m.kind === "audit") return `✓${m.place}`;
-  return m.id.replace(/^(EN|FR|DE)-/, "");
+  return m.id.replace(/^(EN|FR|DE|ES|PT)-/, "");
 }
 
 /** A skill id spelled out for the page ("CO" → "Compréhension de l'oral"). */
@@ -285,7 +285,7 @@ export const AUDIT_STRONG = 80;
 const ms = z.number().int().nonnegative().max(8.64e15);
 export const ModuleId = z
   .string()
-  .regex(/^(EN|FR|DE)-((A1|A2|B1|B2|C1)-\d{2,3}|AUDIT-\d{1,2}|EXAM-(A1|A2|B1|B2|C1|\d))$/, "Module ids look like FR-A1-03, FR-AUDIT-2 or FR-EXAM-B1");
+  .regex(/^(EN|FR|DE|ES|PT)-((A1|A2|B1|B2|C1)-\d{2,3}|AUDIT-\d{1,2}|EXAM-(A1|A2|B1|B2|C1|\d))$/, "Module ids look like FR-A1-03, FR-AUDIT-2 or FR-EXAM-B1");
 
 export const ModuleState = z.object({
   steps: z.number().int().min(0).max(ALL_STEPS),

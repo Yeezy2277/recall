@@ -132,9 +132,11 @@ picks them up within five minutes.
 
 ## Languages
 
-Besides interview prep, Recall carries three language tracks, each an area of
-its own in the header: **English C1+** (B1+ → C1+, 36 modules), **Français** and **Deutsch**
-(A1 → C1, 40 modules each), plus **Roadmap & Schedule** for all three.
+Besides interview prep, Recall carries five language tracks, each an area of
+its own in the header: **English C1+**, **Français** and **Deutsch** (full exam-aligned
+paths to C1), plus **Español** and **Português** (a lighter A2 → B2 grammar/lexicon
+catch-up track, Latin American Spanish and Brazilian Portuguese, no official exam),
+and **Roadmap & Schedule** across all five.
 
 - **Aligned to real exams**: French to DELF A1–B2 and DALF C1, German to
   Goethe-Zertifikat A1–B2 and Goethe C1 / TestDaF, English to Cambridge

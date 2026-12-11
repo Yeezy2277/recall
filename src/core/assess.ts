@@ -287,7 +287,7 @@ export function attemptScore(m: Pick<LangModule, "kind" | "exam">, results: read
 
 // ---------------------------------------------------------------- requests
 
-export const AssessModuleId = z.string().regex(/^(EN|FR|DE)-(AUDIT-\d{1,2}|EXAM-(A1|A2|B1|B2|C1|\d))$/, "A checkpoint or exam id, like FR-AUDIT-1 or FR-EXAM-A1");
+export const AssessModuleId = z.string().regex(/^(EN|FR|DE|ES|PT)-(AUDIT-\d{1,2}|EXAM-(A1|A2|B1|B2|C1|\d))$/, "A checkpoint or exam id, like FR-AUDIT-1 or FR-EXAM-A1");
 const Answers = z.array(z.string().max(8000)).max(30);
 
 export const AttemptRequest = z.discriminatedUnion("action", [
@@ -315,7 +315,7 @@ export type AttemptRequest = z.infer<typeof AttemptRequest>;
 
 // ---------------------------------------------------------------- formats
 
-const LANGUAGE: Record<LangModule["track"], string> = { en: "English", fr: "French", de: "German" };
+const LANGUAGE: Record<LangModule["track"], string> = { en: "English", fr: "French", de: "German", es: "Spanish", pt: "Portuguese" };
 
 type Briefs = Record<string, string>;
 

@@ -12,7 +12,7 @@
 
 const VALID_KINDS = new Set(["repo", "behavioral", "technical"]);
 const VALID_DIFFICULTY = new Set(["easy", "medium", "hard"]);
-const VALID_DOMAINS = new Set(["interview", "en", "fr", "de"]);
+const VALID_DOMAINS = new Set(["interview", "en", "fr", "de", "es", "pt"]);
 const VALID_LEVELS = new Set(["A1", "A2", "B1", "B2", "C1"]);
 const VALID_CARD_TYPES = new Set(["etymology", "grammar", "false-friend", "en-upgrade", "dialogue", "pronunciation"]);
 
