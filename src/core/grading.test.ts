@@ -8,11 +8,12 @@ const ok = (results: unknown) => ({ stop_reason: "end_turn", content: [{ type: "
 const five = Array.from({ length: 5 }, (_, i) => ({ correct: i < 4, feedback: `f${i}` }));
 
 describe("gradeBody", () => {
-  it("asks the default model for schema-shaped JSON and puts each answer next to its reference", () => {
+  it("asks the grading model for schema-shaped JSON and puts each answer next to its reference", () => {
     const body = gradeBody(content, ["a1", "", "a3", "a4", "a5"]);
     expect(body.model).toBe(GRADER_MODEL);
     expect(body.output_config.format.type).toBe("json_schema");
-    expect(body.fallbacks).toBe("default");
+    // Haiku has no server-side fallback: the parameter must not be sent.
+    expect(body).not.toHaveProperty("fallbacks");
     const text = body.messages[0]!.content;
     expect(text).toContain("<learner_answer>a1</learner_answer>");
     expect(text).toContain("<learner_answer>(no answer)</learner_answer>");

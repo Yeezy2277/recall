@@ -16,7 +16,8 @@ export const Verdict = z.object({ correct: z.boolean(), feedback: z.string() });
 export type Verdict = z.infer<typeof Verdict>;
 const Graded = z.object({ results: z.array(Verdict).length(5) });
 
-export const GRADER_MODEL = "claude-opus-5-5";
+/** Marking against a given reference and key points is a narrow job, so it runs on the cheapest model. */
+export const GRADER_MODEL = "claude-haiku-5-5";
 
 const SYSTEM = `You grade a learner's answers to five interview-style questions about one topic. For each answer, decide whether it shows the learner could solve or explain this in a real interview.
 
@@ -54,8 +55,6 @@ export function gradeBody(content: Pick<NodeContent, "quiz">, answers: readonly 
     max_tokens: 16000,
     system: SYSTEM,
     output_config: { effort: "medium", format: { type: "json_schema", schema } },
-    // A declined request is re-run on a fallback model inside the same call.
-    fallbacks: "default",
     messages: [{ role: "user", content: `Grade these five answers, in order.\n\n${items}` }],
   };
 }
