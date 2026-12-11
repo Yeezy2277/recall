@@ -32,7 +32,7 @@ describe("syllabus", () => {
   it("aligns each track to its exam family, with a mock closing every level", () => {
     const shape = syllabus.tracks.map((t) => [t.id, t.family, ...(["module", "audit", "exam"] as const).map((k) => t.modules.filter((m) => m.kind === k).length)]);
     expect(shape).toEqual([
-      ["en", "Cambridge English (B2 First → C1 Advanced)", 71, 3, 7],
+      ["en", "Cambridge English (B2 First → C1 Advanced)", 79, 3, 8],
       ["fr", "DELF / DALF", 142, 13, 5],
       ["de", "Goethe-Zertifikat / TestDaF", 145, 13, 5],
       ["es", "Repaso personal (sin examen oficial)", 52, 4, 0],
@@ -71,7 +71,8 @@ describe("syllabus", () => {
     expect(findModule(syllabus, "EN-AUDIT-1")).toMatchObject({ level: "B2", covers: ["EN-B2-01", "EN-B2-28", "EN-B2-02", "EN-B2-27", "EN-B2-03", "EN-B2-04", "EN-B2-26", "EN-B2-05", "EN-B2-06"] });
     expect(findModule(syllabus, "EN-EXAM-B2")).toMatchObject({ covers: expect.arrayContaining(["EN-B2-01", "EN-B2-12"]), exam: { partMax: 20, certifies: "B2" } });
     expect(findModule(syllabus, "EN-EXAM-B2")?.covers).toHaveLength(24);
-    expect(findModule(syllabus, "EN-EXAM-C1")?.covers).toHaveLength(71);
+    expect(findModule(syllabus, "EN-EXAM-C1")?.covers).toHaveLength(79);
+    expect(findModule(syllabus, "EN-EXAM-6")).toMatchObject({ level: "B1", covers: ["EN-A1-90", "EN-A1-91", "EN-A1-92", "EN-A2-90", "EN-A2-91", "EN-A2-92", "EN-B1-90", "EN-B1-91"], exam: { partMax: 50, certifies: null } });
     expect(siblings(track("de"), "DE-A1-43").next?.id).toBe("DE-AUDIT-1");
   });
 
@@ -194,10 +195,10 @@ describe("progress", () => {
     expect(s.current?.id).toBe("FR-A2-09");
   });
 
-  it("bars English by level and starts it at the B2 stage", () => {
+  it("bars English by level, starting at the Foundation Check", () => {
     const s = trackSummary(track("en"), {});
-    expect(s.bars.map((b) => b.label)).toEqual(["B2", "C1"]);
-    expect(s.current?.id).toBe("EN-B2-01");
+    expect(s.bars.map((b) => b.label)).toEqual(["A1", "A2", "B1", "B2", "C1"]);
+    expect(s.current?.id).toBe("EN-A1-90");
   });
 });
 
