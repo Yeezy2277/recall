@@ -9,5 +9,6 @@
 import { a1 } from "./pt/a1.mjs";
 import { a2 } from "./pt/a2.mjs";
 import { b1 } from "./pt/b1.mjs";
+import { b2 } from "./pt/b2.mjs";
 
-export const ptLessons = [...a1, ...a2, ...b1];
+export const ptLessons = [...a1, ...a2, ...b1, ...b2];
