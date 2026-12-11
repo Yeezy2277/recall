@@ -103,6 +103,8 @@ const CODES: Record<string, string> = {
   "lang-en": "EN",
   "lang-fr": "FR",
   "lang-de": "DE",
+  "lang-es": "ES",
+  "lang-pt": "PT",
 };
 
 export function topicCode(slug: string): string {
