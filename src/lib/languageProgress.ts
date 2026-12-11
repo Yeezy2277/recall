@@ -142,6 +142,11 @@ export function saveExam(id: string, verdict: ExamVerdict, now = Date.now()): vo
   update(id, (st) => recordExam(st, verdict, now));
 }
 
+/** A module state the server already stored (a marked paper): applied here without sending it back. */
+export function applyModuleState(id: string, st: ModuleState): void {
+  set(mergeLanguages(getSnapshot(), { [id]: st }));
+}
+
 export function clearLanguageProgress(): void {
   set({});
 }

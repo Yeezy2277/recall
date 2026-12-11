@@ -160,6 +160,16 @@ its own in the header: **English C1+** (B1+ → C1+, 36 modules), **Français** 
   each mistake; without a key you mark yourself against the key. The speak task
   takes dictation through the browser's speech recognition. Lesson and practice
   tick their steps themselves.
+- **Checkpoints and mock exams in the app**: Claude sets the paper from the covered
+  modules' lessons and cards (ten tasks for a checkpoint; all parts in the official
+  format for a mock), stored once per attempt in Neon (`language_attempts`) with the
+  draft answers, so a reload loses nothing. Listening is read aloud by the browser at
+  most as often as the exam allows, its transcript hidden until the part is marked;
+  writing counts words against the task's range; speaking is dictated, and only the
+  transcript is marked, not pronunciation. Claude marks each part against the exam's
+  criteria with a reason per answer (choices are marked in the app), and the last part
+  records the score by the module's own rule. If marking fails you can reveal the key
+  and mark yourself. The Claude Code commands stay on the page as an alternative.
 - **Language cards** are ordinary Recall cards with optional metadata (`domain`,
   `cefrLevel`, `moduleId`, `cardType`, an etymology bridge, a phonetics hint, a
   B2 → C1+ upgrade). Review renders the bridge, false-friend warnings, the upgrade
