@@ -3,7 +3,7 @@ import { parseEnv } from "./env";
 
 describe("parseEnv", () => {
   it("runs on repo data with no config", () => {
-    expect(parseEnv({})).toEqual({ contentful: null, gate: null, databaseUrl: null, anthropicKey: null, docket: null });
+    expect(parseEnv({})).toEqual({ contentful: null, gate: null, databaseUrl: null, anthropicKey: null, groqKey: null, docket: null });
   });
 
   it("treats blank and padded values like missing ones", () => {

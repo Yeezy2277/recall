@@ -671,6 +671,7 @@ p.node__status { font-size: 0.74rem; margin: 6px 0 0; }
 .speak { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .speak__btn { min-height: 36px; gap: 6px; }
 .speak__text { font-style: italic; color: var(--text-2); }
+.speak__warning { flex-basis: 100%; color: var(--hard); font-size: 0.84rem; }
 .upgrade { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .upgrade__step { padding: 10px 14px; border-left: 4px solid var(--line-strong); background: var(--surface); }
 .upgrade__step + .upgrade__step { border-top: 1px solid var(--line); }
@@ -786,6 +787,7 @@ p.node__status { font-size: 0.74rem; margin: 6px 0 0; }
 .assess__recs { display: grid; gap: 12px; margin-top: 14px; }
 .assess__rec { padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .assess__player { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.assess__warning { flex-basis: 100%; color: var(--hard); font-size: 0.84rem; }
 .assess__transcript { margin-top: 8px; }
 .assess__transcript > summary { cursor: pointer; color: var(--text-2); font-size: 0.9rem; min-height: 32px; display: inline-flex; align-items: center; }
 .assess__transcript p { margin: 4px 0; }
