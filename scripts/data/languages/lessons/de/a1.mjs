@@ -2100,4 +2100,428 @@ export const a1 = [
       },
     ],
   },
+  // ------------------------------------------------------------------ DE-A1-47
+  {
+    moduleId: "DE-A1-47",
+    goal: "Договориться о встрече: разговорное время, дни недели и месяцы, предлоги am / um / im.",
+    body: `## Разговорное время
+
+Модуль 03 дал официальное время (*14 Uhr 30*). В разговоре немцы называют час по-другому — **через следующий час**, как в русском «половина пятого» (= 4:30):
+
+| | |
+|---|---|
+| 3:00 | **drei** (Uhr) |
+| 3:15 | **Viertel nach drei** |
+| 3:30 | **halb vier** — буквально «половина четвёртого» |
+| 3:45 | **Viertel vor vier** |
+
+*halb vier* = половина **четвёртого**, то есть 3:30 — так же, как в русском «половина четвёртого», а не «половина третьего». В этом немецкий и русский совпадают, а не как EN *half past three*.
+
+*Viertel* — «четверть» (от *vier* «четыре»). *vor* — «до», *nach* — «после».
+
+## Дни недели и месяцы
+
+| Дни | |
+|---|---|
+| Montag, Dienstag, Mittwoch | понедельник, вторник, среда |
+| Donnerstag, Freitag | четверг, пятница |
+| Samstag (Sonnabend), Sonntag | субботы, воскресенье |
+
+*Montag* — «день Луны» (Mond + Tag), как и в русском «понедельник» (после недели = воскресенья). *Mittwoch* — буквально «середина недели»: единственный день недели без имени бога или светила.
+
+Месяцы почти как в русском: *Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember* — из того же латинского календаря.
+
+## am, um, im
+
+| Предлог | Когда | Пример |
+|---|---|---|
+| **am** | день недели, дата | *am Montag, am 3. Mai* |
+| **um** | точное время | *um drei Uhr, um halb vier* |
+| **im** | месяц | *im Mai, im Winter* |
+
+*am* = *an + dem* (слитно), *im* = *in + dem*: предлог и артикль Dativ слиплись — дальше вы разберёте это подробно, сейчас просто запомните эти три формулы.
+
+## Договориться о встрече
+
+- *Haben Sie am Montag Zeit?* — У вас есть время в понедельник?
+- *Wann passt es Ihnen?* — Когда вам удобно?
+- *Passt es um drei Uhr?* — Удобно в три?
+- *Das passt mir gut. / Das passt mir nicht.*
+- *Können wir den Termin verschieben?* — Можем перенести встречу?
+- *Bis Montag!* — До понедельника!
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| Montag … Sonntag | дни недели |
+| Januar … Dezember | месяцы |
+| halb, Viertel vor / nach | половина, четверть до / после |
+| am, um, im | предлоги времени |
+| der Termin | встреча, приём (назначенный) |
+| passen | подходить (по времени) |
+| verschieben | перенести |
+| Wann passt es Ihnen? | Когда вам удобно? |
+| Bis Montag! | До понедельника! |`,
+    traps: `- **halb vier = 3:30**, не 4:30: немецкий считает к следующему часу, как русское «половина четвёртого».
+- **am Montag**, но **um drei Uhr**, но **im Mai** — три разных предлога, не один универсальный «в».
+- **der Termin** — не «термин» (слово), а назначенная встреча, приём у врача.
+- **Mittwoch** — без бога и планеты, просто «середина недели».
+- **Samstag / Sonnabend** — то же слово; на юге и западе — *Samstag*, на севере и востоке — *Sonnabend*.
+- **passen** требует Dativ лица: *Das passt **mir**.*, не ~~mich~~ — запомните эту фразу целиком, падеж разберёте позже.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Переведите время: *halb fünf, Viertel nach zwei, Viertel vor acht, halb zehn*.",
+        reference: "*halb fünf* — 4:30; *Viertel nach zwei* — 2:15; *Viertel vor acht* — 7:45; *halb zehn* — 9:30.",
+        points: ["halb — к следующему часу", "vor / nach"],
+      },
+      {
+        kind: "transform",
+        prompt: "Вставьте am, um или im: 1) Der Termin ist ___ Montag. 2) Wir kommen ___ drei Uhr. 3) ___ Winter ist es kalt. 4) Ich habe ___ 5. Mai Geburtstag.",
+        reference: "1) *am Montag*; 2) *um drei Uhr*; 3) *Im Winter*; 4) *am 5. Mai*.",
+        points: ["am — день и дата", "um — точное время", "im — месяц, сезон"],
+      },
+      {
+        kind: "produce",
+        prompt: "Договоритесь о встрече в 4 фразах: спросите, когда удобно, предложите день и время, подтвердите.",
+        reference: "Например: *Wann passt es Ihnen? Haben Sie am Dienstag Zeit? Passt es um halb vier? — Ja, das passt mir gut.*",
+        points: ["Wann passt es Ihnen?", "am + день, um + время", "passt mir"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «У вас есть время в среду? Удобно в половине третьего? Можем перенести на четверг? До среды!»",
+        reference: "*Haben Sie am Mittwoch Zeit? Passt es um halb drei? Können wir auf Donnerstag verschieben? Bis Mittwoch!*",
+        points: ["am Mittwoch", "halb drei", "verschieben"],
+      },
+      {
+        kind: "speak",
+        prompt: "Goethe A1, Sprechen, Teil 3 (просьба и реакция). Нажмите «Диктовать»: предложите встречу коллеге на конкретный день и время, затем перенесите её.",
+        reference: "*Haben Sie am Freitag Zeit? Passt es um zwei Uhr? — Das passt mir nicht. Können wir auf Montag verschieben? — Ja, das passt.*",
+        points: ["предложение дня и времени", "реакция passt / passt nicht", "перенос на другой день"],
+      },
+    ],
+    cards: [
+      {
+        slug: "de-a1-47-halb",
+        cardType: "grammar",
+        prompt: "Сколько времени — «halb vier»?",
+        shortAnswer: "3:30 — «половина **четвёртого**», как в русском: считают к следующему часу.",
+        answer: `*Viertel nach drei* — 3:15, *halb vier* — 3:30, *Viertel vor vier* — 3:45.
+
+В EN это *half past three* (к прошедшему часу) — противоположная логика.`,
+        say: "halb vier, Viertel nach drei, Viertel vor vier",
+        tags: ["time"],
+      },
+      {
+        slug: "de-a1-47-am-um-im",
+        cardType: "grammar",
+        prompt: "Какой предлог: день, время, месяц?",
+        shortAnswer: "*am Montag, um drei Uhr, im Mai*.",
+        answer: `*am* = *an + dem*, *im* = *in + dem* — предлог слился с артиклем Dativ.`,
+        say: "am Montag, um drei Uhr, im Mai",
+        tags: ["prepositions", "time"],
+      },
+      {
+        slug: "de-a1-47-montag",
+        cardType: "etymology",
+        prompt: "Откуда название «Montag»?",
+        shortAnswer: "«День Луны» — *Mond + Tag*, как и в русском «понедельник» дни недели называли по-разному, но оба восходят к общей недельной системе.",
+        answer: `*Dienstag* — день бога Тиу (германский аналог Марса); *Mittwoch* — просто «середина недели», без бога.
+
+Романские языки сохранили римских богов: франц. *mardi* (Марс), *mercredi* (Меркурий).`,
+        etymologyBridge: { root: "Mond + Tag", ru: "понедельник (после недели)" },
+        say: "Montag, Dienstag, Mittwoch",
+        tags: ["etymology"],
+      },
+      {
+        slug: "de-a1-47-termin",
+        cardType: "dialogue",
+        prompt: "Как договориться о встрече?",
+        shortAnswer: "*Wann passt es Ihnen? Passt es um drei Uhr? Das passt mir gut.*",
+        answer: `*der Termin* — назначенная встреча, не «термин».
+
+Отказ: *Das passt mir nicht. Können wir verschieben?*`,
+        say: "Wann passt es Ihnen? Das passt mir gut.",
+        tags: ["appointments"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ DE-A1-48
+  {
+    moduleId: "DE-A1-48",
+    goal: "Рассказать о своём дне, досуге и погоде: разделяемые глаголы и *gern / lieber / am liebsten*.",
+    body: `## Разделяемые глаголы: приставка улетает в конец
+
+У многих немецких глаголов есть приставка, которая в простом предложении **отрывается и становится последним словом**:
+
+| Инфинитив | Значение | Пример |
+|---|---|---|
+| aufstehen | вставать | *Ich stehe um sieben **auf**.* |
+| einkaufen | делать покупки | *Wir kaufen am Samstag **ein**.* |
+| anrufen | звонить | *Ich rufe meine Mutter **an**.* |
+| fernsehen | смотреть телевизор | *Er sieht abends fern.* |
+
+Спрягается только корень (*steh-e, steh-st, steh-t*), глагол всё равно второй по правилу V2 — просто приставка улетает в самый конец фразы.
+
+EN сохранил ровно ту же картину: *get up, call up, look up* — глагол и частица тоже могут разъезжаться (*I called my mother **up**.*). Приставки *auf-, ein-, an-* всегда ударные и отделяются; приставки без ударения (*ver-, be-*, их разберёте позже) никогда не отделяются.
+
+## Распорядок дня
+
+- *Ich stehe um 7 Uhr auf.*
+- *Ich dusche und frühstücke.*
+- *Um 9 Uhr fange ich an zu arbeiten.* (*anfangen* — начинать)
+- *Am Abend sehe ich fern oder lese ich.*
+- *Am Wochenende kaufe ich ein und treffe Freunde.*
+
+## gern, lieber, am liebsten
+
+*gern* (а не глагол!) показывает, что нравится:
+
+- *Ich lese **gern**.* — Я люблю читать (буквально «читаю охотно»).
+- *Ich lese **lieber** als ich fernsehe.* — Я предпочитаю читать, а не смотреть ТВ.
+- *Am liebsten* koche ich. — Больше всего я люблю готовить.
+
+Это не прилагательное при существительном, а наречие при глаголе: *gern* всегда стоит рядом с глаголом, который характеризует.
+
+## Погода
+
+- *Wie ist das Wetter?* — *Es ist sonnig / regnet / schneit / ist kalt / ist warm.*
+- *Im Sommer ist es warm, im Winter kalt.*
+
+*es* здесь — безличное подлежащее, как в русском «идёт дождь»: действия без реального деятеля.
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| aufstehen, ich stehe … auf | вставать |
+| einkaufen, ich kaufe … ein | делать покупки |
+| anrufen, ich rufe … an | звонить |
+| anfangen, ich fange … an | начинать |
+| fernsehen, ich sehe … fern | смотреть телевизор |
+| duschen, frühstücken | мыться под душем, завтракать |
+| gern, lieber, am liebsten | охотно, предпочтительнее, больше всего |
+| das Wetter | погода |
+| sonnig, regnen, schneien | солнечно, идти (дождь), идти (снег) |
+| kalt, warm | холодно, тепло |
+| der Sommer, der Winter | лето, зима |
+| das Wochenende | выходные |
+| der Freund, die Freundin | друг, подруга |`,
+    traps: `- **Приставка в конец**: *Ich stehe auf*, не ~~Ich aufstehe~~.
+- **gern — не прилагательное**: *Ich trinke gern Tee*, не ~~Ich bin gern~~.
+- **lieber** — сравнительная форма *gern*, не отдельное слово «любимый».
+- **es regnet, es schneit** — безличное *es* нельзя убрать.
+- **fernsehen** пишется и спрягается как один глагол с отделяемой приставкой *fern-*, хотя по смыслу «видеть далеко».
+- **anrufen** — звонить по телефону; «звать» в общем смысле — *rufen* без приставки.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Найдите приставку и переведите: *Ich kaufe am Montag ein. Er ruft seine Schwester an. Wir stehen früh auf. Sie sieht gern fern.*",
+        reference: "*einkaufen* — я делаю покупки в понедельник; *anrufen* — он звонит своей сестре; *aufstehen* — мы встаём рано; *fernsehen* — она любит смотреть телевизор.",
+        points: ["приставка в конце", "инфинитив — одно слово"],
+      },
+      {
+        kind: "transform",
+        prompt: "Поставьте глагол в правильную форму и порядок: 1) ich / aufstehen / um sechs. 2) er / anrufen / seine Mutter. 3) wir / einkaufen / am Samstag. 4) sie (она) / fernsehen / gern.",
+        reference: "1) *Ich stehe um sechs auf.* 2) *Er ruft seine Mutter an.* 3) *Wir kaufen am Samstag ein.* 4) *Sie sieht gern fern.*",
+        points: ["корень на 2-м месте", "приставка в конце"],
+      },
+      {
+        kind: "produce",
+        prompt: "Опишите свой типичный день в 5 фразах, используя минимум два разделяемых глагола.",
+        reference: "Например: *Ich stehe um 7 Uhr auf. Ich frühstücke und fange um 9 Uhr an zu arbeiten. Am Abend sehe ich fern. Am Wochenende kaufe ich ein. Ich koche gern.*",
+        points: ["разделяемые глаголы с приставкой в конце", "gern для предпочтения"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Я встаю в семь. По субботам я делаю покупки и звоню родителям. Вечером я люблю читать, а не смотреть телевизор. Сегодня идёт дождь.»",
+        reference: "*Ich stehe um sieben auf. Am Samstag kaufe ich ein und rufe meine Eltern an. Am Abend lese ich lieber, als ich fernsehe. Heute regnet es.*",
+        points: ["три разделяемых глагола", "lieber als", "es regnet"],
+      },
+      {
+        kind: "speak",
+        prompt: "Goethe A1, Sprechen, Teil 1, тема *Tagesablauf*. Нажмите «Диктовать» и опишите свой день, 5–6 фраз, с погодой сегодня в конце.",
+        reference: "*Ich stehe um sieben auf. Ich frühstücke und fahre zur Arbeit. Am Abend sehe ich gern fern. Am Wochenende kaufe ich ein. Heute ist es sonnig.*",
+        points: ["разделяемые глаголы", "gern / lieber", "погода в конце"],
+      },
+    ],
+    cards: [
+      {
+        slug: "de-a1-48-separable",
+        cardType: "grammar",
+        prompt: "Где стоит приставка у разделяемого глагола?",
+        shortAnswer: "В конце простого предложения: *Ich stehe um sieben **auf**.*",
+        answer: `Спрягается корень: *ich stehe, du stehst*, приставка (*auf-*) улетает в конец. Инфинитив — одно слово: *aufstehen*.`,
+        say: "Ich stehe um sieben auf.",
+        tags: ["verbs"],
+      },
+      {
+        slug: "de-a1-48-en-bridge",
+        cardType: "en-upgrade",
+        prompt: "Какая английская конструкция работает так же, как немецкие разделяемые глаголы?",
+        shortAnswer: "Фразовые глаголы: *call up, get up, look up* — частица может отрываться от глагола.",
+        answer: "В обеих языках частица-приставка может стоять после дополнения: EN *I called my mother up*, DE *Ich rufe meine Mutter an*. Это не совпадение: английский — тоже германский язык, и у него осталась та же модель «глагол + частица».",
+        upgrade: { b2: "I called my mother.", c1: "I called my mother up.", context: "частица up после дополнения — та же логика, что немецкая приставка в конце" },
+        say: "I called my mother up.",
+        tags: ["false-friends"],
+      },
+      {
+        slug: "de-a1-48-gern",
+        cardType: "grammar",
+        prompt: "«Я люблю готовить» — как сказать через gern?",
+        shortAnswer: "*Ich koche gern.* — буквально «готовлю охотно».",
+        answer: `*gern* — наречие при глаголе, не прилагательное. Сравнение: *gern → lieber → am liebsten*.
+
+*Ich koche lieber, als ich putze.* — Я предпочитаю готовить, а не убирать.`,
+        say: "Ich koche gern. Am liebsten koche ich.",
+        tags: ["adverbs"],
+      },
+      {
+        slug: "de-a1-48-weather",
+        cardType: "dialogue",
+        prompt: "Как спросить и ответить о погоде?",
+        shortAnswer: "*Wie ist das Wetter? — Es regnet. / Es ist sonnig.*",
+        answer: `*es* — безличное подлежащее, как в русском «идёт дождь».`,
+        say: "Wie ist das Wetter? Es regnet.",
+        tags: ["weather"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ DE-A1-49
+  {
+    moduleId: "DE-A1-49",
+    goal: "Сказать, что вы можете, должны, хотите и вам разрешено: четыре модальных глагола и их особое спряжение.",
+    body: `## Модальные глаголы: без окончания в ich и er
+
+У *können, müssen, wollen, dürfen* (и *sollen*, который встретится позже) гласный корня меняется, а в **ich** и **er / sie / es** вообще **нет личного окончания**:
+
+| | können (мочь) | müssen (быть должным) | wollen (хотеть) | dürfen (иметь разрешение) |
+|---|---|---|---|---|
+| ich | kann | muss | will | darf |
+| du | kannst | musst | willst | darfst |
+| er, sie, es | kann | muss | will | darf |
+| wir | können | müssen | wollen | dürfen |
+| ihr | könnt | müsst | wollt | dürft |
+| sie / Sie | können | müssen | wollen | dürfen |
+
+*ich kann*, не ~~ich kanne~~ — такой же тип, как в русском «могу» (без окончания на гласную), в отличие от обычных *ich wohne*.
+
+## Второй глагол — инфинитив в конец
+
+Модальный глагол стоит на 2-м месте (V2), а смысловой глагол — **инфинитивом в самом конце**:
+
+- *Ich **kann** gut Deutsch **sprechen**.*
+- *Du **musst** das Formular **ausfüllen**.*
+- *Wir **wollen** nach Berlin **fahren**.*
+- *Hier **darf** man nicht **rauchen**.*
+
+Разделяемые глаголы (модуль 48) в инфинитиве не разделяются: *Ich muss früh aufstehen.*
+
+## Разница между ними
+
+- **können** — способность или возможность: *Ich kann schwimmen.*
+- **müssen** — необходимость: *Ich muss arbeiten.*
+- **wollen** — желание: *Ich will Deutsch lernen.*
+- **dürfen** — разрешение: *Man darf hier parken.*
+- Отрицание *müssen* — не «не обязан», а **nicht dürfen** = «нельзя»: *Du darfst hier **nicht** rauchen.* (запрет, не отсутствие обязанности)
+
+*man* — безличное «один, кто-то», как франц. *on*: *Man darf hier nicht rauchen* — «здесь нельзя курить» (кому угодно).
+
+## Слова урока
+
+| Слово | Значение |
+|---|---|
+| können, ich kann | мочь, уметь |
+| müssen, ich muss | быть должным |
+| wollen, ich will | хотеть |
+| dürfen, ich darf | иметь разрешение |
+| man | безличное «кто-то, любой» |
+| das Formular, ausfüllen | формуляр, заполнять |
+| schwimmen, rauchen, parken | плавать, курить, парковаться |
+| die Regel | правило |
+| leider | к сожалению |`,
+    traps: `- **ich kann, ich muss, ich will, ich darf** — без -e на конце, в отличие от *ich wohne*.
+- **Второй глагол — инфинитив в конце**: *Ich muss arbeiten*, не ~~Ich muss zu arbeiten~~ (без *zu* с модальными).
+- **nicht müssen ≠ dürfen nicht**: «не обязан» — *nicht müssen*; «нельзя» — *nicht dürfen*.
+- **wollen ≠ «хотел бы»**: *wollen* прямое, вежливое «хотел бы» — *möchten* (модуль 42), который спрягается по-другому.
+- **man** — не «мужчина» (*der Mann*): разные слова, пишутся почти одинаково.
+- **dürfen** звучит похоже на *müssen*, но значит противоположное по формальности — разрешение, а не обязанность.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Переведите: *Ich kann Deutsch sprechen. Du musst das Formular ausfüllen. Wir wollen nach Wien fahren. Hier darf man nicht rauchen.*",
+        reference: "Я умею говорить по-немецки. Ты должен заполнить формуляр. Мы хотим поехать в Вену. Здесь нельзя курить.",
+        points: ["können — уметь", "müssen — обязанность", "dürfen nicht — запрет"],
+      },
+      {
+        kind: "transform",
+        prompt: "Вставьте нужный модальный глагол: 1) Ich ___ (уметь) gut kochen. 2) Du ___ (быть должен) arbeiten. 3) Wir ___ (хотеть) Urlaub machen. 4) Man ___ (нельзя) hier parken.",
+        reference: "1) *kann*; 2) *musst*; 3) *wollen*; 4) *darf nicht*.",
+        points: ["kann / musst / wollen без лишнего окончания", "darf nicht — запрет"],
+      },
+      {
+        kind: "produce",
+        prompt: "Напишите 4 фразы о себе: что вы умеете, что должны, что хотите и что вам нельзя (или можно).",
+        reference: "Например: *Ich kann gut kochen. Ich muss morgen arbeiten. Ich will Deutsch lernen. Ich darf heute nicht ausgehen.*",
+        points: ["4 разных модальных глагола", "инфинитив в конце"],
+      },
+      {
+        kind: "translate",
+        prompt: "Переведите: «Я должен заполнить этот формуляр. Можно здесь курить? — Нет, здесь нельзя курить. Мы хотим поехать на выходных в Берлин.»",
+        reference: "*Ich muss dieses Formular ausfüllen. Darf man hier rauchen? — Nein, hier darf man nicht rauchen. Wir wollen am Wochenende nach Berlin fahren.*",
+        points: ["muss … ausfüllen", "darf man / darf nicht", "wollen … fahren"],
+      },
+      {
+        kind: "speak",
+        prompt: "Goethe A1, Sprechen, Teil 3 (просьба о разрешении). Нажмите «Диктовать»: спросите разрешения на что-то и ответьте отказом с причиной.",
+        reference: "*Darf ich hier rauchen? — Nein, das dürfen Sie hier nicht. Hier darf man nicht rauchen.*",
+        points: ["darf ich", "отказ через nicht dürfen", "причина"],
+      },
+    ],
+    cards: [
+      {
+        slug: "de-a1-49-no-ending",
+        cardType: "grammar",
+        prompt: "Какое окончание у «ich kann, ich muss, ich will, ich darf»?",
+        shortAnswer: "Никакого: в ich и er у модальных глаголов нет личного окончания.",
+        answer: `*ich kann, er kann* — одна и та же форма. Обычные глаголы: *ich wohne, er wohnt* — разные.
+
+Та же логика в русском «я могу», без окончания на согласную/гласную ряда обычных глаголов.`,
+        say: "ich kann, ich muss, ich will, ich darf",
+        tags: ["verbs"],
+      },
+      {
+        slug: "de-a1-49-infinitive-end",
+        cardType: "grammar",
+        prompt: "Где стоит смысловой глагол при модальном?",
+        shortAnswer: "В конце, инфинитивом, без *zu*: *Ich muss heute **arbeiten**.*",
+        answer: `Модальный глагол — на 2-м месте (V2), смысловой — в самом конце.
+
+Разделяемые глаголы в инфинитиве не разделяются: *Ich muss früh aufstehen.*`,
+        say: "Ich muss heute arbeiten. Ich muss früh aufstehen.",
+        tags: ["word order"],
+      },
+      {
+        slug: "de-a1-49-nicht-duerfen",
+        cardType: "grammar",
+        prompt: "«Нельзя» и «не обязан» — разные конструкции?",
+        shortAnswer: "Да: «нельзя» — *nicht dürfen*; «не обязан» — *nicht müssen*.",
+        answer: `*Du darfst hier nicht rauchen* — запрет. *Du musst nicht kommen* — можешь не приходить, но и не запрещено.`,
+        say: "Du darfst hier nicht rauchen. Du musst nicht kommen.",
+        tags: ["negation"],
+      },
+      {
+        slug: "de-a1-49-man",
+        cardType: "false-friend",
+        prompt: "«man» и «der Mann» — одно и то же?",
+        shortAnswer: "Нет: *man* — безличное «кто-то, любой» (как франц. *on*), *der Mann* — мужчина.",
+        answer: `*Man darf hier nicht parken.* — Здесь нельзя парковаться (кому угодно).
+
+*man* пишется с одним n, *der Mann* — с двумя.`,
+        say: "Man darf hier nicht parken.",
+        tags: ["false-friends"],
+      },
+    ],
+  },
 ];
