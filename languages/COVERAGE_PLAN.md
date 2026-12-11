@@ -74,6 +74,22 @@ For each level, the map is a table in `languages/coverage/<track>-<level>.md`:
 inventory item (theme, function, grammar point, exam task type) → module id.
 Done when every item has a module and no module is empty of items.
 
+**ES and PT are a different, lighter kind of track (decided 2026-12-10).** The
+learner already speaks conversational Latin American Spanish and Brazilian
+Portuguese (A2–B1); grammar and lexicon are the weak point, and no DELE or
+Celpe-Bras sitting is planned. So these two tracks are a personal "catch-up"
+review, not full exam depth: A2 → B2 only (a brief A1 review first, not
+skipped), 52 modules each, self-check `AUDIT` checkpoints only, no `EXAM-*`
+items — `trackSummary()`'s "level reached" stays unset for both by design.
+Grammar/lexicon scope leans on the Instituto Cervantes *Plan curricular del
+Instituto Cervantes* (Spanish, genuinely CEFR-built) and, for Portuguese, the
+*Quadro de Referência para o Ensino de Português no Estrangeiro* (QuaREPE,
+European-Portuguese-oriented but CEFR-aligned) and Celpe-Bras's own *matriz de
+referência* for topic/function coverage, adapted to a Brazilian register. A
+full per-item coverage map (as FR/DE/EN have) is not planned for these two,
+since there is no official exam to calibrate against — what exists is the
+module list itself in `scripts/data/languages/syllabus.mjs`.
+
 ## 4. Lesson videos
 
 Data, per lesson in `scripts/data/languages/lessons/<lang>/<level>.mjs`:

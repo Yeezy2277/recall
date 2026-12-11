@@ -17,7 +17,7 @@ type Recognition = {
 };
 type RecognitionCtor = new () => Recognition;
 
-const LOCALE: Record<LangDomain, string> = { en: "en-GB", fr: "fr-FR", de: "de-DE" };
+const LOCALE: Record<LangDomain, string> = { en: "en-GB", fr: "fr-FR", de: "de-DE", es: "es-419", pt: "pt-BR" };
 
 function ctor(): RecognitionCtor | null {
   const w = window as unknown as { SpeechRecognition?: RecognitionCtor; webkitSpeechRecognition?: RecognitionCtor };

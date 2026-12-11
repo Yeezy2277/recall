@@ -42,7 +42,7 @@ export default async function RootLayout({ children, params }: Props) {
   const { locale } = await i18n(params);
   const t = dict(locale);
   const lib = await getLibrary();
-  const decks: Decks = { interview: [], en: [], fr: [], de: [] };
+  const decks: Decks = { interview: [], en: [], fr: [], de: [], es: [], pt: [] };
   for (const q of lib.questions) decks[domainOf(q)].push(q.slug);
   return (
     <html lang={locale} className={`${sans.variable} ${cyr.variable} ${mono.variable}`} suppressHydrationWarning>

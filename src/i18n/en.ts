@@ -29,6 +29,8 @@ export const en = {
       en: { label: "English C1+", short: "EN" },
       fr: { label: "Français", short: "FR" },
       de: { label: "Deutsch", short: "DE" },
+      es: { label: "Español", short: "ES" },
+      pt: { label: "Português", short: "PT" },
       plan: { label: "Roadmap & Schedule", short: "Plan" },
     },
     interviewNav: "Interview prep",

@@ -4,7 +4,7 @@ import type { LangDomain } from "@/core/content";
  * The browser's own speech synthesis: no network, no key. Used by the Listen
  * button on cards and to play a mock's listening part.
  */
-export const VOICE_LANG: Record<LangDomain, string> = { en: "en-US", fr: "fr-FR", de: "de-DE" };
+export const VOICE_LANG: Record<LangDomain, string> = { en: "en-US", fr: "fr-FR", de: "de-DE", es: "es-419", pt: "pt-BR" };
 
 export const canSpeak = () => typeof window !== "undefined" && "speechSynthesis" in window;
 

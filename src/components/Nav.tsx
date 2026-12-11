@@ -17,16 +17,18 @@ const AREAS: { id: Area; href: string }[] = [
   { id: "en", href: "/lang/en" },
   { id: "fr", href: "/lang/fr" },
   { id: "de", href: "/lang/de" },
+  { id: "es", href: "/lang/es" },
+  { id: "pt", href: "/lang/pt" },
   { id: "plan", href: "/lang" },
 ];
 
 function areaOf(pathname: string, domainParam: string | null, decks: Decks): Area {
   if (pathname === "/lang") return "plan";
-  const m = /^\/lang\/(en|fr|de)(\/|$)/.exec(pathname);
+  const m = /^\/lang\/(en|fr|de|es|pt)(\/|$)/.exec(pathname);
   if (m) return m[1] as Domain;
   // A card page belongs to its card's domain, whichever way you arrived.
   const card = /^\/(?:q|review)\/([^/]+)$/.exec(pathname)?.[1];
-  if (card) for (const d of ["en", "fr", "de"] as const) if (decks[d].includes(card)) return d;
+  if (card) for (const d of ["en", "fr", "de", "es", "pt"] as const) if (decks[d].includes(card)) return d;
   if (pathname.startsWith("/review")) return parseDomain(domainParam);
   return "interview";
 }

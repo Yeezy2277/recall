@@ -62,7 +62,7 @@ export type LessonVideo = z.infer<typeof LessonVideo>;
 
 /** A lesson pre-written in scripts/data/languages/lessons, reviewed in a PR. */
 export const RepoLesson = Lesson.extend({
-  moduleId: z.string().regex(/^(EN|FR|DE)-(A1|A2|B1|B2|C1)-\d{2,3}$/),
+  moduleId: z.string().regex(/^(EN|FR|DE|ES|PT)-(A1|A2|B1|B2|C1)-\d{2,3}$/),
   videos: z.array(LessonVideo).max(3).default([]),
 });
 
@@ -82,7 +82,7 @@ export type LessonSource = "course" | "claude";
 export const Verdict = z.object({ correct: z.boolean(), feedback: z.string() });
 export type Verdict = z.infer<typeof Verdict>;
 
-export const LessonRequest = z.object({ module: z.string().regex(/^(EN|FR|DE)-(A1|A2|B1|B2|C1)-\d{2}$/) });
+export const LessonRequest = z.object({ module: z.string().regex(/^(EN|FR|DE|ES|PT)-(A1|A2|B1|B2|C1)-\d{2}$/) });
 export const PracticeRequest = LessonRequest.extend({
   answers: z.array(z.string().max(4000)).length(5),
   /** Self-check: the learner's own marks against the references, when Claude isn't connected. */
@@ -94,7 +94,7 @@ export type PracticeResult = { answers: string[]; results: Verdict[]; score: num
 
 // ---------------------------------------------------------------- language rules
 
-const LANGUAGE: Record<LangTrack["id"], string> = { en: "English", fr: "French", de: "German" };
+const LANGUAGE: Record<LangTrack["id"], string> = { en: "English", fr: "French", de: "German", es: "Spanish", pt: "Portuguese" };
 const EARLY: readonly CefrLevel[] = ["A1", "A2", "B1"];
 
 /** Recall's rule: EN in English; FR/DE in Russian through B1, then in the target language. */
@@ -107,6 +107,8 @@ const BRIDGES: Record<LangTrack["id"], string> = {
   fr: "Bridge through Spanish/Portuguese (B1 vocabulary only) and the Latinate layer of English.",
   de: "Bridge through English (shared Germanic roots, sound shifts) and Russian cases.",
   en: "Bridge through register and collocation: the plain B2 version next to the C1 one, and where each lands.",
+  es: "Bridge through Portuguese (the two are close cognates) and the Latinate layer of English and French; note divergence from Peninsular Spanish where it matters.",
+  pt: "Bridge through Spanish (the two are close cognates) and the Latinate layer of English and French; note divergence from European Portuguese where it matters.",
 };
 
 // ---------------------------------------------------------------- lesson
