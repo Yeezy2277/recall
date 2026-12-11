@@ -871,4 +871,887 @@ Au niveau C1, la précision des prépositions et des collocations distingue un l
       },
     ],
   },
+  // ------------------------------------------------------------------ FR-C1-139
+  {
+    moduleId: "FR-C1-139",
+    goal: "Repérer et corriger les erreurs typiques des russophones qui persistent au niveau C1.",
+    body: `## Les articles: le piège persistant pour les russophones
+
+Le russe n'a pas d'articles, ce qui rend leur usage français difficile à automatiser même à un niveau avancé: oublier l'article devant un nom abstrait (*La patience est une vertu*, pas *Patience est une vertu*), ou choisir entre défini/indéfini selon si le nom est générique ou spécifique.
+
+## Les prépositions: calques du russe
+
+Certaines prépositions sont calquées à tort sur le russe: *penser à* (pas *penser sur*, calque de «думать о»), *dépendre de* (pas *dépendre sur*, calque possible de l'anglais via le russe).
+
+## L'aspect à travers les temps français
+
+Le russe marque l'aspect par le verbe lui-même (perfectif/imperfectif); le français le marque par le choix du temps (imparfait = aspect imperfectif, passé composé = aspect perfectif) — un russophone doit reconstruire cette distinction via le temps, pas le verbe.
+
+## Faux amis tardifs
+
+Certains faux amis ne sont remarqués qu'à un niveau avancé: *actuellement* (= «en ce moment», pas «en fait» malgré la ressemblance avec «actually»), *résumer* (= «faire un résumé», pas «reprendre» comme en russe «резюмировать» pourrait suggérer dans certains contextes).
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| penser à, dépendre de | to think about, to depend on |
+| actuellement | currently (pas «en fait») |`,
+    traps: `- **l'absence d'article en russe rend l'omission de l'article français une erreur systématique et difficile à corriger** — un effort conscient reste nécessaire même au C1.
+- **l'aspect russe (perfectif/imperfectif) ne correspond pas directement à un temps français unique** — c'est le choix du temps qui porte cette distinction en français.
+- **actuellement est un faux ami classique et persistant** — ne signifie jamais «en fait» malgré la ressemblance avec l'anglais «actually».`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez l'erreur typique: «Patience est une vertu importante» (erreur d'article fréquente chez les russophones).",
+        reference: "Il manque l'article défini: *La patience est une vertu importante.*",
+        points: ["reconnaissance de l'erreur d'article typique"],
+      },
+      {
+        kind: "transform",
+        prompt: "Corrigez le calque: «Je pense sur ce problème depuis des jours.»",
+        reference: "*Je pense à ce problème depuis des jours.*",
+        points: ["correction du calque de préposition"],
+      },
+      {
+        kind: "produce",
+        prompt: "Écrivez une phrase utilisant correctement actuellement (sens «en ce moment»).",
+        reference: "Par exemple: *Je travaille actuellement sur un nouveau projet.*",
+        points: ["usage correct de actuellement"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez en évitant les calques: «Je dépends de cette décision. Actuellement, je suis en vacances.»",
+        reference: "*Je dépends de cette décision. Actuellement, je suis en vacances.*",
+        points: ["dépendre de", "actuellement"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et utilisez correctement un article devant un nom abstrait.",
+        reference: "Par exemple: *La liberté est une valeur fondamentale dans notre société.*",
+        points: ["usage correct de l'article devant un nom abstrait"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-c1-139-articles-russian",
+        cardType: "false-friend",
+        prompt: "Pourquoi les articles restent-ils difficiles pour les russophones même au C1?",
+        shortAnswer: "Le russe n'a pas d'articles, ce qui rend leur usage français difficile à automatiser pleinement.",
+        answer: "Un effort conscient reste nécessaire, surtout devant les noms abstraits.",
+        say: "La patience est une vertu importante.",
+        tags: ["c1-russian-errors", "false-friend"],
+      },
+      {
+        slug: "fr-c1-139-penser-a-calque",
+        cardType: "false-friend",
+        prompt: "Pourquoi dit-on penser à et non penser sur?",
+        shortAnswer: "penser sur serait un calque incorrect du russe думать о — la préposition française correcte est à.",
+        answer: "Vérifier systématiquement la préposition plutôt que de calquer sur sa langue maternelle.",
+        say: "Je pense à ce problème depuis des jours.",
+        tags: ["c1-russian-errors", "false-friend"],
+      },
+      {
+        slug: "fr-c1-139-aspect-through-tense",
+        cardType: "grammar",
+        prompt: "Comment le français exprime-t-il l'aspect que le russe marque par le verbe?",
+        shortAnswer: "Par le choix du temps: imparfait (imperfectif) vs passé composé (perfectif).",
+        answer: "Une reconstruction nécessaire pour un russophone habitué à marquer l'aspect dans le verbe lui-même.",
+        say: "Il lisait (imperfectif) vs il a lu (perfectif).",
+        tags: ["c1-russian-errors"],
+      },
+      {
+        slug: "fr-c1-139-actuellement",
+        cardType: "false-friend",
+        prompt: "Que signifie actuellement, et quel est le piège fréquent?",
+        shortAnswer: "«En ce moment» — jamais «en fait» malgré la ressemblance avec l'anglais actually.",
+        answer: "Un faux ami classique souvent remarqué seulement à un niveau avancé.",
+        say: "Je travaille actuellement sur un nouveau projet.",
+        tags: ["c1-russian-errors", "false-friend"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-C1-119
+  {
+    moduleId: "FR-C1-119",
+    goal: "Saisir ce qu'un texte journalistique implique, son ironie et sa position.",
+    body: `## Connotation vs dénotation
+
+La **dénotation** est le sens littéral d'un mot; la **connotation** est le sens affectif/culturel associé: *régime* (dénotation: système politique) peut avoir une connotation négative selon le contexte (*un régime autoritaire*).
+
+## L'implicite journalistique
+
+Les journalistes utilisent souvent des guillemets pour marquer une distance ironique sans l'affirmer explicitement: *Le ministre a annoncé une «réforme historique».* (les guillemets suggèrent un doute sur ce qualificatif.)
+
+## Repérer le ton et la position de l'auteur
+
+Le choix des adjectifs, l'ordre de présentation des arguments (le dernier argument est souvent celui que l'auteur privilégie), et les citations choisies révèlent la position de l'auteur même dans un article prétendument neutre.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| la connotation, la dénotation | connotation, denotation |
+| les guillemets ironiques | ironic quotation marks |`,
+    traps: `- **les guillemets dans un article peuvent marquer une distance ironique**, pas simplement une citation neutre — toujours interpréter selon le contexte.
+- **l'ordre de présentation des arguments dans un article n'est jamais neutre** — souvent révélateur de la position de l'auteur.
+- **la connotation d'un mot peut varier selon le contexte politique/culturel** — pas une propriété fixe et universelle.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez l'ironie implicite: «Le ministre a annoncé une «réforme historique».»",
+        reference: "Les guillemets suggèrent un doute ou une distance ironique de l'auteur sur ce qualificatif.",
+        points: ["reconnaissance de l'ironie par les guillemets"],
+      },
+      {
+        kind: "transform",
+        prompt: "Identifiez la connotation du mot régime dans: «Ce régime autoritaire opprime son peuple.»",
+        reference: "Connotation très négative, renforcée par «autoritaire» et «opprime».",
+        points: ["identification de la connotation négative"],
+      },
+      {
+        kind: "produce",
+        prompt: "Écrivez une phrase où l'ordre des arguments révèle une position, sans l'affirmer explicitement.",
+        reference: "Par exemple: *Certains soulignent les avantages économiques de cette mesure. D'autres, plus nombreux, dénoncent ses effets sur les plus vulnérables.* (l'ordre et «plus nombreux» suggèrent où va la sympathie de l'auteur)",
+        points: ["construction d'un implicite par la structure"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Les guillemets autour de ce mot suggèrent un doute de l'auteur.»",
+        reference: "*Les guillemets autour de ce mot suggèrent un doute de l'auteur.*",
+        points: ["les guillemets ironiques"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et expliquez comment repérer la position implicite d'un auteur dans un article.",
+        reference: "Par exemple: *On peut repérer la position de l'auteur par le choix des adjectifs et l'ordre de présentation des arguments.*",
+        points: ["explication claire de la méthode de repérage"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-c1-119-connotation-denotation",
+        cardType: "grammar",
+        prompt: "Quelle est la différence entre connotation et dénotation?",
+        shortAnswer: "Dénotation: sens littéral. Connotation: sens affectif/culturel associé, qui peut varier selon le contexte.",
+        answer: "Régime (dénotation neutre) peut avoir une connotation très négative selon le contexte.",
+        say: "Un régime autoritaire (connotation négative de régime).",
+        tags: ["c1-journalism-implicit"],
+      },
+      {
+        slug: "fr-c1-119-ironic-quotes",
+        cardType: "grammar",
+        prompt: "Que peuvent signifier des guillemets autour d'un mot dans un article de presse?",
+        shortAnswer: "Une distance ironique ou un doute de l'auteur, sans l'affirmer explicitement.",
+        answer: "Le ministre a annoncé une «réforme historique» — les guillemets suggèrent un scepticisme implicite.",
+        say: "Le ministre a annoncé une «réforme historique».",
+        tags: ["c1-journalism-implicit"],
+      },
+      {
+        slug: "fr-c1-119-argument-order",
+        cardType: "grammar",
+        prompt: "L'ordre de présentation des arguments dans un article est-il neutre?",
+        shortAnswer: "Non — il révèle souvent, implicitement, la position de l'auteur (le dernier argument est souvent privilégié).",
+        answer: "Analyser cet ordre aide à percevoir le parti pris même dans un texte prétendument neutre.",
+        say: "Certains soulignent les avantages. D'autres, plus nombreux, dénoncent les effets négatifs.",
+        tags: ["c1-journalism-implicit"],
+      },
+      {
+        slug: "fr-c1-119-context-dependent-connotation",
+        cardType: "grammar",
+        prompt: "La connotation d'un mot est-elle fixe et universelle?",
+        shortAnswer: "Non — elle peut varier selon le contexte politique ou culturel dans lequel le mot est utilisé.",
+        answer: "Toujours analyser la connotation en contexte, pas comme une propriété absolue du mot.",
+        say: "Régime peut être neutre ou très négatif selon le contexte.",
+        tags: ["c1-journalism-implicit"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-C1-125
+  {
+    moduleId: "FR-C1-125",
+    goal: "Analyser la structure et l'intention de l'auteur dans un texte long et complexe (lecture DALF C1).",
+    body: `## Lire un texte de 1500 mots: la stratégie globale
+
+Pour un texte de cette longueur, repérer d'abord la structure globale (introduction, développement en plusieurs parties, conclusion), puis analyser chaque partie pour sa fonction argumentative (exposer, illustrer, nuancer, réfuter).
+
+## L'intention de l'auteur au-delà de la thèse
+
+Au niveau C1, il ne suffit pas d'identifier la thèse: il faut aussi comprendre **pourquoi** l'auteur écrit ce texte (convaincre, informer, dénoncer, nuancer un débat trop polarisé) et **à qui** il s'adresse (grand public, spécialistes, décideurs).
+
+## Repérer les articulations logiques sur un texte long
+
+Les connecteurs structurent le texte à grande échelle: *d'abord... ensuite... enfin* pour une structure chronologique/logique; *cependant... néanmoins... toutefois* pour marquer les nuances successives d'un raisonnement complexe.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| l'intention de l'auteur, le destinataire | the author's intent, the intended reader |
+| les articulations logiques | logical connectors/articulations |`,
+    traps: `- **identifier la thèse ne suffit pas au niveau C1** — il faut aussi analyser l'intention et le destinataire visé par le texte.
+- **un texte long a souvent plusieurs niveaux d'articulation** (globale et locale) — ne pas se limiter aux connecteurs de phrase.
+- **un texte peut sembler neutre en surface tout en ayant une intention claire** (informer n'exclut pas de convaincre indirectement).`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez l'intention probable d'un texte qui multiplie les exemples chiffrés et les témoignages personnels sur un sujet social.",
+        reference: "Probablement convaincre le lecteur de l'urgence ou de l'importance du sujet, pas seulement informer de façon neutre.",
+        points: ["analyse de l'intention au-delà de la thèse"],
+      },
+      {
+        kind: "transform",
+        prompt: "Identifiez le destinataire probable d'un texte utilisant un vocabulaire technique spécialisé sans l'expliquer.",
+        reference: "Des spécialistes du domaine, pas le grand public (qui aurait besoin d'explications supplémentaires).",
+        points: ["identification du destinataire à partir d'indices textuels"],
+      },
+      {
+        kind: "produce",
+        prompt: "Décrivez la stratégie de lecture pour un texte de 1500 mots au niveau C1.",
+        reference: "Par exemple: *Je repère d'abord la structure globale, puis j'analyse la fonction de chaque partie, et j'identifie l'intention et le destinataire de l'auteur.*",
+        points: ["description claire d'une stratégie de lecture complète"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Il faut comprendre non seulement la thèse, mais aussi l'intention de l'auteur.»",
+        reference: "*Il faut comprendre non seulement la thèse, mais aussi l'intention de l'auteur.*",
+        points: ["l'intention de l'auteur"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et expliquez comment analyser l'intention d'un auteur dans un texte long.",
+        reference: "Par exemple: *Je regarde le type d'exemples utilisés, le vocabulaire choisi, et la façon dont le texte se conclut pour comprendre l'intention de l'auteur.*",
+        points: ["explication claire de la méthode d'analyse"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-c1-125-beyond-thesis",
+        cardType: "grammar",
+        prompt: "Pourquoi identifier la thèse ne suffit-il pas au niveau C1?",
+        shortAnswer: "Il faut aussi comprendre l'intention (convaincre, informer, dénoncer) et le destinataire visé par le texte.",
+        answer: "Une analyse plus fine que la simple identification de la position défendue.",
+        say: "Il faut comprendre non seulement la thèse, mais aussi l'intention de l'auteur.",
+        tags: ["c1-long-reading"],
+      },
+      {
+        slug: "fr-c1-125-identifying-audience",
+        cardType: "grammar",
+        prompt: "Comment identifier le destinataire visé par un texte?",
+        shortAnswer: "Par le niveau de vocabulaire, les explications données ou omises, et le type de références utilisées.",
+        answer: "Un vocabulaire technique non expliqué suggère un public de spécialistes.",
+        say: "Ce texte semble s'adresser à des spécialistes du domaine.",
+        tags: ["c1-long-reading"],
+      },
+      {
+        slug: "fr-c1-125-global-connectors",
+        cardType: "grammar",
+        prompt: "Comment les connecteurs structurent-ils un texte long à grande échelle?",
+        shortAnswer: "d'abord/ensuite/enfin pour une structure chronologique; cependant/néanmoins/toutefois pour des nuances successives.",
+        answer: "Repérer ces connecteurs aide à suivre l'architecture globale d'un texte complexe.",
+        say: "D'abord... ensuite... enfin. Cependant... néanmoins...",
+        tags: ["c1-long-reading"],
+      },
+      {
+        slug: "fr-c1-125-neutral-surface",
+        cardType: "grammar",
+        prompt: "Un texte en apparence neutre peut-il avoir une intention claire?",
+        shortAnswer: "Oui — informer n'exclut pas de convaincre indirectement par le choix des faits présentés.",
+        answer: "Ne pas confondre neutralité de ton et absence d'intention.",
+        say: "Ce texte semble neutre, mais le choix des exemples révèle une intention.",
+        tags: ["c1-long-reading"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-C1-35
+  {
+    moduleId: "FR-C1-35",
+    goal: "Suivre une conférence ou une émission longue (France Culture) et prendre des notes utilisables.",
+    body: `## Les émissions de France Culture: un registre exigeant
+
+France Culture propose des émissions longues (conférences, débats, documentaires) à un niveau de langue soutenu, avec un rythme souvent plus lent que les débats contradictoires, ce qui facilite la prise de notes progressive.
+
+## Stratégie de prise de notes pour une conférence longue
+
+1. Noter le plan annoncé en introduction (souvent explicite: «Je vais d'abord... puis...»).
+2. Suivre ce plan en notant un mot-clé par sous-partie.
+3. Noter les exemples/citations marquants séparément, pour pouvoir les retrouver.
+
+## Reconstituer l'argument après l'écoute
+
+À partir des notes, reconstruire la logique: quelle question posée, quelles réponses apportées, quelles objections envisagées.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| une conférence, un documentaire | a lecture, a documentary |
+| le plan annoncé | the announced outline |`,
+    traps: `- **le plan annoncé en introduction est une aide précieuse pour la prise de notes** — ne pas le négliger en se concentrant uniquement sur le contenu.
+- **le rythme de France Culture est soutenu mais souvent plus lent qu'un débat contradictoire** — ne pas se laisser intimider par le niveau de langue.
+- **reconstruire l'argument après l'écoute demande de synthétiser**, pas de simplement relire ses notes brutes.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez le plan annoncé: «Je vais d'abord présenter le contexte historique, puis analyser les conséquences actuelles.»",
+        reference: "Deux parties: contexte historique, puis conséquences actuelles.",
+        points: ["repérage du plan annoncé en introduction"],
+      },
+      {
+        kind: "transform",
+        prompt: "Transformez des notes brèves en reconstruction de l'argument: notes «contexte hist. → consé. actuelles → solutions proposées».",
+        reference: "*L'intervenant présente d'abord le contexte historique, puis analyse les conséquences actuelles, avant de proposer des solutions.*",
+        points: ["reconstruction cohérente de l'argument à partir de notes"],
+      },
+      {
+        kind: "produce",
+        prompt: "Décrivez votre stratégie de prise de notes pour une conférence longue.",
+        reference: "Par exemple: *Je note le plan annoncé en introduction, puis un mot-clé par sous-partie, en séparant les citations marquantes.*",
+        points: ["description claire d'une stratégie de prise de notes"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «L'intervenant annonce clairement son plan au début de la conférence.»",
+        reference: "*L'intervenant annonce clairement son plan au début de la conférence.*",
+        points: ["le plan annoncé"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et expliquez pourquoi repérer le plan annoncé facilite la prise de notes.",
+        reference: "Par exemple: *Repérer le plan annoncé permet de structurer mes notes à l'avance et de ne pas me perdre pendant l'écoute.*",
+        points: ["explication claire de l'utilité du plan annoncé"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-c1-35-announced-plan",
+        cardType: "grammar",
+        prompt: "Pourquoi le plan annoncé en introduction est-il précieux pour la prise de notes?",
+        shortAnswer: "Il permet de structurer les notes à l'avance et de suivre l'argumentation sans se perdre.",
+        answer: "Les intervenants de France Culture l'annoncent souvent explicitement.",
+        say: "Je vais d'abord présenter le contexte, puis analyser les conséquences.",
+        tags: ["c1-long-listening"],
+      },
+      {
+        slug: "fr-c1-35-note-strategy",
+        cardType: "grammar",
+        prompt: "Quelle stratégie de prise de notes convient à une conférence longue?",
+        shortAnswer: "Noter le plan annoncé, un mot-clé par sous-partie, et séparer les citations marquantes.",
+        answer: "Cette méthode structure la prise de notes dès le début de l'écoute.",
+        say: "Plan annoncé, mots-clés par partie, citations séparées.",
+        tags: ["c1-long-listening"],
+      },
+      {
+        slug: "fr-c1-35-reconstructing-argument",
+        cardType: "grammar",
+        prompt: "Comment reconstruire l'argument après l'écoute d'une conférence?",
+        shortAnswer: "Synthétiser les notes pour retrouver la question posée, les réponses apportées et les objections envisagées.",
+        answer: "Une reconstruction active, pas une simple relecture passive des notes brutes.",
+        say: "L'intervenant pose la question, apporte des réponses, envisage des objections.",
+        tags: ["c1-long-listening"],
+      },
+      {
+        slug: "fr-c1-35-france-culture-pace",
+        cardType: "grammar",
+        prompt: "Le rythme des émissions de France Culture est-il plus rapide qu'un débat contradictoire?",
+        shortAnswer: "Non — souvent plus lent, ce qui facilite la prise de notes progressive malgré un niveau de langue soutenu.",
+        answer: "Ne pas se laisser intimider par le registre soutenu: le rythme reste généralement accessible.",
+        say: "Le rythme de cette conférence est plus lent qu'un débat contradictoire.",
+        tags: ["c1-long-listening"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-C1-123
+  {
+    moduleId: "FR-C1-123",
+    goal: "Prendre des notes efficaces sur un exposé long avec abréviations et reconstruire son argument.",
+    body: `## Abréviations et symboles pour la prise de notes rapide
+
+| Symbole/abréviation | Sens |
+|---|---|
+| **→** | donc, par conséquent |
+| **≠** | contrairement à, à la différence de |
+| **+/-** | avantage/inconvénient |
+| **cf.** | se référer à, comparer avec |
+| **qq** | quelque(s) |
+
+## Développer son propre système d'abréviations
+
+Chaque locuteur peut développer ses propres raccourcis pour les mots fréquents dans un domaine (ex: «éco» pour économie, «env.» pour environnement) — la cohérence personnelle compte plus que la standardisation.
+
+## Reconstruire l'argument à partir de symboles
+
+Notes: «Chômage ↓ 2% → croissance éco. mais qq régions ≠ bénéf.» → reconstruction: «Le chômage a diminué de deux pour cent grâce à la croissance économique, mais certaines régions n'ont pas bénéficié de cette amélioration de la même façon.»
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| →, ≠ | donc; contrairement à |
+| cf., qq | se référer à; quelque(s) |`,
+    traps: `- **les abréviations personnelles ne valent que si elles sont cohérentes** — un système trop complexe ou changeant devient inutilisable sous pression.
+- **les symboles standards (→, ≠) accélèrent la prise de notes**, mais doivent rester clairs pour la reconstruction ultérieure.
+- **reconstruire l'argument demande de développer les symboles en phrases complètes**, pas de simplement les lire tels quels à voix haute.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez le sens des symboles: *→, ≠, +/-.*",
+        reference: "donc/par conséquent; contrairement à; avantage/inconvénient.",
+        points: ["compréhension des symboles de prise de notes"],
+      },
+      {
+        kind: "transform",
+        prompt: "Reconstruisez en phrase complète: «Chômage ↓ 2% → croissance éco. mais qq régions ≠ bénéf.»",
+        reference: "*Le chômage a diminué de deux pour cent grâce à la croissance économique, mais certaines régions n'en ont pas bénéficié de la même façon.*",
+        points: ["reconstruction correcte d'une phrase à partir de symboles"],
+      },
+      {
+        kind: "produce",
+        prompt: "Prenez des notes abrégées (avec symboles) sur cette idée: «Les énergies renouvelables se développent, mais leur coût reste un frein pour certains pays.»",
+        reference: "Par exemple: *EnR ↑ mais coût = frein qq pays.*",
+        points: ["utilisation correcte de symboles personnels"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez cette note abrégée: «Prix ↑ → pouvoir d'achat ↓».",
+        reference: "*Les prix augmentent, donc le pouvoir d'achat diminue.*",
+        points: ["interprétation correcte des symboles"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et expliquez pourquoi un système d'abréviations personnel et cohérent est utile.",
+        reference: "Par exemple: *Un système cohérent me permet de noter rapidement sans perdre le fil de l'exposé.*",
+        points: ["explication claire de l'utilité des abréviations"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-c1-123-symbols",
+        cardType: "grammar",
+        prompt: "Quels symboles courants accélèrent la prise de notes en français?",
+        shortAnswer: "→ (donc), ≠ (contrairement à), +/- (avantage/inconvénient), cf. (se référer à), qq (quelque).",
+        answer: "Ces symboles permettent de noter rapidement sans perdre le fil de l'exposé.",
+        say: "Chômage ↓ 2% → croissance éco.",
+        tags: ["c1-note-taking"],
+      },
+      {
+        slug: "fr-c1-123-personal-system",
+        cardType: "grammar",
+        prompt: "La standardisation des abréviations est-elle plus importante que la cohérence personnelle?",
+        shortAnswer: "Non — la cohérence personnelle compte plus; chacun peut développer son propre système.",
+        answer: "Un système trop complexe ou changeant devient inutilisable sous pression.",
+        say: "Éco pour économie, env. pour environnement.",
+        tags: ["c1-note-taking"],
+      },
+      {
+        slug: "fr-c1-123-reconstruction",
+        cardType: "grammar",
+        prompt: "Comment reconstruire l'argument à partir de notes abrégées?",
+        shortAnswer: "Développer les symboles en phrases complètes, pas simplement les lire tels quels.",
+        answer: "Une étape active de synthèse, nécessaire après la prise de notes brutes.",
+        say: "Le chômage a diminué, grâce à la croissance économique.",
+        tags: ["c1-note-taking"],
+      },
+      {
+        slug: "fr-c1-123-clarity-priority",
+        cardType: "grammar",
+        prompt: "Que faut-il privilégier dans l'usage des symboles: la vitesse ou la clarté?",
+        shortAnswer: "Un équilibre: les symboles accélèrent la prise de notes mais doivent rester clairs pour la relecture.",
+        answer: "Un symbole trop ambigu rend la reconstruction de l'argument impossible après l'écoute.",
+        say: "Prix ↑ → pouvoir d'achat ↓.",
+        tags: ["c1-note-taking"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-C1-124
+  {
+    moduleId: "FR-C1-124",
+    goal: "Suivre un débat radio rapide avec plusieurs locuteurs et identifier qui pense quoi.",
+    body: `## Le défi des débats avec locuteurs multiples
+
+Contrairement à une conférence (un seul locuteur), un débat radio implique plusieurs intervenants qui se coupent parfois la parole — il faut identifier **qui parle** et **ce qu'il/elle défend**, pas seulement le contenu général.
+
+## Stratégies pour suivre plusieurs voix
+
+Noter le **nom ou la fonction** de chaque intervenant dès sa première intervention, puis associer chaque idée entendue à cette identification — même en cas de chevauchement de parole.
+
+## Les positions implicites dans un débat rapide
+
+Dans un débat animé, les positions ne sont pas toujours résumées clairement: il faut déduire la position d'un intervenant à partir de ce qu'il approuve, conteste, ou nuance chez les autres.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| couper la parole, le chevauchement | to interrupt, overlapping |
+| qui pense quoi | who thinks what |`,
+    traps: `- **identifier qui parle est la première difficulté** d'un débat à plusieurs voix — sans cette identification, le contenu devient confus.
+- **le chevauchement de parole peut masquer des informations importantes** — accepter de perdre certains détails plutôt que de se bloquer.
+- **la position d'un intervenant se déduit parfois indirectement** (ce qu'il conteste chez un autre), pas seulement de ses affirmations directes.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Dans un débat à trois voix, identifiez la stratégie prioritaire pour suivre l'échange.",
+        reference: "Identifier qui parle (nom/fonction) avant de suivre le contenu de chaque intervention.",
+        points: ["priorisation correcte de la stratégie d'écoute"],
+      },
+      {
+        kind: "transform",
+        prompt: "Déduisez la position implicite: un intervenant dit «Je ne suis pas sûr que votre analyse tienne compte de tous les facteurs.»",
+        reference: "Position de désaccord nuancé, sans rejet total — l'intervenant conteste la complétude de l'analyse de l'autre.",
+        points: ["déduction correcte d'une position implicite"],
+      },
+      {
+        kind: "produce",
+        prompt: "Décrivez votre stratégie pour suivre un débat à plusieurs voix qui se coupent la parole.",
+        reference: "Par exemple: *Je note d'abord qui parle, puis j'associe chaque idée à cette personne, en acceptant de perdre certains détails pendant les chevauchements.*",
+        points: ["description claire d'une stratégie adaptée"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Il est parfois difficile de savoir qui pense quoi dans un débat rapide.»",
+        reference: "*Il est parfois difficile de savoir qui pense quoi dans un débat rapide.*",
+        points: ["qui pense quoi"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et expliquez comment déduire la position implicite d'un intervenant.",
+        reference: "Par exemple: *On peut déduire la position d'un intervenant par ce qu'il conteste ou approuve chez les autres.*",
+        points: ["explication claire de la méthode de déduction"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-c1-124-who-speaks",
+        cardType: "grammar",
+        prompt: "Quelle est la première difficulté à surmonter dans un débat à plusieurs voix?",
+        shortAnswer: "Identifier qui parle (nom/fonction) avant de suivre le contenu de chaque intervention.",
+        answer: "Sans cette identification, le contenu devient confus face à plusieurs locuteurs.",
+        say: "Je note d'abord qui parle, puis j'associe chaque idée à cette personne.",
+        tags: ["c1-debate-listening"],
+      },
+      {
+        slug: "fr-c1-124-overlap-strategy",
+        cardType: "grammar",
+        prompt: "Comment gérer le chevauchement de parole dans un débat rapide?",
+        shortAnswer: "Accepter de perdre certains détails pendant le chevauchement plutôt que de se bloquer complètement.",
+        answer: "Une stratégie pragmatique pour ne pas perdre le fil général du débat.",
+        say: "Le chevauchement rend certaines parties difficiles à suivre précisément.",
+        tags: ["c1-debate-listening"],
+      },
+      {
+        slug: "fr-c1-124-implicit-position",
+        cardType: "grammar",
+        prompt: "Comment déduire la position implicite d'un intervenant dans un débat?",
+        shortAnswer: "À partir de ce qu'il approuve, conteste ou nuance chez les autres, pas seulement de ses affirmations directes.",
+        answer: "Les positions ne sont pas toujours résumées clairement dans un débat animé.",
+        say: "Je ne suis pas sûr que votre analyse tienne compte de tous les facteurs.",
+        tags: ["c1-debate-listening"],
+      },
+      {
+        slug: "fr-c1-124-multi-speaker-challenge",
+        cardType: "grammar",
+        prompt: "En quoi un débat radio diffère-t-il d'une conférence pour la compréhension?",
+        shortAnswer: "Plusieurs intervenants qui se coupent parfois la parole, contre un seul locuteur dans une conférence.",
+        answer: "Cela demande une stratégie d'écoute spécifique pour suivre qui pense quoi.",
+        say: "Il est parfois difficile de savoir qui pense quoi dans un débat rapide.",
+        tags: ["c1-debate-listening"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-C1-137
+  {
+    moduleId: "FR-C1-137",
+    goal: "Comprendre le français parlé informel à rapide dans les films et podcasts, du familier au soutenu.",
+    body: `## Les registres: du familier au soutenu
+
+| Registre | Exemple |
+|---|---|
+| **très familier (argotique)** | *T'es ouf, mec!* |
+| **familier** | *C'est pas grave.* |
+| **courant** | *Ce n'est pas grave.* |
+| **soutenu** | *Il n'y a là rien de bien grave.* |
+
+## Le verlan: inverser les syllabes
+
+Le verlan (à l'envers → verlan) inverse les syllabes d'un mot pour créer un argot jeune: *femme → meuf*, *bizarre → zarbi*, *louche → chelou*. Très fréquent dans les films/podcasts contemporains, presque absent de l'écrit formel.
+
+## Les réductions orales fréquentes
+
+À l'oral rapide: *je ne sais pas → chais pas*, *tu as → t'as*, *il y a → y'a*. Ces réductions sont systématiques à l'oral familier mais jamais à l'écrit formel.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| meuf, zarbi, chelou | femme, bizarre, louche (verlan) |
+| chais pas, t'as, y'a | je ne sais pas, tu as, il y a (réductions orales) |`,
+    traps: `- **le verlan est quasi absent de l'écrit formel** — le reconnaître à l'oral ne signifie pas qu'il faut l'utiliser en production écrite académique.
+- **les réductions orales (chais pas, t'as) sont normales à l'oral familier**, mais inacceptables dans un texte formel ou un examen écrit.
+- **le même contenu peut s'exprimer dans tous les registres** — le choix du registre dépend du contexte, pas du sens à transmettre.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez le registre: «T'es ouf, mec! C'est pas grave. Il n'y a là rien de bien grave.»",
+        reference: "très familier/argotique, familier, soutenu.",
+        points: ["distinction entre plusieurs registres de langue"],
+      },
+      {
+        kind: "transform",
+        prompt: "Traduisez ce verlan en français standard: meuf, chelou.",
+        reference: "*femme, louche (bizarre).*",
+        points: ["décodage correct du verlan"],
+      },
+      {
+        kind: "produce",
+        prompt: "Transformez cette phrase familière en registre soutenu: «Chais pas, c'est pas grave.»",
+        reference: "*Je ne sais pas, cela n'a pas d'importance.*",
+        points: ["transformation correcte du registre familier au soutenu"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez cette phrase familière en français standard: «T'as vu ce truc chelou hier?»",
+        reference: "*Tu as vu cette chose bizarre hier?*",
+        points: ["décodage des réductions orales et du verlan"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et expliquez pourquoi il faut reconnaître le verlan sans forcément l'utiliser à l'écrit.",
+        reference: "Par exemple: *Le verlan est utile à reconnaître pour comprendre les films et podcasts, mais il n'a pas sa place dans un texte formel.*",
+        points: ["explication claire de la fonction du verlan selon le registre"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-c1-137-registers",
+        cardType: "grammar",
+        prompt: "Quels sont les principaux registres de langue du plus informel au plus formel?",
+        shortAnswer: "Très familier/argotique, familier, courant, soutenu.",
+        answer: "Le même contenu s'exprime différemment selon le registre choisi.",
+        say: "T'es ouf, mec! vs Il n'y a là rien de bien grave.",
+        tags: ["c1-spoken-registers"],
+      },
+      {
+        slug: "fr-c1-137-verlan",
+        cardType: "grammar",
+        prompt: "Qu'est-ce que le verlan?",
+        shortAnswer: "Un argot qui inverse les syllabes d'un mot: femme → meuf, bizarre → zarbi, louche → chelou.",
+        answer: "Fréquent dans les films/podcasts contemporains, quasi absent de l'écrit formel.",
+        say: "Meuf, zarbi, chelou.",
+        tags: ["c1-spoken-registers"],
+      },
+      {
+        slug: "fr-c1-137-oral-reductions",
+        cardType: "grammar",
+        prompt: "Quelles réductions orales sont fréquentes à l'oral familier?",
+        shortAnswer: "chais pas (je ne sais pas), t'as (tu as), y'a (il y a).",
+        answer: "Systématiques à l'oral familier, jamais à l'écrit formel.",
+        say: "Chais pas, t'as raison, y'a un problème.",
+        tags: ["c1-spoken-registers"],
+      },
+      {
+        slug: "fr-c1-137-recognition-not-production",
+        cardType: "grammar",
+        prompt: "Faut-il utiliser le verlan et les réductions orales à l'écrit formel?",
+        shortAnswer: "Non — les reconnaître à l'oral aide à comprendre films/podcasts, mais ils n'ont pas leur place à l'écrit formel.",
+        answer: "Compétence de reconnaissance importante, mais pas de production dans tous les contextes.",
+        say: "Le verlan est utile à reconnaître, pas à utiliser dans un texte formel.",
+        tags: ["c1-spoken-registers"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-C1-36
+  {
+    moduleId: "FR-C1-36",
+    goal: "Reformuler les idées de plusieurs textes sans les copier, en restant objectif.",
+    body: `## La synthèse de documents: la compétence clé du DALF C1
+
+Contrairement à l'essai (qui exprime une opinion), la **synthèse** reste totalement **objective**: elle restitue les idées des documents sources sans ajouter l'opinion personnelle du rédacteur.
+
+## Reformuler sans copier: la technique
+
+Pour chaque idée d'un document source: identifier l'idée centrale, la reformuler avec d'autres mots et une structure différente, sans ajouter de commentaire personnel (pas de «je pense que», pas de jugement).
+
+## Rester objectif: attribuer les idées aux sources
+
+*Selon le premier texte,... Le second document souligne que..., tandis que le troisième nuance cette position en...* — toujours attribuer l'idée à son document source, jamais la présenter comme une affirmation personnelle.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| la synthèse, objectif | the synthesis, objective |
+| selon le premier texte | according to the first text |`,
+    traps: `- **la synthèse ne doit jamais contenir l'opinion personnelle du rédacteur** — contrairement à l'essai argumenté, c'est une faute grave dans cet exercice.
+- **reformuler sans copier exige de changer structure et mots**, pas seulement quelques synonymes superficiels.
+- **chaque idée doit être attribuée à sa source** («selon le texte X») pour rester objectif et traçable.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez l'erreur: une synthèse qui contient la phrase «Je pense que cette mesure est une bonne idée.»",
+        reference: "Erreur: l'opinion personnelle n'a pas sa place dans une synthèse objective.",
+        points: ["reconnaissance d'une erreur de subjectivité dans une synthèse"],
+      },
+      {
+        kind: "transform",
+        prompt: "Attribuez cette idée à sa source: «Le télétravail améliore la productivité» (du premier texte).",
+        reference: "*Selon le premier texte, le télétravail améliore la productivité.*",
+        points: ["attribution correcte de l'idée à sa source"],
+      },
+      {
+        kind: "produce",
+        prompt: "Écrivez une phrase de synthèse qui reformule une idée sans la copier, en restant objectif.",
+        reference: "Par exemple: *Le deuxième document souligne les risques d'isolement liés au télétravail, un point que le premier texte n'aborde pas.*",
+        points: ["reformulation objective et correctement attribuée"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Selon le deuxième document, cette politique présente des risques importants.»",
+        reference: "*Selon le deuxième document, cette politique présente des risques importants.*",
+        points: ["selon le deuxième document"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et expliquez pourquoi la synthèse doit rester objective.",
+        reference: "Par exemple: *La synthèse doit rester objective car son but est de restituer les idées des documents, pas d'exprimer une opinion personnelle.*",
+        points: ["explication claire de l'exigence d'objectivité"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-c1-36-objectivity-required",
+        cardType: "grammar",
+        prompt: "La synthèse peut-elle contenir l'opinion personnelle du rédacteur?",
+        shortAnswer: "Non — c'est une faute grave; la synthèse reste totalement objective, contrairement à l'essai argumenté.",
+        answer: "Elle restitue les idées des sources, sans jugement ni opinion ajoutée.",
+        say: "La synthèse doit rester objective.",
+        tags: ["c1-synthese"],
+      },
+      {
+        slug: "fr-c1-36-paraphrase-not-copy",
+        cardType: "grammar",
+        prompt: "Que signifie reformuler sans copier dans une synthèse?",
+        shortAnswer: "Changer la structure et les mots, pas seulement ajouter quelques synonymes superficiels.",
+        answer: "Une vraie reformulation, comme déjà vu au B2 mais appliquée systématiquement ici.",
+        say: "Le télétravail améliore la productivité, selon le premier texte.",
+        tags: ["c1-synthese"],
+      },
+      {
+        slug: "fr-c1-36-attribution",
+        cardType: "grammar",
+        prompt: "Pourquoi faut-il attribuer chaque idée à sa source dans une synthèse?",
+        shortAnswer: "Pour rester objectif et traçable: «selon le texte X» indique clairement l'origine de l'idée.",
+        answer: "Sans attribution, le lecteur ne peut pas distinguer les sources des idées présentées.",
+        say: "Selon le premier texte... Le second document souligne que...",
+        tags: ["c1-synthese"],
+      },
+      {
+        slug: "fr-c1-36-synthese-vs-essai",
+        cardType: "grammar",
+        prompt: "Quelle est la différence fondamentale entre une synthèse et un essai argumenté?",
+        shortAnswer: "La synthèse est objective (restitue des idées de sources); l'essai exprime une opinion personnelle argumentée.",
+        answer: "Confondre les deux exercices est une erreur fréquente et pénalisée au DALF C1.",
+        say: "La synthèse restitue; l'essai argumente.",
+        tags: ["c1-synthese"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-C1-37
+  {
+    moduleId: "FR-C1-37",
+    goal: "Écrire une synthèse thématique de 220-240 mots à partir de 2-3 textes, organisée par thème.",
+    body: `## Organiser par thème, pas par document
+
+Erreur fréquente: résumer document 1, puis document 2, puis document 3 séparément. La bonne méthode: identifier les **thèmes communs** aux documents, puis organiser la synthèse par thème, en croisant les sources dans chaque partie.
+
+## Structurer la synthèse thématique
+
+1. **Introduction**: présenter le sujet commun et les documents (brièvement).
+2. **Développement par thème**: 2-3 thèmes, chacun croisant les documents (convergences/divergences).
+3. **Conclusion**: brève, sans opinion personnelle, résumant les grandes lignes.
+
+## Gérer le compte de mots (220-240)
+
+Avec un nombre de mots limité, chaque thème doit être traité de façon concise: une idée clé par document et par thème, sans développement excessif.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| organiser par thème | to organize by theme |
+| les convergences, les divergences | agreements, disagreements (between sources) |`,
+    traps: `- **organiser par document plutôt que par thème est l'erreur la plus fréquente et la plus pénalisée** à cet exercice.
+- **croiser les sources dans chaque thème demande de les comparer explicitement** (convergences/divergences), pas de les juxtaposer sans lien.
+- **le compte de mots strict (220-240) exige une grande concision** — chaque phrase doit porter une information essentielle.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez l'erreur: une synthèse qui résume document 1, puis document 2, puis document 3 séparément.",
+        reference: "Erreur: organisation par document au lieu de par thème — les sources ne sont jamais croisées.",
+        points: ["reconnaissance de l'erreur d'organisation par document"],
+      },
+      {
+        kind: "transform",
+        prompt: "Réorganisez par thème: deux documents parlent tous deux du télétravail, l'un positivement, l'autre négativement.",
+        reference: "*Sur le thème du télétravail, les deux documents s'opposent: le premier souligne ses avantages, tandis que le second insiste sur ses risques d'isolement.*",
+        points: ["organisation correcte par thème avec croisement des sources"],
+      },
+      {
+        kind: "produce",
+        prompt: "Esquissez le plan d'une synthèse thématique à partir de trois documents sur l'intelligence artificielle.",
+        reference: "Par exemple: introduction (sujet commun: l'IA), thème 1 (impact sur l'emploi, croisant les trois textes), thème 2 (questions éthiques, croisant les textes), conclusion brève.",
+        points: ["plan cohérent organisé par thème"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Sur ce thème, les documents présentent des points de vue divergents.»",
+        reference: "*Sur ce thème, les documents présentent des points de vue divergents.*",
+        points: ["les divergences"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et expliquez pourquoi organiser par thème est préférable à organiser par document.",
+        reference: "Par exemple: *Organiser par thème permet de croiser les sources et de montrer leurs convergences et divergences, ce qu'un résumé document par document ne fait pas.*",
+        points: ["explication claire de la méthode thématique"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-c1-37-theme-not-document",
+        cardType: "grammar",
+        prompt: "Quelle est l'erreur la plus fréquente dans une synthèse de documents?",
+        shortAnswer: "Organiser par document (résumer chacun séparément) au lieu de par thème (croiser les sources).",
+        answer: "L'erreur la plus pénalisée à cet exercice du DALF C1.",
+        say: "Je résume document 1, puis document 2... (erreur)",
+        tags: ["c1-synthese"],
+      },
+      {
+        slug: "fr-c1-37-plan-structure",
+        cardType: "grammar",
+        prompt: "Quelle structure suivre pour la synthèse thématique?",
+        shortAnswer: "Introduction (sujet commun), développement par thème (croisant les documents), conclusion brève sans opinion.",
+        answer: "Chaque thème doit explicitement croiser au moins deux documents.",
+        say: "Introduction, thèmes croisant les sources, conclusion brève.",
+        tags: ["c1-synthese"],
+      },
+      {
+        slug: "fr-c1-37-crossing-sources",
+        cardType: "grammar",
+        prompt: "Que signifie croiser les sources dans un thème?",
+        shortAnswer: "Comparer explicitement les documents (convergences/divergences), pas simplement les juxtaposer.",
+        answer: "Sur ce thème, les deux documents s'opposent... — exemple de croisement explicite.",
+        say: "Sur ce thème, les documents présentent des points de vue divergents.",
+        tags: ["c1-synthese"],
+      },
+      {
+        slug: "fr-c1-37-word-count-discipline",
+        cardType: "grammar",
+        prompt: "Pourquoi le compte de mots strict (220-240) exige-t-il une grande concision?",
+        shortAnswer: "Chaque thème doit être traité de façon concise, une idée clé par document et par thème.",
+        answer: "Pas de place pour un développement excessif dans cette limite stricte.",
+        say: "220 à 240 mots, une concision nécessaire.",
+        tags: ["c1-synthese"],
+      },
+    ],
+  },
 ];
