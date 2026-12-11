@@ -1102,4 +1102,1112 @@ Le français formel préfère souvent un nom à un verbe pour un style plus abst
       },
     ],
   },
+  // ------------------------------------------------------------------ FR-B2-98
+  {
+    moduleId: "FR-B2-98",
+    goal: "Reformuler et résumer une idée avec ses propres mots, sans copier.",
+    body: `## Reformuler: autrement dit, c'est-à-dire
+
+**autrement dit** et **c'est-à-dire** introduisent une reformulation plus simple ou plus précise d'une idée déjà énoncée: *La croissance ralentit, autrement dit, l'économie va moins bien.* *Il est polyglotte, c'est-à-dire qu'il parle plusieurs langues.*
+
+## Résumer: en somme
+
+**en somme** introduit une synthèse brève après un développement: *En somme, cette politique a plus d'inconvénients que d'avantages.*
+
+## La paraphrase sans copier
+
+Pour résumer un texte sans en copier les mots: changer la structure de la phrase (actif ↔ passif, nom ↔ verbe), utiliser des synonymes, condenser les détails secondaires. *Le texte dit: «Le gouvernement a décidé d'augmenter les impôts pour financer de nouvelles infrastructures.»* → *Selon le texte, une hausse d'impôts financera de nouveaux projets.*
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| autrement dit, c'est-à-dire | en d'autres termes |
+| en somme | en résumé |`,
+    traps: `- **la paraphrase doit changer la structure, pas seulement remplacer quelques mots** — sinon ce n'est pas une vraie reformulation.
+- **c'est-à-dire introduit souvent une précision**, pas juste une répétition de la même idée.
+- **en somme ne s'utilise qu'après un développement**, pas en début de texte.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez la fonction: *La croissance ralentit, autrement dit, l'économie va moins bien. En somme, cette politique est inefficace.*",
+        reference: "reformulation (autrement dit), synthèse (en somme).",
+        points: ["distinction entre reformulation et synthèse"],
+      },
+      {
+        kind: "transform",
+        prompt: "Paraphrasez sans copier: «Le gouvernement a décidé d'augmenter les impôts pour financer de nouvelles infrastructures.»",
+        reference: "*Selon le texte, une hausse d'impôts financera de nouveaux projets.*",
+        points: ["changement de structure, pas seulement de mots"],
+      },
+      {
+        kind: "produce",
+        prompt: "Résumez une idée complexe en une phrase avec en somme.",
+        reference: "Par exemple: *En somme, malgré ses avantages, cette réforme reste controversée.*",
+        points: ["synthèse claire et concise"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «En d'autres termes, la situation s'aggrave. En résumé, il faut agir vite.»",
+        reference: "*Autrement dit, la situation s'aggrave. En somme, il faut agir vite.*",
+        points: ["autrement dit", "en somme"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et résumez une idée en utilisant en somme.",
+        reference: "Par exemple: *En somme, cette décision aura des conséquences importantes.*",
+        points: ["usage correct de la synthèse"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b2-98-autrement-dit",
+        cardType: "grammar",
+        prompt: "Que signifient autrement dit et c'est-à-dire?",
+        shortAnswer: "«En d'autres termes» — introduisent une reformulation plus simple ou plus précise.",
+        answer: "Fréquents pour clarifier une idée déjà énoncée.",
+        say: "La croissance ralentit, autrement dit, l'économie va moins bien.",
+        tags: ["b2-paraphrase"],
+      },
+      {
+        slug: "fr-b2-98-en-somme",
+        cardType: "grammar",
+        prompt: "Quand utiliser en somme?",
+        shortAnswer: "Pour introduire une synthèse brève après un développement, pas en début de texte.",
+        answer: "Marque la conclusion d'un raisonnement ou d'une description.",
+        say: "En somme, cette politique a plus d'inconvénients que d'avantages.",
+        tags: ["b2-paraphrase"],
+      },
+      {
+        slug: "fr-b2-98-paraphrase-structure",
+        cardType: "grammar",
+        prompt: "Qu'est-ce qu'une vraie paraphrase, par opposition à un simple remplacement de mots?",
+        shortAnswer: "Un changement de structure (actif/passif, nom/verbe), pas seulement des synonymes.",
+        answer: "Sans ce changement structurel, on risque le plagiat même avec des synonymes.",
+        say: "Le texte dit X → Selon le texte, Y (structure différente).",
+        tags: ["b2-paraphrase"],
+      },
+      {
+        slug: "fr-b2-98-cest-a-dire",
+        cardType: "grammar",
+        prompt: "Quelle nuance apporte c'est-à-dire par rapport à autrement dit?",
+        shortAnswer: "c'est-à-dire introduit souvent une précision ou une explication plus détaillée.",
+        answer: "autrement dit reformule plus simplement, c'est-à-dire précise davantage.",
+        say: "Il est polyglotte, c'est-à-dire qu'il parle plusieurs langues.",
+        tags: ["b2-paraphrase"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B2-99
+  {
+    moduleId: "FR-B2-99",
+    goal: "Déduire et construire des mots nouveaux à partir de préfixes, suffixes et racines latines savantes.",
+    body: `## Préfixes fréquents au B2
+
+| Préfixe | Sens | Exemple |
+|---|---|---|
+| **dé-** | inverse l'action | faire → défaire |
+| **in-/im-** | négation | possible → impossible |
+| **re-** | répétition | faire → refaire |
+| **sur-** | excès | charger → surcharger |
+| **sous-** | insuffisance | estimer → sous-estimer |
+
+## Suffixes fréquents
+
+| Suffixe | Sens | Exemple |
+|---|---|---|
+| **-age** | action, résultat | laver → lavage |
+| **-ité** | qualité (nom abstrait) | stable → stabilité |
+| **-isme** | doctrine, mouvement | capital → capitalisme |
+
+## Racines latines savantes
+
+Beaucoup de mots français techniques/scientifiques viennent directement du latin savant (pas de l'évolution orale): **-logie** (étude de), **-graphie** (écriture/description), **-phile** (qui aime): *psychologie, démographie, francophile.*
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| dé-, in-/im-, re-, sur-, sous- | préfixes |
+| -age, -ité, -isme | suffixes |`,
+    traps: `- **in-/im- change selon la consonne suivante** (impossible mais inutile) — règle d'assimilation phonétique, pas arbitraire.
+- **sur- et sous- sont opposés** (excès vs insuffisance), ne les confondez pas.
+- **les racines savantes (-logie, -graphie) viennent directement du latin/grec savant**, distinctes de l'évolution orale normale du français.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez le sens du préfixe: *défaire, surcharger, sous-estimer.*",
+        reference: "inverse l'action, excès, insuffisance.",
+        points: ["compréhension des préfixes selon leur sens"],
+      },
+      {
+        kind: "transform",
+        prompt: "Formez le mot opposé avec un préfixe: *possible → ? stable → (nom abstrait avec -ité)*",
+        reference: "*impossible, stabilité.*",
+        points: ["formation correcte avec préfixe et suffixe"],
+      },
+      {
+        kind: "produce",
+        prompt: "Construisez deux mots nouveaux à partir de préfixes/suffixes appris, avec leur sens.",
+        reference: "Par exemple: *la surproduction (excès de production), la sous-alimentation (insuffisance d'alimentation).*",
+        points: ["construction correcte de mots nouveaux"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez en déduisant le sens: «La surconsommation d'énergie est un problème majeur.»",
+        reference: "*Overconsumption of energy is a major problem.* (sur- = excès)",
+        points: ["déduction correcte du sens par le préfixe"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et utilisez un mot avec le préfixe sous- ou sur-.",
+        reference: "Par exemple: *Ce rapport sous-estime les risques réels.*",
+        points: ["usage correct d'un mot formé avec préfixe"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b2-99-prefixes",
+        cardType: "grammar",
+        prompt: "Quels préfixes fréquents au B2 inversent ou modifient le sens d'un verbe/adjectif?",
+        shortAnswer: "dé- (inverse), in-/im- (négation), re- (répétition), sur- (excès), sous- (insuffisance).",
+        answer: "Connaître ces préfixes aide à deviner le sens de mots nouveaux.",
+        say: "Défaire, impossible, refaire, surcharger, sous-estimer.",
+        tags: ["b2-word-formation"],
+      },
+      {
+        slug: "fr-b2-99-suffixes",
+        cardType: "grammar",
+        prompt: "Quels suffixes fréquents forment des noms abstraits ou des doctrines?",
+        shortAnswer: "-ité (qualité: stabilité), -isme (doctrine: capitalisme), -age (action/résultat: lavage).",
+        answer: "Ces suffixes transforment souvent un adjectif ou un verbe en nom.",
+        say: "Stabilité, capitalisme, lavage.",
+        tags: ["b2-word-formation"],
+      },
+      {
+        slug: "fr-b2-99-learned-roots",
+        cardType: "etymology",
+        prompt: "D'où viennent les mots en -logie, -graphie, -phile?",
+        shortAnswer: "Du latin/grec savant directement, pas de l'évolution orale normale du français.",
+        answer: "Ces racines sont souvent partagées avec l'anglais et d'autres langues européennes savantes.",
+        say: "Psychologie, démographie, francophile.",
+        tags: ["b2-word-formation", "etymology"],
+      },
+      {
+        slug: "fr-b2-99-sur-sous",
+        cardType: "grammar",
+        prompt: "Quelle est l'opposition entre sur- et sous- comme préfixes?",
+        shortAnswer: "sur- marque l'excès (surcharger), sous- marque l'insuffisance (sous-estimer).",
+        answer: "Ces deux préfixes sont opposés et faciles à confondre si on ne les mémorise pas ensemble.",
+        say: "Surcharger vs sous-estimer.",
+        tags: ["b2-word-formation"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B2-100
+  {
+    moduleId: "FR-B2-100",
+    goal: "Discuter du travail et de l'économie à partir d'un article de presse.",
+    body: `## Vocabulaire du travail et de l'économie
+
+| Mot | Sens |
+|---|---|
+| **le chômage, le taux de chômage** | le chômage, le taux de chômage |
+| **le télétravail** | le travail à distance |
+| **la semaine de quatre jours** | la semaine de quatre jours |
+| **le pouvoir d'achat** | le pouvoir d'achat |
+
+## Lire un article de fond (feature article)
+
+Ces articles développent une thèse sur plusieurs paragraphes, avec des données chiffrées et des témoignages: repérer la thèse principale, les arguments et les contre-arguments, les chiffres clés.
+
+## Discuter avec nuance
+
+*Si le télétravail a des avantages indéniables, il pose aussi des questions sur l'équilibre vie professionnelle-vie privée.*
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| le taux de chômage, le pouvoir d'achat | unemployment rate, purchasing power |
+| la semaine de quatre jours | four-day week |`,
+    traps: `- **le pouvoir d'achat ne se traduit pas littéralement** — c'est un concept économique spécifique (ce que le salaire permet d'acheter compte tenu des prix).
+- **un article de fond développe une thèse progressivement** — il faut lire l'ensemble, pas seulement le titre, pour comprendre la position.
+- **nuancer son discours (si... il pose aussi...) montre une analyse plus mature** qu'une opinion tranchée.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez le sujet: *le taux de chômage, le télétravail, la semaine de quatre jours.*",
+        reference: "unemployment rate, remote work, four-day week.",
+        points: ["compréhension du vocabulaire économique"],
+      },
+      {
+        kind: "transform",
+        prompt: "Nuancez cette affirmation tranchée: «Le télétravail est excellent.»",
+        reference: "*Si le télétravail a des avantages indéniables, il pose aussi des questions sur l'équilibre vie professionnelle-vie privée.*",
+        points: ["nuance avec si... il pose aussi..."],
+      },
+      {
+        kind: "produce",
+        prompt: "Résumez en 2-3 phrases la thèse probable d'un article sur la semaine de quatre jours.",
+        reference: "Par exemple: *L'article soutient que la semaine de quatre jours améliore la productivité et le bien-être, tout en reconnaissant des défis d'organisation.*",
+        points: ["identification claire d'une thèse probable"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Le pouvoir d'achat des ménages diminue en raison de l'inflation.»",
+        reference: "*Le pouvoir d'achat des ménages diminue en raison de l'inflation.*",
+        points: ["le pouvoir d'achat"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et discutez du télétravail avec nuance.",
+        reference: "Par exemple: *Le télétravail offre de la flexibilité, mais il peut aussi isoler certains employés.*",
+        points: ["discussion nuancée du sujet"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b2-100-pouvoir-dachat",
+        cardType: "grammar",
+        prompt: "Que signifie le pouvoir d'achat?",
+        shortAnswer: "Ce que le salaire permet d'acheter compte tenu des prix — concept économique précis.",
+        answer: "Ne se traduit pas littéralement mot à mot dans toutes les langues.",
+        say: "Le pouvoir d'achat des ménages diminue.",
+        tags: ["b2-work-economy"],
+      },
+      {
+        slug: "fr-b2-100-feature-article",
+        cardType: "grammar",
+        prompt: "Comment lire efficacement un article de fond sur l'économie?",
+        shortAnswer: "Repérer la thèse principale, les arguments et contre-arguments, les chiffres clés sur plusieurs paragraphes.",
+        answer: "La thèse se développe progressivement, pas seulement dans le titre.",
+        say: "L'article soutient que... tout en reconnaissant que...",
+        tags: ["b2-work-economy"],
+      },
+      {
+        slug: "fr-b2-100-nuance",
+        cardType: "grammar",
+        prompt: "Comment nuancer une opinion tranchée sur le télétravail?",
+        shortAnswer: "«Si... il pose aussi...» — reconnaître les avantages tout en soulevant des questions.",
+        answer: "Montre une analyse plus mature qu'une opinion sans nuance.",
+        say: "Si le télétravail a des avantages, il pose aussi des questions.",
+        tags: ["b2-work-economy"],
+      },
+      {
+        slug: "fr-b2-100-vocabulary",
+        cardType: "grammar",
+        prompt: "Quel vocabulaire de base faut-il pour discuter du travail et de l'économie?",
+        shortAnswer: "le chômage, le télétravail, la semaine de quatre jours, le pouvoir d'achat.",
+        answer: "Ce vocabulaire revient fréquemment dans les articles de presse économique.",
+        say: "Le taux de chômage, le télétravail, le pouvoir d'achat.",
+        tags: ["b2-work-economy"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B2-101
+  {
+    moduleId: "FR-B2-101",
+    goal: "Suivre et participer à un débat sur la politique environnementale.",
+    body: `## Vocabulaire de l'environnement et de l'énergie
+
+| Mot | Sens |
+|---|---|
+| **la politique climatique** | climate policy |
+| **le nucléaire** | nuclear power |
+| **la décroissance** | degrowth |
+| **les énergies fossiles** | fossil fuels |
+
+## Le débat sur la décroissance
+
+La décroissance propose de réduire volontairement la production/consommation pour préserver l'environnement — un débat polarisé: partisans (préservation écologique) vs opposants (risque pour l'emploi et le niveau de vie).
+
+## Participer à un débat: structurer sa position
+
+*Je comprends l'argument selon lequel..., mais je pense que... Il ne faut pas négliger le fait que...*
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| la décroissance, le nucléaire | degrowth, nuclear power |
+| les énergies fossiles | fossil fuels |`,
+    traps: `- **la décroissance n'est pas simplement «moins de croissance économique»** — c'est une proposition de changement de modèle, débattue avec des arguments précis des deux côtés.
+- **je comprends l'argument selon lequel..., mais... reconnaît l'autre position avant de la contester**, structure plus convaincante qu'une opposition frontale.
+- **le nucléaire divise les écologistes eux-mêmes** — ne pas supposer une position unifiée.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez le sujet: *la politique climatique, le nucléaire, la décroissance.*",
+        reference: "climate policy, nuclear power, degrowth.",
+        points: ["compréhension du vocabulaire environnemental"],
+      },
+      {
+        kind: "transform",
+        prompt: "Structurez un argument avec je comprends l'argument selon lequel..., mais...",
+        reference: "*Je comprends l'argument selon lequel le nucléaire est risqué, mais je pense qu'il reste nécessaire pour réduire les émissions.*",
+        points: ["structure argumentative avec reconnaissance de l'autre position"],
+      },
+      {
+        kind: "produce",
+        prompt: "Présentez en 3-4 phrases les deux côtés du débat sur la décroissance.",
+        reference: "Par exemple: *Les partisans de la décroissance estiment qu'il faut réduire la consommation pour préserver l'environnement. Les opposants craignent que cela nuise à l'emploi et au niveau de vie.*",
+        points: ["présentation équilibrée des deux positions"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Le débat sur le nucléaire divise même les écologistes.»",
+        reference: "*Le débat sur le nucléaire divise même les écologistes.*",
+        points: ["le nucléaire, diviser"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et prenez position sur la politique climatique, en reconnaissant l'autre côté.",
+        reference: "Par exemple: *Je comprends les préoccupations économiques, mais je pense que l'urgence climatique doit primer.*",
+        points: ["position nuancée et structurée"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b2-101-decroissance",
+        cardType: "grammar",
+        prompt: "Qu'est-ce que la décroissance, et pourquoi est-ce un débat polarisé?",
+        shortAnswer: "Réduire volontairement la production/consommation pour l'environnement — débat entre préservation écologique et risque économique.",
+        answer: "Ce n'est pas simplement «moins de croissance», c'est une proposition de changement de modèle économique.",
+        say: "Le débat sur la décroissance oppose écologistes et économistes.",
+        tags: ["b2-environment"],
+      },
+      {
+        slug: "fr-b2-101-nucleaire-divides",
+        cardType: "grammar",
+        prompt: "Le nucléaire divise-t-il uniquement écologistes contre non-écologistes?",
+        shortAnswer: "Non — il divise même les écologistes entre eux (énergie bas carbone vs risques et déchets).",
+        answer: "Ne pas supposer une position unifiée chez un groupe donné.",
+        say: "Le débat sur le nucléaire divise même les écologistes.",
+        tags: ["b2-environment"],
+      },
+      {
+        slug: "fr-b2-101-je-comprends-mais",
+        cardType: "grammar",
+        prompt: "Comment structurer un argument qui reconnaît l'autre position avant de la contester?",
+        shortAnswer: "*Je comprends l'argument selon lequel..., mais je pense que...*",
+        answer: "Plus convaincant qu'une opposition frontale sans reconnaissance préalable.",
+        say: "Je comprends l'argument selon lequel..., mais je pense que...",
+        tags: ["b2-environment"],
+      },
+      {
+        slug: "fr-b2-101-vocabulary",
+        cardType: "grammar",
+        prompt: "Quel vocabulaire de base pour discuter de politique environnementale?",
+        shortAnswer: "la politique climatique, le nucléaire, la décroissance, les énergies fossiles.",
+        answer: "Ce vocabulaire revient dans les débats médiatiques sur l'environnement.",
+        say: "La politique climatique, le nucléaire, les énergies fossiles.",
+        tags: ["b2-environment"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B2-102
+  {
+    moduleId: "FR-B2-102",
+    goal: "Discuter des avantages et des risques des nouvelles technologies.",
+    body: `## Vocabulaire des technologies et de l'éthique
+
+| Mot | Sens |
+|---|---|
+| **l'intelligence artificielle (IA)** | artificial intelligence |
+| **la vie privée, les données personnelles** | privacy, personal data |
+| **la bioéthique** | bioethics |
+| **les biais algorithmiques** | algorithmic bias |
+
+## Peser avantages et risques
+
+*L'IA peut améliorer l'efficacité, mais elle pose des questions éthiques sur l'emploi et la vie privée.* *Si les progrès de la bioéthique ouvrent de nouvelles possibilités médicales, ils soulèvent aussi des questions morales profondes.*
+
+## Discuter de l'éthique avec nuance
+
+*Il ne s'agit pas de rejeter la technologie, mais de l'encadrer.* («Il ne s'agit pas de X, mais de Y» — structure utile pour éviter une position extrême.)
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| l'intelligence artificielle, la bioéthique | AI, bioethics |
+| les biais algorithmiques | algorithmic bias |`,
+    traps: `- **il ne s'agit pas de X, mais de Y nuance une position sans la rejeter totalement** — structure utile pour un débat équilibré.
+- **les biais algorithmiques ne sont pas un bug technique isolé**, mais souvent le reflet de biais humains dans les données d'entraînement.
+- **la bioéthique couvre un champ plus large que la seule IA** — médecine, génétique, recherche.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez le sujet: *l'intelligence artificielle, la bioéthique, les biais algorithmiques.*",
+        reference: "AI, bioethics, algorithmic bias.",
+        points: ["compréhension du vocabulaire technologique et éthique"],
+      },
+      {
+        kind: "transform",
+        prompt: "Nuancez: «Il faut rejeter l'IA.» avec il ne s'agit pas de... mais de...",
+        reference: "*Il ne s'agit pas de rejeter l'IA, mais de l'encadrer.*",
+        points: ["nuance d'une position extrême"],
+      },
+      {
+        kind: "produce",
+        prompt: "Présentez en 2-3 phrases avantages et risques de l'intelligence artificielle.",
+        reference: "Par exemple: *L'IA peut améliorer l'efficacité dans de nombreux domaines. Cependant, elle pose des questions sur l'emploi et les biais algorithmiques.*",
+        points: ["présentation équilibrée avantages/risques"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Les biais algorithmiques reflètent souvent des biais humains préexistants.»",
+        reference: "*Les biais algorithmiques reflètent souvent des biais humains préexistants.*",
+        points: ["les biais algorithmiques"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et discutez d'un risque éthique lié à la technologie.",
+        reference: "Par exemple: *La protection des données personnelles reste un défi majeur avec l'essor de l'IA.*",
+        points: ["discussion claire d'un enjeu éthique"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b2-102-il-ne-sagit-pas-de",
+        cardType: "grammar",
+        prompt: "Comment nuancer une position sans la rejeter totalement?",
+        shortAnswer: "*Il ne s'agit pas de X, mais de Y* — «Il ne s'agit pas de rejeter la technologie, mais de l'encadrer.»",
+        answer: "Structure utile pour éviter une position extrême dans un débat.",
+        say: "Il ne s'agit pas de rejeter la technologie, mais de l'encadrer.",
+        tags: ["b2-technology-ethics"],
+      },
+      {
+        slug: "fr-b2-102-biais-algorithmiques",
+        cardType: "grammar",
+        prompt: "D'où viennent souvent les biais algorithmiques?",
+        shortAnswer: "Du reflet de biais humains préexistants dans les données d'entraînement, pas un simple bug technique.",
+        answer: "Comprendre cette origine change la façon de discuter des solutions possibles.",
+        say: "Les biais algorithmiques reflètent souvent des biais humains.",
+        tags: ["b2-technology-ethics"],
+      },
+      {
+        slug: "fr-b2-102-bioethique-scope",
+        cardType: "grammar",
+        prompt: "La bioéthique se limite-t-elle à l'intelligence artificielle?",
+        shortAnswer: "Non — elle couvre aussi la médecine, la génétique et la recherche scientifique au sens large.",
+        answer: "Un champ plus vaste que ce que le terme pourrait suggérer dans un contexte purement technologique.",
+        say: "La bioéthique soulève des questions en médecine et en recherche.",
+        tags: ["b2-technology-ethics"],
+      },
+      {
+        slug: "fr-b2-102-vocabulary",
+        cardType: "grammar",
+        prompt: "Quel vocabulaire de base pour discuter d'éthique technologique?",
+        shortAnswer: "l'intelligence artificielle, la vie privée, les données personnelles, la bioéthique, les biais algorithmiques.",
+        answer: "Ce vocabulaire est fréquent dans les débats sur les nouvelles technologies.",
+        say: "L'intelligence artificielle, la vie privée, la bioéthique.",
+        tags: ["b2-technology-ethics"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B2-103
+  {
+    moduleId: "FR-B2-103",
+    goal: "Comprendre et discuter des enjeux de santé publique.",
+    body: `## Vocabulaire de la santé et de la société
+
+| Mot | Sens |
+|---|---|
+| **la santé publique** | public health |
+| **le vieillissement de la population** | population ageing |
+| **le système de santé** | healthcare system |
+| **la couverture maladie** | health coverage |
+
+## Comprendre un enjeu de santé publique
+
+Les débats combinent souvent données démographiques, enjeux économiques (coût du système de santé) et questions éthiques (accès équitable aux soins): *Le vieillissement de la population pose un défi pour le financement du système de santé.*
+
+## Discuter avec des données
+
+*Selon les statistiques, le nombre de personnes âgées de plus de 65 ans devrait doubler d'ici 2050.* (intégrer des chiffres dans un argument renforce sa crédibilité)
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| la santé publique, le vieillissement | public health, ageing |
+| la couverture maladie | health coverage |`,
+    traps: `- **le vieillissement de la population affecte à la fois les coûts de santé et le financement des retraites** — ne pas limiter la discussion à un seul aspect.
+- **la couverture maladie varie fortement selon les pays** — ne pas supposer un système identique partout.
+- **intégrer des statistiques précises renforce un argument**, mais attention à ne pas inventer de chiffres non vérifiés.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez le sujet: *la santé publique, le vieillissement de la population, la couverture maladie.*",
+        reference: "public health, population ageing, health coverage.",
+        points: ["compréhension du vocabulaire de santé publique"],
+      },
+      {
+        kind: "transform",
+        prompt: "Intégrez une statistique: «Le vieillissement pose un défi.»",
+        reference: "*Selon les statistiques, le nombre de personnes âgées de plus de 65 ans devrait doubler d'ici 2050, ce qui pose un défi pour le système de santé.*",
+        points: ["intégration d'une donnée chiffrée dans l'argument"],
+      },
+      {
+        kind: "produce",
+        prompt: "Présentez en 2-3 phrases un enjeu de santé publique et ses conséquences.",
+        reference: "Par exemple: *Le vieillissement de la population augmente la demande de soins. Cela pose un défi majeur pour le financement du système de santé.*",
+        points: ["présentation claire d'un enjeu et de ses conséquences"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Le système de santé doit s'adapter au vieillissement de la population.»",
+        reference: "*Le système de santé doit s'adapter au vieillissement de la population.*",
+        points: ["le système de santé", "le vieillissement de la population"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et discutez d'un enjeu de santé publique.",
+        reference: "Par exemple: *L'accès équitable aux soins reste un défi majeur dans de nombreux pays.*",
+        points: ["discussion claire d'un enjeu de santé"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b2-103-vieillissement",
+        cardType: "grammar",
+        prompt: "Pourquoi le vieillissement de la population affecte-t-il plus que les seuls coûts de santé?",
+        shortAnswer: "Il affecte aussi le financement des retraites et la structure du marché du travail.",
+        answer: "Un enjeu démographique aux conséquences économiques multiples, pas seulement sanitaires.",
+        say: "Le vieillissement de la population pose un défi pour le financement.",
+        tags: ["b2-health-society"],
+      },
+      {
+        slug: "fr-b2-103-couverture-maladie",
+        cardType: "grammar",
+        prompt: "La couverture maladie est-elle identique dans tous les pays?",
+        shortAnswer: "Non — elle varie fortement selon les systèmes nationaux de santé.",
+        answer: "Ne pas supposer un modèle universel en discutant de ce sujet.",
+        say: "La couverture maladie diffère selon les pays.",
+        tags: ["b2-health-society"],
+      },
+      {
+        slug: "fr-b2-103-statistics-argument",
+        cardType: "grammar",
+        prompt: "Pourquoi intégrer des statistiques renforce-t-il un argument de santé publique?",
+        shortAnswer: "Cela donne de la crédibilité, mais il faut utiliser des chiffres vérifiés, pas inventés.",
+        answer: "Selon les statistiques... est une formule utile pour introduire une donnée chiffrée.",
+        say: "Selon les statistiques, le nombre de personnes âgées devrait doubler d'ici 2050.",
+        tags: ["b2-health-society"],
+      },
+      {
+        slug: "fr-b2-103-vocabulary",
+        cardType: "grammar",
+        prompt: "Quel vocabulaire de base pour discuter de santé publique?",
+        shortAnswer: "la santé publique, le vieillissement, le système de santé, la couverture maladie.",
+        answer: "Ce vocabulaire revient dans les discussions sur les politiques de santé.",
+        say: "La santé publique, le système de santé, la couverture maladie.",
+        tags: ["b2-health-society"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B2-104
+  {
+    moduleId: "FR-B2-104",
+    goal: "Discuter du fonctionnement de l'éducation et de ses évolutions possibles.",
+    body: `## Vocabulaire de l'éducation et de la jeunesse
+
+| Mot | Sens |
+|---|---|
+| **le baccalauréat (le bac)** | l'examen de fin de lycée en France |
+| **la sélection universitaire** | university selection |
+| **le numérique à l'école** | digital schooling |
+| **la réussite scolaire** | academic success |
+
+## Le système français en bref
+
+Le **bac** marque la fin du lycée et conditionne l'accès à l'enseignement supérieur; la **sélection universitaire** (via des plateformes comme Parcoursup) a transformé l'accès à certaines filières, créant un débat sur l'égalité des chances.
+
+## Discuter de l'évolution de l'éducation
+
+*Le numérique à l'école offre de nouvelles possibilités pédagogiques, mais il pose la question des inégalités d'accès.*
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| le baccalauréat, la sélection universitaire | le bac, university selection |
+| le numérique à l'école | digital schooling |`,
+    traps: `- **le bac et la sélection universitaire sont spécifiques au système français** — ne pas les assimiler automatiquement à d'autres systèmes (comme le système russe ou anglo-saxon).
+- **le numérique à l'école pose à la fois des opportunités et des inégalités** — toujours présenter les deux faces.
+- **la réussite scolaire est débattue comme concept**: certains la limitent aux résultats, d'autres l'élargissent au bien-être de l'élève.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez le sujet: *le baccalauréat, la sélection universitaire, le numérique à l'école.*",
+        reference: "the baccalauréat exam, university selection, digital schooling.",
+        points: ["compréhension du vocabulaire éducatif français"],
+      },
+      {
+        kind: "transform",
+        prompt: "Nuancez: «Le numérique à l'école est positif.»",
+        reference: "*Le numérique à l'école offre de nouvelles possibilités pédagogiques, mais il pose la question des inégalités d'accès.*",
+        points: ["nuance avantages/inconvénients"],
+      },
+      {
+        kind: "produce",
+        prompt: "Présentez en 2-3 phrases le débat sur la sélection universitaire en France.",
+        reference: "Par exemple: *La sélection universitaire vise à mieux orienter les étudiants. Cependant, certains craignent qu'elle renforce les inégalités sociales.*",
+        points: ["présentation équilibrée du débat"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Le baccalauréat conditionne l'accès à l'enseignement supérieur en France.»",
+        reference: "*Le baccalauréat conditionne l'accès à l'enseignement supérieur en France.*",
+        points: ["le baccalauréat"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et discutez du numérique à l'école.",
+        reference: "Par exemple: *Le numérique ouvre de nouvelles possibilités, mais nécessite un accompagnement des enseignants.*",
+        points: ["discussion claire du sujet"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b2-104-baccalaureat",
+        cardType: "grammar",
+        prompt: "Qu'est-ce que le baccalauréat en France?",
+        shortAnswer: "L'examen de fin de lycée, qui conditionne l'accès à l'enseignement supérieur.",
+        answer: "Spécifique au système français, à ne pas confondre avec d'autres systèmes d'examen.",
+        say: "Le baccalauréat conditionne l'accès à l'enseignement supérieur.",
+        tags: ["b2-education"],
+      },
+      {
+        slug: "fr-b2-104-selection-universitaire",
+        cardType: "grammar",
+        prompt: "Qu'est-ce que la sélection universitaire et pourquoi est-elle débattue?",
+        shortAnswer: "L'orientation/sélection des étudiants vers certaines filières (via des plateformes comme Parcoursup) — débat sur l'égalité des chances.",
+        answer: "Certains la voient comme une meilleure orientation, d'autres comme un renforcement des inégalités.",
+        say: "La sélection universitaire divise l'opinion publique.",
+        tags: ["b2-education"],
+      },
+      {
+        slug: "fr-b2-104-numerique-ecole",
+        cardType: "grammar",
+        prompt: "Quels sont les deux côtés du débat sur le numérique à l'école?",
+        shortAnswer: "Opportunités pédagogiques nouvelles, mais aussi inégalités d'accès aux outils numériques.",
+        answer: "Toujours présenter ces deux faces pour une discussion nuancée.",
+        say: "Le numérique à l'école offre des possibilités, mais pose des questions d'inégalité.",
+        tags: ["b2-education"],
+      },
+      {
+        slug: "fr-b2-104-vocabulary",
+        cardType: "grammar",
+        prompt: "Quel vocabulaire de base pour discuter d'éducation en France?",
+        shortAnswer: "le baccalauréat, la sélection universitaire, le numérique à l'école, la réussite scolaire.",
+        answer: "Ce vocabulaire est spécifique au contexte éducatif français.",
+        say: "Le baccalauréat, la sélection universitaire, la réussite scolaire.",
+        tags: ["b2-education"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B2-105
+  {
+    moduleId: "FR-B2-105",
+    goal: "Discuter de la production et de l'évaluation critique de l'information.",
+    body: `## Vocabulaire des médias et de l'information
+
+| Mot | Sens |
+|---|---|
+| **les fake news, la désinformation** | fake news, disinformation |
+| **la liberté de la presse** | freedom of the press |
+| **l'éducation aux médias** | media literacy |
+| **vérifier ses sources** | to fact-check |
+
+## Comment l'information est-elle produite?
+
+Les médias traditionnels suivent des processus de vérification (sources multiples, recoupement des faits), contrairement à certains contenus sur les réseaux sociaux, non vérifiés avant publication.
+
+## Évaluer la fiabilité d'une information
+
+Questions clés: Qui a publié cette information? Quelles sont ses sources? L'information est-elle recoupée par d'autres médias fiables? *Avant de partager une information, il est essentiel de vérifier ses sources.*
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| les fake news, la désinformation | fake news, disinformation |
+| l'éducation aux médias | media literacy |`,
+    traps: `- **la désinformation implique une intention de tromper**, contrairement à une simple erreur d'information (mésinformation) — nuance importante.
+- **la liberté de la presse n'est pas absolue dans tous les pays** — varie selon les contextes politiques.
+- **vérifier ses sources est une compétence active**, pas un réflexe automatique — l'éducation aux médias vise à la développer.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez le sujet: *les fake news, la liberté de la presse, l'éducation aux médias.*",
+        reference: "fake news, freedom of the press, media literacy.",
+        points: ["compréhension du vocabulaire médiatique"],
+      },
+      {
+        kind: "transform",
+        prompt: "Formulez une question clé pour évaluer une information: «Cette information semble douteuse.»",
+        reference: "*Qui a publié cette information, et quelles sont ses sources?*",
+        points: ["formulation d'une question d'évaluation critique"],
+      },
+      {
+        kind: "produce",
+        prompt: "Écrivez en 2-3 phrases comment distinguer une information fiable d'une fake news.",
+        reference: "Par exemple: *Une information fiable est recoupée par plusieurs sources vérifiées. Les fake news circulent souvent sans vérification préalable des faits.*",
+        points: ["distinction claire entre information fiable et fake news"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Avant de partager une information, il faut vérifier ses sources.»",
+        reference: "*Avant de partager une information, il faut vérifier ses sources.*",
+        points: ["vérifier ses sources"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et expliquez pourquoi l'éducation aux médias est importante.",
+        reference: "Par exemple: *L'éducation aux médias aide les citoyens à distinguer les informations fiables des fake news.*",
+        points: ["explication claire de l'importance de l'éducation aux médias"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b2-105-desinformation",
+        cardType: "grammar",
+        prompt: "Quelle est la différence entre désinformation et simple erreur d'information?",
+        shortAnswer: "La désinformation implique une intention de tromper, pas une simple erreur involontaire.",
+        answer: "Cette nuance est importante dans les discussions sur les fake news.",
+        say: "La désinformation se distingue de la simple erreur.",
+        tags: ["b2-media"],
+      },
+      {
+        slug: "fr-b2-105-source-verification",
+        cardType: "grammar",
+        prompt: "Quelles questions clés aident à évaluer la fiabilité d'une information?",
+        shortAnswer: "Qui a publié? Quelles sources? Est-elle recoupée par d'autres médias fiables?",
+        answer: "Ces questions structurent une démarche de vérification active.",
+        say: "Avant de partager une information, il faut vérifier ses sources.",
+        tags: ["b2-media"],
+      },
+      {
+        slug: "fr-b2-105-liberte-presse",
+        cardType: "grammar",
+        prompt: "La liberté de la presse est-elle garantie partout de la même façon?",
+        shortAnswer: "Non — elle varie fortement selon les contextes politiques nationaux.",
+        answer: "Ne pas supposer un niveau uniforme de liberté de la presse dans le monde.",
+        say: "La liberté de la presse varie selon les pays.",
+        tags: ["b2-media"],
+      },
+      {
+        slug: "fr-b2-105-vocabulary",
+        cardType: "grammar",
+        prompt: "Quel vocabulaire de base pour discuter des médias et de l'information?",
+        shortAnswer: "les fake news, la désinformation, la liberté de la presse, l'éducation aux médias.",
+        answer: "Ce vocabulaire revient dans les débats contemporains sur l'information.",
+        say: "Les fake news, la désinformation, l'éducation aux médias.",
+        tags: ["b2-media"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B2-106
+  {
+    moduleId: "FR-B2-106",
+    goal: "Suivre l'actualité politique et discuter de questions civiques avec les institutions françaises en repère.",
+    body: `## Les institutions françaises en bref
+
+| Institution | Rôle |
+|---|---|
+| **le président de la République** | chef de l'État, élu au suffrage universel direct |
+| **le Premier ministre** | chef du gouvernement |
+| **l'Assemblée nationale, le Sénat** | les deux chambres du Parlement |
+
+## La laïcité: un principe spécifiquement français
+
+La **laïcité** sépare l'État et les religions dans la sphère publique, un principe central et souvent débattu dans le contexte français (écoles, administration publique).
+
+## L'engagement civique
+
+*Voter, s'engager dans une association, participer à un débat public* — différentes formes d'engagement citoyen en France.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| le président, le Premier ministre | the president, the Prime Minister |
+| la laïcité | secularism (specific French concept) |`,
+    traps: `- **la laïcité française n'est pas identique à la séparation Église-État dans d'autres pays** — c'est un concept historique et juridique spécifique, souvent débattu.
+- **le président et le Premier ministre ont des rôles différents**: chef de l'État vs chef du gouvernement — ne pas les confondre.
+- **l'Assemblée nationale et le Sénat ont des pouvoirs différents** — l'Assemblée a le dernier mot dans la plupart des cas.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez le rôle: *le président de la République, le Premier ministre, l'Assemblée nationale.*",
+        reference: "chef de l'État, chef du gouvernement, chambre du Parlement.",
+        points: ["compréhension des institutions françaises"],
+      },
+      {
+        kind: "transform",
+        prompt: "Expliquez la laïcité à quelqu'un qui ne connaît pas ce concept.",
+        reference: "*La laïcité sépare l'État et les religions dans la sphère publique, un principe central en France.*",
+        points: ["explication claire d'un concept spécifiquement français"],
+      },
+      {
+        kind: "produce",
+        prompt: "Présentez en 2-3 phrases une forme d'engagement civique en France.",
+        reference: "Par exemple: *Voter aux élections est une forme essentielle d'engagement civique. S'engager dans une association locale en est une autre.*",
+        points: ["présentation claire de formes d'engagement civique"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Le président de la République est élu au suffrage universel direct.»",
+        reference: "*Le président de la République est élu au suffrage universel direct.*",
+        points: ["le président de la République"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et expliquez le rôle du Premier ministre en France.",
+        reference: "Par exemple: *Le Premier ministre dirige le gouvernement et met en œuvre la politique du président.*",
+        points: ["explication claire du rôle institutionnel"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b2-106-president-vs-premier-ministre",
+        cardType: "grammar",
+        prompt: "Quelle est la différence entre le président et le Premier ministre en France?",
+        shortAnswer: "Le président est chef de l'État (élu au suffrage universel), le Premier ministre est chef du gouvernement.",
+        answer: "Deux rôles distincts dans le système politique français, à ne pas confondre.",
+        say: "Le président de la République. Le Premier ministre.",
+        tags: ["b2-citizenship"],
+      },
+      {
+        slug: "fr-b2-106-laicite",
+        cardType: "grammar",
+        prompt: "Qu'est-ce que la laïcité en France?",
+        shortAnswer: "La séparation de l'État et des religions dans la sphère publique — principe central et débattu.",
+        answer: "Un concept historique et juridique spécifique au contexte français.",
+        say: "La laïcité sépare l'État et les religions dans la sphère publique.",
+        tags: ["b2-citizenship"],
+      },
+      {
+        slug: "fr-b2-106-assemblee-senat",
+        cardType: "grammar",
+        prompt: "Quelles sont les deux chambres du Parlement français?",
+        shortAnswer: "L'Assemblée nationale et le Sénat, avec des pouvoirs différents.",
+        answer: "L'Assemblée nationale a généralement le dernier mot dans le processus législatif.",
+        say: "L'Assemblée nationale et le Sénat.",
+        tags: ["b2-citizenship"],
+      },
+      {
+        slug: "fr-b2-106-engagement-civique",
+        cardType: "grammar",
+        prompt: "Quelles sont des formes d'engagement civique en France?",
+        shortAnswer: "Voter, s'engager dans une association, participer à un débat public.",
+        answer: "Différentes façons dont les citoyens participent à la vie démocratique.",
+        say: "Voter, s'engager dans une association, participer à un débat public.",
+        tags: ["b2-citizenship"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B2-107
+  {
+    moduleId: "FR-B2-107",
+    goal: "Écrire une critique argumentée et discuter de la place de la culture dans la société.",
+    body: `## Révision: la critique au niveau B2
+
+Par rapport à la critique B1 (plus descriptive), la critique B2 approfondit l'analyse: contexte de l'œuvre, technique, portée sociale/culturelle, comparaison avec d'autres œuvres du même genre.
+
+## Vocabulaire de la politique culturelle
+
+| Mot | Sens |
+|---|---|
+| **le patrimoine** | heritage |
+| **la politique culturelle** | cultural policy |
+| **le financement public de la culture** | public funding of culture |
+
+## Discuter de la place de la culture dans la société
+
+*La culture ne se limite pas au divertissement; elle façonne aussi l'identité collective.* *Le financement public de la culture fait débat: certains le jugent essentiel, d'autres superflu.*
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| le patrimoine, la politique culturelle | heritage, cultural policy |`,
+    traps: `- **la critique B2 va au-delà de l'avis personnel**: elle analyse technique, contexte et portée culturelle.
+- **le patrimoine ne se limite pas aux monuments historiques** — inclut aussi le patrimoine immatériel (traditions, savoir-faire).
+- **le débat sur le financement public de la culture oppose souvent arguments économiques et arguments identitaires/éducatifs.**`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez l'élément de critique B2: contexte, technique, portée sociale.",
+        reference: "Ces trois éléments approfondissent l'analyse par rapport à une critique B1 plus descriptive.",
+        points: ["compréhension des éléments d'une critique approfondie"],
+      },
+      {
+        kind: "transform",
+        prompt: "Approfondissez cette critique simple: «Ce film est bon.»",
+        reference: "*Ce film s'inscrit dans la tradition du cinéma social français, avec une technique visuelle remarquable qui renforce son message.*",
+        points: ["approfondissement d'une critique simple vers une analyse B2"],
+      },
+      {
+        kind: "produce",
+        prompt: "Écrivez une critique argumentée (4-5 phrases) sur une œuvre culturelle, incluant contexte et technique.",
+        reference: "Par exemple: *Ce roman s'inscrit dans la tradition du réalisme social. L'auteur utilise une technique narrative fragmentée qui renforce le sentiment de confusion des personnages. Cette œuvre mérite d'être lue pour sa pertinence sociale actuelle.*",
+        points: ["critique approfondie avec contexte et technique"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Le patrimoine culturel inclut aussi les traditions immatérielles.»",
+        reference: "*Le patrimoine culturel inclut aussi les traditions immatérielles.*",
+        points: ["le patrimoine"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et discutez de la place de la culture dans la société.",
+        reference: "Par exemple: *La culture ne se limite pas au divertissement; elle façonne aussi l'identité collective.*",
+        points: ["discussion claire de la place de la culture"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b2-107-review-depth",
+        cardType: "grammar",
+        prompt: "En quoi une critique B2 va-t-elle plus loin qu'une critique B1?",
+        shortAnswer: "Elle analyse contexte, technique et portée sociale/culturelle, pas seulement l'avis personnel.",
+        answer: "Une analyse plus approfondie et argumentée, typique du niveau B2.",
+        say: "Ce film s'inscrit dans la tradition du cinéma social français.",
+        tags: ["b2-culture"],
+      },
+      {
+        slug: "fr-b2-107-patrimoine",
+        cardType: "grammar",
+        prompt: "Le patrimoine se limite-t-il aux monuments historiques?",
+        shortAnswer: "Non — il inclut aussi le patrimoine immatériel (traditions, savoir-faire).",
+        answer: "Un concept plus large que ce que le mot pourrait suggérer au premier abord.",
+        say: "Le patrimoine culturel inclut aussi les traditions immatérielles.",
+        tags: ["b2-culture"],
+      },
+      {
+        slug: "fr-b2-107-financement-culture",
+        cardType: "grammar",
+        prompt: "Pourquoi le financement public de la culture fait-il débat?",
+        shortAnswer: "Certains le jugent essentiel pour l'identité/l'éducation, d'autres superflu face à d'autres priorités économiques.",
+        answer: "Un débat qui oppose souvent arguments économiques et arguments identitaires/éducatifs.",
+        say: "Le financement public de la culture fait débat.",
+        tags: ["b2-culture"],
+      },
+      {
+        slug: "fr-b2-107-culture-identity",
+        cardType: "grammar",
+        prompt: "Quel rôle la culture joue-t-elle au-delà du divertissement?",
+        shortAnswer: "Elle façonne l'identité collective d'une société.",
+        answer: "Argument clé dans les discussions sur la place de la culture dans la société.",
+        say: "La culture façonne aussi l'identité collective.",
+        tags: ["b2-culture"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B2-108
+  {
+    moduleId: "FR-B2-108",
+    goal: "Discuter des effets de la mondialisation sur la vie quotidienne.",
+    body: `## Vocabulaire de la mobilité et de la mondialisation
+
+| Mot | Sens |
+|---|---|
+| **la migration, les migrants** | migration, migrants |
+| **le tourisme de masse** | mass tourism |
+| **la ville de demain, la ville intelligente** | the city of tomorrow, smart city |
+| **la délocalisation** | offshoring |
+
+## Les effets contradictoires de la mondialisation
+
+*La mondialisation facilite les échanges culturels et économiques, mais elle accentue aussi les inégalités entre régions.* *Le tourisme de masse dynamise l'économie locale, tout en menaçant parfois les sites naturels et le patrimoine.*
+
+## La ville de demain
+
+Concepts débattus: mobilité durable, numérisation des services urbains, gestion des ressources (eau, énergie) à l'échelle de la ville.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| la migration, le tourisme de masse | migration, mass tourism |
+| la délocalisation | offshoring |`,
+    traps: `- **la mondialisation a des effets contradictoires selon le domaine** (culture, économie, environnement) — éviter une évaluation uniforme (tout positif ou tout négatif).
+- **la délocalisation concerne le déplacement de production**, pas simplement «aller à l'étranger» au sens général.
+- **tourisme de masse ≠ tourisme en général** — le terme implique une échelle et des effets spécifiques (saturation, dégradation environnementale).`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez le sujet: *la migration, le tourisme de masse, la délocalisation.*",
+        reference: "migration, mass tourism, offshoring.",
+        points: ["compréhension du vocabulaire de la mondialisation"],
+      },
+      {
+        kind: "transform",
+        prompt: "Présentez les deux effets contradictoires du tourisme de masse.",
+        reference: "*Le tourisme de masse dynamise l'économie locale, tout en menaçant parfois les sites naturels et le patrimoine.*",
+        points: ["présentation équilibrée des effets contradictoires"],
+      },
+      {
+        kind: "produce",
+        prompt: "Écrivez en 2-3 phrases un effet positif et un effet négatif de la mondialisation.",
+        reference: "Par exemple: *La mondialisation facilite les échanges culturels. Cependant, elle accentue aussi les inégalités économiques entre régions.*",
+        points: ["présentation équilibrée des effets de la mondialisation"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «La délocalisation a entraîné la fermeture de plusieurs usines locales.»",
+        reference: "*La délocalisation a entraîné la fermeture de plusieurs usines locales.*",
+        points: ["la délocalisation"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et discutez d'un enjeu lié à la ville de demain.",
+        reference: "Par exemple: *La ville de demain devra concilier mobilité durable et gestion efficace des ressources.*",
+        points: ["discussion claire d'un enjeu urbain"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b2-108-globalization-effects",
+        cardType: "grammar",
+        prompt: "Pourquoi faut-il éviter une évaluation uniforme de la mondialisation?",
+        shortAnswer: "Ses effets sont contradictoires selon le domaine: positifs pour les échanges, négatifs pour les inégalités.",
+        answer: "Une discussion nuancée reconnaît ces effets contrastés selon le contexte.",
+        say: "La mondialisation facilite les échanges, mais accentue les inégalités.",
+        tags: ["b2-mobility-globalization"],
+      },
+      {
+        slug: "fr-b2-108-delocalisation",
+        cardType: "grammar",
+        prompt: "Que signifie précisément la délocalisation?",
+        shortAnswer: "Le déplacement de la production vers un autre pays, pas simplement «aller à l'étranger».",
+        answer: "Un terme économique précis, distinct du voyage ou de l'expatriation personnelle.",
+        say: "La délocalisation a entraîné la fermeture de plusieurs usines.",
+        tags: ["b2-mobility-globalization"],
+      },
+      {
+        slug: "fr-b2-108-tourisme-masse",
+        cardType: "grammar",
+        prompt: "En quoi le tourisme de masse diffère-t-il du tourisme en général?",
+        shortAnswer: "Il implique une échelle importante avec des effets spécifiques: saturation, dégradation environnementale.",
+        answer: "Le terme n'est pas simplement synonyme de «tourisme» — il désigne un phénomène de grande ampleur.",
+        say: "Le tourisme de masse menace parfois le patrimoine naturel.",
+        tags: ["b2-mobility-globalization"],
+      },
+      {
+        slug: "fr-b2-108-ville-de-demain",
+        cardType: "grammar",
+        prompt: "Quels enjeux la ville de demain doit-elle concilier?",
+        shortAnswer: "Mobilité durable, numérisation des services, gestion des ressources (eau, énergie).",
+        answer: "Ces concepts reviennent fréquemment dans les discussions sur l'urbanisme futur.",
+        say: "La ville de demain devra concilier mobilité durable et gestion des ressources.",
+        tags: ["b2-mobility-globalization"],
+      },
+    ],
+  },
 ];
