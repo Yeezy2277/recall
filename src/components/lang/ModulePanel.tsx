@@ -79,6 +79,7 @@ function AuditForm({ module: m, score, disabled }: { module: LangModule; score: 
   const [value, setValue] = useState("");
   const [error, setError] = useState<string | null>(null);
   const P = useT().lang.panel;
+  const A = useT().lang.assess;
 
   function submit(e: FormEvent) {
     e.preventDefault();
@@ -106,26 +107,29 @@ function AuditForm({ module: m, score, disabled }: { module: LangModule; score: 
           <strong>{score}%</strong>, {score >= AUDIT_STRONG ? P.strong : score >= AUDIT_PASS ? P.passedRepair : P.notPassed}
         </p>
       )}
-      <form className="audit-form" onSubmit={submit} noValidate>
-        <label htmlFor={id}>{P.scoreLabel}</label>
-        <input
-          id={id}
-          inputMode="numeric"
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          disabled={disabled}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={error ? `${id}-err` : undefined}
-        />
-        <button type="submit" className="btn btn--primary" disabled={disabled}>
-          {P.saveScore}
-        </button>
-      </form>
-      {error && (
-        <p id={`${id}-err`} role="alert" className="form-error">
-          {error}
-        </p>
-      )}
+      <details className="mpanel__manual">
+        <summary>{A.manual}</summary>
+        <form className="audit-form" onSubmit={submit} noValidate>
+          <label htmlFor={id}>{P.scoreLabel}</label>
+          <input
+            id={id}
+            inputMode="numeric"
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+            disabled={disabled}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? `${id}-err` : undefined}
+          />
+          <button type="submit" className="btn btn--primary" disabled={disabled}>
+            {P.saveScore}
+          </button>
+        </form>
+        {error && (
+          <p id={`${id}-err`} role="alert" className="form-error">
+            {error}
+          </p>
+        )}
+      </details>
     </>
   );
 }
@@ -141,6 +145,7 @@ function ExamForm({ module: m, exam, track, state, disabled }: { module: LangMod
   const [weak, setWeak] = useState<string[]>([]);
   const t = useT();
   const P = t.lang.panel;
+  const A = t.lang.assess;
   const skill = (s: string) => t.lang.skillGloss[s] ?? skillLabel(track, s);
 
   function submit(e: FormEvent) {
@@ -166,8 +171,7 @@ function ExamForm({ module: m, exam, track, state, disabled }: { module: LangMod
         {P.run}
         <code>{commandFor(m)}</code>
         {P.inClaude}
-        {P.examRun} {P.pass(rule)}{" "}
-        {exam.final ? P.closesTrack(exam.certifies ?? track.title) : exam.certifies ? P.opensLevel(exam.certifies) : P.opensBlock}
+        {P.examRun} {P.pass(rule)} {exam.final ? P.closesTrack(exam.certifies ?? track.title) : exam.certifies ? P.opensLevel(exam.certifies) : P.opensBlock}
       </p>
       {state?.score != null && (
         <p className="mpanel__score" aria-live="polite">
@@ -176,35 +180,38 @@ function ExamForm({ module: m, exam, track, state, disabled }: { module: LangMod
           {!passed && weak.length > 0 && P.belowFloor(weak.map(skill).join(", "))}
         </p>
       )}
-      <form className="exam-form" onSubmit={submit} noValidate aria-describedby={error ? `${id}-err` : undefined}>
-        <fieldset disabled={disabled}>
-          <legend className="sr-only">{P.perPart}</legend>
-          <div className="exam-form__parts">
-            {exam.parts.map((p, i) => (
-              <label key={p} className="exam-form__part">
-                <span title={skill(p)}>
-                  {p} <span className="exam-form__max">/ {exam.partMax}</span>
-                </span>
-                <input
-                  inputMode="numeric"
-                  value={values[i]}
-                  aria-label={P.outOf(skill(p), exam.partMax)}
-                  aria-invalid={error && (values[i] ?? "").trim() === "" ? true : undefined}
-                  onChange={(e) => setValues((cur) => cur.map((x, j) => (j === i ? e.target.value : x)))}
-                />
-              </label>
-            ))}
-          </div>
-          <button type="submit" className="btn btn--primary">
-            {P.saveResult}
-          </button>
-        </fieldset>
-      </form>
-      {error && (
-        <p id={`${id}-err`} role="alert" className="form-error">
-          {error}
-        </p>
-      )}
+      <details className="mpanel__manual">
+        <summary>{A.manual}</summary>
+        <form className="exam-form" onSubmit={submit} noValidate aria-describedby={error ? `${id}-err` : undefined}>
+          <fieldset disabled={disabled}>
+            <legend className="sr-only">{P.perPart}</legend>
+            <div className="exam-form__parts">
+              {exam.parts.map((p, i) => (
+                <label key={p} className="exam-form__part">
+                  <span title={skill(p)}>
+                    {p} <span className="exam-form__max">/ {exam.partMax}</span>
+                  </span>
+                  <input
+                    inputMode="numeric"
+                    value={values[i]}
+                    aria-label={P.outOf(skill(p), exam.partMax)}
+                    aria-invalid={error && (values[i] ?? "").trim() === "" ? true : undefined}
+                    onChange={(e) => setValues((cur) => cur.map((x, j) => (j === i ? e.target.value : x)))}
+                  />
+                </label>
+              ))}
+            </div>
+            <button type="submit" className="btn btn--primary">
+              {P.saveResult}
+            </button>
+          </fieldset>
+        </form>
+        {error && (
+          <p id={`${id}-err`} role="alert" className="form-error">
+            {error}
+          </p>
+        )}
+      </details>
     </>
   );
 }

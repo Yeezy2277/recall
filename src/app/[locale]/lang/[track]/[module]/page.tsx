@@ -8,6 +8,9 @@ import { cheatsheet, media, mediaProtocol, trackById } from "@/lib/languages";
 import { ModulePanel } from "@/components/lang/ModulePanel";
 import { CopyCommand } from "@/components/lang/CopyCommand";
 import { LessonPanel, type LessonView } from "@/components/lang/LessonPanel";
+import { AssessPanel, type AttemptView } from "@/components/lang/AssessPanel";
+import { publicAttempt, type Attempt } from "@/core/assess";
+import { assessState } from "@/lib/assess";
 import { Markdown } from "@/components/Markdown";
 import { serverEnv } from "@/lib/env";
 import { lessonState, type ShownLesson } from "@/lib/tutor";
@@ -44,6 +47,34 @@ function lessonView(s: ShownLesson): LessonView {
   };
 }
 
+/** The paper with keys stripped from unmarked parts, markdown rendered here. */
+function attemptView(a: Attempt): AttemptView {
+  const { paper, ...rest } = publicAttempt(a);
+  return {
+    ...rest,
+    title: paper.title,
+    sections: paper.sections.map((s) => ({
+      part: s.part,
+      title: s.title,
+      minutes: s.minutes,
+      instructions: <Markdown>{s.instructions}</Markdown>,
+      texts: s.texts.map((x) => ({ label: x.label, body: <Markdown>{x.body}</Markdown> })),
+      recordings: s.recordings,
+      items: s.items.map((it) => ({
+        kind: it.kind,
+        points: it.points,
+        options: it.options,
+        minWords: it.minWords,
+        maxWords: it.maxWords,
+        criteria: it.criteria,
+        prompt: <Markdown>{it.prompt}</Markdown>,
+        key: it.key === null ? null : <Markdown>{it.key}</Markdown>,
+        answer: it.answer,
+      })),
+    })),
+  };
+}
+
 export default async function ModulePage({ params }: Params) {
   const r = await resolve(params);
   if (!r) notFound();
@@ -58,7 +89,7 @@ export default async function ModulePage({ params }: Params) {
   const sections = cheatsheet.filter((s) => s.tracks.includes(track.id));
   const { prev, next } = siblings(track, m.id);
   const cmd = commandFor(m);
-  const ls = m.kind === "module" ? await lessonState(m.id) : null;
+  const [ls, as] = await Promise.all([m.kind === "module" ? lessonState(m.id) : null, m.kind !== "module" ? assessState(m.id) : null]);
 
   return (
     <div className={`page page--narrow band--${track.id}`}>
@@ -121,9 +152,20 @@ export default async function ModulePage({ params }: Params) {
           videoTopic={`${m.title} ${m.level}`}
         />
       ) : (
-        <div className="section">
-          <CopyCommand command={cmd} label={m.kind === "exam" ? L.runExam : L.runCheckpoint} />
-        </div>
+        <>
+          <AssessPanel
+            module={m}
+            track={track}
+            claude={Boolean(serverEnv().anthropicKey)}
+            database={as?.database ?? false}
+            failed={Boolean(as?.error)}
+            attempt={as?.attempt ? attemptView(as.attempt) : null}
+          />
+          <div className="section">
+            <p className="eyebrow">{t.lang.assess.cli}</p>
+            <CopyCommand command={cmd} label={m.kind === "exam" ? L.runExam : L.runCheckpoint} />
+          </div>
+        </>
       )}
 
       {m.kind === "module" && (

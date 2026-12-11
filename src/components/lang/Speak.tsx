@@ -3,11 +3,9 @@
 import { useSyncExternalStore } from "react";
 import type { LangDomain } from "@/core/content";
 import { useT } from "@/i18n/client";
-
-const VOICE_LANG: Record<LangDomain, string> = { en: "en-US", fr: "fr-FR", de: "de-DE" };
+import { VOICE_LANG, canSpeak, speak } from "@/lib/speech";
 
 const noop = () => () => {};
-const supported = () => typeof window !== "undefined" && "speechSynthesis" in window;
 
 /**
  * Reads the card's phrase with the browser's own speech synthesis: no network,
@@ -15,20 +13,11 @@ const supported = () => typeof window !== "undefined" && "speechSynthesis" in wi
  * Hidden where the browser has no voices API.
  */
 export function Speak({ text, lang }: { text: string; lang: LangDomain }) {
-  const ok = useSyncExternalStore(noop, supported, () => false);
+  const ok = useSyncExternalStore(noop, canSpeak, () => false);
   const S = useT().lang.speak;
   if (!ok) return null;
 
-  function say(rate: number) {
-    const synth = window.speechSynthesis;
-    synth.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = VOICE_LANG[lang];
-    const voice = synth.getVoices().find((v) => v.lang.replace("_", "-").startsWith(VOICE_LANG[lang]));
-    if (voice) u.voice = voice;
-    u.rate = rate;
-    synth.speak(u);
-  }
+  const say = (rate: number) => speak([{ text }], lang, rate);
 
   return (
     <div className="speak" role="group" aria-label={S.group}>

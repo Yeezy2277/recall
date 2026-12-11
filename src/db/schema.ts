@@ -1,4 +1,5 @@
-import { bigint, index, integer, jsonb, pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { bigint, index, integer, jsonb, pgTable, serial, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
 
 /**
  * Review progress, one row per card the user has studied. Times are epoch
@@ -81,3 +82,29 @@ export const languagePractice = pgTable("language_practice", {
   graded: text("graded").notNull(),
   at: ms("at").notNull(),
 });
+
+/**
+ * Checkpoint and mock-exam attempts taken in the app (core/assess Attempt):
+ * the paper Claude set, the answers as they are typed, and each part's marks.
+ * At most one open attempt per module, so a paper is set once per attempt.
+ */
+export const languageAttempts = pgTable(
+  "language_attempts",
+  {
+    id: serial("id").primaryKey(),
+    moduleId: text("module_id").notNull(),
+    paper: jsonb("paper").notNull(),
+    answers: jsonb("answers").notNull(),
+    plays: jsonb("plays").notNull(),
+    revealed: jsonb("revealed").notNull(),
+    results: jsonb("results").notNull(),
+    /** open | done | abandoned */
+    status: text("status").notNull(),
+    score: integer("score"),
+    model: text("model").notNull(),
+    createdAt: ms("created_at").notNull(),
+    updatedAt: ms("updated_at").notNull(),
+    finishedAt: ms("finished_at"),
+  },
+  (t) => [index("language_attempts_module").on(t.moduleId, t.createdAt), uniqueIndex("language_attempts_open").on(t.moduleId).where(sql`status = 'open'`)],
+);
