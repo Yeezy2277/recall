@@ -2633,4 +2633,888 @@ Désigne un modèle économique où la collecte massive de données personnelles
       },
     ],
   },
+  // ------------------------------------------------------------------ FR-C1-134
+  {
+    moduleId: "FR-C1-134",
+    goal: "Discuter de la langue, de la culture et de l'identité dans le monde francophone.",
+    body: `## La francophonie: bien plus que la France
+
+La **francophonie** désigne l'ensemble des locuteurs et pays où le français a un statut officiel ou culturel important: Québec, Belgique, Suisse, de nombreux pays d'Afrique subsaharienne et du Maghreb, où le français coexiste souvent avec des langues locales.
+
+## La politique linguistique: un enjeu identitaire
+
+Certains pays francophones débattent du statut du français face aux langues locales (politique d'enseignement, langue officielle unique ou plurilinguisme reconnu) — un enjeu lié à l'identité nationale et à l'héritage colonial pour certains pays.
+
+## Les langues régionales de France
+
+La France compte aussi des langues régionales historiques (breton, occitan, basque, alsacien, créole) dont le statut et la transmission font débat face à la politique linguistique centralisatrice traditionnelle.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| la francophonie, le plurilinguisme | the French-speaking world, multilingualism |
+| les langues régionales | regional languages |`,
+    traps: `- **la francophonie ne se limite pas à la France** — c'est un ensemble international de locuteurs et de pays, avec des réalités linguistiques et culturelles très diverses.
+- **le statut du français dans certains pays africains est lié à l'héritage colonial**, un sujet sensible à traiter avec nuance.
+- **les langues régionales de France ne sont pas de simples dialectes du français** — ce sont souvent des langues distinctes avec leur propre histoire.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez l'étendue de la francophonie: Québec, Belgique, Sénégal, Vietnam (historiquement).",
+        reference: "Tous font partie de la francophonie à des degrés divers, bien au-delà de la seule France.",
+        points: ["compréhension de l'étendue internationale de la francophonie"],
+      },
+      {
+        kind: "transform",
+        prompt: "Nuancez cette affirmation: «Le français est juste la langue de la France.»",
+        reference: "*Le français est la langue officielle ou culturelle de nombreux pays à travers le monde, formant ce qu'on appelle la francophonie.*",
+        points: ["nuance correcte sur l'étendue internationale du français"],
+      },
+      {
+        kind: "produce",
+        prompt: "Discutez en 2-3 phrases du débat sur le statut des langues régionales en France.",
+        reference: "Par exemple: *Les langues régionales comme le breton ou l'occitan ont longtemps été marginalisées par la politique linguistique centralisatrice. Aujourd'hui, leur transmission et leur reconnaissance restent un sujet de débat.*",
+        points: ["discussion nuancée du débat sur les langues régionales"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «La francophonie regroupe des pays très divers sur le plan culturel et linguistique.»",
+        reference: "*La francophonie regroupe des pays très divers sur le plan culturel et linguistique.*",
+        points: ["la francophonie"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et discutez de l'enjeu identitaire lié à la politique linguistique dans un pays francophone.",
+        reference: "Par exemple: *Dans certains pays, le choix entre français et langues locales comme langue d'enseignement touche directement à l'identité nationale.*",
+        points: ["discussion claire d'un enjeu identitaire lié à la langue"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-c1-134-francophonie-scope",
+        cardType: "grammar",
+        prompt: "Que désigne la francophonie?",
+        shortAnswer: "L'ensemble des locuteurs et pays où le français a un statut officiel ou culturel important, bien au-delà de la France.",
+        answer: "Québec, Belgique, Suisse, de nombreux pays d'Afrique et du Maghreb en font partie.",
+        say: "La francophonie regroupe des pays très divers.",
+        tags: ["c1-language-identity"],
+      },
+      {
+        slug: "fr-c1-134-colonial-heritage",
+        cardType: "grammar",
+        prompt: "Pourquoi le statut du français dans certains pays africains est-il un sujet sensible?",
+        shortAnswer: "Il est lié à l'héritage colonial et au débat sur la place des langues locales face au français.",
+        answer: "Un sujet nécessitant nuance et prudence dans le traitement.",
+        say: "Le statut du français est lié à l'histoire coloniale dans certains pays.",
+        tags: ["c1-language-identity"],
+      },
+      {
+        slug: "fr-c1-134-regional-languages",
+        cardType: "grammar",
+        prompt: "Les langues régionales de France sont-elles de simples dialectes du français?",
+        shortAnswer: "Non — ce sont souvent des langues distinctes (breton, occitan, basque) avec leur propre histoire.",
+        answer: "Leur statut et transmission font débat face à la politique linguistique centralisatrice.",
+        say: "Le breton, l'occitan, le basque sont des langues distinctes.",
+        tags: ["c1-language-identity"],
+      },
+      {
+        slug: "fr-c1-134-plurilingualism-debate",
+        cardType: "grammar",
+        prompt: "Quel débat touche la politique linguistique de certains pays francophones?",
+        shortAnswer: "Le statut du français face aux langues locales: langue officielle unique ou plurilinguisme reconnu.",
+        answer: "Un enjeu identitaire majeur dans de nombreux pays francophones.",
+        say: "Le débat entre langue officielle unique et plurilinguisme reconnu.",
+        tags: ["c1-language-identity"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-C1-135
+  {
+    moduleId: "FR-C1-135",
+    goal: "Lire des textes sur le droit et les institutions, et comprendre le fonctionnement des décisions européennes en grandes lignes.",
+    body: `## Vocabulaire juridique de base
+
+| Mot | Sens |
+|---|---|
+| **une loi, un décret** | a law, a decree |
+| **la jurisprudence** | case law |
+| **ratifier un traité** | to ratify a treaty |
+| **une directive européenne** | an EU directive |
+
+## Comment les décisions européennes sont prises (en grandes lignes)
+
+La **Commission européenne** propose une législation; le **Parlement européen** et le **Conseil de l'UE** (représentant les gouvernements nationaux) doivent l'adopter ensemble (procédure de codécision la plus fréquente); une **directive** doit ensuite être transposée dans le droit national de chaque État membre.
+
+## Loi, décret, directive: des niveaux différents
+
+Une **loi** est votée par le Parlement national; un **décret** est pris par le gouvernement pour appliquer une loi; une **directive européenne** fixe un objectif que chaque pays doit atteindre selon ses propres moyens législatifs.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| la jurisprudence, ratifier | case law, to ratify |
+| une directive européenne | an EU directive |`,
+    traps: `- **une directive européenne n'est pas directement applicable** — elle doit être transposée dans le droit national de chaque pays, contrairement à un règlement européen.
+- **loi et décret ne sont pas pris par la même institution** — loi (Parlement), décret (gouvernement) — ne pas les confondre.
+- **la procédure de codécision implique deux institutions** (Parlement et Conseil), pas une seule décision unilatérale.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez le niveau: *une loi, un décret, une directive européenne.*",
+        reference: "votée par le Parlement national, prise par le gouvernement, fixant un objectif européen à transposer.",
+        points: ["compréhension des différents niveaux juridiques"],
+      },
+      {
+        kind: "transform",
+        prompt: "Expliquez la différence entre une directive et un règlement européen.",
+        reference: "*Une directive fixe un objectif que chaque pays transpose dans son droit national, tandis qu'un règlement est directement applicable sans transposition.*",
+        points: ["explication correcte de la différence directive/règlement"],
+      },
+      {
+        kind: "produce",
+        prompt: "Décrivez en 2-3 phrases le processus de codécision européenne.",
+        reference: "Par exemple: *La Commission européenne propose une législation. Le Parlement européen et le Conseil de l'UE doivent ensuite l'adopter ensemble pour qu'elle entre en vigueur.*",
+        points: ["description correcte du processus de codécision"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Cette directive européenne doit être transposée dans le droit national de chaque pays membre.»",
+        reference: "*Cette directive européenne doit être transposée dans le droit national de chaque pays membre.*",
+        points: ["une directive européenne, transposer"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et expliquez la différence entre une loi et un décret.",
+        reference: "Par exemple: *Une loi est votée par le Parlement, tandis qu'un décret est pris par le gouvernement pour l'appliquer.*",
+        points: ["explication claire de la différence entre loi et décret"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-c1-135-loi-vs-decret",
+        cardType: "grammar",
+        prompt: "Quelle est la différence entre une loi et un décret?",
+        shortAnswer: "Une loi est votée par le Parlement national; un décret est pris par le gouvernement pour l'appliquer.",
+        answer: "Deux institutions différentes, deux niveaux de la hiérarchie des normes.",
+        say: "Une loi est votée par le Parlement; un décret est pris par le gouvernement.",
+        tags: ["c1-law-institutions"],
+      },
+      {
+        slug: "fr-c1-135-directive-vs-reglement",
+        cardType: "grammar",
+        prompt: "Quelle est la différence entre une directive et un règlement européen?",
+        shortAnswer: "La directive fixe un objectif à transposer dans le droit national; le règlement est directement applicable.",
+        answer: "Une nuance juridique importante dans le fonctionnement de l'Union européenne.",
+        say: "Une directive doit être transposée; un règlement est directement applicable.",
+        tags: ["c1-law-institutions"],
+      },
+      {
+        slug: "fr-c1-135-codecision",
+        cardType: "grammar",
+        prompt: "Comment fonctionne la procédure de codécision européenne en grandes lignes?",
+        shortAnswer: "La Commission propose, le Parlement européen et le Conseil de l'UE doivent adopter ensemble la législation.",
+        answer: "Deux institutions, pas une décision unilatérale d'une seule d'entre elles.",
+        say: "La Commission propose, le Parlement et le Conseil adoptent ensemble.",
+        tags: ["c1-law-institutions"],
+      },
+      {
+        slug: "fr-c1-135-jurisprudence",
+        cardType: "grammar",
+        prompt: "Que signifie la jurisprudence?",
+        shortAnswer: "L'ensemble des décisions de justice qui créent un précédent ou une interprétation du droit (case law).",
+        answer: "Un concept juridique central dans les systèmes de droit s'appuyant sur les décisions passées.",
+        say: "La jurisprudence guide l'interprétation des lois.",
+        tags: ["c1-law-institutions"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-C1-136
+  {
+    moduleId: "FR-C1-136",
+    goal: "Discuter de questions éthiques en médecine et en science au niveau C1.",
+    body: `## Vocabulaire de la santé, de l'éthique et de la bioéthique
+
+| Mot | Sens |
+|---|---|
+| **le consentement éclairé** | informed consent |
+| **l'acharnement thérapeutique** | aggressive/futile medical treatment |
+| **l'euthanasie, les soins palliatifs** | euthanasia, palliative care |
+| **la procréation médicalement assistée (PMA)** | medically assisted reproduction |
+
+## Le débat sur la fin de vie
+
+*L'euthanasie pose une tension entre le respect de l'autonomie du patient et la protection de la vie humaine, un principe fondamental du droit.* Ce débat varie fortement selon les pays et leurs traditions juridiques/religieuses.
+
+## Peser les arguments éthiques avec nuance
+
+*Si le progrès médical permet de prolonger la vie, il soulève aussi la question de savoir jusqu'où il est légitime d'intervenir, notamment en cas d'acharnement thérapeutique.*
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| le consentement éclairé, l'euthanasie | informed consent, euthanasia |
+| l'acharnement thérapeutique | aggressive/futile treatment |`,
+    traps: `- **les débats bioéthiques varient fortement selon les pays** — ne pas présenter une position comme universellement acceptée.
+- **l'acharnement thérapeutique désigne un traitement jugé disproportionné ou inutile**, pas simplement «beaucoup de traitement».
+- **le consentement éclairé implique une information complète et compréhensible**, pas seulement une signature formelle.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez le sujet: *le consentement éclairé, l'euthanasie, l'acharnement thérapeutique.*",
+        reference: "informed consent, euthanasia, aggressive/futile treatment.",
+        points: ["compréhension du vocabulaire bioéthique"],
+      },
+      {
+        kind: "transform",
+        prompt: "Nuancez cette affirmation: «L'euthanasie devrait être autorisée partout.»",
+        reference: "*L'euthanasie pose une tension entre l'autonomie du patient et la protection de la vie, et les positions varient fortement selon les pays et leurs traditions.*",
+        points: ["nuance correcte sur un sujet bioéthique sensible"],
+      },
+      {
+        kind: "produce",
+        prompt: "Présentez en 2-3 phrases le dilemme de l'acharnement thérapeutique.",
+        reference: "Par exemple: *Le progrès médical permet de prolonger la vie, mais cela soulève la question de savoir jusqu'où il est légitime d'intervenir quand les traitements deviennent disproportionnés.*",
+        points: ["présentation nuancée du dilemme éthique"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Le consentement éclairé est essentiel avant toute intervention médicale.»",
+        reference: "*Le consentement éclairé est essentiel avant toute intervention médicale.*",
+        points: ["le consentement éclairé"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et discutez d'un dilemme bioéthique avec nuance.",
+        reference: "Par exemple: *La procréation médicalement assistée soulève des questions éthiques complexes sur les limites de l'intervention médicale dans la reproduction.*",
+        points: ["discussion nuancée d'un enjeu bioéthique"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-c1-136-euthanasia-tension",
+        cardType: "grammar",
+        prompt: "Quelle tension le débat sur l'euthanasie soulève-t-il?",
+        shortAnswer: "Entre le respect de l'autonomie du patient et la protection de la vie humaine.",
+        answer: "Un débat qui varie fortement selon les pays et leurs traditions juridiques/religieuses.",
+        say: "L'euthanasie pose une tension entre autonomie et protection de la vie.",
+        tags: ["c1-bioethics"],
+      },
+      {
+        slug: "fr-c1-136-acharnement-therapeutique",
+        cardType: "grammar",
+        prompt: "Que signifie l'acharnement thérapeutique?",
+        shortAnswer: "Un traitement médical jugé disproportionné ou inutile par rapport au bénéfice attendu, pas simplement «beaucoup de traitement».",
+        answer: "Un concept précis dans le débat sur la fin de vie et les soins palliatifs.",
+        say: "L'acharnement thérapeutique pose des questions sur les limites de l'intervention médicale.",
+        tags: ["c1-bioethics"],
+      },
+      {
+        slug: "fr-c1-136-informed-consent",
+        cardType: "grammar",
+        prompt: "Qu'implique réellement le consentement éclairé?",
+        shortAnswer: "Une information complète et compréhensible pour le patient, pas seulement une signature formelle.",
+        answer: "Un principe éthique central en médecine, qui dépasse la simple formalité administrative.",
+        say: "Le consentement éclairé est essentiel avant toute intervention médicale.",
+        tags: ["c1-bioethics"],
+      },
+      {
+        slug: "fr-c1-136-country-variation",
+        cardType: "grammar",
+        prompt: "Les débats bioéthiques sont-ils identiques dans tous les pays?",
+        shortAnswer: "Non — ils varient fortement selon les traditions juridiques, religieuses et culturelles de chaque pays.",
+        answer: "Ne pas présenter une position comme universellement acceptée sur ces sujets sensibles.",
+        say: "Les positions sur l'euthanasie varient selon les pays.",
+        tags: ["c1-bioethics"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-C1-39
+  {
+    moduleId: "FR-C1-39",
+    goal: "Présenter un exposé académique de 10 minutes à partir d'un dossier: plan, transitions, minutage.",
+    body: `## La structure de l'exposé académique
+
+1. **Introduction**: présenter le sujet, la problématique tirée du dossier, et annoncer le plan.
+2. **Développement**: 2-3 parties, chacune développant un aspect de la problématique avec des éléments tirés du dossier.
+3. **Conclusion**: synthétiser et, éventuellement, ouvrir une perspective.
+
+## Les transitions entre parties
+
+*Après avoir examiné [partie 1], il convient à présent de s'interroger sur [partie 2].* Les transitions explicites aident l'auditoire à suivre la structure de l'exposé oral, contrairement à l'écrit où les sous-titres peuvent suffire.
+
+## Gérer le minutage de 10 minutes
+
+Répartir le temps: introduction (1-2 min), chaque partie du développement (3-4 min), conclusion (1-2 min) — s'entraîner à voix haute pour calibrer son débit et ne pas dépasser le temps imparti.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| le dossier, les transitions | the document set, transitions |
+| le minutage | the timing |`,
+    traps: `- **les transitions explicites sont essentielles à l'oral**, contrairement à l'écrit où la structure visuelle (paragraphes, titres) peut suffire.
+- **s'entraîner à voix haute est indispensable pour calibrer le minutage** — une estimation mentale seule est souvent imprécise.
+- **l'exposé doit s'appuyer sur le dossier fourni**, pas seulement sur des connaissances générales du candidat.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez la fonction: «Après avoir examiné les causes économiques, il convient à présent de s'interroger sur les conséquences sociales.»",
+        reference: "Transition explicite entre deux parties de l'exposé.",
+        points: ["reconnaissance d'une transition explicite"],
+      },
+      {
+        kind: "transform",
+        prompt: "Répartissez les 10 minutes de l'exposé en parties avec leur durée approximative.",
+        reference: "*Introduction (1-2 min), partie 1 (3-4 min), partie 2 (3-4 min), conclusion (1-2 min).*",
+        points: ["répartition réaliste du temps de l'exposé"],
+      },
+      {
+        kind: "produce",
+        prompt: "Écrivez une transition entre deux parties d'un exposé sur un sujet de votre choix.",
+        reference: "Par exemple: *Après avoir analysé les avantages du télétravail, examinons à présent ses limites.*",
+        points: ["construction correcte d'une transition explicite"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Il faut s'entraîner à voix haute pour respecter le minutage de l'exposé.»",
+        reference: "*Il faut s'entraîner à voix haute pour respecter le minutage de l'exposé.*",
+        points: ["le minutage"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et présentez l'introduction d'un exposé académique de 10 minutes.",
+        reference: "Par exemple: *Nous allons aujourd'hui examiner la question suivante: comment concilier innovation technologique et protection des données personnelles? Je présenterai d'abord les enjeux, puis les solutions possibles.*",
+        points: ["introduction claire annonçant le plan"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-c1-39-expose-structure",
+        cardType: "grammar",
+        prompt: "Quelle est la structure de l'exposé académique de 10 minutes?",
+        shortAnswer: "Introduction (sujet, problématique, plan), développement en 2-3 parties, conclusion (synthèse, perspective).",
+        answer: "Une structure claire aide l'auditoire à suivre l'exposé oral.",
+        say: "Introduction, développement, conclusion.",
+        tags: ["c1-expose"],
+      },
+      {
+        slug: "fr-c1-39-explicit-transitions",
+        cardType: "grammar",
+        prompt: "Pourquoi les transitions explicites sont-elles essentielles à l'oral?",
+        shortAnswer: "Contrairement à l'écrit où la structure visuelle suffit, l'auditoire a besoin d'un repère verbal clair pour suivre.",
+        answer: "Après avoir examiné X, il convient à présent de s'interroger sur Y.",
+        say: "Après avoir examiné les causes, examinons les conséquences.",
+        tags: ["c1-expose"],
+      },
+      {
+        slug: "fr-c1-39-timing-practice",
+        cardType: "grammar",
+        prompt: "Comment calibrer le minutage d'un exposé de 10 minutes?",
+        shortAnswer: "S'entraîner à voix haute — une estimation mentale seule est souvent imprécise.",
+        answer: "Répartir le temps entre introduction, parties du développement et conclusion.",
+        say: "Je m'entraîne à voix haute pour respecter le temps imparti.",
+        tags: ["c1-expose"],
+      },
+      {
+        slug: "fr-c1-39-dossier-based",
+        cardType: "grammar",
+        prompt: "L'exposé doit-il s'appuyer uniquement sur les connaissances générales du candidat?",
+        shortAnswer: "Non — il doit s'appuyer sur les documents du dossier fourni par l'examen.",
+        answer: "Les connaissances générales peuvent enrichir, mais le dossier reste la base de l'exposé.",
+        say: "L'exposé s'appuie sur les documents du dossier.",
+        tags: ["c1-expose"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-C1-128
+  {
+    moduleId: "FR-C1-128",
+    goal: "Préparer et présenter une problématique à partir d'un dossier en 60 minutes, en annonçant le plan et en respectant le temps.",
+    body: `## Les 60 minutes de préparation: une méthode
+
+1. **Lecture rapide du dossier** (10-15 min): identifier le thème général et les documents disponibles.
+2. **Lecture approfondie** (20-25 min): noter les idées clés de chaque document, repérer les convergences/divergences.
+3. **Construction de la problématique et du plan** (15-20 min): formuler la problématique, choisir le type de plan, organiser les idées.
+4. **Révision et minutage** (5-10 min): relire le plan, vérifier la cohérence, estimer le temps de chaque partie.
+
+## Annoncer clairement le plan en introduction
+
+*Pour répondre à cette problématique, nous verrons d'abord [partie 1], puis [partie 2].* Cette annonce explicite oriente l'auditoire (et l'examinateur) dès le début.
+
+## Respecter le temps sous pression d'examen
+
+La pression du temps limité peut pousser à improviser sans plan solide — mieux vaut consacrer suffisamment de temps à la préparation (étape 3) plutôt que de se précipiter vers la présentation sans structure claire.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| la préparation de 60 minutes | the 60-minute preparation |
+| annoncer le plan | to announce the outline |`,
+    traps: `- **se précipiter sans construire une problématique solide** mène souvent à un exposé décousu malgré une bonne connaissance du sujet.
+- **annoncer le plan en introduction n'est pas optionnel** — c'est attendu par les examinateurs et aide à structurer la présentation.
+- **les 60 minutes doivent être réparties méthodiquement**, pas consacrées entièrement à la lecture sans laisser de temps pour construire le plan.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez l'étape manquante dans cette préparation: lecture du dossier, lecture approfondie, puis directement la présentation.",
+        reference: "Manque l'étape de construction de la problématique et du plan — risque d'un exposé décousu.",
+        points: ["reconnaissance d'une étape essentielle omise"],
+      },
+      {
+        kind: "transform",
+        prompt: "Annoncez le plan pour un exposé sur les avantages et inconvénients du télétravail.",
+        reference: "*Pour répondre à cette problématique, nous verrons d'abord les avantages du télétravail, puis ses limites.*",
+        points: ["annonce claire et correcte du plan"],
+      },
+      {
+        kind: "produce",
+        prompt: "Répartissez les 60 minutes de préparation en étapes avec leur durée approximative.",
+        reference: "Par exemple: *Lecture rapide (10-15 min), lecture approfondie (20-25 min), construction de la problématique et du plan (15-20 min), révision (5-10 min).*",
+        points: ["répartition méthodique du temps de préparation"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Il est essentiel d'annoncer clairement son plan dès l'introduction.»",
+        reference: "*Il est essentiel d'annoncer clairement son plan dès l'introduction.*",
+        points: ["annoncer le plan"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et présentez votre méthode de préparation en 60 minutes.",
+        reference: "Par exemple: *Je commence par une lecture rapide du dossier, puis j'approfondis ma lecture, avant de construire ma problématique et mon plan.*",
+        points: ["présentation claire de la méthode de préparation"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-c1-128-60min-method",
+        cardType: "grammar",
+        prompt: "Quelle méthode structurer les 60 minutes de préparation du dossier au DALF C1?",
+        shortAnswer: "Lecture rapide, lecture approfondie, construction de la problématique et du plan, révision et minutage.",
+        answer: "Une répartition méthodique évite de se précipiter sans structure solide.",
+        say: "Lecture rapide, lecture approfondie, construction du plan, révision.",
+        tags: ["c1-expose"],
+      },
+      {
+        slug: "fr-c1-128-announce-plan",
+        cardType: "grammar",
+        prompt: "Pourquoi annoncer le plan en introduction n'est-il pas optionnel?",
+        shortAnswer: "C'est attendu par les examinateurs et aide l'auditoire à suivre la structure de la présentation.",
+        answer: "Pour répondre à cette problématique, nous verrons d'abord..., puis...",
+        say: "Pour répondre à cette problématique, nous verrons d'abord les avantages, puis les limites.",
+        tags: ["c1-expose"],
+      },
+      {
+        slug: "fr-c1-128-plan-before-presenting",
+        cardType: "grammar",
+        prompt: "Que risque-t-on en se précipitant vers la présentation sans plan solide?",
+        shortAnswer: "Un exposé décousu, même avec une bonne connaissance du sujet et du dossier.",
+        answer: "Mieux vaut consacrer suffisamment de temps à la construction du plan.",
+        say: "Je prends le temps de construire un plan solide avant de présenter.",
+        tags: ["c1-expose"],
+      },
+      {
+        slug: "fr-c1-128-time-pressure",
+        cardType: "grammar",
+        prompt: "Comment gérer la pression du temps limité pendant la préparation?",
+        shortAnswer: "En répartissant méthodiquement les 60 minutes entre les étapes, sans sacrifier la construction du plan.",
+        answer: "La pression ne doit pas pousser à improviser sans structure.",
+        say: "Je répartis mon temps méthodiquement entre les étapes de préparation.",
+        tags: ["c1-expose"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-C1-141
+  {
+    moduleId: "FR-C1-141",
+    goal: "Interrompre, concéder, orienter une discussion, et maintenir sa position sous objections.",
+    body: `## Interrompre poliment mais fermement
+
+*Permettez-moi de vous interrompre un instant... Si je peux me permettre d'ajouter un point ici...* Ces formules permettent d'intervenir dans une discussion animée sans paraître impoli.
+
+## Concéder pour mieux orienter la discussion
+
+*Je vous accorde ce point, mais il me semble que nous devrions aussi considérer...* Concéder un point partiel permet de rediriger la discussion vers un aspect que l'on juge important, sans paraître fermé à l'argument de l'autre.
+
+## Tenir sa position sous une série d'objections
+
+Face à plusieurs objections successives, il faut distinguer celles qui méritent une révision de sa position et celles qui peuvent être nuancées sans l'abandonner: *Ces objections méritent d'être prises en compte, mais elles ne remettent pas fondamentalement en cause ma position initiale.*
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| permettez-moi de vous interrompre | allow me to interrupt you |
+| je vous accorde ce point | I'll grant you that point |`,
+    traps: `- **interrompre sans formule de politesse peut paraître agressif** dans une discussion formelle — toujours utiliser une formule d'introduction.
+- **concéder un point partiel ne signifie pas abandonner sa position globale** — c'est un outil rhétorique pour orienter, pas pour capituler.
+- **toutes les objections ne méritent pas une révision complète de sa position** — distinguer celles qui sont substantielles de celles qui sont mineures.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez la fonction: «Permettez-moi de vous interrompre un instant...» «Je vous accorde ce point, mais...»",
+        reference: "interruption polie, concession partielle pour réorienter.",
+        points: ["reconnaissance des fonctions rhétoriques dans un débat"],
+      },
+      {
+        kind: "transform",
+        prompt: "Interrompez poliment pour ajouter un point: «Je voudrais ajouter quelque chose.» (version plus formelle)",
+        reference: "*Si je peux me permettre d'ajouter un point ici...*",
+        points: ["formule polie d'interruption plus formelle"],
+      },
+      {
+        kind: "produce",
+        prompt: "Écrivez une réponse qui concède un point mineur tout en maintenant sa position globale.",
+        reference: "Par exemple: *Je vous accorde que le coût initial est élevé, mais cela ne remet pas en cause les bénéfices à long terme de cette mesure.*",
+        points: ["réponse nuancée maintenant la position initiale"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Permettez-moi de vous interrompre, mais je pense que ce point mérite d'être clarifié.»",
+        reference: "*Permettez-moi de vous interrompre, mais je pense que ce point mérite d'être clarifié.*",
+        points: ["permettez-moi de vous interrompre"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et maintenez une position face à une série d'objections.",
+        reference: "Par exemple: *Ces objections méritent d'être prises en compte, mais elles ne remettent pas fondamentalement en cause ma position initiale.*",
+        points: ["maintien cohérent de la position sous objections"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-c1-141-polite-interruption",
+        cardType: "grammar",
+        prompt: "Comment interrompre poliment dans une discussion formelle?",
+        shortAnswer: "*Permettez-moi de vous interrompre... Si je peux me permettre d'ajouter un point...*",
+        answer: "Une formule de politesse évite de paraître agressif en intervenant.",
+        say: "Permettez-moi de vous interrompre un instant.",
+        tags: ["c1-interaction"],
+      },
+      {
+        slug: "fr-c1-141-conceding-to-redirect",
+        cardType: "grammar",
+        prompt: "Comment concéder un point pour rediriger la discussion?",
+        shortAnswer: "*Je vous accorde ce point, mais il me semble que nous devrions aussi considérer...*",
+        answer: "Une concession partielle n'est pas un abandon de la position globale.",
+        say: "Je vous accorde ce point, mais nous devrions aussi considérer...",
+        tags: ["c1-interaction"],
+      },
+      {
+        slug: "fr-c1-141-distinguishing-objections",
+        cardType: "grammar",
+        prompt: "Comment réagir face à une série d'objections successives?",
+        shortAnswer: "Distinguer les objections substantielles (nécessitant une révision) des mineures (pouvant être nuancées sans abandon).",
+        answer: "Ces objections méritent d'être prises en compte, mais ne remettent pas fondamentalement en cause ma position.",
+        say: "Ces objections méritent d'être prises en compte, mais ne changent pas ma position.",
+        tags: ["c1-interaction"],
+      },
+      {
+        slug: "fr-c1-141-not-capitulation",
+        cardType: "grammar",
+        prompt: "Concéder un point signifie-t-il capituler sur sa position?",
+        shortAnswer: "Non — c'est un outil rhétorique pour orienter la discussion, pas un abandon complet.",
+        answer: "On peut concéder un détail tout en maintenant l'essentiel de son argumentation.",
+        say: "Je vous accorde ce détail, mais mon argument principal reste valide.",
+        tags: ["c1-interaction"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-C1-40
+  {
+    moduleId: "FR-C1-40",
+    goal: "Défendre et nuancer sa position dans un débat exigeant avec le jury du DALF C1.",
+    body: `## La structure du débat avec le jury
+
+Après l'exposé de 10 minutes, le jury pose des questions et des objections pendant environ 10 minutes. L'objectif: tester la capacité à **défendre**, **nuancer** et parfois **concéder** sa position de façon cohérente.
+
+## Défendre sans être rigide
+
+*Je maintiens que cette analyse reste pertinente, tout en reconnaissant qu'elle pourrait être complétée par...* Cette formule montre une position ferme mais ouverte à l'enrichissement.
+
+## Nuancer sans se contredire
+
+Nuancer signifie ajouter de la précision ou des exceptions à son propos, pas se contredire: *Mon argument principal reste valide dans la plupart des cas, bien qu'il existe des exceptions que je devrais préciser.*
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| je maintiens que, tout en reconnaissant que | I maintain that, while recognizing that |
+| nuancer sans se contredire | to qualify without contradicting oneself |`,
+    traps: `- **le jury teste la capacité à argumenter sous pression**, pas seulement la connaissance du sujet — rester calme et structuré est essentiel.
+- **nuancer ne doit pas se transformer en contradiction** — ajouter une précision reste cohérent avec la position initiale, la contredire ne l'est pas.
+- **une position trop rigide face à toute objection peut paraître moins convaincante** qu'une position ferme mais ouverte à l'enrichissement.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez la différence: «Mon argument reste valide, avec quelques exceptions à préciser» vs «En fait, je pense maintenant le contraire.»",
+        reference: "Nuance cohérente (première phrase) vs contradiction (seconde phrase).",
+        points: ["distinction entre nuancer et se contredire"],
+      },
+      {
+        kind: "transform",
+        prompt: "Défendez cette position de façon ferme mais ouverte: «Le télétravail est positif.»",
+        reference: "*Je maintiens que le télétravail est globalement positif, tout en reconnaissant qu'il nécessite un encadrement adapté.*",
+        points: ["défense ferme mais ouverte de la position"],
+      },
+      {
+        kind: "produce",
+        prompt: "Répondez à une objection du jury en nuançant sans vous contredire.",
+        reference: "Par exemple: *C'est un bon point. Mon argument principal reste valide dans la plupart des cas, bien qu'il existe effectivement des exceptions que je devrais préciser.*",
+        points: ["réponse nuancée et cohérente à une objection"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Je maintiens ma position, tout en reconnaissant la validité de votre objection.»",
+        reference: "*Je maintiens ma position, tout en reconnaissant la validité de votre objection.*",
+        points: ["je maintiens que, tout en reconnaissant que"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et défendez une position face à une objection du jury, en la nuançant sans vous contredire.",
+        reference: "Par exemple: *Je maintiens que cette politique est globalement bénéfique, tout en reconnaissant qu'elle doit être ajustée pour certains cas particuliers.*",
+        points: ["défense cohérente et nuancée sous objection"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-c1-40-jury-debate-goal",
+        cardType: "grammar",
+        prompt: "Quel est l'objectif du débat avec le jury après l'exposé?",
+        shortAnswer: "Tester la capacité à défendre, nuancer et parfois concéder sa position de façon cohérente.",
+        answer: "Pas seulement la connaissance du sujet, mais la capacité à argumenter sous pression.",
+        say: "Le jury teste ma capacité à défendre et nuancer ma position.",
+        tags: ["c1-debate"],
+      },
+      {
+        slug: "fr-c1-40-firm-but-open",
+        cardType: "grammar",
+        prompt: "Comment défendre une position de façon ferme mais ouverte?",
+        shortAnswer: "*Je maintiens que..., tout en reconnaissant que...* — fermeté et ouverture combinées.",
+        answer: "Une position trop rigide peut paraître moins convaincante qu'une défense nuancée.",
+        say: "Je maintiens que cette analyse reste pertinente, tout en reconnaissant...",
+        tags: ["c1-debate"],
+      },
+      {
+        slug: "fr-c1-40-qualify-not-contradict",
+        cardType: "grammar",
+        prompt: "Quelle est la différence entre nuancer et se contredire?",
+        shortAnswer: "Nuancer ajoute de la précision ou des exceptions; se contredire revient sur sa position initiale.",
+        answer: "Mon argument reste valide, avec quelques exceptions — nuance, pas contradiction.",
+        say: "Mon argument reste valide dans la plupart des cas, avec quelques exceptions.",
+        tags: ["c1-debate"],
+      },
+      {
+        slug: "fr-c1-40-staying-calm",
+        cardType: "grammar",
+        prompt: "Pourquoi rester calme et structuré est-il essentiel face aux objections du jury?",
+        shortAnswer: "Le jury évalue la capacité à argumenter sous pression, pas seulement le contenu de la réponse.",
+        answer: "Une réponse paniquée ou désorganisée affaiblit la crédibilité de la position défendue.",
+        say: "Je reste calme et structuré face aux objections du jury.",
+        tags: ["c1-debate"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-C1-140
+  {
+    moduleId: "FR-C1-140",
+    goal: "Travailler en français: animer une réunion, négocier, écrire des emails et rapports formels.",
+    body: `## Animer une réunion professionnelle
+
+*Je propose que nous commencions par faire le point sur... Avant de passer au point suivant, y a-t-il des questions?* Ces formules structurent une réunion et donnent la parole de façon organisée.
+
+## Négocier en français professionnel
+
+*Nous pourrions envisager un compromis sur ce point. Qu'en pensez-vous? Si vous acceptez X, nous serions prêts à...* La négociation professionnelle en français privilégie souvent un ton diplomatique, même en cas de désaccord.
+
+## Rapports et emails professionnels formels
+
+Structure d'un rapport: objet, contexte, analyse, recommandations. *Suite à notre réunion du [date], je vous transmets le compte-rendu des décisions prises.*
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| faire le point, le compte-rendu | to take stock, the meeting minutes |
+| envisager un compromis | to consider a compromise |`,
+    traps: `- **le ton diplomatique reste de mise même en désaccord professionnel** — éviter un ton trop direct ou confrontationnel.
+- **faire le point n'est pas synonyme de conclure** — cela signifie plutôt faire un état des lieux à un moment donné.
+- **un rapport professionnel suit une structure attendue** (objet, contexte, analyse, recommandations) — ne pas improviser sans cette structure.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez la fonction: «Je propose que nous commencions par faire le point sur le projet.»",
+        reference: "Ouverture structurée d'une réunion professionnelle.",
+        points: ["reconnaissance d'une formule d'animation de réunion"],
+      },
+      {
+        kind: "transform",
+        prompt: "Proposez un compromis de façon diplomatique: «Je ne suis pas d'accord avec votre proposition.»",
+        reference: "*Nous pourrions envisager un compromis sur ce point. Qu'en pensez-vous?*",
+        points: ["formulation diplomatique d'un désaccord en négociation"],
+      },
+      {
+        kind: "produce",
+        prompt: "Rédigez le début d'un email professionnel transmettant le compte-rendu d'une réunion.",
+        reference: "Par exemple: *Suite à notre réunion du 5 mars, je vous transmets le compte-rendu des décisions prises et les actions à suivre.*",
+        points: ["email professionnel correctement structuré"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Nous pourrions envisager un compromis si vous acceptez ces conditions.»",
+        reference: "*Nous pourrions envisager un compromis si vous acceptez ces conditions.*",
+        points: ["envisager un compromis"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et animez le début d'une réunion professionnelle.",
+        reference: "Par exemple: *Je propose que nous commencions par faire le point sur l'avancement du projet avant de passer aux prochaines étapes.*",
+        points: ["animation claire et professionnelle d'une réunion"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-c1-140-meeting-formulas",
+        cardType: "grammar",
+        prompt: "Quelles formules structurent une réunion professionnelle en français?",
+        shortAnswer: "*Je propose que nous commencions par faire le point sur... Avant de passer au point suivant, y a-t-il des questions?*",
+        answer: "Ces formules organisent la prise de parole et la progression de la réunion.",
+        say: "Je propose que nous commencions par faire le point.",
+        tags: ["c1-professional"],
+      },
+      {
+        slug: "fr-c1-140-diplomatic-negotiation",
+        cardType: "grammar",
+        prompt: "Quel ton privilégier dans une négociation professionnelle française, même en désaccord?",
+        shortAnswer: "Un ton diplomatique: *Nous pourrions envisager un compromis sur ce point. Qu'en pensez-vous?*",
+        answer: "Éviter un ton trop direct ou confrontationnel même en cas de désaccord réel.",
+        say: "Nous pourrions envisager un compromis sur ce point.",
+        tags: ["c1-professional"],
+      },
+      {
+        slug: "fr-c1-140-report-structure",
+        cardType: "grammar",
+        prompt: "Quelle structure attendue pour un rapport professionnel?",
+        shortAnswer: "Objet, contexte, analyse, recommandations.",
+        answer: "Ne pas improviser un rapport sans suivre cette structure standard.",
+        say: "Objet, contexte, analyse, recommandations.",
+        tags: ["c1-professional"],
+      },
+      {
+        slug: "fr-c1-140-faire-le-point",
+        cardType: "false-friend",
+        prompt: "Que signifie faire le point dans une réunion professionnelle?",
+        shortAnswer: "Faire un état des lieux à un moment donné, pas conclure ou terminer.",
+        answer: "Un piège de sens si on l'associe trop vite à «conclure».",
+        say: "Faisons le point sur l'avancement du projet.",
+        tags: ["c1-professional", "false-friend"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-C1-142
+  {
+    moduleId: "FR-C1-142",
+    goal: "Comprendre le format et le barème de chaque partie du DALF C1, et comment choisir son domaine.",
+    body: `## Structure du DALF C1
+
+| Partie | Ce qu'elle évalue | Temps/points |
+|---|---|---|
+| **Compréhension de l'oral** | compréhension d'une conférence/d'un document long | ~40 min, 25 points |
+| **Compréhension des écrits** | compréhension d'un texte littéraire/argumentatif complexe | 50 min, 25 points |
+| **Production écrite** | synthèse de documents (220-240 mots) + essai argumenté | 2h30 (les deux ensemble), 25 points |
+| **Production orale** | exposé (dossier, 1h de préparation) + débat avec le jury | ~30 min, 25 points |
+
+## Choisir son domaine: lettres et sciences humaines, ou sciences
+
+Ce choix s'applique à l'épreuve orale (exposé) et influence le type de documents fournis. Choisir le domaine où l'on se sent le plus à l'aise avec le vocabulaire et les concepts, pas nécessairement celui qui semble «plus facile» en général.
+
+## Différence avec le DALF B2
+
+Le C1 exige une maîtrise de la langue littéraire/académique (passé simple, nominalisation systématique), une capacité de synthèse rigoureuse, et une argumentation sur des sujets abstraits avec un vocabulaire très précis.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| le domaine, le barème | the domain/track, the grading scale |
+| la synthèse de documents | the document synthesis |`,
+    traps: `- **le DALF C1 a quatre parties de poids égal**, comme les niveaux précédents, mais avec des exigences bien plus élevées.
+- **le choix du domaine (lettres/sciences) ne doit pas se faire sur la «facilité apparente»** mais sur l'aisance réelle avec le vocabulaire concerné.
+- **la production écrite combine synthèse ET essai dans le même temps imparti** (2h30) — une gestion du temps rigoureuse est essentielle entre les deux exercices.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez la partie de l'examen: «Rédigez une synthèse de 220-240 mots, puis un essai argumenté.» «Présentez un exposé à partir d'un dossier.»",
+        reference: "Production écrite; Production orale.",
+        points: ["reconnaissance correcte des parties de l'examen C1"],
+      },
+      {
+        kind: "transform",
+        prompt: "Expliquez comment choisir son domaine entre lettres et sciences humaines, ou sciences.",
+        reference: "*Il faut choisir le domaine où l'on se sent le plus à l'aise avec le vocabulaire et les concepts, pas celui qui semble a priori plus facile.*",
+        points: ["explication correcte du critère de choix du domaine"],
+      },
+      {
+        kind: "produce",
+        prompt: "Décrivez en quoi le DALF C1 est plus exigeant que le DELF B2.",
+        reference: "Par exemple: *Le C1 exige une maîtrise de la langue littéraire et académique, une synthèse rigoureuse, et une argumentation sur des sujets abstraits avec un vocabulaire précis.*",
+        points: ["compréhension claire des différences entre B2 et C1"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Il faut gérer son temps rigoureusement entre la synthèse et l'essai.»",
+        reference: "*Il faut gérer son temps rigoureusement entre la synthèse et l'essai.*",
+        points: ["la synthèse de documents"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et expliquez le barème du DALF C1.",
+        reference: "Par exemple: *Chaque partie du DALF C1 vaut vingt-cinq points, pour un total de cent points, répartis sur quatre épreuves exigeantes.*",
+        points: ["explication claire du barème"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-c1-142-four-parts",
+        cardType: "grammar",
+        prompt: "Quelles sont les quatre parties du DALF C1, avec leur poids?",
+        shortAnswer: "Compréhension de l'oral, compréhension des écrits, production écrite, production orale — 25 points chacune.",
+        answer: "Même structure globale que les niveaux précédents, mais avec des exigences bien plus élevées.",
+        say: "Les quatre parties du DALF C1, vingt-cinq points chacune.",
+        tags: ["dalf-c1"],
+      },
+      {
+        slug: "fr-c1-142-domain-choice-criterion",
+        cardType: "grammar",
+        prompt: "Sur quel critère choisir son domaine (lettres/sciences) pour l'épreuve orale?",
+        shortAnswer: "L'aisance réelle avec le vocabulaire et les concepts du domaine, pas la «facilité apparente».",
+        answer: "Un mauvais choix de domaine peut compliquer la préparation de l'exposé malgré de bonnes compétences linguistiques générales.",
+        say: "Je choisis le domaine où je me sens le plus à l'aise.",
+        tags: ["dalf-c1"],
+      },
+      {
+        slug: "fr-c1-142-written-production-combined",
+        cardType: "grammar",
+        prompt: "La production écrite du DALF C1 combine-t-elle plusieurs exercices?",
+        shortAnswer: "Oui — synthèse de documents (220-240 mots) ET essai argumenté, dans le même temps imparti de 2h30.",
+        answer: "Une gestion du temps rigoureuse est essentielle entre les deux exercices.",
+        say: "La synthèse et l'essai partagent le même temps de 2h30.",
+        tags: ["dalf-c1"],
+      },
+      {
+        slug: "fr-c1-142-c1-vs-b2",
+        cardType: "grammar",
+        prompt: "En quoi le DALF C1 diffère-t-il fondamentalement du DELF B2?",
+        shortAnswer: "Maîtrise de la langue littéraire/académique, synthèse rigoureuse, argumentation sur des sujets abstraits avec un vocabulaire précis.",
+        answer: "Le B2 reste plus accessible dans ses exigences linguistiques et conceptuelles.",
+        say: "Le C1 exige une maîtrise de la langue littéraire et académique.",
+        tags: ["dalf-c1"],
+      },
+    ],
+  },
 ];
