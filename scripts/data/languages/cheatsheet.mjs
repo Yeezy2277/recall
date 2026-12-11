@@ -95,7 +95,7 @@ RU final devoicing (*хлеб* [хлеп]) works the same way in DE (*Hund* [hʊ
     id: "latin-to-french",
     group: "Romance: Latin → ES / PT → FR",
     title: "Sound changes that make FR look \"compressed\"",
-    tracks: ["fr"],
+    tracks: ["fr", "es", "pt"],
     body: `| Change | Latin | ES / PT | FR | EN (borrowed from FR) |
 |---|---|---|---|---|
 | ca- → cha- | **ca**ntare, **ca**sa, **ca**ballus | cantar, casa, caballo / cavalo | **cha**nter, **ch**ez, **che**val | chant, chivalry |
@@ -112,7 +112,7 @@ RU final devoicing (*хлеб* [хлеп]) works the same way in DE (*Hund* [hʊ
     id: "suffix-map",
     group: "Romance: Latin → ES / PT → FR",
     title: "Suffix map (learn once, unlock hundreds of words)",
-    tracks: ["fr"],
+    tracks: ["fr", "es", "pt"],
     body: `| ES | PT | FR | EN | Example |
 |---|---|---|---|---|
 | -ción | -ção | -tion | -tion | nación / nação / nation |
@@ -150,6 +150,29 @@ RU final devoicing (*хлеб* [хлеп]) works the same way in DE (*Hund* [hʊ
 form. Both coexist: *hôtel / hôpital* (hospitale), *chose / cause* (causa),
 *frêle / fragile* (fragilis), *loyal / légal* (legalis), *sevrer / séparer* (separare).
 EN usually borrowed the learned one.`,
+  },
+  {
+    id: "es-pt-bridge",
+    group: "Romance: ES ↔ PT",
+    title: "Where Spanish and Portuguese pull apart",
+    tracks: ["es", "pt"],
+    body: `Learning both at once is mostly free vocabulary, with a handful of traps where
+they diverge:
+
+| Point | ES | PT | Note |
+|---|---|---|---|
+| "you" (informal) | tú | tu (PT-PT) / você (PT-BR, takes 3rd person verbs) | BR almost never uses *tu* in speech |
+| "you all" | vosotros (Spain) / ustedes (LatAm) | vocês | this course's ES is LatAm, so *vosotros* is passive knowledge only |
+| nasal vowels | none | ã, õ, nasal diphthongs (não, pão) | the single biggest pronunciation gap |
+| personal infinitive | none | infinitive takes person endings: *para nós fazermos* | has no ES equivalent at all |
+| future subjunctive | rare, literary | alive in conditionals: *se eu puder, eu vou* | ES uses present subjunctive here: *si puedo* |
+| "to be" | ser / estar, clean split | ser / estar, same split, more estar-tolerant | mostly transfers |
+| continuous tense | estar + gerundio | estar + gerúndio (BR) / a + infinitive (PT-PT) | BR matches ES; PT-PT doesn't |
+| diminutive | -ito/-ita | -inho/-inha, used constantly, even on adjectives | PT uses it far more, including to soften tone |
+| direct object pronoun placement | before the verb (lo veo) | after, hyphenated, in BR often skipped (vejo ele, informal) | formal PT keeps ES-like placement |
+
+Lexicon overlaps enough that passive reading transfers almost immediately; the
+traps above are what actually causes mistakes in speech.`,
   },
   {
     id: "sounds-fr",
@@ -190,6 +213,50 @@ EN usually borrowed the learned one.`,
 - Aspirated p / t / k at the start of stressed syllables.
 - Weak forms: *to, for, can, and* → [tə, fə, kən, ən] in connected speech.
 - Articles and plural/3rd-person *-s* are dropped most often under pressure: rehearse them.`,
+  },
+  {
+    id: "sounds-es",
+    group: "Pronunciation traps for Russian speakers",
+    title: "Pronunciation traps: Spanish",
+    tracks: ["es"],
+    body: `- Tapped [r] (*pero*) vs trilled [r] (*perro*): the trill is a real contrast, not emphasis.
+- [β ð ɣ] between vowels (*lobo, nada, lago*): soft, not RU [б д г]; don't fully stop the airflow.
+- [x] (*j*, soft *g*): like RU *х*, not [h] and not [дж].
+- No vowel reduction: unstressed vowels stay full and short, unlike RU and unlike EN schwa.
+- [ɲ] (*ñ*) is one sound, not RU [нь] + [й].
+- Stress is phonemic and often unmarked: *papa* (potato, LatAm) vs *papá* (dad) differ only in stress.
+- LatAm *seseo*: *c/z* before e/i and *s* are all [s] — no [θ] as in Spain.`,
+  },
+  {
+    id: "sounds-pt",
+    group: "Pronunciation traps for Russian speakers",
+    title: "Pronunciation traps: Brazilian Portuguese",
+    tracks: ["pt"],
+    body: `- Nasal vowels and diphthongs (*não, mãe, põe*): airflow through the nose, no RU equivalent at all — the single biggest gap.
+- Unstressed final *-e*, *-o* reduce to [i], [u]: *de* → [dʲi], *gato* → [ˈgatu].
+- *lh* [ʎ] vs *nh* [ɲ]: *filho* ≠ *filho* said with RU [л] + [й].
+- *r* varies by position: tapped between vowels, a guttural [h]-like sound at the start of a word or before a consonant (*carro, rua*) — not the Spanish trill.
+- *s/z* at a syllable's end often becomes [ʃ]/[ʒ] in Rio-style speech: *mas* → [maʃ].
+- *d/t* before *i* palatalize: *dia* → [ˈdʲia], *tia* → [ˈtʲia] — don't say them as plain RU [д]/[т].
+- Open vs closed vowels change meaning: *avó* (grandmother) vs *avô* (grandfather).`,
+  },
+  {
+    id: "false-friends-es-pt",
+    group: "False friends (starter list)",
+    title: "False friends: ES ↔ PT",
+    tracks: ["es", "pt"],
+    body: `| ES | PT | Trap |
+|---|---|---|
+| embarazada (pregnant) | embaraçada (embarrassed) | the classic one; never use the ES word's look-alike for "embarrassed" |
+| exquisito (exquisite, delicious) | esquisito (weird, odd) | opposite register |
+| borracho (drunk) | borracha (eraser; rubber) | unrelated meanings, same root sound |
+| vaso (drinking glass) | vaso (vase, flowerpot; also "vessel" as in blood vessel) | a glass in PT is *copo* |
+| rato (a little while, as in *un rato*) | rato (mouse, the rodent) | PT *um rato* is an animal, not a moment |
+| cena (dinner) | cena (scene, as in a movie) | dinner in PT is *jantar* |
+| sitio (place; also "farm" in Spain) | sítio (place, website) | close, but PT also uses it for "website" |
+| taza (cup) | taça (trophy; a stemmed glass) | a everyday cup in PT is *xícara* |
+| apellido (surname) | apelido (nickname) | PT surname is *sobrenome* |
+| largo (long) | largo (wide) | same word, opposite dimension |`,
   },
   {
     id: "false-friends-fr",

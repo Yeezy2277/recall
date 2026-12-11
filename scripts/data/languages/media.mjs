@@ -51,4 +51,20 @@ export const media = [
   { track: "de", levels: ["B2"], name: "MrWissen2go", format: "YouTube", use: "Explainers, argument structure" },
   { track: "de", levels: ["B2", "C1"], name: "Was jetzt? (Die Zeit)", format: "podcast", use: "Daily news at native speed" },
   { track: "de", levels: ["C1"], name: "Deutschlandfunk: Hintergrund", format: "radio / podcast", use: "Nominal style, formal register" },
+
+  // ---------------- Español (Latin American)
+  { track: "es", levels: ["A1"], name: "Coffee Break Spanish", format: "podcast", use: "Guided first steps" },
+  { track: "es", levels: ["A1", "A2"], name: "Butterfly Spanish", format: "YouTube", use: "Clear, beginner-paced lessons from a Mexican teacher" },
+  { track: "es", levels: ["A2"], name: "Españolistos", format: "podcast", use: "Everyday topics explained slowly by Colombian hosts, with transcripts" },
+  { track: "es", levels: ["A2", "B1"], name: "Spanish After Hours", format: "podcast", use: "Conversational Mexican Spanish at natural speed" },
+  { track: "es", levels: ["B1", "B2"], name: "Radio Ambulante (NPR)", format: "podcast", use: "Narrative journalism across Latin America, with transcripts" },
+  { track: "es", levels: ["B2"], name: "BBC Mundo", format: "web / video", use: "Latin-American-facing news in a dense but accessible register" },
+
+  // ---------------- Português (Brazilian)
+  { track: "pt", levels: ["A1"], name: "Portuguese Lab Podcast", format: "podcast", use: "Slow beginner dialogues with transcripts" },
+  { track: "pt", levels: ["A1", "A2"], name: "Semantica Portuguese", format: "YouTube", use: "Clear beginner lessons in Brazilian Portuguese" },
+  { track: "pt", levels: ["A2"], name: "Easy Brazilian Portuguese", format: "YouTube", use: "Street interviews with Portuguese and English subtitles" },
+  { track: "pt", levels: ["A2", "B1"], name: "Mamilos", format: "podcast", use: "Natural conversational Brazilian Portuguese on everyday topics" },
+  { track: "pt", levels: ["B1", "B2"], name: "Nerdcast", format: "podcast", use: "Fast natural Brazilian Portuguese, pop-culture and tech vocabulary" },
+  { track: "pt", levels: ["B2"], name: "BBC Brasil", format: "web / video", use: "Brazil-focused news in a dense but accessible register" },
 ];

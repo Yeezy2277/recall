@@ -419,6 +419,16 @@ const OVERRIDES: Record<string, Briefs> = {
     Writing:
       "C1 Advanced Writing Part 2 (45 min): one of proposal, report, letter or review (choose one and say which in the task), 220-260 words, bridged to engineering work (a proposal is an RFC or ADR, a report a postmortem, a letter a contract negotiation).",
   },
+  "EN-EXAM-5": {
+    Listening:
+      "IELTS Academic Listening (~30 min in the real exam, shorter here; every recording is played ONCE only, never twice): Section 1, an everyday conversation (booking, form completion); Section 2, a monologue on a general topic; Section 3, an academic conversation among up to four speakers; Section 4, an academic monologue. In a mock, one section. Item types: form/note/table/diagram completion, multiple choice, matching; 8-10 items.",
+    Reading:
+      "IELTS Academic Reading (60 min for three passages in the real exam; one passage in a mock): no Use of English section at all. Item types only: True/False/Not Given or Yes/No/Not Given, matching headings or information or features, sentence or summary completion; 8-10 items.",
+    Writing:
+      "IELTS Academic Writing: Task 1 (20 min, at least 150 words) objectively describes a given chart, table, process or map — overview, key features, comparisons, no opinion; Task 2 (40 min, at least 250 words, weighted twice Task 1) is a full argued essay responding to a given position or question. In a mock, one task.",
+    Speaking:
+      "IELTS Speaking (11-14 min, one-on-one with the examiner only — no partner candidate, no collaborative task): Part 1, an interview on familiar topics (4-5 min); Part 2, the cue card (one minute to prepare notes, then speak for one to two minutes without interruption, then possibly one follow-up question); Part 3, a two-way discussion of more abstract questions related to Part 2's topic (4-5 min).",
+  },
 };
 
 export function partBrief(m: Pick<LangModule, "id" | "track" | "level" | "exam">, part: string): string {
@@ -510,12 +520,12 @@ Build only on what was taught: a checkpoint tests the covered modules and nothin
 How the app runs a paper:
 - Sections are the exam's parts in order (a checkpoint has one section, part "checkpoint"). "minutes" is the official time for the part.
 - Reading texts go in "texts" (markdown), labelled as the exam does (Document 1, Text A).
-- Listening goes in "recordings": the browser's speech engine reads each one aloud, a line at a time, and the learner can't see it until the part is marked. Write natural spoken language with the "speaker" named per line (two or three speakers at most, an announcer counts as one). "plays" is 2 (1 only for a dictation). Write numbers as words where the exam would test hearing them. Never put the answer only in the transcript's spelling.
+- Listening goes in "recordings": the browser's speech engine reads each one aloud, a line at a time, and the learner can't see it until the part is marked. Write natural spoken language with the "speaker" named per line (two or three speakers at most, an announcer counts as one). "plays" is 2 (1 for a dictation, and 1 for every IELTS listening section: the real exam plays each recording once only). Write numbers as words where the exam would test hearing them. Never put the answer only in the transcript's spelling.
 - Items: "choice" (2-4 options, "answer" is the index of the right one), "short" (a word to a sentence), "write" (a text with "minWords" and "maxWords" from the task), "speak" (said aloud and dictated; the transcript is marked, pronunciation is not). Fill "options" only for choice (else []), "answer" only for choice (else null), the word range only for write (else null), "criteria" only for write and speak (else []).
 - Listening and reading parts use choice and short items; writing parts use write items; speaking parts use speak items, one per task, each with the examiner's questions or the partner's lines written into the prompt, so the learner answers in one go.
 - "points": checkpoint tasks are worth 1 each. In a mock, choose points per item so each part's items reflect the exam's weighting inside the part (a key word transformation 2, a writing task 10-15, a short item 1); the app scales every part to its share of 100.
 - "key": the expected answer, with accepted variants, or a short model text for write and speak. It is hidden until marking.
-- "criteria": the official grid in the exam's own terms (DELF: Réalisation de la tâche, Cohérence et cohésion, Compétence lexicale, Compétence grammaticale; Goethe: Erfüllung, Kohärenz, Wortschatz, Strukturen; Cambridge: Content, Communicative Achievement, Organisation, Language). For speaking leave out pronunciation criteria (phonologie, Aussprache, Pronunciation): the app can't hear sounds.
+- "criteria": the official grid in the exam's own terms (DELF: Réalisation de la tâche, Cohérence et cohésion, Compétence lexicale, Compétence grammaticale; Goethe: Erfüllung, Kohärenz, Wortschatz, Strukturen; Cambridge: Content, Communicative Achievement, Organisation, Language; IELTS: Task Achievement for Writing Task 1 or Task Response for Task 2 and Speaking, Coherence and Cohesion, Lexical Resource, Grammatical Range and Accuracy). For speaking leave out pronunciation criteria (phonologie, Aussprache, Pronunciation): the app can't hear sounds.
 - Prompts are markdown, in the explanation language for instructions, with all target-language material in the target language. Don't number items or start a prompt with a number: the app numbers them. No answers or hints in prompts.
 
 A paper is taken in one sitting: keep it to the item counts given, so the whole thing fits the exam's time.`;
