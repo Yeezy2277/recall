@@ -2210,4 +2210,992 @@ Concepts débattus: mobilité durable, numérisation des services urbains, gesti
       },
     ],
   },
+  // ------------------------------------------------------------------ FR-B2-109
+  {
+    moduleId: "FR-B2-109",
+    goal: "Participer à une discussion nuancée sur les questions d'égalité et de diversité.",
+    body: `## Vocabulaire de l'égalité et de la diversité
+
+| Mot | Sens |
+|---|---|
+| **l'égalité des sexes, l'égalité hommes-femmes** | gender equality |
+| **la discrimination** | discrimination |
+| **l'écriture inclusive** | inclusive writing |
+| **la parité** | parity (equal representation) |
+
+## Le débat sur l'écriture inclusive
+
+L'écriture inclusive (points médians, formes doubles) vise à rendre visibles les deux genres dans la langue française, mais fait débat: certains la jugent nécessaire pour l'égalité, d'autres la critiquent pour sa complexité ou son impact sur la lisibilité.
+
+## Discuter avec nuance d'un sujet sensible
+
+*Je reconnais la légitimité de cet objectif, mais je m'interroge sur son application pratique.* Cette structure permet de prendre position sans rejeter l'objectif sous-jacent.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| l'égalité des sexes, la discrimination | gender equality, discrimination |
+| l'écriture inclusive, la parité | inclusive writing, parity |`,
+    traps: `- **le débat sur l'écriture inclusive porte sur la méthode, pas nécessairement sur l'objectif** — distinguer les deux aide à mieux comprendre les positions.
+- **la parité ne concerne pas que le genre** — peut s'appliquer à d'autres formes de représentation équitable.
+- **je reconnais la légitimité de X, mais... permet de nuancer sans rejeter l'objectif de départ** — utile pour les sujets sensibles.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez le sujet: *l'égalité des sexes, la discrimination, l'écriture inclusive.*",
+        reference: "gender equality, discrimination, inclusive writing.",
+        points: ["compréhension du vocabulaire de l'égalité et de la diversité"],
+      },
+      {
+        kind: "transform",
+        prompt: "Nuancez une position sur l'écriture inclusive avec je reconnais la légitimité de..., mais...",
+        reference: "*Je reconnais la légitimité de cet objectif, mais je m'interroge sur son application pratique.*",
+        points: ["nuance d'une position sur un sujet sensible"],
+      },
+      {
+        kind: "produce",
+        prompt: "Présentez en 2-3 phrases les deux côtés du débat sur l'écriture inclusive.",
+        reference: "Par exemple: *Les partisans de l'écriture inclusive estiment qu'elle rend les femmes plus visibles dans la langue. Les opposants la trouvent complexe et nuisible à la lisibilité.*",
+        points: ["présentation équilibrée du débat"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «La parité hommes-femmes reste un objectif important dans de nombreux secteurs.»",
+        reference: "*La parité hommes-femmes reste un objectif important dans de nombreux secteurs.*",
+        points: ["la parité"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et discutez d'un enjeu d'égalité avec nuance.",
+        reference: "Par exemple: *Je reconnais les progrès réalisés, mais il reste encore beaucoup à faire pour l'égalité salariale.*",
+        points: ["discussion nuancée d'un enjeu d'égalité"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b2-109-ecriture-inclusive",
+        cardType: "grammar",
+        prompt: "Pourquoi l'écriture inclusive fait-elle débat?",
+        shortAnswer: "Le débat porte souvent sur la méthode (complexité, lisibilité), pas forcément sur l'objectif d'égalité lui-même.",
+        answer: "Distinguer méthode et objectif aide à mieux comprendre les positions en présence.",
+        say: "L'écriture inclusive vise à rendre visibles les deux genres dans la langue.",
+        tags: ["b2-equality-diversity"],
+      },
+      {
+        slug: "fr-b2-109-je-reconnais-mais",
+        cardType: "grammar",
+        prompt: "Comment nuancer une position sur un sujet sensible comme l'égalité?",
+        shortAnswer: "*Je reconnais la légitimité de X, mais je m'interroge sur...*",
+        answer: "Permet de prendre position sans rejeter l'objectif sous-jacent du débat.",
+        say: "Je reconnais la légitimité de cet objectif, mais je m'interroge sur son application.",
+        tags: ["b2-equality-diversity"],
+      },
+      {
+        slug: "fr-b2-109-parite",
+        cardType: "grammar",
+        prompt: "La parité concerne-t-elle uniquement le genre?",
+        shortAnswer: "Non — elle peut s'appliquer à d'autres formes de représentation équitable (origine, âge, etc.).",
+        answer: "Un concept plus large que son usage le plus fréquent (parité hommes-femmes) pourrait suggérer.",
+        say: "La parité hommes-femmes reste un objectif important.",
+        tags: ["b2-equality-diversity"],
+      },
+      {
+        slug: "fr-b2-109-vocabulary",
+        cardType: "grammar",
+        prompt: "Quel vocabulaire de base pour discuter d'égalité et de diversité?",
+        shortAnswer: "l'égalité des sexes, la discrimination, l'écriture inclusive, la parité.",
+        answer: "Ce vocabulaire revient fréquemment dans les débats sociaux contemporains.",
+        say: "L'égalité des sexes, la discrimination, l'écriture inclusive.",
+        tags: ["b2-equality-diversity"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B2-110
+  {
+    moduleId: "FR-B2-110",
+    goal: "Suivre une interview ou un exposé de 5 à 8 minutes et répondre à des questions détaillées à partir de notes (DELF B2 écoute, exercice 1).",
+    body: `## Stratégie pour l'écoute longue au B2
+
+1. **Première écoute**: identifier le sujet général, les intervenants, la structure (combien de parties).
+2. **Prise de notes pendant l'écoute**: mots-clés, chiffres, noms propres — pas de phrases complètes.
+3. **Deuxième écoute**: compléter les notes pour les détails précis demandés par les questions.
+
+## Structurer ses notes efficacement
+
+Utiliser des abréviations personnelles et organiser par thème ou par chronologie, selon la structure de l'interview/exposé.
+
+## Questions détaillées typiques du DELF B2
+
+Les questions demandent souvent une reformulation de ce qui a été dit (pas une copie exacte), une justification, ou une mise en relation entre deux parties de l'enregistrement.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| prendre des notes, les mots-clés | taking notes, keywords |
+| reformuler | to rephrase |`,
+    traps: `- **ne pas essayer d'écrire des phrases complètes en prenant des notes** — cela fait perdre l'information suivante.
+- **les réponses doivent être reformulées**, pas copiées mot à mot du texte entendu, pour montrer la compréhension.
+- **la deuxième écoute sert à compléter les détails précis**, pas à tout réécouter depuis le début sans objectif.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez l'étape de la stratégie: «Première écoute: sujet général. Deuxième écoute: détails précis.»",
+        reference: "Stratégie en deux écoutes pour l'écoute longue au B2.",
+        points: ["compréhension de la stratégie d'écoute en deux temps"],
+      },
+      {
+        kind: "transform",
+        prompt: "Transformez des notes brèves en réponse reformulée: notes «chômage ↓ 2% depuis 2023» → réponse complète.",
+        reference: "*Selon l'invité, le taux de chômage a diminué de deux pour cent depuis 2023.*",
+        points: ["reformulation complète à partir de notes brèves"],
+      },
+      {
+        kind: "produce",
+        prompt: "Décrivez votre propre méthode de prise de notes pour une écoute longue.",
+        reference: "Par exemple: *Je note les mots-clés et les chiffres pendant la première écoute, puis je complète les détails lors de la deuxième écoute.*",
+        points: ["description claire d'une méthode de prise de notes"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Il faut prendre des notes avec des mots-clés, pas des phrases complètes.»",
+        reference: "*Il faut prendre des notes avec des mots-clés, pas des phrases complètes.*",
+        points: ["prendre des notes", "les mots-clés"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et expliquez pourquoi la reformulation est importante dans les réponses d'écoute.",
+        reference: "Par exemple: *La reformulation montre que j'ai vraiment compris, pas seulement mémorisé des mots.*",
+        points: ["explication claire de l'importance de la reformulation"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b2-110-two-listens-strategy",
+        cardType: "grammar",
+        prompt: "Quelle est la stratégie en deux écoutes pour l'écoute longue au DELF B2?",
+        shortAnswer: "Première écoute: sujet général et structure. Deuxième écoute: détails précis pour les questions.",
+        answer: "Cette méthode évite de se perdre dans les détails dès la première écoute.",
+        say: "Première écoute pour le sujet général, deuxième pour les détails.",
+        tags: ["delf-b2-listening"],
+      },
+      {
+        slug: "fr-b2-110-note-taking",
+        cardType: "grammar",
+        prompt: "Comment prendre des notes efficacement pendant une écoute longue?",
+        shortAnswer: "Mots-clés, chiffres, noms propres — pas de phrases complètes.",
+        answer: "Écrire des phrases complètes fait perdre l'information qui suit.",
+        say: "Je note les mots-clés et les chiffres pendant l'écoute.",
+        tags: ["delf-b2-listening"],
+      },
+      {
+        slug: "fr-b2-110-reformulation-required",
+        cardType: "grammar",
+        prompt: "Pourquoi les réponses doivent-elles être reformulées plutôt que copiées?",
+        shortAnswer: "Pour montrer une vraie compréhension, pas une simple mémorisation de mots entendus.",
+        answer: "Une réponse copiée mot à mot n'est pas toujours valorisée aux examens DELF.",
+        say: "Selon l'invité, le taux de chômage a diminué.",
+        tags: ["delf-b2-listening"],
+      },
+      {
+        slug: "fr-b2-110-second-listen-purpose",
+        cardType: "grammar",
+        prompt: "À quoi sert la deuxième écoute?",
+        shortAnswer: "À compléter les détails précis demandés par les questions, pas à tout réécouter sans objectif.",
+        answer: "Une écoute ciblée est plus efficace qu'une écoute passive répétée.",
+        say: "La deuxième écoute complète les détails précis.",
+        tags: ["delf-b2-listening"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B2-111
+  {
+    moduleId: "FR-B2-111",
+    goal: "Déterminer l'attitude et l'opinion implicite d'un locuteur dans un document radio court (DELF B2 écoute, exercices 2-3).",
+    body: `## Repérer l'attitude implicite
+
+Même sans mot d'opinion explicite, le ton, le choix des mots, et les hésitations révèlent l'attitude du locuteur: ironie, scepticisme, enthousiasme, réserve.
+
+## Indices de l'opinion implicite
+
+- **le ton de la voix** (sarcastique, enthousiaste, hésitant)
+- **le choix des mots** (adjectifs connotés positivement/négativement)
+- **les pauses et hésitations** (incertitude, réserve)
+
+## Exemple d'analyse
+
+Un journaliste qui dit «Le gouvernement a, semble-t-il, décidé d'agir» avec un ton hésitant suggère un doute sur la réalité ou l'efficacité de cette action, même sans le dire explicitement.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| le ton, l'ironie | tone, irony |
+| le scepticisme, la réserve | skepticism, reserve |`,
+    traps: `- **l'attitude implicite se détecte par plusieurs indices combinés**, pas un seul mot isolé — toujours croiser ton, mots et contexte.
+- **l'ironie peut inverser le sens littéral des mots** — un ton ironique sur des mots positifs peut exprimer une critique.
+- **ne pas confondre hésitation de langage (euh, enfin) avec hésitation d'opinion** — le contexte départage les deux.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez l'attitude implicite probable: un journaliste dit, avec un ton hésitant, «Le gouvernement a, semble-t-il, décidé d'agir.»",
+        reference: "Doute ou scepticisme sur la réalité/l'efficacité de l'action, malgré l'absence de mot d'opinion explicite.",
+        points: ["détection de l'attitude implicite par le ton"],
+      },
+      {
+        kind: "transform",
+        prompt: "Identifiez l'ironie possible dans: «Quelle brillante idée» dit avec un ton sarcastique.",
+        reference: "Le ton sarcastique inverse le sens littéral positif: c'est en fait une critique.",
+        points: ["reconnaissance de l'ironie inversant le sens"],
+      },
+      {
+        kind: "produce",
+        prompt: "Décrivez trois indices qui révèlent une attitude implicite à l'écoute.",
+        reference: "Par exemple: *le ton de la voix, le choix des mots connotés, et les pauses ou hésitations.*",
+        points: ["identification claire de trois indices pertinents"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Le ton hésitant du journaliste suggère un certain scepticisme.»",
+        reference: "*Le ton hésitant du journaliste suggère un certain scepticisme.*",
+        points: ["le ton", "le scepticisme"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et expliquez comment reconnaître l'ironie à l'oral.",
+        reference: "Par exemple: *L'ironie se reconnaît souvent par un ton qui contredit le sens littéral des mots.*",
+        points: ["explication claire de la reconnaissance de l'ironie"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b2-111-implicit-attitude",
+        cardType: "grammar",
+        prompt: "Comment détecter l'attitude implicite d'un locuteur sans mot d'opinion explicite?",
+        shortAnswer: "Par le ton, le choix des mots connotés, et les pauses/hésitations, combinés.",
+        answer: "Un seul indice isolé suffit rarement; il faut les croiser avec le contexte.",
+        say: "Le ton hésitant suggère un certain scepticisme.",
+        tags: ["delf-b2-listening"],
+      },
+      {
+        slug: "fr-b2-111-irony",
+        cardType: "grammar",
+        prompt: "Comment l'ironie peut-elle inverser le sens d'un énoncé?",
+        shortAnswer: "Un ton ironique sur des mots positifs peut en réalité exprimer une critique négative.",
+        answer: "Le sens littéral des mots et le sens réel voulu par le locuteur peuvent diverger.",
+        say: "Quelle brillante idée! (dit avec ironie)",
+        tags: ["delf-b2-listening"],
+      },
+      {
+        slug: "fr-b2-111-hesitation-types",
+        cardType: "grammar",
+        prompt: "Faut-il confondre hésitation de langage et hésitation d'opinion?",
+        shortAnswer: "Non — «euh, enfin» peut être une simple hésitation de langage, pas forcément un doute sur le contenu.",
+        answer: "Le contexte global permet de distinguer les deux types d'hésitation.",
+        say: "Euh, enfin, je pense que... (hésitation de langage, pas forcément de doute)",
+        tags: ["delf-b2-listening"],
+      },
+      {
+        slug: "fr-b2-111-combining-indices",
+        cardType: "grammar",
+        prompt: "Pourquoi faut-il croiser plusieurs indices pour détecter l'attitude implicite?",
+        shortAnswer: "Un seul indice isolé peut être ambigu; la combinaison ton + mots + contexte donne une interprétation fiable.",
+        answer: "Cette approche réduit le risque de mauvaise interprétation d'un indice isolé.",
+        say: "Le ton, le choix des mots, et les hésitations révèlent l'attitude.",
+        tags: ["delf-b2-listening"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B2-112
+  {
+    moduleId: "FR-B2-112",
+    goal: "Identifier la thèse de l'auteur, les arguments et le ton dans un texte argumentatif (DELF B2 lecture).",
+    body: `## Identifier la thèse
+
+Chercher la position principale de l'auteur, souvent énoncée clairement dans l'introduction ou la conclusion, mais parfois construite progressivement à travers le texte.
+
+## Distinguer les arguments de l'auteur et les contre-arguments présentés
+
+Un bon texte argumentatif présente souvent les arguments adverses avant de les réfuter — ne pas confondre un argument présenté pour être réfuté avec la position réelle de l'auteur.
+
+## Le ton: implicite dans le texte argumentatif
+
+Comme à l'oral, le choix des mots (connotés positivement/négativement), les figures de style (ironie, hyperbole), et la structure des phrases révèlent le ton de l'auteur, même sans déclaration explicite.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| la thèse, les contre-arguments | thesis, counter-arguments |
+| le ton, implicite | tone, implicit |`,
+    traps: `- **un argument présenté par l'auteur pour être réfuté n'est pas sa propre position** — toujours identifier qui «parle» dans chaque partie du texte.
+- **la thèse n'est pas toujours dans la première phrase** — elle peut se construire progressivement, surtout dans un texte complexe.
+- **le ton implicite se construit par plusieurs choix stylistiques combinés**, pas un seul mot isolé.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez la thèse probable d'un texte qui commence par présenter un contre-argument avant de le réfuter longuement.",
+        reference: "La thèse réelle de l'auteur est probablement l'opposé du contre-argument présenté en premier, qui sera réfuté.",
+        points: ["distinction entre argument présenté pour être réfuté et thèse réelle"],
+      },
+      {
+        kind: "transform",
+        prompt: "Identifiez le ton probable d'un texte qui utilise des mots comme «prétendu succès» et «soi-disant progrès».",
+        reference: "Ton critique/sceptique — les mots «prétendu» et «soi-disant» marquent une distance ironique de l'auteur.",
+        points: ["détection du ton par le choix des mots connotés"],
+      },
+      {
+        kind: "produce",
+        prompt: "Décrivez comment identifier la thèse d'un texte argumentatif complexe.",
+        reference: "Par exemple: *Je cherche la position principale dans l'introduction ou la conclusion, et je vérifie si elle se construit progressivement à travers les paragraphes.*",
+        points: ["description claire d'une méthode d'identification de la thèse"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «L'auteur présente d'abord le contre-argument avant de le réfuter.»",
+        reference: "*L'auteur présente d'abord le contre-argument avant de le réfuter.*",
+        points: ["le contre-argument", "réfuter"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et expliquez comment reconnaître le ton d'un auteur dans un texte argumentatif.",
+        reference: "Par exemple: *Le choix des mots connotés et les figures de style révèlent souvent le ton de l'auteur.*",
+        points: ["explication claire de la reconnaissance du ton"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b2-112-these-location",
+        cardType: "grammar",
+        prompt: "Où se trouve généralement la thèse d'un texte argumentatif?",
+        shortAnswer: "Souvent dans l'introduction ou la conclusion, mais parfois construite progressivement.",
+        answer: "Il faut lire l'ensemble du texte pour confirmer la thèse, pas seulement la première phrase.",
+        say: "La thèse peut se construire progressivement à travers le texte.",
+        tags: ["delf-b2-reading"],
+      },
+      {
+        slug: "fr-b2-112-counter-argument-distinction",
+        cardType: "grammar",
+        prompt: "Comment distinguer un contre-argument présenté pour être réfuté de la position réelle de l'auteur?",
+        shortAnswer: "Vérifier si l'auteur le réfute ensuite — si oui, ce n'est pas sa position réelle.",
+        answer: "Confondre les deux est une erreur fréquente de lecture rapide.",
+        say: "L'auteur présente le contre-argument avant de le réfuter.",
+        tags: ["delf-b2-reading"],
+      },
+      {
+        slug: "fr-b2-112-implicit-tone-text",
+        cardType: "grammar",
+        prompt: "Comment le ton de l'auteur se révèle-t-il dans un texte argumentatif?",
+        shortAnswer: "Par le choix des mots connotés, les figures de style (ironie, hyperbole) et la structure des phrases.",
+        answer: "Ces indices combinés révèlent le ton sans déclaration explicite de l'auteur.",
+        say: "Prétendu succès, soi-disant progrès (ton critique/sceptique).",
+        tags: ["delf-b2-reading"],
+      },
+      {
+        slug: "fr-b2-112-reading-strategy",
+        cardType: "grammar",
+        prompt: "Quelle stratégie de lecture permet d'identifier thèse, arguments et ton au B2?",
+        shortAnswer: "Lire l'ensemble du texte, identifier qui «parle» dans chaque partie, et noter les choix stylistiques.",
+        answer: "Une lecture attentive et structurée, pas seulement un survol du texte.",
+        say: "Je cherche la position principale et je vérifie sa construction progressive.",
+        tags: ["delf-b2-reading"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B2-31
+  {
+    moduleId: "FR-B2-31",
+    goal: "Extraire le problème d'un article stimulus et construire une position argumentée (DELF B2 écrit).",
+    body: `## Lire l'article stimulus
+
+L'épreuve d'expression écrite au B2 fournit souvent un court article ou extrait soulevant un problème de société. Il faut d'abord identifier précisément **le problème posé**, pas seulement le sujet général.
+
+## Construire une position à partir du problème
+
+1. Reformuler le problème en une question claire.
+2. Prendre position (pour, contre, ou nuancée).
+3. Préparer 2-3 arguments solides pour cette position.
+
+## Exemple de démarche
+
+Article sur le télétravail → problème: «Le télétravail doit-il devenir la norme?» → position: «Le télétravail devrait rester une option, pas une obligation» → arguments: flexibilité individuelle, risque d'isolement, inégalité d'accès à un espace de travail adapté.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| le problème posé, la position | the problem raised, the stance |
+| reformuler en question | to rephrase as a question |`,
+    traps: `- **le problème posé est plus précis que le sujet général** — «le télétravail» est un sujet, «doit-il devenir la norme» est le problème.
+- **une position nuancée est souvent plus solide qu'une position extrême** pour l'épreuve B2.
+- **les arguments doivent être préparés avant la rédaction**, pas improvisés phrase par phrase.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez le problème posé (pas seulement le sujet) dans un article sur le télétravail.",
+        reference: "Le sujet est «le télétravail»; le problème posé est «le télétravail doit-il devenir la norme?»",
+        points: ["distinction entre sujet général et problème précis"],
+      },
+      {
+        kind: "transform",
+        prompt: "Reformulez ce sujet en question précise: «les réseaux sociaux et les jeunes».",
+        reference: "*Les réseaux sociaux ont-ils un effet négatif sur le bien-être des jeunes?*",
+        points: ["reformulation claire en question précise"],
+      },
+      {
+        kind: "produce",
+        prompt: "Construisez une position avec 2-3 arguments à partir du problème «le télétravail doit-il devenir la norme?»",
+        reference: "Par exemple: *Le télétravail devrait rester une option, pas une obligation, car il offre de la flexibilité mais peut isoler certains employés et crée des inégalités d'accès à un espace de travail adapté.*",
+        points: ["construction d'une position avec arguments solides"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Il faut d'abord identifier précisément le problème posé par l'article.»",
+        reference: "*Il faut d'abord identifier précisément le problème posé par l'article.*",
+        points: ["le problème posé"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et reformulez un sujet de société en question précise.",
+        reference: "Par exemple: *L'intelligence artificielle menace-t-elle réellement l'emploi?*",
+        points: ["reformulation claire en question"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b2-31-problem-vs-topic",
+        cardType: "grammar",
+        prompt: "Quelle est la différence entre le sujet général et le problème posé par un article?",
+        shortAnswer: "Le sujet est large («le télétravail»); le problème est précis et formulé comme une question («doit-il devenir la norme?»).",
+        answer: "Identifier le problème précis est essentiel pour construire une position pertinente.",
+        say: "Le télétravail doit-il devenir la norme?",
+        tags: ["delf-b2-writing"],
+      },
+      {
+        slug: "fr-b2-31-position-building",
+        cardType: "grammar",
+        prompt: "Quelles sont les trois étapes pour construire une position à partir d'un problème?",
+        shortAnswer: "Reformuler en question, prendre position, préparer 2-3 arguments solides.",
+        answer: "Cette démarche structurée facilite la rédaction de l'essai argumenté.",
+        say: "Reformuler, prendre position, préparer des arguments.",
+        tags: ["delf-b2-writing"],
+      },
+      {
+        slug: "fr-b2-31-nuanced-position",
+        cardType: "grammar",
+        prompt: "Pourquoi une position nuancée est-elle souvent plus solide au B2?",
+        shortAnswer: "Elle montre une réflexion plus mature qu'une position extrême et simpliste.",
+        answer: "Les examinateurs du DELF B2 valorisent la nuance et l'argumentation équilibrée.",
+        say: "Le télétravail devrait rester une option, pas une obligation.",
+        tags: ["delf-b2-writing"],
+      },
+      {
+        slug: "fr-b2-31-prepare-arguments",
+        cardType: "grammar",
+        prompt: "Pourquoi préparer les arguments avant de rédiger?",
+        shortAnswer: "Pour structurer l'essai de façon cohérente, plutôt que d'improviser phrase par phrase.",
+        answer: "Une préparation préalable évite les digressions et les contradictions dans l'essai.",
+        say: "Je prépare mes arguments avant de commencer à écrire.",
+        tags: ["delf-b2-writing"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B2-29
+  {
+    moduleId: "FR-B2-29",
+    goal: "Organiser l'essai argumenté selon le plan attendu par les examinateurs du DELF B2.",
+    body: `## Le plan attendu de l'essai argumenté
+
+1. **Introduction**: présenter le sujet et annoncer la problématique/la position.
+2. **Thèses avec exemples**: 2-3 arguments principaux, chacun illustré par un exemple concret.
+3. **Contre-argument**: reconnaître une objection possible, puis y répondre (ou la nuancer).
+4. **Conclusion**: résumer la position et, éventuellement, ouvrir sur une perspective plus large.
+
+## Pourquoi le contre-argument est essentiel
+
+Un essai qui ignore les objections possibles paraît moins convaincant qu'un essai qui les anticipe et y répond — cela montre une réflexion plus complète.
+
+## Structurer chaque paragraphe
+
+Chaque paragraphe d'argument suit idéalement: idée principale → exemple/justification → lien avec la position globale.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| l'introduction, la conclusion | introduction, conclusion |
+| le contre-argument | the counter-argument |`,
+    traps: `- **un essai sans contre-argument paraît unilatéral** aux yeux des examinateurs du DELF B2 — toujours en inclure un.
+- **chaque argument doit être illustré par un exemple concret**, pas rester abstrait.
+- **la conclusion ne doit pas introduire un nouvel argument** — elle résume et peut ouvrir une perspective, sans ajouter de nouvelle thèse.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez la partie du plan: «Certains pourraient objecter que... Cependant...»",
+        reference: "Le contre-argument et sa réponse.",
+        points: ["reconnaissance de la partie contre-argument dans un plan"],
+      },
+      {
+        kind: "transform",
+        prompt: "Ajoutez un contre-argument à cette thèse: «Le télétravail améliore la qualité de vie.»",
+        reference: "*Certains pourraient objecter que le télétravail isole les employés. Cependant, des solutions comme les espaces de coworking permettent de limiter cet effet.*",
+        points: ["ajout correct d'un contre-argument et d'une réponse"],
+      },
+      {
+        kind: "produce",
+        prompt: "Esquissez le plan complet d'un essai sur un sujet de votre choix (introduction, 2 thèses, contre-argument, conclusion).",
+        reference: "Par exemple, sur l'IA: introduction (présenter le débat), thèse 1 (gain de productivité, exemple), thèse 2 (nouvelles opportunités, exemple), contre-argument (risque pour l'emploi) + réponse, conclusion (résumé + perspective).",
+        points: ["plan complet respectant la structure attendue"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Il est essentiel d'inclure un contre-argument pour paraître convaincant.»",
+        reference: "*Il est essentiel d'inclure un contre-argument pour paraître convaincant.*",
+        points: ["le contre-argument"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et présentez le plan d'un essai argumenté en quatre parties.",
+        reference: "Par exemple: *Introduction, thèses avec exemples, contre-argument, conclusion.*",
+        points: ["présentation claire du plan en quatre parties"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b2-29-essay-plan",
+        cardType: "grammar",
+        prompt: "Quel est le plan attendu de l'essai argumenté au DELF B2?",
+        shortAnswer: "Introduction, thèses avec exemples, contre-argument (+ réponse), conclusion.",
+        answer: "Ce plan structuré est ce qu'attendent les examinateurs du DELF B2.",
+        say: "Introduction, thèses, contre-argument, conclusion.",
+        tags: ["delf-b2-writing"],
+      },
+      {
+        slug: "fr-b2-29-counter-argument-essential",
+        cardType: "grammar",
+        prompt: "Pourquoi le contre-argument est-il essentiel dans l'essai?",
+        shortAnswer: "Un essai sans contre-argument paraît unilatéral et moins convaincant.",
+        answer: "L'anticipation des objections montre une réflexion plus complète et nuancée.",
+        say: "Certains pourraient objecter que... Cependant...",
+        tags: ["delf-b2-writing"],
+      },
+      {
+        slug: "fr-b2-29-paragraph-structure",
+        cardType: "grammar",
+        prompt: "Comment structurer chaque paragraphe d'argument?",
+        shortAnswer: "Idée principale → exemple/justification → lien avec la position globale.",
+        answer: "Cette structure rend chaque paragraphe cohérent et persuasif.",
+        say: "Le télétravail améliore la qualité de vie, par exemple...",
+        tags: ["delf-b2-writing"],
+      },
+      {
+        slug: "fr-b2-29-conclusion-rule",
+        cardType: "grammar",
+        prompt: "Que ne doit pas faire la conclusion d'un essai argumenté?",
+        shortAnswer: "Introduire un nouvel argument — elle résume et peut ouvrir une perspective, sans ajouter de nouvelle thèse.",
+        answer: "Une conclusion qui introduit un nouvel argument déséquilibre la structure de l'essai.",
+        say: "En résumé... et peut-être faudra-t-il reconsidérer...",
+        tags: ["delf-b2-writing"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B2-113
+  {
+    moduleId: "FR-B2-113",
+    goal: "Écrire une lettre formelle: réclamation, lettre ouverte, ou lettre au courrier des lecteurs.",
+    body: `## Trois types de correspondance formelle avancée
+
+| Type | Objectif | Ton |
+|---|---|---|
+| **lettre de réclamation** | obtenir réparation d'un problème | ferme mais poli |
+| **lettre ouverte** | interpeller publiquement une personne/institution | engagé, argumenté |
+| **lettre au courrier des lecteurs** | réagir à un article, exprimer une opinion | argumenté, souvent concis |
+
+## Les formules propres à chaque type
+
+**Lettre ouverte**: *Madame la Ministre, Je m'adresse à vous publiquement au sujet de...* **Courrier des lecteurs**: *Suite à votre article du [date], je souhaite réagir à...*
+
+## Le ton selon le type
+
+La lettre de réclamation reste ferme mais poli (le but est d'obtenir satisfaction, pas de fâcher l'interlocuteur); la lettre ouverte peut être plus engagée et rhétorique, car elle vise à convaincre un public plus large.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| la lettre ouverte, le courrier des lecteurs | open letter, letter to the editor |
+| suite à votre article | following your article |`,
+    traps: `- **la lettre ouverte s'adresse à un destinataire officiel, mais vise un public plus large** — le ton doit en tenir compte.
+- **le courrier des lecteurs doit réagir précisément à l'article cité**, pas dériver vers un sujet totalement différent.
+- **rester ferme mais poli dans une réclamation**: la colère explicite nuit à la crédibilité de la demande.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez le type de lettre: *Madame la Ministre, Je m'adresse à vous publiquement au sujet de...*",
+        reference: "Lettre ouverte.",
+        points: ["reconnaissance du type de correspondance formelle"],
+      },
+      {
+        kind: "transform",
+        prompt: "Rédigez l'ouverture d'un courrier des lecteurs réagissant à un article sur le télétravail.",
+        reference: "*Suite à votre article du 5 mars sur le télétravail, je souhaite apporter un point de vue différent.*",
+        points: ["formule correcte d'ouverture du courrier des lecteurs"],
+      },
+      {
+        kind: "produce",
+        prompt: "Écrivez un court extrait (4-5 phrases) d'une lettre ouverte sur un sujet de société.",
+        reference: "Par exemple: *Monsieur le Maire, Je m'adresse à vous publiquement au sujet de la pollution croissante dans notre ville. Les habitants sont de plus en plus inquiets. Il est temps d'agir avec des mesures concrètes.*",
+        points: ["rédaction correcte d'une lettre ouverte"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Suite à votre article, je souhaite réagir à votre analyse de la situation.»",
+        reference: "*Suite à votre article, je souhaite réagir à votre analyse de la situation.*",
+        points: ["suite à votre article"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et présentez l'objectif d'une lettre ouverte.",
+        reference: "Par exemple: *Une lettre ouverte vise à interpeller publiquement une personne ou une institution sur un sujet important.*",
+        points: ["explication claire de l'objectif d'une lettre ouverte"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b2-113-three-types",
+        cardType: "grammar",
+        prompt: "Quels sont les trois types de correspondance formelle avancée de cette leçon?",
+        shortAnswer: "Lettre de réclamation, lettre ouverte, courrier des lecteurs.",
+        answer: "Chacun a un objectif et un ton spécifiques.",
+        say: "Lettre de réclamation, lettre ouverte, courrier des lecteurs.",
+        tags: ["b2-formal-letters"],
+      },
+      {
+        slug: "fr-b2-113-lettre-ouverte-audience",
+        cardType: "grammar",
+        prompt: "Qui est le destinataire réel d'une lettre ouverte?",
+        shortAnswer: "Officiellement une personne/institution précise, mais réellement un public plus large qui la lira.",
+        answer: "Ce double destinataire influence le ton, souvent plus rhétorique.",
+        say: "Madame la Ministre, je m'adresse à vous publiquement...",
+        tags: ["b2-formal-letters"],
+      },
+      {
+        slug: "fr-b2-113-courrier-lecteurs",
+        cardType: "grammar",
+        prompt: "À quoi doit réagir précisément un courrier des lecteurs?",
+        shortAnswer: "À l'article cité précisément, pas à un sujet totalement différent.",
+        answer: "Suite à votre article du [date] est la formule d'ouverture typique.",
+        say: "Suite à votre article du 5 mars, je souhaite réagir.",
+        tags: ["b2-formal-letters"],
+      },
+      {
+        slug: "fr-b2-113-reclamation-tone",
+        cardType: "grammar",
+        prompt: "Quel ton convient à une lettre de réclamation?",
+        shortAnswer: "Ferme mais poli — la colère explicite nuit à la crédibilité de la demande.",
+        answer: "L'objectif est d'obtenir satisfaction, pas de provoquer un conflit.",
+        say: "Je souhaiterais un remboursement complet. (ferme mais poli)",
+        tags: ["b2-formal-letters"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B2-30
+  {
+    moduleId: "FR-B2-30",
+    goal: "Prendre et défendre une position dans un texte formel de 250 mots ou plus.",
+    body: `## La prise de position (250+ mots)
+
+Format type DELF B2: lettre formelle ou article, défendant une position claire sur un sujet de société, avec arguments, exemples et contre-argument.
+
+## Tu/vous et les formules formelles
+
+Le texte argumenté formel utilise toujours **vous**, même pour un sujet personnel ou passionné: *Je pense que vous devriez reconsidérer cette politique.* Les formules de politesse (ouverture/fermeture) restent formelles tout au long du texte.
+
+## Gérer la longueur (250+ mots)
+
+Pour atteindre et dépasser 250 mots sans répétition: développer chaque argument avec un exemple concret et une explication de son importance, plutôt que d'ajouter des arguments superficiels supplémentaires.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| prendre position, défendre une position | to take a stance, to defend a position |
+| 250 mots ou plus | 250+ words |`,
+    traps: `- **vous reste la norme dans un texte formel**, même si le sujet est personnel ou passionnant — ne pas basculer vers tu par enthousiasme.
+- **développer les arguments existants plutôt que d'en ajouter superficiellement** pour atteindre la longueur requise.
+- **les formules de politesse doivent rester cohérentes du début à la fin** du texte, pas seulement à l'ouverture.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez l'erreur: un texte formel qui commence par «vous» puis bascule vers «tu» au milieu.",
+        reference: "Incohérence de registre — il faut rester au vous tout au long du texte formel.",
+        points: ["reconnaissance de l'incohérence de registre"],
+      },
+      {
+        kind: "transform",
+        prompt: "Développez cet argument superficiel pour l'étoffer: «Le télétravail est bon.»",
+        reference: "*Le télétravail offre une flexibilité précieuse, notamment pour les parents qui doivent concilier vie professionnelle et responsabilités familiales.*",
+        points: ["développement d'un argument avec exemple et explication"],
+      },
+      {
+        kind: "produce",
+        prompt: "Rédigez le début (3-4 phrases) d'une prise de position formelle sur un sujet de société.",
+        reference: "Par exemple: *Madame, Monsieur, Je souhaite vous faire part de ma position concernant l'usage des écrans chez les jeunes. À mon avis, une régulation plus stricte serait bénéfique pour leur développement.*",
+        points: ["début correct d'une prise de position formelle"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Je pense que vous devriez reconsidérer cette politique.»",
+        reference: "*Je pense que vous devriez reconsidérer cette politique.*",
+        points: ["vous dans un registre formel"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et présentez une prise de position formelle sur un sujet qui vous tient à cœur.",
+        reference: "Par exemple: *Je pense que les villes devraient investir davantage dans les transports publics.*",
+        points: ["prise de position formelle claire"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b2-30-vous-consistency",
+        cardType: "grammar",
+        prompt: "Pourquoi faut-il garder vous tout au long d'un texte formel, même sur un sujet passionnant?",
+        shortAnswer: "Pour maintenir la cohérence du registre — basculer vers tu romprait le ton formel attendu.",
+        answer: "Une incohérence de registre est perçue négativement dans une évaluation formelle.",
+        say: "Je pense que vous devriez reconsidérer cette politique.",
+        tags: ["delf-b2-writing"],
+      },
+      {
+        slug: "fr-b2-30-length-development",
+        cardType: "grammar",
+        prompt: "Comment atteindre 250+ mots sans ajouter d'arguments superficiels?",
+        shortAnswer: "Développer chaque argument existant avec un exemple concret et une explication de son importance.",
+        answer: "Plus efficace que d'ajouter de nombreux arguments faibles et peu développés.",
+        say: "Le télétravail offre une flexibilité précieuse, notamment pour les parents.",
+        tags: ["delf-b2-writing"],
+      },
+      {
+        slug: "fr-b2-30-formal-format",
+        cardType: "grammar",
+        prompt: "Quels formats sont typiques pour la prise de position DELF B2?",
+        shortAnswer: "Lettre formelle ou article défendant une position claire, avec arguments, exemples et contre-argument.",
+        answer: "Le format exact dépend du sujet donné par l'épreuve.",
+        say: "Madame, Monsieur, Je souhaite vous faire part de ma position...",
+        tags: ["delf-b2-writing"],
+      },
+      {
+        slug: "fr-b2-30-politeness-consistency",
+        cardType: "grammar",
+        prompt: "Les formules de politesse doivent-elles apparaître seulement au début du texte?",
+        shortAnswer: "Non — elles doivent rester cohérentes du début à la fin, pas seulement à l'ouverture.",
+        answer: "Un ton qui se relâche en cours de texte nuit à la cohérence formelle globale.",
+        say: "Je vous prie d'agréer mes salutations distinguées.",
+        tags: ["delf-b2-writing"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B2-32
+  {
+    moduleId: "FR-B2-32",
+    goal: "Défendre un point de vue dans un monologue de 5-7 minutes et un débat de 10-13 minutes avec l'examinateur.",
+    body: `## Structure du monologue (5-7 minutes)
+
+1. **Introduction du sujet**: présenter le document/la problématique.
+2. **Développement**: 2-3 arguments avec exemples, structurés clairement.
+3. **Conclusion**: résumer la position défendue.
+
+## Le débat avec l'examinateur (10-13 minutes)
+
+L'examinateur pose des objections, demande des clarifications, ou propose des contre-exemples. Il faut **rester cohérent avec sa position initiale** tout en reconnaissant la validité de certains points soulevés: *C'est un bon point, mais je maintiens que...*
+
+## Rester calme et cohérent sous pression
+
+Techniques: reformuler la question avant de répondre (donne du temps pour réfléchir), ne pas paniquer face à une objection forte, accepter de nuancer sans abandonner sa position centrale.
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| c'est un bon point, mais je maintiens que | that's a good point, but I maintain that |
+| rester cohérent | to stay consistent |`,
+    traps: `- **reconnaître un bon point de l'examinateur n'oblige pas à abandonner sa position** — on peut nuancer sans capituler.
+- **reformuler la question avant de répondre donne du temps pour structurer sa pensée** — une technique utile sous pression.
+- **la cohérence entre le monologue et le débat est évaluée** — une position qui change radicalement sans justification est pénalisée.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez la technique utilisée: «C'est un bon point, mais je maintiens que le télétravail reste globalement positif.»",
+        reference: "Reconnaissance d'une objection sans abandon de la position centrale.",
+        points: ["reconnaissance de la technique de nuance sous objection"],
+      },
+      {
+        kind: "transform",
+        prompt: "Répondez à cette objection en maintenant votre position: «Mais le télétravail isole les gens!»",
+        reference: "*C'est vrai dans certains cas, mais je pense que des mesures comme les points d'équipe réguliers peuvent limiter cet effet.*",
+        points: ["réponse nuancée maintenant la position initiale"],
+      },
+      {
+        kind: "produce",
+        prompt: "Esquissez un monologue de 3-4 phrases défendant une position sur un sujet de société.",
+        reference: "Par exemple: *Je pense que les réseaux sociaux ont un effet globalement négatif sur le bien-être des jeunes. D'abord, ils favorisent la comparaison sociale. De plus, ils réduisent le temps consacré aux interactions réelles. Pour ces raisons, je pense qu'une régulation serait bénéfique.*",
+        points: ["monologue structuré défendant une position claire"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «C'est un bon point, mais je maintiens ma position initiale.»",
+        reference: "*C'est un bon point, mais je maintiens ma position initiale.*",
+        points: ["c'est un bon point, mais je maintiens que"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et défendez une position tout en reconnaissant une objection possible.",
+        reference: "Par exemple: *Je comprends cette préoccupation, mais je pense que les avantages l'emportent sur les inconvénients.*",
+        points: ["défense cohérente de la position sous objection"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b2-32-monologue-structure",
+        cardType: "grammar",
+        prompt: "Quelle est la structure du monologue B2 de 5-7 minutes?",
+        shortAnswer: "Introduction du sujet, développement avec 2-3 arguments et exemples, conclusion résumant la position.",
+        answer: "Cette structure claire aide à ne pas s'égarer pendant la durée de l'exposé.",
+        say: "Introduction, développement, conclusion.",
+        tags: ["delf-b2-speaking"],
+      },
+      {
+        slug: "fr-b2-32-debat-technique",
+        cardType: "grammar",
+        prompt: "Comment répondre à une objection de l'examinateur sans abandonner sa position?",
+        shortAnswer: "*C'est un bon point, mais je maintiens que...* — reconnaître la validité partielle sans capituler.",
+        answer: "Cette formule permet de nuancer sa position tout en restant cohérent.",
+        say: "C'est un bon point, mais je maintiens que...",
+        tags: ["delf-b2-speaking"],
+      },
+      {
+        slug: "fr-b2-32-reformulate-to-think",
+        cardType: "grammar",
+        prompt: "Pourquoi reformuler la question avant de répondre sous pression?",
+        shortAnswer: "Cela donne du temps pour structurer sa réponse sans paraître hésitant.",
+        answer: "Une technique utile pendant le débat de 10-13 minutes avec l'examinateur.",
+        say: "Si je comprends bien votre question, vous demandez si...",
+        tags: ["delf-b2-speaking"],
+      },
+      {
+        slug: "fr-b2-32-consistency-evaluated",
+        cardType: "grammar",
+        prompt: "La cohérence entre le monologue et le débat est-elle évaluée?",
+        shortAnswer: "Oui — changer radicalement de position sans justification est pénalisé.",
+        answer: "Nuancer sa position est acceptable, l'abandonner sans raison ne l'est pas.",
+        say: "Je maintiens ma position tout en reconnaissant certaines limites.",
+        tags: ["delf-b2-speaking"],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ FR-B2-114
+  {
+    moduleId: "FR-B2-114",
+    goal: "Comprendre le format et le barème de chaque partie du DELF B2, et comment préparer l'oral en 30 minutes.",
+    body: `## Structure du DELF B2
+
+| Partie | Ce qu'elle évalue | Temps/points |
+|---|---|---|
+| **Compréhension de l'oral** | compréhension d'interviews/exposés longs | 25 min, 25 points |
+| **Compréhension des écrits** | compréhension d'un texte argumentatif | 1h, 25 points |
+| **Production écrite** | prise de position formelle (250+ mots) | 1h, 25 points |
+| **Production orale** | monologue + débat avec l'examinateur | ~20 min (30 min préparation), 25 points |
+
+## Préparer l'oral en 30 minutes
+
+1. Lire le document déclencheur attentivement (5 min).
+2. Identifier le problème et prendre position (5 min).
+3. Préparer 2-3 arguments avec exemples (10 min).
+4. Structurer le monologue et anticiper des objections possibles (10 min).
+
+## Différence avec le DELF B1
+
+Le B2 exige une argumentation plus développée, une capacité à défendre sa position face à des objections (débat), et une compréhension de textes/documents plus abstraits et complexes (politique, société, technologie).
+
+## Vocabulaire de la leçon
+
+| Mot | Sens |
+|---|---|
+| le document déclencheur, le barème | the stimulus document, the grading scale |
+| la préparation de 30 minutes | 30-minute preparation |`,
+    traps: `- **le DELF B2 a quatre parties de poids égal**, comme le B1, mais avec des tâches plus exigeantes.
+- **les 30 minutes de préparation de l'oral doivent être utilisées efficacement**, pas seulement pour relire passivement le document.
+- **le débat avec l'examinateur distingue le B2 du B1** — il exige une défense active de sa position, pas seulement une interaction simple.`,
+    tasks: [
+      {
+        kind: "recognize",
+        prompt: "Identifiez la partie de l'examen: «Lisez un texte argumentatif et répondez aux questions.» «Défendez votre point de vue face à l'examinateur.»",
+        reference: "Compréhension des écrits; Production orale (débat).",
+        points: ["reconnaissance correcte des parties de l'examen B2"],
+      },
+      {
+        kind: "transform",
+        prompt: "Organisez les 30 minutes de préparation orale en étapes.",
+        reference: "*Lire le document (5 min), identifier le problème et prendre position (5 min), préparer les arguments (10 min), structurer le monologue (10 min).*",
+        points: ["organisation efficace du temps de préparation"],
+      },
+      {
+        kind: "produce",
+        prompt: "Décrivez en quoi le DELF B2 est plus exigeant que le DELF B1.",
+        reference: "Par exemple: *Le B2 exige une argumentation plus développée, un débat actif avec l'examinateur, et la compréhension de documents plus abstraits.*",
+        points: ["compréhension claire des différences entre B1 et B2"],
+      },
+      {
+        kind: "translate",
+        prompt: "Traduisez: «Il faut utiliser les trente minutes de préparation efficacement.»",
+        reference: "*Il faut utiliser les trente minutes de préparation efficacement.*",
+        points: ["la préparation de 30 minutes"],
+      },
+      {
+        kind: "speak",
+        prompt: "Cliquez sur « Dicter » et expliquez le barème du DELF B2.",
+        reference: "Par exemple: *Chaque partie du DELF B2 vaut vingt-cinq points, pour un total de cent points.*",
+        points: ["explication claire du barème"],
+      },
+    ],
+    cards: [
+      {
+        slug: "fr-b2-114-four-parts",
+        cardType: "grammar",
+        prompt: "Quelles sont les quatre parties du DELF B2, avec leur poids?",
+        shortAnswer: "Compréhension de l'oral, compréhension des écrits, production écrite, production orale — 25 points chacune.",
+        answer: "Même structure globale que le B1, mais avec des tâches plus exigeantes.",
+        say: "Les quatre parties du DELF B2, vingt-cinq points chacune.",
+        tags: ["delf-b2"],
+      },
+      {
+        slug: "fr-b2-114-30min-prep",
+        cardType: "grammar",
+        prompt: "Comment organiser les 30 minutes de préparation de l'oral B2?",
+        shortAnswer: "Lire le document (5 min), identifier le problème (5 min), préparer les arguments (10 min), structurer le monologue (10 min).",
+        answer: "Une préparation structurée maximise l'efficacité de ce temps limité.",
+        say: "Trente minutes de préparation pour l'oral du DELF B2.",
+        tags: ["delf-b2"],
+      },
+      {
+        slug: "fr-b2-114-b2-vs-b1",
+        cardType: "grammar",
+        prompt: "En quoi le DELF B2 diffère-t-il du DELF B1?",
+        shortAnswer: "Argumentation plus développée, débat actif avec l'examinateur, documents plus abstraits et complexes.",
+        answer: "Le B1 reste plus simple dans ses interactions et ses sujets.",
+        say: "Le B2 exige une défense active de sa position.",
+        tags: ["delf-b2"],
+      },
+      {
+        slug: "fr-b2-114-oral-structure",
+        cardType: "grammar",
+        prompt: "Quelle est la structure de la production orale au DELF B2?",
+        shortAnswer: "Monologue (5-7 minutes) puis débat avec l'examinateur (10-13 minutes), après 30 minutes de préparation.",
+        answer: "Le débat distingue clairement cette épreuve de l'oral du DELF B1.",
+        say: "Monologue, puis débat avec l'examinateur.",
+        tags: ["delf-b2"],
+      },
+    ],
+  },
 ];
