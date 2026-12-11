@@ -10,8 +10,13 @@ export const canSpeak = () => typeof window !== "undefined" && "speechSynthesis"
 
 export type SpokenLine = { text: string; pitch?: number };
 
-/** Reads the lines one after another (cancelling anything still playing); `onEnd` runs after the last. */
-export function speak(lines: readonly SpokenLine[], lang: LangDomain, rate: number, onEnd?: () => void): void {
+/**
+ * Reads the lines one after another (cancelling anything still playing);
+ * `onEnd` runs after the last. Returns false when the OS has no voice for
+ * `lang` (the browser then falls back to its default voice, often the wrong
+ * language entirely), so callers can warn rather than speak silently wrong.
+ */
+export function speak(lines: readonly SpokenLine[], lang: LangDomain, rate: number, onEnd?: () => void): boolean {
   const synth = window.speechSynthesis;
   synth.cancel();
   const voice = synth.getVoices().find((v) => v.lang.replace("_", "-").startsWith(VOICE_LANG[lang]));
@@ -27,6 +32,7 @@ export function speak(lines: readonly SpokenLine[], lang: LangDomain, rate: numb
     }
     synth.speak(u);
   });
+  return voice !== undefined;
 }
 
 export function stopSpeaking(): void {

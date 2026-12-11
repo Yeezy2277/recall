@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import type { LangDomain } from "@/core/content";
 import { useT } from "@/i18n/client";
 import { VOICE_LANG, canSpeak, speak } from "@/lib/speech";
@@ -14,10 +14,11 @@ const noop = () => () => {};
  */
 export function Speak({ text, lang }: { text: string; lang: LangDomain }) {
   const ok = useSyncExternalStore(noop, canSpeak, () => false);
+  const [noVoice, setNoVoice] = useState(false);
   const S = useT().lang.speak;
   if (!ok) return null;
 
-  const say = (rate: number) => speak([{ text }], lang, rate);
+  const say = (rate: number) => setNoVoice(!speak([{ text }], lang, rate));
 
   return (
     <div className="speak" role="group" aria-label={S.group}>
@@ -34,6 +35,11 @@ export function Speak({ text, lang }: { text: string; lang: LangDomain }) {
       <span className="speak__text" lang={VOICE_LANG[lang]}>
         {text}
       </span>
+      {noVoice && (
+        <span className="speak__warning" role="alert">
+          {S.noVoice}
+        </span>
+      )}
     </div>
   );
 }

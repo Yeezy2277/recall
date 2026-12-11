@@ -616,6 +616,7 @@ const PITCH = [1, 0.8, 1.25];
 function Player({ rec, lang, rate, used, free, disabled, onPlay }: { rec: Recording; lang: LangModule["track"]; rate: number; used: number; free: boolean; disabled: boolean; onPlay: () => void }) {
   const ok = useSyncExternalStore(noop, canSpeak, () => false);
   const [playing, setPlaying] = useState(false);
+  const [wrongVoice, setWrongVoice] = useState(false);
   const A = useT().lang.assess;
   useEffect(() => () => stopSpeaking(), []);
   // Once the part is marked, play it as often as you like, next to the transcript.
@@ -626,12 +627,13 @@ function Player({ rec, lang, rate, used, free, disabled, onPlay }: { rec: Record
     const speakers = [...new Set(rec.lines.map((l) => l.speaker))];
     if (!free) onPlay();
     setPlaying(true);
-    speak(
+    const hasVoice = speak(
       rec.lines.map((l) => ({ text: l.text, pitch: PITCH[speakers.indexOf(l.speaker) % PITCH.length] })),
       lang,
       rate,
       () => setPlaying(false),
     );
+    setWrongVoice(!hasVoice);
   }
 
   return (
@@ -656,6 +658,11 @@ function Player({ rec, lang, rate, used, free, disabled, onPlay }: { rec: Record
       <span className="lesson__meta" aria-live="polite">
         {playing ? A.playing : free ? "" : left > 0 ? A.playsLeft(left, rec.plays) : A.noPlays}
       </span>
+      {wrongVoice && !playing && (
+        <span className="assess__warning" role="alert">
+          {A.wrongVoice}
+        </span>
+      )}
     </div>
   );
 }
