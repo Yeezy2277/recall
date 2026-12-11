@@ -3,5 +3,6 @@
 // cards join the dataset (validate → seed → Review) with the module's metadata.
 //
 // One file per level (en/<level>.mjs), imported here in syllabus order.
+import { b2 } from "./en/b2.mjs";
 
-export const enLessons = [];
+export const enLessons = [...b2];
