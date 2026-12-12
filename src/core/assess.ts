@@ -61,7 +61,7 @@ export const PaperSection = z.object({
   texts: z.array(z.object({ label: z.string().min(1), body: z.string().min(1) })),
   /** Listening: read aloud by the browser; the transcript shows only after marking. */
   recordings: z.array(Recording),
-  items: z.array(PaperItem).min(1).max(30),
+  items: z.array(PaperItem).min(1).max(50),
 });
 export type PaperSection = z.infer<typeof PaperSection>;
 
@@ -291,7 +291,7 @@ export const AssessModuleId = z.string().regex(/^(EN|FR|DE|ES|PT)-(AUDIT-\d{1,2}
 const Answers = z.array(z.string().max(8000)).max(30);
 
 export const AttemptRequest = z.discriminatedUnion("action", [
-  z.object({ action: z.literal("start"), module: AssessModuleId }),
+  z.object({ action: z.literal("start"), module: AssessModuleId, full: z.boolean().optional() }),
   z.object({
     action: z.literal("save"),
     module: AssessModuleId,
@@ -437,8 +437,52 @@ const OVERRIDES: Record<string, Briefs> = {
   },
 };
 
-export function partBrief(m: Pick<LangModule, "id" | "track" | "level" | "exam">, part: string): string {
+/**
+ * The real full-length format of parts that FORMATS/OVERRIDES shorten for a
+ * one-sitting mock (Cambridge Reading & Use of English's four parts folded
+ * into fewer items, CAE/B2 First Reading's extra parts dropped to one,
+ * IELTS's four listening sections/three reading passages/two writing tasks
+ * cut to one). Only EN needs this: FR's mock briefs already match the real
+ * DELF/DALF paper sizes (.claude/skills/delf-mock). Used when the learner
+ * asks for a full-length mock instead of the shorter default.
+ */
+const FULL_FORMATS: Record<string, Briefs> = {
+  "en-B2": {
+    "Use of English":
+      "B2 First Reading & Use of English, all four parts (~45 min): Part 1 multiple-choice cloze (8 items), Part 2 open cloze (8 items), Part 3 word formation (8 items), Part 4 key word transformations (6 items, 2-5 words, the key word unchanged, worth 2 points each); 30 items in total.",
+    Reading:
+      "B2 First Reading, all three parts (~30 min): Part 5 a long text with multiple choice (6 items), Part 6 a gapped text (4 items), Part 7 multiple matching across a set of short texts (10 items); 20 items in total.",
+    Listening:
+      "B2 First Listening, all four parts (~40 min): Part 1 eight short unrelated extracts, one item each (8 items, multiple choice); Part 2 a monologue with sentence completion (10 items); Part 3 five short extracts on a theme, matched to options (5 items); Part 4 an interview or discussion (7 items); 30 items in total, each recording heard twice.",
+  },
+  "en-C1": {
+    "Use of English":
+      "C1 Advanced Reading & Use of English, all four parts (~45 min): Part 1 multiple-choice cloze (8 items), Part 2 open cloze (8 items), Part 3 word formation (8 items), Part 4 key word transformations (6 items, 3-6 words, the key word unchanged, worth 2 points each); 30 items in total.",
+    Reading:
+      "C1 Advanced Reading, all four parts (~45 min): Part 5 a long text with multiple choice (6 items), Part 6 four short texts on one theme with cross-text multiple matching (4 items), Part 7 a gapped text (6 items), Part 8 multiple matching across a set of short texts (10 items); 26 items in total.",
+    Listening:
+      "C1 Advanced Listening, all four parts (~40 min): Part 1 three short unrelated extracts, two items each (6 items); Part 2 a monologue with sentence completion (8 items); Part 3 an interview or discussion with multiple choice (6 items); Part 4 five short themed extracts with two multiple-matching tasks (10 items); 30 items in total, each recording heard twice.",
+  },
+};
+
+/** Exams whose FULL_FORMATS entry depends on the exam id, not just the track and level. */
+const FULL_OVERRIDES: Record<string, Briefs> = {
+  "EN-EXAM-5": {
+    Listening:
+      "IELTS Academic Listening, all four sections (~30 min), each recording played ONCE only: Section 1, an everyday conversation (booking, form completion); Section 2, a monologue on a general topic; Section 3, an academic conversation among up to four speakers; Section 4, an academic monologue. Item types: form/note/table/diagram completion, multiple choice, matching; 10 items per section, 40 in total.",
+    Reading:
+      "IELTS Academic Reading, all three passages (60 min), increasingly difficult academic-style texts on general-interest or engineering-adjacent topics: no Use of English section exists in IELTS. Item types only: True/False/Not Given or Yes/No/Not Given, matching headings/information/features, sentence or summary completion; 13-14 items per passage, 40 in total.",
+    Writing:
+      "IELTS Academic Writing, both tasks (60 min): Task 1 (20 min, at least 150 words) objectively describes a given chart, table, process or map — overview, key features, comparisons, no opinion; Task 2 (40 min, at least 250 words, weighted twice Task 1) is a full argued essay responding to a given position or question.",
+  },
+};
+
+export function partBrief(m: Pick<LangModule, "id" | "track" | "level" | "exam">, part: string, full = false): string {
   const level = m.track === "en" ? (m.exam?.certifies === "B2" ? "B2" : "C1") : m.level;
+  if (full) {
+    const o = FULL_OVERRIDES[m.id]?.[part] ?? FULL_FORMATS[`${m.track}-${level}`]?.[part];
+    if (o) return o;
+  }
   return OVERRIDES[m.id]?.[part] ?? FORMATS[`${m.track}-${level}`]?.[part] ?? `${part}, in the format of ${m.exam?.title ?? "the exam"}.`;
 }
 
@@ -600,17 +644,18 @@ export type PaperContext = {
   covered: string;
 };
 
-export function paperBody(c: PaperContext) {
+export function paperBody(c: PaperContext, full = false) {
   const m = c.module;
   const lang = LANGUAGE[m.track];
   const what =
     m.kind === "exam" && m.exam
       ? [
           `Set a mock exam: ${m.exam.title} (${c.family}), ${lang}, level ${m.level}.`,
+          full ? `Full-length mock: every part at its real official size, not scaled down for a shorter sitting.` : null,
           `Sections, in this order, one per part:`,
-          ...m.exam.parts.map((p, i) => `${i + 1}. part "${p}": ${partBrief(m, p)}`),
-          `The paper's title is the exam's name, marked as a mock.`,
-        ]
+          ...m.exam.parts.map((p, i) => `${i + 1}. part "${p}": ${partBrief(m, p, full)}`),
+          `The paper's title is the exam's name, marked as a mock${full ? " (full length)" : ""}.`,
+        ].filter((x): x is string => x !== null)
       : [
           `Set checkpoint ${m.place} of the ${lang} track (level ${m.level}): one section, part "${CHECKPOINT_PART}", exactly ${AUDIT_ITEMS} items worth 1 point each, built from the covered modules' cards and lessons, their traps and likely mistakes first.`,
           `The ten tasks:`,
@@ -619,7 +664,7 @@ export function paperBody(c: PaperContext) {
         ];
   return {
     model: TUTOR_MODEL,
-    max_tokens: 32000,
+    max_tokens: full ? 64000 : 32000,
     system: PAPER_SYSTEM,
     output_config: { effort: "medium", format: { type: "json_schema", schema: paperSchema } },
     fallbacks: "default",

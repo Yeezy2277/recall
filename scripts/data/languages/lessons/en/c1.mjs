@@ -2,6 +2,11 @@ export const c1 = [
   // ------------------------------------------------------------------ EN-C1-01
   {
     moduleId: "EN-C1-01",
+    videos: [
+      { id: "jXK006PVir4", title: "Learn 15 Phrasal Verbs with 'GET' in context: get by, get across, get through... (+ Free PDF & Quiz)", channel: "English with Lucy" },
+      { id: "tdS-3oOZvVk", title: "Causative Verbs - HAVE, GET, MAKE, LET, HELP - English Grammar Lesson (+ Free PDF & Quiz)", channel: "English with Lucy" },
+      { id: "FBmjH6nh5-k", title: "How to use phrasal verbs type 1, 2, 3 & 4 - 6 Minute Grammar", channel: "BBC Learning English" },
+    ],
     goal: "Replace a vague make/do/get/tell verb with the precise C1 verb a sentence actually needs.",
     body: `## The verb that does nothing
 
@@ -75,6 +80,11 @@ not decoration — a C1 text is shorter and clearer, not longer.`,
   // ------------------------------------------------------------------ EN-C1-02
   {
     moduleId: "EN-C1-02",
+    videos: [
+      { id: "Lb8IqyliEIg", title: "Challenge your English! Can you pass this Collocations Test? (A1-C2 Level)", channel: "English with Lucy" },
+      { id: "d4e4JxPJDA0", title: "Success at university starts with Cambridge English: Advanced (CAE)", channel: "English with Cambridge" },
+      { id: "dOGph4odLNw", title: "Cambridge English: Advanced (CAE) for study at university in the USA", channel: "English with Cambridge" },
+    ],
     goal: "Choose the word that collocates in an academic or engineering context, not just one that's close in meaning.",
     body: `## Collocation, not synonymy
 
@@ -147,6 +157,11 @@ separates a C1 text from a B2 one that's merely grammatically correct.`,
   // ------------------------------------------------------------------ EN-C1-03
   {
     moduleId: "EN-C1-03",
+    videos: [
+      { id: "OgHc5Lzwn2A", title: "41 British House Cleaning Vocabulary Words, Phrases, Phrasal Verbs & Slang!", channel: "English with Lucy" },
+      { id: "u0cjcomXtd4", title: "21 Advanced Phrases (C1) to Build Your Vocabulary | Advanced English", channel: "English with Lucy" },
+      { id: "Cqm3vyTgJ5U", title: "Stop Saying... English phrasal verbs with Tim", channel: "BBC Learning English" },
+    ],
     goal: "Use high-register phrasal verbs (roll out, phase out, iron out, account for, bear out) correctly in writing and speech.",
     body: `## Phrasal verbs aren't just casual
 
@@ -218,6 +233,11 @@ whole units with their own meaning, not decoded word by word.`,
   // ------------------------------------------------------------------ EN-C1-04
   {
     moduleId: "EN-C1-04",
+    videos: [
+      { id: "RPqxNqO8u-A", title: "Prefixes and Suffixes | English Language Learning Tips | Cambridge English", channel: "English with Cambridge" },
+      { id: "5FE2AY-UkLQ", title: "6 Minute Vocabulary: Forming words with the suffixes '-ness' and '-ity'", channel: "BBC Learning English" },
+      { id: "7MZ_FmZAG7U", title: "6 Minute Vocabulary: Prefixes 'de-', 'dis-' and 'dys-'", channel: "BBC Learning English" },
+    ],
     goal: "Build the correct derived form of a word from its root, using Latinate prefixes and suffixes.",
     body: `## Word families from one root
 
@@ -294,6 +314,11 @@ place over a rule you'd have to guess from.`,
   // ------------------------------------------------------------------ EN-C1-37
   {
     moduleId: "EN-C1-37",
+    videos: [
+      { id: "aizd-rWx1Zg", title: "Prepositions: The Grammar Gameshow Episode 19", channel: "BBC Learning English" },
+      { id: "BaX7xwa8Vh4", title: "ALL the Grammar you need for ADVANCED (C1 Level) English in 13 minutes", channel: "English with Lucy" },
+      { id: "emFaWbE47HA", title: "How to BREAK UP in English (at a C1-C2 ADVANCED level) - British Vocabulary & Grammar Lesson!", channel: "English with Lucy" },
+    ],
     goal: "Fill a grammar-word gap (preposition, determiner, linker) correctly in a C1 text, the way CAE Part 2 tests it.",
     body: `## The words that carry no meaning of their own
 
@@ -365,6 +390,11 @@ pronoun, a phrasal-verb particle, and a contrastive linker.`,
   // ------------------------------------------------------------------ EN-C1-05
   {
     moduleId: "EN-C1-05",
+    videos: [
+      { id: "LLICoX4j7rc", title: "🤐 Stop Saying... Past habits without 'used to' NOW WITH SUBTITLES", channel: "BBC Learning English" },
+      { id: "dh4yzc7pegw", title: "How to introduce yourself in a natural, advanced way. (C1+ English)", channel: "English with Lucy" },
+      { id: "xtTFAMF1SUk", title: "🤐 Stop Saying... The future without 'will'", channel: "BBC Learning English" },
+    ],
     goal: "Rephrase a sentence with a given key word, keeping the exact meaning, the way CAE Part 4 and a mid-answer recovery both need.",
     body: `## Why this skill matters beyond the exam
 
@@ -435,6 +465,11 @@ than*). Learn the mechanism, not the individual sentence.`,
   // ------------------------------------------------------------------ EN-C1-38
   {
     moduleId: "EN-C1-38",
+    videos: [
+      { id: "5nGESyDgmdw", title: "C1 Advanced Speaking test - Raphael and Maude | Cambridge English", channel: "English with Cambridge" },
+      { id: "FxgmbG75Pcg", title: "Describe Physical Appearance at C1 LEVEL (Advanced) English!", channel: "English with Lucy" },
+      { id: "VdeENKRVf-I", title: "C1 Advanced Adjectives to Enrich and Build your English Vocabulary", channel: "English with Lucy" },
+    ],
     goal: "Report claims impersonally using the advanced passive and reporting structures formal and academic English prefers.",
     body: `## Reporting without a named source
 
@@ -571,6 +606,11 @@ of what separates "correct" from "native-sounding."`,
   // ------------------------------------------------------------------ EN-C1-40
   {
     moduleId: "EN-C1-40",
+    videos: [
+      { id: "MT8_5vC54Xo", title: "❓ ‘Didn’t need to’ and ‘needn’t have’ - improve your English with Learners' Questions", channel: "BBC Learning English" },
+      { id: "w7ZZdVlpOeo", title: "ALL Grammar for ADVANCED (C1 Level) English in 12 minutes in 2025", channel: "English with Lucy" },
+      { id: "3e7fZTVRW1w", title: "Well, clearly, we need to discuss commas.", channel: "English with Lucy" },
+    ],
     goal: "Express fine shades of necessity, probability and criticism with advanced modal structures.",
     body: `## Modals carry precision that plain verbs don't
 
@@ -639,6 +679,11 @@ happened.`,
   // ------------------------------------------------------------------ EN-C1-06
   {
     moduleId: "EN-C1-06",
+    videos: [
+      { id: "9sSD2IFGSLw", title: "If you know these 15 idioms, your English is AMAZING!", channel: "English with Lucy" },
+      { id: "uCV7tdSMat0", title: "Cat idioms - Learn English idioms with 👨‍🏫 The Teacher", channel: "BBC Learning English" },
+      { id: "XVAQVsAndPk", title: "The Teachers' Room: Using real objects to teach English", channel: "BBC Learning English" },
+    ],
     goal: "Recognise idiomatic meaning in a text, and use a few idioms naturally in a tech-room context without overdoing it.",
     body: `## Two different skills: recognising vs. using
 
@@ -710,6 +755,11 @@ them in older texts but avoid producing them unironically.`,
   // ------------------------------------------------------------------ EN-C1-41
   {
     moduleId: "EN-C1-41",
+    videos: [
+      { id: "6X4Z_H1rDHQ", title: "IELTS Reading: Where Your Marks Are Actually Leaking", channel: "E2 IELTS" },
+      { id: "AN_44WtGy9A", title: "What does 'to kick into the long grass' mean?", channel: "BBC Learning English" },
+      { id: "MYs69iizOKE", title: "IELTS General Reading: Band 7 Is Won in Sections 1 and 2", channel: "E2 IELTS" },
+    ],
     goal: "Handle the four CAE Advanced reading tasks — multiple choice, cross-text matching, gapped text, multiple matching — within the time limit.",
     body: `## Four tasks, four different reading skills
 
@@ -778,6 +828,11 @@ worth losing time on the rest.`,
   // ------------------------------------------------------------------ EN-C1-07
   {
     moduleId: "EN-C1-07",
+    videos: [
+      { id: "dEvFafCsSqY", title: "IELTS Writing Task 2: Practice Essay with High-Scoring Vocabulary", channel: "E2 IELTS" },
+      { id: "k5igP_H-C90", title: "How to Plan an IELTS Writing Task 2 Essay", channel: "E2 IELTS" },
+      { id: "suu0KfL7jzs", title: "IELTS Writing Tips: How to Put Examples in Your Essay", channel: "IELTS Liz" },
+    ],
     goal: "Plan and write a C1 essay that weighs two points and reaches a justified view, in 220–260 words.",
     body: `## The shape CAE Part 1 expects
 
@@ -853,6 +908,11 @@ outages are far more expensive than the migration itself."*
   // ------------------------------------------------------------------ EN-C1-08
   {
     moduleId: "EN-C1-08",
+    videos: [
+      { id: "5OqD-89xZpw", title: "JUST ALREADY STILL YET - English Grammar Lesson (+ Free PDF & Quiz)", channel: "English with Lucy" },
+      { id: "8_nhtAwI0dA", title: "The present perfect with 'just', 'already' and 'yet' - 6 Minute Grammar", channel: "BBC Learning English" },
+      { id: "aLLTq-l0IeY", title: "IELTS Reading Test - Tips & Strategies for True, False, Not Given", channel: "E2 IELTS" },
+    ],
     goal: "Concede a point to an opposing argument without giving up your own position.",
     body: `## Why concession matters
 
@@ -921,6 +981,11 @@ rather than countering it.`,
   // ------------------------------------------------------------------ EN-C1-42
   {
     moduleId: "EN-C1-42",
+    videos: [
+      { id: "FANYQp2c0SE", title: "The Band 8 IELTS Formal Letter (And the Semi-Formal Trap)", channel: "E2 IELTS" },
+      { id: "hdKYl8Tg_FQ", title: "Formal English and informal English - BBC English Masterclass", channel: "BBC Learning English" },
+      { id: "OUwkVFgaL5E", title: "The Subjunctive in English - Complete Advanced English Grammar Lesson", channel: "English with Lucy" },
+    ],
     goal: "Use the subjunctive and other formal written structures correctly: insist that he be, were it not for, should you need.",
     body: `## The subjunctive survives in formal English
 
@@ -989,6 +1054,11 @@ Match the register to the medium.`,
   // ------------------------------------------------------------------ EN-C1-09
   {
     moduleId: "EN-C1-09",
+    videos: [
+      { id: "RmQH6B9P8r8", title: "BBC English Masterclass: Inversion 2:  Reduced conditionals and more", channel: "BBC Learning English" },
+      { id: "AzNxZGC-Hg0", title: "BBC English Masterclass: Inversion 1: After Negative or Limiting Adverbs", channel: "BBC Learning English" },
+      { id: "1-zjor4EIJA", title: "Can YOU pass the HARDEST English listening test? (Only 5 questions!)", channel: "English with Lucy" },
+    ],
     goal: "Put the weight of a sentence where you want it, using inversion, cleft sentences and fronting.",
     body: `## Reordering a sentence for emphasis
 
@@ -1057,6 +1127,11 @@ botched when learners forget the inversion.`,
   // ------------------------------------------------------------------ EN-C1-10
   {
     moduleId: "EN-C1-10",
+    videos: [
+      { id: "B1hl-eRpGmI", title: "A future without doctors? - 6 Minute English", channel: "BBC Learning English" },
+      { id: "jFqfgA4mx9U", title: "Introduction to the Cambridge English Scale", channel: "English with Cambridge" },
+      { id: "mpxwlItsDA8", title: "Can we live without plastic? ⏲️ 6 Minute English", channel: "BBC Learning English" },
+    ],
     goal: "Say exactly how sure you are, using a precise scale of hedging and modality.",
     body: `## Certainty isn't binary
 
@@ -1125,6 +1200,11 @@ caused this"* when you haven't fully confirmed it, and more useful than a vague
   // ------------------------------------------------------------------ EN-C1-11
   {
     moduleId: "EN-C1-11",
+    videos: [
+      { id: "nqhg8xeVZUQ", title: "6 Minute Vocabulary: Showing your attitude with discourse markers", channel: "BBC Learning English" },
+      { id: "OLp-Bwr1y8A", title: "Prices rise across the world: BBC News Review", channel: "BBC Learning English" },
+      { id: "y9Gn6aVRqaI", title: "IELTS Writing Task 2  Essay - Paragraph Length", channel: "IELTS Liz" },
+    ],
     goal: "Make a long text easy to follow, and follow the logic of one, using cohesion devices across paragraphs.",
     body: `## Cohesion vs. coherence
 
@@ -1198,6 +1278,11 @@ show the *relationship* between the attempts, not just list them.`,
   // ------------------------------------------------------------------ EN-C1-43
   {
     moduleId: "EN-C1-43",
+    videos: [
+      { id: "FIyFV-t6rB0", title: "E2 IELTS Academic | Writing Task 1 with Jay | Essential Vocabulary", channel: "E2 IELTS" },
+      { id: "LEi8Cs2z0Q4", title: "Academic Insights – 9 top tips for... academic writing", channel: "BBC Learning English" },
+      { id: "XU5sMqd2eP0", title: "IELTS Academic Writing Task 1 Maps", channel: "E2 IELTS" },
+    ],
     goal: "Read and write the dense noun phrases that characterise the nominal style of academic and formal writing.",
     body: `## Why academic English compresses into noun phrases
 
@@ -1268,6 +1353,11 @@ academic C1 texts means routinely unpacking nested noun phrases like this one.`,
   // ------------------------------------------------------------------ EN-C1-44
   {
     moduleId: "EN-C1-44",
+    videos: [
+      { id: "YxKALSesXiE", title: "5-Day English Shadowing Challenge | Day 1: Vocabulary", channel: "English with Lucy" },
+      { id: "zudrMkqu12g", title: "Better English Conversations: Increase Your Advanced Vocabulary", channel: "English with Lucy" },
+      { id: "_HomSxvEl24", title: "Band 9 Phrases and Vocabulary for IELTS Map Labelling", channel: "E2 IELTS" },
+    ],
     goal: "Use academic vocabulary (undermine, constitute, derive, implication) precisely in essays and reports.",
     body: `## Precision over impressiveness
 
@@ -1337,6 +1427,11 @@ causal or logical claim.`,
   // ------------------------------------------------------------------ EN-C1-12
   {
     moduleId: "EN-C1-12",
+    videos: [
+      { id: "RuHVPrAWFc8", title: "The Band 8+ IELTS Writing Task 2 Blueprint: 6 Sentence Formulas (2026)", channel: "E2 IELTS" },
+      { id: "Zx-JcXsbUqQ", title: "IELTS Writing Task 2: How to Score Band 8+ (Step-by-Step Method)", channel: "E2 IELTS" },
+      { id: "FNZ4zuFmap4", title: "IELTS Writing Task 2: Only 5 minutes left and you haven't finished your essay", channel: "IELTS Liz" },
+    ],
     goal: "Write a full IELTS Writing Task 2 essay, 250+ words, in 40 minutes, checked against the band 8 descriptors.",
     body: `## Task 2's four criteria
 
@@ -1408,6 +1503,11 @@ weakness in grammar, say, is visible as its own number, not averaged away.`,
   // ------------------------------------------------------------------ EN-C1-13
   {
     moduleId: "EN-C1-13",
+    videos: [
+      { id: "pIQ5JssZLew", title: "Business proposals - 42 - English at Work helps you make the perfect proposal", channel: "BBC Learning English" },
+      { id: "4Sspc2RQEw0", title: "New proposal for chemical weapons inspectors: BBC News Review", channel: "BBC Learning English" },
+      { id: "iS_lu-zlYu8", title: "Reading screens: The future of the written word | IATEFL 2018", channel: "English with Cambridge" },
+    ],
     goal: "Write a proposal (RFC or ADR) in the CAE Part 2 proposal format: context, options weighed, one clear recommendation.",
     body: `## The proposal's fixed shape
 
@@ -1496,6 +1596,11 @@ open."*
   // ------------------------------------------------------------------ EN-C1-14
   {
     moduleId: "EN-C1-14",
+    videos: [
+      { id: "MDO6myZyc80", title: "C1 Advanced Speaking Test | English Language Learning Tips | Cambridge English", channel: "English with Cambridge" },
+      { id: "H1DxgSg91Fk", title: "Climate change report: rich must pay for poor: BBC News Review", channel: "BBC Learning English" },
+      { id: "QUWSnjXa4x4", title: "Language as a tool to recover and rebuild", channel: "English with Cambridge" },
+    ],
     goal: "Write an incident postmortem report: a neutral timeline, blameless language, and concrete remediation.",
     body: `## Why postmortems have their own register
 
@@ -1579,6 +1684,11 @@ the flawed process is.
   // ------------------------------------------------------------------ EN-C1-45
   {
     moduleId: "EN-C1-45",
+    videos: [
+      { id: "lBHf7LCWhVs", title: "E2 IELTS General Writing Task 1 | Informal Letters | TOP TIPS with Jay!", channel: "E2 IELTS" },
+      { id: "aO3Det4ir8U", title: "Writing an email – 18 – English at Work has the words for perfect emails", channel: "BBC Learning English" },
+      { id: "gjXVX8ViSps", title: "Beckham's email hacked: BBC News Review", channel: "BBC Learning English" },
+    ],
     goal: "Write a CAE Part 2 review (balanced, personal voice) and a formal letter or email in the right register.",
     body: `## Two different tasks, two different voices
 
@@ -1662,6 +1772,11 @@ its purpose early.
   // ------------------------------------------------------------------ EN-C1-46
   {
     moduleId: "EN-C1-46",
+    videos: [
+      { id: "KMoepo9Uxv4", title: "🤐 Stop Saying... Are English phrasal verbs ever formal?", channel: "BBC Learning English" },
+      { id: "0BflPeAp5KQ", title: "How to... make informal invitations", channel: "BBC Learning English" },
+      { id: "wmsWu2u6UGo", title: "The Band 8 IELTS Informal Letter (4 Moves, No Memorising)", channel: "E2 IELTS" },
+    ],
     goal: "Shift the same message across formal, neutral and informal register, matching the reader and the channel.",
     body: `## Register is a dial, not a switch
 
@@ -1744,6 +1859,11 @@ skill is matching the register the context actually calls for.
   // ------------------------------------------------------------------ EN-C1-15
   {
     moduleId: "EN-C1-15",
+    videos: [
+      { id: "1AmS9h8g3E4", title: "Introduce yourself and make some friends - 04 - English at Work", channel: "BBC Learning English" },
+      { id: "tzEt4iwsIdo", title: "How to use LIKE for preference and description - 6 Minute Grammar", channel: "BBC Learning English" },
+      { id: "JxgA-qqw2m8", title: "IELTS Line Graph: 4 Main Complex Sentence Stuctures", channel: "IELTS Liz" },
+    ],
     goal: "Write Slack messages and PR descriptions that put the bottom line first and need no follow-up question.",
     body: `## Bottom-line-first (BLUF)
 
@@ -1828,6 +1948,10 @@ that"*. A BLUF message cuts these on sight.`,
   // ------------------------------------------------------------------ EN-C1-16
   {
     moduleId: "EN-C1-16",
+    videos: [
+      { id: "cJZQOXgF6XY", title: "Fitness app suspended due to security concerns: BBC News Review", channel: "BBC Learning English" },
+      { id: "-ucyJMv-Pks", title: "Water pollution at the Rio Olympics: BBC News Review", channel: "BBC Learning English" },
+    ],
     goal: "Give written code-review feedback that distinguishes nits from blocking concerns, and praise that's specific, not empty.",
     body: `## Three categories of feedback, clearly labelled
 
@@ -1914,6 +2038,11 @@ partial-write bug we hit last sprint.
   // ------------------------------------------------------------------ EN-C1-17
   {
     moduleId: "EN-C1-17",
+    videos: [
+      { id: "dEbqbZVYzwY", title: "Ukraine: A turning point?: BBC News Review", channel: "BBC Learning English" },
+      { id: "r91PEtL_14I", title: "Air pollution takes three years off life: BBC News Review", channel: "BBC Learning English" },
+      { id: "HYp08TMG5uw", title: "IELTS Listening: Problems with numbers", channel: "IELTS Liz" },
+    ],
     goal: "Write a three-sentence executive update and a BLUF summary where every number carries the point.",
     body: `## The three-sentence update
 
@@ -1997,6 +2126,11 @@ can't move."*`,
   // ------------------------------------------------------------------ EN-C1-18
   {
     moduleId: "EN-C1-18",
+    videos: [
+      { id: "-qiKZhgnM3Q", title: "Study Skills – Preparing for assignments", channel: "BBC Learning English" },
+      { id: "4yaIOaOzkTE", title: "💗💗💗 English Rewind - 6 Minute English: Love letters", channel: "BBC Learning English" },
+      { id: "JzBz0fjhhQg", title: "DON'T pronounce this letter in British English ✋", channel: "English with Lucy" },
+    ],
     goal: "Negotiate contract terms in writing — rates, ranges, scope, payment terms, IP, termination — firmly and politely.",
     body: `## The negotiation letter's job
 
@@ -2077,6 +2211,11 @@ period. Happy to set up a call if that's easier than email."*`,
   // ------------------------------------------------------------------ EN-C1-19
   {
     moduleId: "EN-C1-19",
+    videos: [
+      { id: "E8VSFuirfzA", title: "The criminal trade in ancient objects ⏲️ 6 Minute English", channel: "BBC Learning English" },
+      { id: "wTePj4_qGLE", title: "2 Quick Methods for the IELTS Speaking 1-Minute Preparation Time", channel: "E2 IELTS" },
+      { id: "gJ0BSnuX1GA", title: "Is there a future without bees? 6 Minute English", channel: "BBC Learning English" },
+    ],
     goal: "Compare and evaluate two options for a full minute without pausing, in the CAE Speaking Part 2 long-turn format.",
     body: `## The long turn's actual task
 
@@ -2158,6 +2297,11 @@ second to think while still producing language.`,
   // ------------------------------------------------------------------ EN-C1-48
   {
     moduleId: "EN-C1-48",
+    videos: [
+      { id: "tB7VOSD7cU4", title: "Long Covid: Three types identified: BBC News Review", channel: "BBC Learning English" },
+      { id: "iTdte3pksBs", title: "Speaking test tips from Cambridge examiners", channel: "English with Cambridge" },
+      { id: "xm1r5VyJx2M", title: "IELTS Speaking Test Simulation. Learn what the exam is like!", channel: "E2 IELTS" },
+    ],
     goal: "Handle the CAE Advanced Speaking interview (Part 1) and the three-picture long turn (Part 2) as a connected whole.",
     body: `## Part 1: the interview — more than small talk
 
@@ -2232,6 +2376,11 @@ per answer); Part 2 sustains it for a full minute.`,
   // ------------------------------------------------------------------ EN-C1-20
   {
     moduleId: "EN-C1-20",
+    videos: [
+      { id: "2FqYQaLwWLo", title: "Why are unicorns back in fashion? 6 Minute English", channel: "BBC Learning English" },
+      { id: "9hus12iCyL8", title: "Can we boost the immune system? ⏲️ 6 Minute English", channel: "BBC Learning English" },
+      { id: "y_p_0eyh2nA", title: "Bite-sized essentials: what, why and how? Creative thinking - Philip Kerr - Cambridge Live", channel: "English with Cambridge" },
+    ],
     goal: "Think aloud through a system design problem: framing the problem, stating assumptions, rough numbers, and trade-offs.",
     body: `## Why "thinking aloud" is its own skill
 
@@ -2315,6 +2464,11 @@ tissue that turns silent arithmetic into a followable argument.`,
   // ------------------------------------------------------------------ EN-C1-21
   {
     moduleId: "EN-C1-21",
+    videos: [
+      { id: "gCo9L1nLlQ0", title: "IELTS Discussion Essay: Useful Academic Expressions", channel: "IELTS Liz" },
+      { id: "rQN4-l5AXE0", title: "Being polite: how to soften your English - English Masterclass", channel: "BBC Learning English" },
+      { id: "0EcpZaF8zfA", title: "How to Get a High Score in IELTS Writing Task 2", channel: "E2 IELTS" },
+    ],
     goal: "Build on what someone else said, disagree politely but clearly, and help a discussion reach a decision (CAE Speaking Parts 3-4).",
     body: `## The collaborative task (Part 3): building, not just stating
 
@@ -2393,6 +2547,11 @@ shall we settle on...?"*`,
   // ------------------------------------------------------------------ EN-C1-22
   {
     moduleId: "EN-C1-22",
+    videos: [
+      { id: "Boo4FLIUQ3g", title: "Baby elephant zoo trade banned: Lingohack", channel: "BBC Learning English" },
+      { id: "Rx6r8jJrqdg", title: "Migrants rescued off the coast of Libya: BBC News Review", channel: "BBC Learning English" },
+      { id: "GqBbUzejauY", title: "IELTS Listening Changes in 2020 + 4 NEW TIPS", channel: "E2 IELTS" },
+    ],
     goal: "Tell a Staff-level STAR story in two minutes: scope, the trade-off made, a measurable result, and what you'd change.",
     body: `## Why "Staff-level" STAR is different from junior STAR
 
@@ -2472,6 +2631,11 @@ under uncertainty, which is exactly what the level is being evaluated for.`,
   // ------------------------------------------------------------------ EN-C1-47
   {
     moduleId: "EN-C1-47",
+    videos: [
+      { id: "d6ou1eTJH3I", title: "IELTS Listening: How to Answer Matching Questions!", channel: "E2 IELTS" },
+      { id: "AkW0IeF46cA", title: "IELTS Listening Tips: Multiple Choice", channel: "IELTS Liz" },
+      { id: "sm0A9M2_AyI", title: "If you can understand this FAST English, your English is ADVANCED (C1-C2 Listening Test)", channel: "English with Lucy" },
+    ],
     goal: "Handle the four CAE Advanced Listening task types: short extracts, sentence completion, a long interview, and multiple matching.",
     body: `## The four parts, and what each actually tests
 
@@ -2550,6 +2714,11 @@ angle, not just their general tone.`,
   // ------------------------------------------------------------------ EN-C1-49
   {
     moduleId: "EN-C1-49",
+    videos: [
+      { id: "0BU_u8_blss", title: "How to Learn a British Accent *Fast* - (Modern RP - ALL Vowels & Consonants!)", channel: "English with Lucy" },
+      { id: "4uSTT15PaFQ", title: "British Accent Training Course (Modern RP)", channel: "English with Lucy" },
+      { id: "R88DnnyhfsI", title: "🤐 Stop Saying... British and American English pronunciation", channel: "BBC Learning English" },
+    ],
     goal: "Follow fast natural speech across British, American and international English accents without losing the thread.",
     body: `## Why accent variety matters at C1
 
@@ -2629,6 +2798,11 @@ than trying to memorize every accent's specific sound changes.`,
   // ------------------------------------------------------------------ EN-C1-23
   {
     moduleId: "EN-C1-23",
+    videos: [
+      { id: "ZZTV0Gwyo_Q", title: "The 4 Secrets to Speaking Quickly & Fluently - CONNECTED SPEECH", channel: "English with Lucy" },
+      { id: "wLprxwzWtc4", title: "👄 The linking /r/: Tim's pronunciation workshop", channel: "BBC Learning English" },
+      { id: "BECe_ok1RI8", title: "How to use linking words in English - BBC English Masterclass", channel: "BBC Learning English" },
+    ],
     goal: "Follow and produce connected speech: linking, weak forms and natural stress, and use strategic pauses instead of fillers.",
     body: `## Connected speech: why words blur together
 
@@ -2710,6 +2884,11 @@ actually meant."*`,
   // ------------------------------------------------------------------ EN-C1-24
   {
     moduleId: "EN-C1-24",
+    videos: [
+      { id: "o17hDxuzVdo", title: "Grammar: 5 ways to talk about the future - without using a future tense!", channel: "BBC Learning English" },
+      { id: "0bHeJbPkAHA", title: "The second conditional - Grammar: Conditionals with Georgie", channel: "BBC Learning English" },
+      { id: "4zCVYWtYKV8", title: "Improve your English conversation skills | 6 communication & small talk tips (with examples!)", channel: "English with Lucy" },
+    ],
     goal: "Deliver a confident 60-second pitch and handle a rate conversation, without Russian sentence patterns showing through.",
     body: `## The 60-second pitch's shape
 
@@ -2795,6 +2974,11 @@ as apologizing for it.`,
   // ------------------------------------------------------------------ EN-C1-52
   {
     moduleId: "EN-C1-52",
+    videos: [
+      { id: "BerQx1jrc3Q", title: "What does 'big data' mean?", channel: "BBC Learning English" },
+      { id: "BrdgJBvLNeQ", title: "Prince William and Kate expecting third child: BBC News Review", channel: "BBC Learning English" },
+      { id: "_3fx13Gr1F4", title: "Our FUNNY English mistakes | Native English Speakers Funny Language Mistake Stories", channel: "English with Lucy" },
+    ],
     goal: "Describe trends, proportions and approximations accurately and with varied language, for data-based writing and speaking.",
     body: `## The three building blocks of data language
 
@@ -2877,6 +3061,11 @@ years."*`,
   // ------------------------------------------------------------------ EN-C1-50
   {
     moduleId: "EN-C1-50",
+    videos: [
+      { id: "E3U1Y1jgGls", title: "IELTS Writing Task 1: How to Describe a Bar Chart", channel: "IELTS Liz" },
+      { id: "zjzuxyVlkR8", title: "IELTS Writing Task 1: Conclusion or Overview", channel: "IELTS Liz" },
+      { id: "qywjKFDMhcM", title: "IELTS Academic Writing Task 1: How to Score 8+ (Charts, Graphs, Tables)", channel: "E2 IELTS" },
+    ],
     goal: "Write an IELTS Task 1 chart/table description at band 8 in 20 minutes: overview, key features, comparisons.",
     body: `## The band 8 shape, in order
 
@@ -2962,6 +3151,11 @@ Strong: grouping by *pattern* — "the two regions that grew steadily" vs.
   // ------------------------------------------------------------------ EN-C1-51
   {
     moduleId: "EN-C1-51",
+    videos: [
+      { id: "PhVlFDNAmUQ", title: "IELTS Writing Task 1 Map Vocabulary", channel: "IELTS Liz" },
+      { id: "3rEwfhA1ezA", title: "The IELTS Writing Task 2 Marking Criteria EXPLAINED", channel: "E2 IELTS" },
+      { id: "8MdrvlVfMbI", title: "How to Use Examples Correctly in IELTS Writing Task 2", channel: "E2 IELTS" },
+    ],
     goal: "Describe a process diagram or a map's changes clearly, in the sequencing and spatial language IELTS Task 1 expects.",
     body: `## Process diagrams: sequencing language
 
@@ -3047,6 +3241,11 @@ while a new road had been built running parallel to the river."*`,
   // ------------------------------------------------------------------ EN-C1-53
   {
     moduleId: "EN-C1-53",
+    videos: [
+      { id: "hoOVjmKf_xw", title: "IELTS Reading True, False, Not Given with Alex & Jay", channel: "E2 IELTS" },
+      { id: "PM3nWVXgsHo", title: "E2 IELTS Reading | TRUE / FALSE / NOT GIVEN with Jay!", channel: "E2 IELTS" },
+      { id: "WYl9PX7Ua_Q", title: "IELTS Reading Tips: True False Not Given", channel: "IELTS Liz" },
+    ],
     goal: "Correctly distinguish True/False/Not Given and Yes/No/Not Given, the two IELTS Reading question types most often confused.",
     body: `## Why "Not Given" is the hardest category
 
@@ -3134,6 +3333,11 @@ the first fact but says nothing about equal contribution, making this
   // ------------------------------------------------------------------ EN-C1-54
   {
     moduleId: "EN-C1-54",
+    videos: [
+      { id: "7U91NAQzSys", title: "IELTS Reading Match Headings with Alex", channel: "E2 IELTS" },
+      { id: "r-CcHQRvHSU", title: "IELTS Reading - Highlight Correct Summary - Band 9 Tips & Tricks!", channel: "E2 IELTS" },
+      { id: "_AYrQEw2qQ0", title: "Student Life – Academic reading", channel: "BBC Learning English" },
+    ],
     goal: "Handle matching headings, matching information/features, and sentence/summary completion — IELTS Reading's main question types.",
     body: `## Matching headings: the paragraph's main idea, not its first sentence
 
@@ -3217,6 +3421,11 @@ finalizing.`,
   // ------------------------------------------------------------------ EN-C1-55
   {
     moduleId: "EN-C1-55",
+    videos: [
+      { id: "ZMVkP5ZD-6U", title: "Time Management in IELTS Reading: BEST STRATEGY", channel: "E2 IELTS" },
+      { id: "_PIlvBI9rXY", title: "How reading shapes your brain ⏲️ 6 Minute English", channel: "BBC Learning English" },
+      { id: "1IrTW7d_Z-s", title: "Don't do THIS in the IELTS Reading Test", channel: "E2 IELTS" },
+    ],
     goal: "Finish three IELTS Reading passages in 60 minutes with high accuracy, using skimming, scanning and deliberate time control.",
     body: `## The time problem, concretely
 
@@ -3300,6 +3509,11 @@ out of time for an easier passage 3.`,
   // ------------------------------------------------------------------ EN-C1-56
   {
     moduleId: "EN-C1-56",
+    videos: [
+      { id: "l1LKp-q9k50", title: "IELTS Listening Map Labelling Practice with Alex!", channel: "E2 IELTS" },
+      { id: "UKdZALEoa4o", title: "IELTS Listening Section 1: Time Test", channel: "IELTS Liz" },
+      { id: "W1kuA2GuXks", title: "IELTS Listening Map Labelling with Alex", channel: "E2 IELTS" },
+    ],
     goal: "Handle all four IELTS Listening sections and avoid the common spelling, number, and distractor traps.",
     body: `## The four sections, what each tests
 
@@ -3383,6 +3597,11 @@ likely content before the audio starts.`,
   // ------------------------------------------------------------------ EN-C1-57
   {
     moduleId: "EN-C1-57",
+    videos: [
+      { id: "MowXdaxK0fQ", title: "Understand IELTS Speaking in JUST 9 Minutes!", channel: "E2 IELTS" },
+      { id: "n5ohxW5lTIs", title: "IELTS Speaking Test: Practice & Model Answers", channel: "IELTS Liz" },
+      { id: "OyPvI_NxZU8", title: "IELTS Speaking Part 1: Band 9 Answers to Common Questions", channel: "E2 IELTS" },
+    ],
     goal: "Answer IELTS Speaking Part 1 with developed short answers, and sustain a two-minute cue-card talk in Part 2.",
     body: `## Part 1: short but not bare
 
@@ -3466,6 +3685,11 @@ answer naturally rather than tacking on an unconnected extra fact.`,
   // ------------------------------------------------------------------ EN-C1-58
   {
     moduleId: "EN-C1-58",
+    videos: [
+      { id: "KpcaZCkYFv4", title: "Why You're Stuck at Band 6 in IELTS Speaking (And the 4 Structures to Fix It)", channel: "E2 IELTS" },
+      { id: "-VizKsRZZUM", title: "7 Words to Say in IELTS Speaking for Band 7+", channel: "E2 IELTS" },
+      { id: "61izqh7ZBww", title: "How to improve your IELTS Speaking at Home", channel: "IELTS Liz" },
+    ],
     goal: "Discuss abstract Part 3 questions at band 8: sustained fluency, wide lexical resource, and a genuine range of structures.",
     body: `## Part 3: abstract, not personal
 
@@ -3555,6 +3779,11 @@ accurate but underdeveloped. Band 8 needs the idea pushed further.`,
   // ------------------------------------------------------------------ EN-C1-59
   {
     moduleId: "EN-C1-59",
+    videos: [
+      { id: "FSdXQs3WELk", title: "Band 9 IELTS Vocabulary You Should Use On Test Day!", channel: "E2 IELTS" },
+      { id: "bOQOxGjm8rY", title: "IELTS Test Day 2026: What It Actually Looks Like", channel: "E2 IELTS" },
+      { id: "OsRiw_eKkyQ", title: "Practice IELTS Speaking Test: Number 2", channel: "IELTS Liz" },
+    ],
     goal: "Know exactly what separates band 7 from band 8 in each IELTS criterion, and have a test-day plan across all four papers.",
     body: `## Band 7 vs. band 8, criterion by criterion
 

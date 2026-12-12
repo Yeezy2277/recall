@@ -90,6 +90,26 @@ describe("AssessPanel", () => {
     expect(refresh).toHaveBeenCalled();
   });
 
+  it("offers a full-length checkbox for exams, not checkpoints, and sends it only when checked", async () => {
+    const fetch = vi.fn().mockReturnValue(ok());
+    vi.stubGlobal("fetch", fetch);
+    completeModule("FR-AUDIT-1", true, 2);
+    render(<AssessPanel {...base} module={examModule} attempt={null} />);
+    expect(screen.queryByLabelText(/Full-length/)).toBeTruthy();
+    await userEvent.click(screen.getByRole("button", { name: "Set the paper" }));
+    expect(bodyOf(fetch, 0)).toEqual({ action: "start", module: "FR-EXAM-A1" });
+
+    cleanup();
+    render(<AssessPanel {...base} module={examModule} attempt={null} />);
+    await userEvent.click(screen.getByLabelText(/Full-length/));
+    await userEvent.click(screen.getByRole("button", { name: "Set the paper" }));
+    expect(bodyOf(fetch, 1)).toEqual({ action: "start", module: "FR-EXAM-A1", full: true });
+
+    cleanup();
+    render(<AssessPanel {...base} module={auditModule} attempt={null} />);
+    expect(screen.queryByLabelText(/Full-length/)).toBeNull();
+  });
+
   it("says why it can't set one, and shows Claude's own error", async () => {
     render(<AssessPanel {...base} claude={false} module={auditModule} attempt={null} />);
     expect(screen.getByText(/ANTHROPIC_API_KEY/)).toBeTruthy();

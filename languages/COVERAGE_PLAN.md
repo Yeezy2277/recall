@@ -160,18 +160,30 @@ Order: what the learner is on first.
 | Track | Level | Modules | Lessons written | Videos | Checked vs demo paper |
 |---|---|---|---|---|---|
 | FR | A1 | 20 | 20 | 8 | yes (20 of 20) |
-| DE | A1 | 22 | 0 | 0 | — |
-| EN | B2 | 24 | 0 | 0 | — |
-| FR | A2 | 21 | 0 | 0 | — |
+| DE | A1 | 22 | 15 | 0 | — |
+| EN | B2 | 24 | 24 | 24 | cross-checked vs cae-mock skill (2026-12-12) |
+| FR | A2 | 21 | 21 | 21 | — |
 | DE | A2 | 23 | 0 | 0 | — |
-| EN | IELTS (block 5) | 10 | 0 | 0 | — |
-| FR | B1 | 33 | 0 | 0 | — |
+| EN | IELTS (block 5) | 10 | 10 | 10 | cross-checked vs ielts-mock skill (2026-12-12) |
+| FR | B1 | 33 | 33 | 33 | — |
 | DE | B1 | 32 | 0 | 0 | — |
-| EN | C1 (blocks 1–4) | 37 | 0 | 0 | — |
-| FR | B2 | 32 | 0 | 0 | — |
+| EN | C1 (blocks 1–4) | 37 | 37 | 36 | cross-checked vs cae-mock skill (2026-12-12) |
+| FR | B2 | 32 | 32 | 30 | — |
 | DE | B2 | 32 | 0 | 0 | — |
-| FR | C1 | 36 | 0 | 0 | — |
+| FR | C1 | 36 | 36 | 32 | — |
 | DE | C1 | 36 | 0 | 0 | — |
+
+"Cross-checked" (2026-12-12) means the in-app mock's part-by-part item counts
+(`src/core/assess.ts`'s `FORMATS`/`FULL_FORMATS`) were compared against this
+repo's own officially-sourced format reference (`.claude/skills/cae-mock`,
+`ielts-mock`), not against a freshly fetched demo paper PDF. It also added a
+`full` option to the in-app mock that uses each part's real official size
+instead of the one-sitting-shortened default (`src/core/assess.ts`,
+`FULL_FORMATS`/`FULL_OVERRIDES`): B2 First/C1 Advanced Use of English and
+Reading, and all three IELTS papers that were cut to one section/passage/task.
+FR's mock briefs already matched the real DELF/DALF sizes, so no FR table was
+needed. A real pass against the live FEI/Cambridge/IELTS sample papers (the
+A1 row's actual "yes") is still open for every other row.
 
 Pace: 8–12 checked lessons per session.
 

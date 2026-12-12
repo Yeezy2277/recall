@@ -27,8 +27,8 @@ import { createAttempt, readAttempt, readOpenAttempt, updateAttempt } from "@/db
 import { readLanguages, syncLanguages } from "@/db/languages";
 
 export const dynamic = "force-dynamic";
-// Setting a full mock takes Claude a few minutes.
-export const maxDuration = 300;
+// Setting a mock takes Claude a few minutes; a full-length one, longer.
+export const maxDuration = 600;
 
 const NO_STORE = { "Cache-Control": "no-store" };
 const reply = (a: Attempt, progress?: ModuleState) => NextResponse.json({ attempt: publicAttempt(a), progress: progress ?? null }, { headers: NO_STORE });
@@ -69,7 +69,8 @@ export async function POST(req: Request) {
   if (body.action === "start") {
     const open = await readOpenAttempt(db, m.id);
     if (open) return reply(open);
-    const res = await askClaude(paperBody(await paperContext(m, db)), 290_000, "paper");
+    const full = body.full === true;
+    const res = await askClaude(paperBody(await paperContext(m, db), full), full ? 590_000 : 290_000, "paper");
     if (!res.ok) return res.response;
     let paper;
     try {

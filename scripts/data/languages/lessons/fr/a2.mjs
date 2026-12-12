@@ -5,6 +5,11 @@ export const a2 = [
   // ------------------------------------------------------------------ FR-A2-09
   {
     moduleId: "FR-A2-09",
+    videos: [
+      { id: "53Zl79_stIE", title: "When the PAST PARTICIPLE agrees - PASSÉ COMPOSÉ with AVOIR // French conjugation course // Lesson 23", channel: "The perfect French with Dylane" },
+      { id: "R7CMGVsanu8", title: "Être or Avoir in the Passé Composé in French... French PAST TENSE explained!", channel: "Learn French With Alexa" },
+      { id: "97VoMBmaDYk", title: "Être & Avoir in the Passé Composé? | French Conjugation Lesson", channel: "The perfect French with Dylane" },
+    ],
     goal: "Рассказать о прошлом событии, правильно выбрав avoir или être и согласовав причастие.",
     body: `## Passé composé: avoir + причастие (большинство глаголов)
 
@@ -102,6 +107,11 @@ export const a2 = [
   // ------------------------------------------------------------------ FR-A2-55
   {
     moduleId: "FR-A2-55",
+    videos: [
+      { id: "1y9azfgCEsw", title: "Agreement of Reflexive Verbs | The Weird French Rule that you Should Know 🇫🇷", channel: "The perfect French with Dylane" },
+      { id: "mo4MHIQan1s", title: "French reflexive verbs | How to conjugate them in Passé Composé | French grammar", channel: "The perfect French with Dylane" },
+      { id: "omfE-kwxYyc", title: "Verbes Pronominaux 2", channel: "Français avec Pierre" },
+    ],
     goal: "Спрягать возвратные глаголы в passé composé и рассказать о дне, который пошёл не так.",
     body: `## Возвратные глаголы в прошедшем: всегда être
 
@@ -207,6 +217,11 @@ export const a2 = [
   // ------------------------------------------------------------------ FR-A2-10
   {
     moduleId: "FR-A2-10",
+    videos: [
+      { id: "aYuww8THJTQ", title: "Passé-composé ou imparfait? Faire la différence entre ces deux temps du passé. Niveau A2 de FLE", channel: "La prof Elisabeth" },
+      { id: "AN-klPEr1Jo", title: "L’imparfait vs. Passe Compose for Spoken French", channel: "Comme une Française" },
+      { id: "gkXIrcyYs1w", title: "Imparfait vs Passé composé in French - What are the differences ?", channel: "The perfect French with Dylane" },
+    ],
     goal: "Выбрать между imparfait и passé composé, рассказывая историю из прошлого.",
     body: `## Два прошедших времени, разная функция
 
@@ -308,6 +323,11 @@ Imparfait задаёт сцену, passé composé называет событи
   // ------------------------------------------------------------------ FR-A2-53
   {
     moduleId: "FR-A2-53",
+    videos: [
+      { id: "H9BCEF2ZMWE", title: "When to use Depuis Pendant Pour // Prepositions of time in French // + QUIZ", channel: "The perfect French with Dylane" },
+      { id: "ouMgBquhU3I", title: "French Prepositions of Time: Depuis, Pour, Pendant", channel: "Comme une Française" },
+      { id: "FsrTcqek5A4", title: "French Prepositions Of Time - À Dans En Pendant Durant ... // French Grammar Course // Lesson 19 🇫🇷", channel: "The perfect French with Dylane" },
+    ],
     goal: "Использовать depuis, il y a, pendant и en для разных временных отношений.",
     body: `## Четыре маркера времени, разные функции
 
@@ -407,6 +427,11 @@ Imparfait задаёт сцену, passé composé называет событи
   // ------------------------------------------------------------------ FR-A2-11
   {
     moduleId: "FR-A2-11",
+    videos: [
+      { id: "4h7qBm6-oAo", title: "The near future in French | Le futur proche | Learn French | French grammar", channel: "The perfect French with Dylane" },
+      { id: "DvjDxL_PtFM", title: "FUTUR PROCHE en FRANÇAIS - A2 - Exercices de compréhension orale (dans la DESCRIPTION)", channel: "French with Clémence" },
+      { id: "UlW3OHHkD5I", title: "The FUTUR PROCHE = going to in English // French conjugation course // Lesson 32", channel: "The perfect French with Dylane" },
+    ],
     goal: "Говорить о планах, используя futur proche и futur simple, и понять латинское происхождение futur simple.",
     body: `## Futur proche: разговорное будущее
 
@@ -509,6 +534,11 @@ Futur simple образуется от **инфинитива + сокращён
   // ------------------------------------------------------------------ FR-A2-12
   {
     moduleId: "FR-A2-12",
+    videos: [
+      { id: "sB3aNrcSbVQ", title: "Je décris ma ville en français -  Niveau A2 de FLE - English subtitles available! 😍", channel: "La prof Elisabeth" },
+      { id: "9dGgw5kcWDA", title: "Je décris ma chambre. Description adaptée au niveau A2 de FLE.", channel: "La prof Elisabeth" },
+      { id: "2TEm_1U6Yag", title: "French Vocabulary: Pour décrire une personne :Parler du physique, Parler du caractère", channel: "Français Facile - Easy French" },
+    ],
     goal: "Сравнивать и описывать людей и города, используя наречия на -ment.",
     body: `## Сравнение
 
@@ -610,6 +640,11 @@ Futur simple образуется от **инфинитива + сокращён
   // ------------------------------------------------------------------ FR-A2-13
   {
     moduleId: "FR-A2-13",
+    videos: [
+      { id: "cSvC_aYvoAg", title: "LE, LUI, LES, LEUR ? Les pronoms personnels COD et COI en français (+ Fiche PDF)", channel: "Français avec Pierre" },
+      { id: "Rp8RgpKNMys", title: "Direct and Indirect object pronouns in the same sentence | COD COI - DOP DOI | French grammar", channel: "The perfect French with Dylane" },
+      { id: "ias_lZDHeCg", title: "Les pronoms COD et COI en français : LE/LUI - LES/ LEUR - Etc.", channel: "Français avec Pierre" },
+    ],
     goal: "Заменять существительные местоимениями le/la/lui/leur в правильном порядке.",
     body: `## COD (прямое дополнение): le, la, les
 
@@ -708,6 +743,11 @@ COD перед COI: *Je donne le livre à Marie → Je le lui donne.* («Я ей
   // ------------------------------------------------------------------ FR-A2-56
   {
     moduleId: "FR-A2-56",
+    videos: [
+      { id: "WoCnq6l_oU0", title: "The Pronoun 'Y' in French: Places, Things, Verbs, and Expressions 🇫🇷", channel: "The perfect French with Dylane" },
+      { id: "qDlBFrgIUKI", title: "The French Relative Pronouns QUI QUE DONT OÙ and LEQUEL // French Grammar Course // Lesson 40 🇫🇷", channel: "The perfect French with Dylane" },
+      { id: "GxxyR8P0pOI", title: "Practise your French Relative Pronouns \"Qui vs Que\"", channel: "Learn French With Alexa" },
+    ],
     goal: "Соединять два предложения относительными местоимениями qui, que и où.",
     body: `## Qui: подлежащее относительного предложения
 
@@ -807,6 +847,11 @@ COD перед COI: *Je donne le livre à Marie → Je le lui donne.* («Я ей
   // ------------------------------------------------------------------ FR-A2-54
   {
     moduleId: "FR-A2-54",
+    videos: [
+      { id: "uwIZHmbiMIE", title: "The complete guide of French negation - Part 2 - Ne plus, Ne que, Ne jamais, ne personne, etc", channel: "The perfect French with Dylane" },
+      { id: "DDvV9PTlvfM", title: "La négation précise en français : ne rien, ne jamais, ne personne.... English captions available.😉", channel: "La prof Elisabeth" },
+      { id: "-3a0XjIoK9w", title: "Le superlatif en français, niveau A2 de FLE. Le plus et le moins.", channel: "La prof Elisabeth" },
+    ],
     goal: "Использовать отрицательные конструкции шире, чем простое ne... pas.",
     body: `## Отрицательные конструкции
 
@@ -911,6 +956,11 @@ COD перед COI: *Je donne le livre à Marie → Je le lui donne.* («Я ей
   // ------------------------------------------------------------------ FR-A2-57
   {
     moduleId: "FR-A2-57",
+    videos: [
+      { id: "QveatlX6cug", title: "DELF A2 - Compréhension des écrits - Writing  Comprehension Level A2 - Video 02", channel: "Français Facile - Easy French" },
+      { id: "RLkB8yuIy6U", title: "DELF A2 - Compréhension des écrits - Writing  Comprehension Level A2 - Video 04", channel: "Français Facile - Easy French" },
+      { id: "F_Hf0vb9Prg", title: "Exercices de compréhension orale du français. Niveau A2 de FLE. Delf A2.French Listening Exercises", channel: "La prof Elisabeth" },
+    ],
     goal: "Понять объявление об аренде квартиры и объяснить проблему с жильём, используя il faut и devoir.",
     body: `## Сокращения в объявлениях о жилье
 
@@ -1018,6 +1068,11 @@ COD перед COI: *Je donne le livre à Marie → Je le lui donne.* («Я ей
   // ------------------------------------------------------------------ FR-A2-58
   {
     moduleId: "FR-A2-58",
+    videos: [
+      { id: "qpMegO7eW54", title: "Décrire sa journée en français dans un registre familier", channel: "Français avec Pierre" },
+      { id: "C3nQDGEXqpw", title: "How To Talk About Your Jobs in French - Les métiers | French Vocabulary Lesson 4", channel: "The perfect French with Dylane" },
+      { id: "Jds0Rzx_Mvw", title: "IMPARFAIT en FRANÇAIS - A2 - Exercice de compréhension orale (exercices dans la description)", channel: "French with Clémence" },
+    ],
     goal: "Описать свою работу или учёбу и понять простое объявление о вакансии.",
     body: `## Описание работы
 
@@ -1123,6 +1178,11 @@ COD перед COI: *Je donne le livre à Marie → Je le lui donne.* («Я ей
   // ------------------------------------------------------------------ FR-A2-59
   {
     moduleId: "FR-A2-59",
+    videos: [
+      { id: "eNSgQ2ATBsk", title: "Production orale Delf A2 - Demander de l'aide au voisin et rendre service.😍English subtitles !", channel: "La prof Elisabeth" },
+      { id: "HCoWTBojvsA", title: "Parler au téléphone en français. Niveau A2 de FLE. 5 conversations. 😍English subtitles available !", channel: "La prof Elisabeth" },
+      { id: "VViQSH8ZA1M", title: "GCSE French Speaking: Would you like a new mobile phone?", channel: "Learn French With Alexa" },
+    ],
     goal: "Объяснить простую проблему в банке или на почте и вежливо попросить решение по телефону.",
     body: `## Вежливые формулы для сервисных ситуаций
 
@@ -1227,6 +1287,11 @@ COD перед COI: *Je donne le livre à Marie → Je le lui donne.* («Я ей
   // ------------------------------------------------------------------ FR-A2-60
   {
     moduleId: "FR-A2-60",
+    videos: [
+      { id: "-4rKgpbywfo", title: "The IMPÉRATIF with direct and indirect pronouns // French Conjugation Course // Lesson 35", channel: "The perfect French with Dylane" },
+      { id: "LHpGwB5lZPA", title: "Chez le médecin. 2 dialogues pour la production orale du DELF A2. 😍English subtitles available !", channel: "La prof Elisabeth" },
+      { id: "uCT8Bgm7VOo", title: "L’impératif en Français: Give Orders Advice & More", channel: "Comme une Française" },
+    ],
     goal: "Описать симптомы у врача и понять совет с il faut/devoir и повелительным наклонением с местоимениями.",
     body: `## Описание симптомов
 
@@ -1325,6 +1390,11 @@ COD перед COI: *Je donne le livre à Marie → Je le lui donne.* («Я ей
   // ------------------------------------------------------------------ FR-A2-61
   {
     moduleId: "FR-A2-61",
+    videos: [
+      { id: "eN6LLOvd2MI", title: "How to Choose a Past Tense in French", channel: "Comme une Française" },
+      { id: "-1mZ8ouKsqA", title: "Aimer (to like/love) — Past Tense (French verbs conjugated by Learn French With Alexa)", channel: "Learn French With Alexa" },
+      { id: "0TwPPnWTT5k", title: "Acheter (to buy) — Past Tense (French verbs conjugated by Learn French With Alexa)", channel: "Learn French With Alexa" },
+    ],
     goal: "Рассказать историю поездки, включая то, что пошло не так.",
     body: `## Структура рассказа о поездке
 
@@ -1425,6 +1495,11 @@ COD перед COI: *Je donne le livre à Marie → Je le lui donne.* («Я ей
   // ------------------------------------------------------------------ FR-A2-14
   {
     moduleId: "FR-A2-14",
+    videos: [
+      { id: "2SdjK6S0zn8", title: "Devoir - Vouloir - Pouvoir // Present tense // French conjugation Course // Lesson 16", channel: "The perfect French with Dylane" },
+      { id: "1fk712BYxYg", title: "Grammaire facile : la différence entre \"JE VOULAIS\" et \"JE VOUDRAIS\" en français !", channel: "Français avec Pierre" },
+      { id: "c6dTOU6vmS8", title: "Vouloir (to want) — Future Tense (French verbs conjugated by Learn French With Alexa)", channel: "Learn French With Alexa" },
+    ],
     goal: "Пригласить кого-то, принять или отклонить приглашение, и извиниться.",
     body: `## Приглашение
 
@@ -1529,6 +1604,11 @@ COD перед COI: *Je donne le livre à Marie → Je le lui donne.* («Я ей
   // ------------------------------------------------------------------ FR-A2-63
   {
     moduleId: "FR-A2-63",
+    videos: [
+      { id: "99ucxEXsIgI", title: "Les fêtes du mois de mai en France - Niveau A1/A2 de FLE", channel: "La prof Elisabeth" },
+      { id: "G007oJqPNZY", title: "French GCSE level with HARRY - Writing A2/B1 Level - part 1", channel: "Learn French With Alexa" },
+      { id: "v-2aEHrWVXs", title: "DELF A2 - Compréhension des écrits - Writing  Comprehension Level A2 - Video 01", channel: "Français Facile - Easy French" },
+    ],
     goal: "Написать короткое поздравление, благодарность или пожелание по случаю праздника.",
     body: `## Частые праздники и их пожелания
 
@@ -1633,6 +1713,11 @@ COD перед COI: *Je donne le livre à Marie → Je le lui donne.* («Я ей
   // ------------------------------------------------------------------ FR-A2-65
   {
     moduleId: "FR-A2-65",
+    videos: [
+      { id: "17JDLG9UarA", title: "La place des adjectifs 2. C'est la deuxième capsule vidéo sur le sujet. Niveau A1/A2 de FLE", channel: "La prof Elisabeth" },
+      { id: "j7EB4gNHb1U", title: "Comment parler au téléphone en français? 📞😀", channel: "Français avec Pierre" },
+      { id: "qmUjc6jYmzE", title: "Dictée en français + conseils pratiques. \"Mail à un ami\"", channel: "Français avec Pierre" },
+    ],
     goal: "Провести простой телефонный разговор, написать e-mail/SMS в правильном регистре и следовать инструкциям.",
     body: `## Телефонный этикет
 
@@ -1735,6 +1820,11 @@ COD перед COI: *Je donne le livre à Marie → Je le lui donne.* («Я ей
   // ------------------------------------------------------------------ FR-A2-62
   {
     moduleId: "FR-A2-62",
+    videos: [
+      { id: "gdWLvwh0oJQ", title: "Exercices de compréhension orale du français. Niveau A2 de FLE. Delf A2. French Listening Exercises", channel: "La prof Elisabeth" },
+      { id: "7WvsiCRQXY8", title: "Exercices de compréhension orale du français Niveau A2 de FLE - French Listening Exercises Delf a2", channel: "La prof Elisabeth" },
+      { id: "nYkgRUaXI3s", title: "DELF A2 - Compréhension de l'oral (28) French Listening DELF A2 Exercises #delfa2 #learnfrench", channel: "Français Facile - Easy French" },
+    ],
     goal: "Понять общий смысл и ключевые детали коротких новостей, объявлений и статей уровня DELF A2.",
     body: `## Стратегия для коротких новостей
 
@@ -1835,6 +1925,11 @@ COD перед COI: *Je donne le livre à Marie → Je le lui donne.* («Я ей
   // ------------------------------------------------------------------ FR-A2-15
   {
     moduleId: "FR-A2-15",
+    videos: [
+      { id: "wmGfJRtpcx0", title: "Let’s Read French Together 🇫🇷 | Beginner-Friendly Practice [A2 Level]", channel: "Learn French With Alexa" },
+      { id: "OwWO059KtMA", title: "Improve your French Speaking and Conversational skills (Beginner Friendly)", channel: "Learn French with Lexie" },
+      { id: "sWTxsPa9Y2Y", title: "Improve your French Speaking and Conversational Skills with Me | Beginner Friendly", channel: "Learn French with Lexie" },
+    ],
     goal: "Написать личное письмо (60-80 слов) другу или коллеге о событии и своих впечатлениях.",
     body: `## Структура личного письма
 
@@ -1939,6 +2034,11 @@ COD перед COI: *Je donne le livre à Marie → Je le lui donne.* («Я ей
   // ------------------------------------------------------------------ FR-A2-16
   {
     moduleId: "FR-A2-16",
+    videos: [
+      { id: "LrUWLrgeTMg", title: "Learn to SPEAK FRENCH in 5 minutes - a dialogue for A2 level in French!", channel: "Learn French With Alexa" },
+      { id: "NzLKGAr-7DU", title: "20 Minutes de Dialogues sur Noël en Français Niveau A2-C1", channel: "Français avec Pierre" },
+      { id: "-SFALklE-fQ", title: "Dialogues en français (style karaoké) écoutez et répétez, no 43", channel: "Français Facile - Easy French" },
+    ],
     goal: "Говорить о себе 1.5-2 минуты и разрешить практическую проблему в диалоге.",
     body: `## Структура монолога о себе (DELF A2, часть 1)
 
@@ -2043,6 +2143,11 @@ COD перед COI: *Je donne le livre à Marie → Je le lui donne.* («Я ей
   // ------------------------------------------------------------------ FR-A2-64
   {
     moduleId: "FR-A2-64",
+    videos: [
+      { id: "_6ct_IPJx80", title: "DELF A1 - Compréhension de l'oral (no 27)", channel: "Français Facile - Easy French" },
+      { id: "89qNgTpC6Gw", title: "Comprendre ce qui est dit - Exercices d'oral | Niveau Delf A1 - Vidéo 02", channel: "Français Facile - Easy French" },
+      { id: "wH2bZ2zY7xc", title: "🗣️ Production Orale DELF A2 : Présenter son Métier et son Quotidien (FLE)", channel: "La prof Elisabeth" },
+    ],
     goal: "Понять формат и систему оценки каждой части экзамена DELF A2.",
     body: `## Структура DELF A2
 
