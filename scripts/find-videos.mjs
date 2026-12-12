@@ -47,7 +47,13 @@ const CHANNELS = {
     { name: "Français Facile - Easy French", handle: "@frenchonline", id: "UCp0pX8s6K5bibFxIl-Dp4lw" },
   ],
   de: [],
-  en: [],
+  en: [
+    { name: "BBC Learning English", handle: "@bbclearningenglish", id: "UCHaHD477h-FeBbVh9Sh7syA" },
+    { name: "English with Cambridge", handle: "@cambridgeenglishtv", id: "UCnXqRankqlC47qzXcYMazKA" },
+    { name: "E2 IELTS", handle: "@E2IELTS", id: "UCglDIsg_Z9mE2oT9hsrbzFA" },
+    { name: "IELTS Liz", handle: "@ieltsliz", id: "UCKPpfQUSfHhesyjbskDKSEg" },
+    { name: "English with Lucy", handle: "@EnglishwithLucy", id: "UCz4tgANd4yy8Oe0iXCdSWfA" },
+  ],
 };
 
 const { values: args, positionals } = parseArgs({

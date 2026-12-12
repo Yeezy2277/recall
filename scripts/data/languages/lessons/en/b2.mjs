@@ -2,6 +2,11 @@ export const b2 = [
   // ------------------------------------------------------------------ EN-B2-01
   {
     moduleId: "EN-B2-01",
+    videos: [
+      { id: "eCT2ZHY4rag", title: "English grammar: How to use the zero article with nouns", channel: "BBC Learning English" },
+      { id: "oonJ_Ysox7Q", title: "The Race: Aye aye Captain Phil! Learn to use articles - Episode 8", channel: "BBC Learning English" },
+      { id: "uidS7ah6tiA", title: "How to prepare for Cambridge English exams: B2 First and C1 Advanced", channel: "English with Cambridge" },
+    ],
     goal: "Choose a, the, or no article in your own sentences, and say why.",
     body: `## The choice Russian never forces you to make
 
@@ -131,6 +136,11 @@ To count them, add a countable word in front: *a piece of advice, a bit of infor
   // ------------------------------------------------------------------ EN-B2-28
   {
     moduleId: "EN-B2-28",
+    videos: [
+      { id: "Rfv0dJQbvJA", title: "Live English Class: The meaning and use of both, neither and either", channel: "BBC Learning English" },
+      { id: "uQIuZ6YJ760", title: "MUCH or MANY or A LOT OF??? Countable and Uncountable Nouns!", channel: "English with Lucy" },
+      { id: "_gs35JfHBds", title: "Live English Class: Countable and uncountable nouns for food and drink", channel: "BBC Learning English" },
+    ],
     goal: "Use quantifiers and countable/uncountable nouns accurately.",
     body: `## First: is it countable?
 
@@ -249,6 +259,11 @@ Note the verb: *neither* and *either* take a singular verb (*neither candidate *
   // ------------------------------------------------------------------ EN-B2-02
   {
     moduleId: "EN-B2-02",
+    videos: [
+      { id: "Rfg6FJ6k7J8", title: "Using 'too' and the present perfect continuous tense - Goldilocks and the three bears", channel: "BBC Learning English" },
+      { id: "70w98yeKj74", title: "How to use the present perfect continuous tense - 6 Minute Grammar", channel: "BBC Learning English" },
+      { id: "TB8E2HZ47as", title: "Master All 4 Present Tenses in 10 Minutes!", channel: "English with Lucy" },
+    ],
     goal: "Tell what you did, what you have done, and what had happened before, without mixing them.",
     body: `## Three past tenses, three different jobs
 
@@ -365,6 +380,11 @@ Without a second past event to be "before," past perfect has no job to do — do
   // ------------------------------------------------------------------ EN-B2-27
   {
     moduleId: "EN-B2-27",
+    videos: [
+      { id: "w-0FSBudtd0", title: "USED TO / USE TO / BE USED TO / GET USED TO / WOULD DO - English Grammar Lesson (+ Free PDF & Quiz)", channel: "English with Lucy" },
+      { id: "gb2P04ZfAjc", title: "Used to and Would: The Grammar Gameshow Episode 3", channel: "BBC Learning English" },
+      { id: "V2quIYo41Ig", title: "Used To & Would - 6 Minute Grammar", channel: "BBC Learning English" },
+    ],
     goal: "Talk about past habits and things you are getting used to.",
     body: `## Two different ideas, both called "habits" in Russian
 
@@ -479,6 +499,11 @@ Russian expresses a repeated past habit with imperfective past verbs (*я ход
   // ------------------------------------------------------------------ EN-B2-03
   {
     moduleId: "EN-B2-03",
+    videos: [
+      { id: "De_54szvmFM", title: "❓Future tenses: present continuous, 'be going to', 'will' - English Learners' Questions", channel: "BBC Learning English" },
+      { id: "xvINsbKpqxY", title: "The Race: Plain sailing. Learn the present continuous with future meaning - Episode 9", channel: "BBC Learning English" },
+      { id: "7NGLHYVmr00", title: "The Present Perfect vs The Present Perfect Continuous | ALL differences (+ Free PDF & Quiz)", channel: "English with Lucy" },
+    ],
     goal: "Talk about plans, predictions and deadlines with the right future form.",
     body: `## Four ways to talk about the future, four different commitments
 
@@ -598,6 +623,11 @@ For a plan you've already made, *going to* (or present continuous, if it's sched
   // ------------------------------------------------------------------ EN-B2-04
   {
     moduleId: "EN-B2-04",
+    videos: [
+      { id: "Q9b7AONg97s", title: "Mixed conditional 2: Grammar: Conditionals with Georgie", channel: "BBC Learning English" },
+      { id: "LBvXjZmpraU", title: "Using Mixed conditionals - BBC English Class", channel: "BBC Learning English" },
+      { id: "bpBr2slbJsA", title: "IELTS Academic Writing Task 1 - Mixed Charts", channel: "E2 IELTS" },
+    ],
     goal: "Explain a trade-off and a past decision with real and unreal conditionals.",
     body: `## Four kinds of "if"
 
@@ -722,6 +752,11 @@ A trade-off often spans two different times — a decision made in the past that
   // ------------------------------------------------------------------ EN-B2-26
   {
     moduleId: "EN-B2-26",
+    videos: [
+      { id: "OEFHUEEoAqk", title: "Stop Saying... Using the correct verb form for 'I wish'", channel: "BBC Learning English" },
+      { id: "p-sjnt8NvkM", title: "Would Rather v Prefer? What’s the difference?", channel: "English with Lucy" },
+      { id: "GE8qKjV2fpU", title: "English Level Test: B1, B2, C1, C2 Level (12 Questions Only)", channel: "English with Lucy" },
+    ],
     goal: "Express wishes, regrets and preferences about the present and the past.",
     body: `## Wishing about different times
 
@@ -842,6 +877,11 @@ Russian covers most of this with «жалею, что» plus a past verb, or «�
   // ------------------------------------------------------------------ EN-B2-05
   {
     moduleId: "EN-B2-05",
+    videos: [
+      { id: "CzoxIVPtPgI", title: "Indirect Questions - 6 Minute Grammar", channel: "BBC Learning English" },
+      { id: "RpunLrghIjo", title: "Question Tags: The Grammar Gameshow Episode 22", channel: "BBC Learning English" },
+      { id: "zNUhMBmPbTU", title: "Question Tags | Easily Speak Like a Native!*", channel: "English with Lucy" },
+    ],
     goal: "Ask a clear, polite question in a meeting or an interview, and check you understood.",
     body: `## Direct questions: the word order that inverts
 
@@ -958,6 +998,11 @@ A tag turns a statement into a soft question, usually to confirm something you a
   // ------------------------------------------------------------------ EN-B2-06
   {
     moduleId: "EN-B2-06",
+    videos: [
+      { id: "36wG9pSYu7Q", title: "MODAL VERBS: All you need to know about CAN, COULD, MAY, MIGHT, MUST, SHOULD, SHALL, WILL and WOULD", channel: "English with Lucy" },
+      { id: "BT3JbwlpQxU", title: "Modal Verbs | MUST CAN WOULD SHOULD MIGHT WILL COULD SHALL MAY", channel: "English with Lucy" },
+      { id: "O-jJPd5ZYo4", title: "Modal Verbs: Have to and Must: The Grammar Gameshow Episode 5", channel: "BBC Learning English" },
+    ],
     goal: "Say how necessary, likely or advisable something is.",
     body: `## Four jobs modals do
 
@@ -1076,6 +1121,11 @@ Russian splits these meanings across separate words and constructions (долж�
   // ------------------------------------------------------------------ EN-B2-07
   {
     moduleId: "EN-B2-07",
+    videos: [
+      { id: "38QqDrckyxM", title: "How to use the active and passive voice - 6 Minute Grammar", channel: "BBC Learning English" },
+      { id: "HHLfkHkUc14", title: "Neil's difficult summer job in Canada 🫛 | Practise your listening with Real Easy English", channel: "BBC Learning English" },
+      { id: "owzPL9jaSU8", title: "What English people SAY vs What English people MEAN! | Passive Aggressive Business English!", channel: "English with Lucy" },
+    ],
     goal: "Describe what a system does and what was done, without a person as subject.",
     body: `## The passive: moving the focus off who did it
 
@@ -1192,6 +1242,11 @@ Form: **have/get + object + past participle**. *We had the server migrated last 
   // ------------------------------------------------------------------ EN-B2-08
   {
     moduleId: "EN-B2-08",
+    videos: [
+      { id: "1iC_rULeuZc", title: "Defining relative clauses - 6 Minute Grammar", channel: "BBC Learning English" },
+      { id: "ppyws3GdZ2E", title: "GRAMMAR: Using defining and non-defining relative clauses", channel: "BBC Learning English" },
+      { id: "Kmxd_nej-wk", title: "WHO | WHOM | WHOSE | WHO'S - Important English Grammar Lesson!", channel: "English with Lucy" },
+    ],
     goal: "Join ideas into longer sentences that stay clear.",
     body: `## Relative clauses: attaching extra information to a noun
 
@@ -1309,6 +1364,11 @@ A relative clause adds information about a noun without starting a new sentence:
   // ------------------------------------------------------------------ EN-B2-30
   {
     moduleId: "EN-B2-30",
+    videos: [
+      { id: "bpYTihB4bqc", title: "Relative Clauses: The Grammar Gameshow Episode 11", channel: "BBC Learning English" },
+      { id: "H8E5EF0IEN0", title: "How to use participle clauses - improve your grammar with English Masterclass from the BBC", channel: "BBC Learning English" },
+      { id: "0gRJXeK0UIc", title: "Grammar for IELTS Writing Task 2: Adding a Clause", channel: "IELTS Liz" },
+    ],
     goal: "Write compact sentences with participle clauses.",
     body: `## Reducing a clause to a participle
 
@@ -1426,6 +1486,11 @@ Reduce a relative clause (which/that + be + participle) to a participle phrase w
   // ------------------------------------------------------------------ EN-B2-09
   {
     moduleId: "EN-B2-09",
+    videos: [
+      { id: "LfDWCcbIjDg", title: "Gerund or infinitive? Ask BBC Learning English", channel: "BBC Learning English" },
+      { id: "nngxmfuIoeU", title: "❓ Preposition 'to' + '-ing' or 'infinitive'? - Improve your English with Learners' Questions", channel: "BBC Learning English" },
+      { id: "1VaoDZpzWTw", title: "GERUND (-ing) or INFINITIVE (to) - When & How to Use them! (+ Free PDF & Quiz)", channel: "English with Lucy" },
+    ],
     goal: "Pick the verb pattern and the preposition that follow a word.",
     body: `## Gerund or infinitive: the verb decides
 
@@ -1544,6 +1609,11 @@ Many adjectives and verbs come with a fixed preposition that doesn't always matc
   // ------------------------------------------------------------------ EN-B2-29
   {
     moduleId: "EN-B2-29",
+    videos: [
+      { id: "5UxMyCxQThE", title: "'Too', 'very' and 'enough' - 6 Minute Grammar", channel: "BBC Learning English" },
+      { id: "jF9ixidDj5k", title: "Live English Class: The difference between 'enough' and 'too'", channel: "BBC Learning English" },
+      { id: "TizxLEYhhQM", title: "Stop overusing 'I think...' - say THIS instead - 21 more advanced alternative phrases", channel: "English with Lucy" },
+    ],
     goal: "Compare with precision and degree.",
     body: `## Beyond "more than": comparing with precision
 
@@ -1662,6 +1732,11 @@ B1 covers *more/less/as...as*; B2 adds precision — how much more, by what degr
   // ------------------------------------------------------------------ EN-B2-31
   {
     moduleId: "EN-B2-31",
+    videos: [
+      { id: "g1WvQsHIQV4", title: "10 'TURN' PHRASAL VERBS - turn in, turn on, turn off, turn into, turn up, turn out + Free PDF & Quiz", channel: "English with Lucy" },
+      { id: "S2Dyi7qf4k4", title: "BOX SET: Learn EIGHT English phrasal verbs in this English vocabulary mega-class! 🤩", channel: "BBC Learning English" },
+      { id: "66vxRgBJfdo", title: "Learn words and phrases: exploring, tracked, identify, monitored, carry out", channel: "BBC Learning English" },
+    ],
     goal: "Use the common phrasal verbs of work and daily life.",
     body: `## Why phrasal verbs matter at B2
 
@@ -1778,6 +1853,11 @@ Some phrasal verbs can split around a pronoun object (*put it off*, *sort it out
   // ------------------------------------------------------------------ EN-B2-25
   {
     moduleId: "EN-B2-25",
+    videos: [
+      { id: "Pu_3OgQxe2s", title: "6 Minute Vocabulary: How to use English reporting verbs like 'insist', 'demand' and 'advise'", channel: "BBC Learning English" },
+      { id: "L-wTVCByxzk", title: "How to use reported speech - 6 Minute Grammar", channel: "BBC Learning English" },
+      { id: "eplQBhE0-Hg", title: "REPORTED SPEECH in English - Indirect Speech | Reported Speech | Direct Speech (+ Free PDF & Quiz)", channel: "English with Lucy" },
+    ],
     goal: "Report what people said and choose a reporting verb with the right pattern.",
     body: `## Backshift: moving the tense back one step
 
@@ -1903,6 +1983,11 @@ Note *suggest/recommend/insist + that + bare infinitive (no -s, even for he/she)
   // ------------------------------------------------------------------ EN-B2-10
   {
     moduleId: "EN-B2-10",
+    videos: [
+      { id: "-tqeI9t4x9E", title: "B2 First Speaking test - Florine and Maria | Cambridge English", channel: "English with Cambridge" },
+      { id: "as6l3Nw5eSs", title: "IELTS Listening Multiple Choice with Alex", channel: "E2 IELTS" },
+      { id: "XuRfzG7zRzE", title: "IELTS Reading: Multiple Choice PRACTICE QUESTIONS with Jay!", channel: "E2 IELTS" },
+    ],
     goal: "Do each Use of English task type in the exam's time.",
     body: `## B2 First Use of English: four tasks, 1 hour 15 minutes total (shared with Reading)
 
@@ -2005,6 +2090,11 @@ Note *suggest/recommend/insist + that + bare infinitive (no -s, even for he/she)
   // ------------------------------------------------------------------ EN-B2-32
   {
     moduleId: "EN-B2-32",
+    videos: [
+      { id: "2NEhEyusaEs", title: "B2 First for Schools Speaking test - Kok Wee and Chris | Cambridge English", channel: "English with Cambridge" },
+      { id: "EdeZp0n0JHw", title: "B2 First Speaking test - Victoria and Edward | Cambridge English", channel: "English with Cambridge" },
+      { id: "sWZ9LNXZSvA", title: "7 ways to IMPROVE ENGLISH READING skills and comprehension | Learning English Technique Lesson", channel: "English with Lucy" },
+    ],
     goal: "Handle the three B2 First reading tasks on time.",
     body: `## B2 First Reading: Parts 5–7, about 45 minutes total
 
@@ -2105,6 +2195,11 @@ Note *suggest/recommend/insist + that + bare infinitive (no -s, even for he/she)
   // ------------------------------------------------------------------ EN-B2-11
   {
     moduleId: "EN-B2-11",
+    videos: [
+      { id: "-JXMYJX9KqM", title: "Stop Writing BAD Essays! Use This Band 9 IELTS Method Instead", channel: "E2 IELTS" },
+      { id: "aSng9I0LwjY", title: "How to Write a Perfect IELTS Writing Task 2 Essay in 15 Minutes (Step-by-Step Guide for 2025)", channel: "E2 IELTS" },
+      { id: "q4vAhBBRdHk", title: "Tip 3 for teaching English online: Planning and drafting your writing", channel: "English with Cambridge" },
+    ],
     goal: "Write a clear, organised essay and email for a given reader.",
     body: `## B2 First Writing Part 1: the essay (always compulsory)
 
@@ -2211,6 +2306,11 @@ An email needs the right register for its reader (a colleague vs. a client vs. a
   // ------------------------------------------------------------------ EN-B2-33
   {
     moduleId: "EN-B2-33",
+    videos: [
+      { id: "2hHgfkH04x8", title: "Countries try to change UN climate report: BBC News Review", channel: "BBC Learning English" },
+      { id: "AwjcGTtwSiU", title: "Olympics: First transgender athlete: BBC News Review", channel: "BBC Learning English" },
+      { id: "DZWsQyRDKJw", title: "5-Day English Shadowing Challenge | Day 5: Review + Final Test", channel: "English with Lucy" },
+    ],
     goal: "Write each B2 First Part 2 genre in its own register.",
     body: `## Part 2: choose one of four genres
 
@@ -2313,6 +2413,11 @@ If you're unsure between two options, pick the one whose expected content you ca
   // ------------------------------------------------------------------ EN-B2-34
   {
     moduleId: "EN-B2-34",
+    videos: [
+      { id: "3Gj2EGaLbrk", title: "IELTS Listening Form Completion with Alex", channel: "E2 IELTS" },
+      { id: "aQAcJbZ7Iyg", title: "IELTS Listening Note Completion in 2026 for Band 9 Success", channel: "E2 IELTS" },
+      { id: "YP874AKCbsQ", title: "Ten tips to pass B2 First and C1 Advanced", channel: "English with Cambridge" },
+    ],
     goal: "Handle the four B2 First listening tasks.",
     body: `## B2 First Listening: four parts, about 40 minutes, each heard twice
 
@@ -2414,6 +2519,11 @@ If you're unsure between two options, pick the one whose expected content you ca
   // ------------------------------------------------------------------ EN-B2-12
   {
     moduleId: "EN-B2-12",
+    videos: [
+      { id: "3lP6c89NDC4", title: "BEC Qualifications: Preparing for Listening and Speaking", channel: "English with Cambridge" },
+      { id: "rrszlCkxUqg", title: "Term 1, Episode 1: Empowering learners to take control of their exam preparation for B2 First", channel: "English with Cambridge" },
+      { id: "VFA53-P4yPo", title: "Tips for feeling confident in job interviews 🤝 | Improve your listening with Real Easy English", channel: "BBC Learning English" },
+    ],
     goal: "Follow a work call and talk about your projects for two minutes with few long pauses.",
     body: `## Following a call: the signals that carry the meaning
 
@@ -2516,6 +2626,11 @@ Structure a two-minute answer the way you'd structure a short Part 2 Speaking lo
   // ------------------------------------------------------------------ EN-B2-35
   {
     moduleId: "EN-B2-35",
+    videos: [
+      { id: "Pfc81cLseAU", title: "Live IELTS Band 9 Speaking Simulation w/ Expert Assistance", channel: "E2 IELTS" },
+      { id: "3Q-imlaEK6c", title: "B2 First for Schools Lara, Agustina and Mateo", channel: "English with Cambridge" },
+      { id: "4pb-2fpRhgg", title: "Solar and wind beat coal for first time: BBC Learning English from the News", channel: "BBC Learning English" },
+    ],
     goal: "Handle the four B2 First speaking tasks.",
     body: `## B2 First Speaking: four parts, about 14 minutes, usually with another candidate
 
@@ -2619,6 +2734,11 @@ Structure a two-minute answer the way you'd structure a short Part 2 Speaking lo
   // ------------------------------------------------------------------ EN-B2-36
   {
     moduleId: "EN-B2-36",
+    videos: [
+      { id: "-4nV6CnQFQY", title: "IELTS Writing Task 2: How to Finally Break Through Band 6.5", channel: "E2 IELTS" },
+      { id: "yG0VhICSLqk", title: "E2 IELTS Writing | 7 Steps to Achieve Band 7+", channel: "E2 IELTS" },
+      { id: "MYjUEFeQv7w", title: "IELTS Writing Task 1: Vocabulary for Accurate Data", channel: "IELTS Liz" },
+    ],
     goal: "Know what IELTS Academic asks for and what a 6.5 needs in each paper.",
     body: `## IELTS Academic: four papers, one overall band score
 

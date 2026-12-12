@@ -5,6 +5,11 @@ export const b1 = [
   // ------------------------------------------------------------------ FR-B1-17
   {
     moduleId: "FR-B1-17",
+    videos: [
+      { id: "_BFqZEhL5HU", title: "Le conditionnel présent en français. English captions available!😉", channel: "La prof Elisabeth" },
+      { id: "HzS994bm_DI", title: "Hypothèses (si + imparfait + conditionnel présent) - A2 - Compréhension orale", channel: "French with Clémence" },
+      { id: "Po2A10Wz63g", title: "Les dictées au collège, 5e - Le conditionnel présent (140 mots)", channel: "Français Facile - Easy French" },
+    ],
     goal: "Использовать conditionnel présent для гипотез, советов и вежливости.",
     body: `## Образование
 
@@ -99,6 +104,11 @@ export const b1 = [
   // ------------------------------------------------------------------ FR-B1-70
   {
     moduleId: "FR-B1-70",
+    videos: [
+      { id: "o-hxMuZwVzI", title: "How and When to use the CONDITIONNEL PASSÉ in French // French Conjugation Course // Lesson 44", channel: "The perfect French with Dylane" },
+      { id: "zsBJ2qtBzhw", title: "Passé composé ou imparfait en français ?", channel: "Français avec Pierre" },
+      { id: "3rpQ5xeFneg", title: "La question à 1 million : passé composé ou imparfait ?", channel: "innerFrench" },
+    ],
     goal: "Выразить гипотезу о прошлом и сожаление, используя conditionnel passé.",
     body: `## Гипотеза о прошлом: si + plus-que-parfait → conditionnel passé
 
@@ -199,6 +209,11 @@ export const b1 = [
   // ------------------------------------------------------------------ FR-B1-66
   {
     moduleId: "FR-B1-66",
+    videos: [
+      { id: "w70nD6DNcTw", title: "Le plus-que-parfait en français est un temps du passé. Première partie. FLE . Niveau B1", channel: "La prof Elisabeth" },
+      { id: "jaDCV37skV0", title: "How and When to use the PLUS-QUE-PARFAIT in French // French Conjugation Course // Lesson 42", channel: "The perfect French with Dylane" },
+      { id: "y0Hy6K6wtuI", title: "Learn the Passé Composé and Plus-Que-Parfait", channel: "Learn French With Alexa" },
+    ],
     goal: "Упорядочить прошлые события с plus-que-parfait, avant de и après avoir.",
     body: `## Plus-que-parfait: что случилось раньше
 
@@ -294,6 +309,11 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
   // ------------------------------------------------------------------ FR-B1-18
   {
     moduleId: "FR-B1-18",
+    videos: [
+      { id: "j-jbOpRGnb8", title: "Le subjonctif présent en français. Partie 2: l'emploi du subjonctif. English captions available 😉", channel: "La prof Elisabeth" },
+      { id: "OEXyYoIqmO0", title: "Le subjonctif présent en français. Partie 1: la formation du subjonctif. English captions available!", channel: "La prof Elisabeth" },
+      { id: "X6o9sVPDiNQ", title: "Vouloir (to want) — Present Tense (French verbs conjugated by Learn French With Alexa)", channel: "Learn French With Alexa" },
+    ],
     goal: "Использовать subjonctif présent после необходимости, желания и эмоции.",
     body: `## Образование
 
@@ -394,6 +414,11 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
   // ------------------------------------------------------------------ FR-B1-69
   {
     moduleId: "FR-B1-69",
+    videos: [
+      { id: "9B0mb4Nc3lw", title: "Point de grammaire de la leçon : Exprime la cause et la conséquence", channel: "Français Facile - Easy French" },
+      { id: "vq4TN1_XsGE", title: "Comment exprimer la cause et la conséquence en français. Niveau A2 de FLE. VERSION SANS MUSIQUE", channel: "La prof Elisabeth" },
+      { id: "kNXBndRllRQ", title: "7 Astuces pour Parler comme un Français 👌", channel: "Français avec Pierre" },
+    ],
     goal: "Объяснить причину, следствие и цель, выбрав правильный коннектор.",
     body: `## Причина
 
@@ -495,6 +520,11 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
   // ------------------------------------------------------------------ FR-B1-19
   {
     moduleId: "FR-B1-19",
+    videos: [
+      { id: "_a4VnNoBdDg", title: "How to pronounce PLUS in French | When to pronounce the S | French pronunciation", channel: "The perfect French with Dylane" },
+      { id: "-F2qAucP5EI", title: "How to pronounce AIL - AILLE in French | Lesson 28 | French pronunciation course", channel: "The perfect French with Dylane" },
+      { id: "-FHXpQeFwOk", title: "Learn All French Sounds & Pronounce Words Perfectly with the IPA", channel: "Learn French with Lexie" },
+    ],
     goal: "Использовать y и en вместо повторения места и количества — местоимения, которых нет в испанском/португальском.",
     body: `## En и y: наследники латинских inde и ibi
 
@@ -591,6 +621,11 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
   // ------------------------------------------------------------------ FR-B1-72
   {
     moduleId: "FR-B1-72",
+    videos: [
+      { id: "11KUkGmjZ30", title: "Moi Toi Lui Elle Nous Vous Eux Elles - French Emphatic/Stressed Pronouns // French Grammar Lesson 35", channel: "The perfect French with Dylane" },
+      { id: "8m2IKjm8k7U", title: "French Indirect Object & Indirect Object Pronouns (coi) // French Grammar Course // Lesson 32 🇫🇷", channel: "The perfect French with Dylane" },
+      { id: "2aFGlzmmVu4", title: "How to use Direct Object Pronouns in French 🇫🇷", channel: "Learn French With Alexa" },
+    ],
     goal: "Использовать два местоимения-дополнения вместе в правильном порядке.",
     body: `## Порядок: COD + COI (le/la/les перед lui/leur), но me/te/nous/vous перед le/la/les
 
@@ -687,6 +722,11 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
   // ------------------------------------------------------------------ FR-B1-20
   {
     moduleId: "FR-B1-20",
+    videos: [
+      { id: "at-XkQPINUs", title: "Le pronom relatif DONT en français. Niveau B1 de FLE", channel: "La prof Elisabeth" },
+      { id: "HIoW_gfFpGA", title: "French Conjunctions - Mais Ou Et Donc Or Ni Car, and more // French Grammar Course // Lesson 46 🇫🇷", channel: "The perfect French with Dylane" },
+      { id: "52VBeMnTN9o", title: "🔴 LIVE: French Q&A with Alexa (includes: telling the time, numbers, alors vs donc)", channel: "Learn French With Alexa" },
+    ],
     goal: "Связывать идеи логическими коннекторами и следить за логикой текста с qui/que/dont/où.",
     body: `## Логические коннекторы
 
@@ -788,6 +828,11 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
   // ------------------------------------------------------------------ FR-B1-71
   {
     moduleId: "FR-B1-71",
+    videos: [
+      { id: "VZfyG22gOFk", title: "French Demonstrative Pronouns - Celui Celle Ceux Celles // French Grammar Lesson 37 🇫🇷", channel: "The perfect French with Dylane" },
+      { id: "C0aEuTKVQHI", title: "French Possessive Pronouns - Le mien Le tien // French Grammar Lesson 36 🇫🇷", channel: "The perfect French with Dylane" },
+      { id: "lJYLiEE9a5k", title: "Les pronoms démonstratifs en français. Celui-celle-ceux-celles..Niveau A2", channel: "La prof Elisabeth" },
+    ],
     goal: "Использовать указательные и притяжательные местоимения, не повторяя существительное.",
     body: `## Указательные местоимения: celui/celle + -ci/-là/qui/que
 
@@ -892,6 +937,11 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
   // ------------------------------------------------------------------ FR-B1-67
   {
     moduleId: "FR-B1-67",
+    videos: [
+      { id: "2_Fcd1N7AcU", title: "VOIR (TO SEE) Past, Present & Future (French verbs conjugated by Learn French With Alexa)", channel: "Learn French With Alexa" },
+      { id: "4i0BZ7ton-g", title: "DONNER (TO GIVE) Past, Present & Future (French verbs conjugated by Learn French With Alexa)", channel: "Learn French With Alexa" },
+      { id: "SuhVeyIi3YQ", title: "Préparer et faire un entretien dirigé - DELF B1 - 96 Questions", channel: "Français Facile - Easy French" },
+    ],
     goal: "Передать чужую речь и вопросы в настоящем и прошедшем времени.",
     body: `## Косвенная речь в настоящем: без сдвига времени
 
@@ -994,6 +1044,11 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
   // ------------------------------------------------------------------ FR-B1-21
   {
     moduleId: "FR-B1-21",
+    videos: [
+      { id: "_G2-RrzgDE8", title: "Exprimer la certitude, l'opinion,  la possibilité et le doute. Avec indicatif ou subjonctif. A2/B1", channel: "La prof Elisabeth" },
+      { id: "odqYCLoOa8M", title: "Les expressions avec le verbe AVOIR - Partie 2 - Niveau A2/B1 de FLE - 😍English subtitles available", channel: "La prof Elisabeth" },
+      { id: "RmuzWEpuP6U", title: "20 Essential French Cooking Verbs + Phrases | Kitchen Vocabulary| Verbes d’action dans la cuisine", channel: "Français Facile - Easy French" },
+    ],
     goal: "Выразить, поддержать и защитить мнение, используя subjonctif после отрицания мнения.",
     body: `## Выражение мнения
 
@@ -1092,6 +1147,11 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
   // ------------------------------------------------------------------ FR-B1-73
   {
     moduleId: "FR-B1-73",
+    videos: [
+      { id: "ejjT1hHfOkg", title: "French Short Story for A2–B1 Learners: “Un week-end en famille” | Slow & Normal Speed + Quiz", channel: "The perfect French with Dylane" },
+      { id: "lC_H3uOwFVU", title: "IMPROVE Your French with this Mystery Story | B1 Listening Practice", channel: "Comme une Française" },
+      { id: "VUvlkih1tAk", title: "A2–B1 French Short Story “Mes traditions de Noël” 🎅 Slow & Normal Speed + Multiple-Choice Questions", channel: "The perfect French with Dylane" },
+    ],
     goal: "Рассказать запомнившуюся историю, передав чувства в каждый момент.",
     body: `## Лексика чувств
 
@@ -1193,6 +1253,11 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
   // ------------------------------------------------------------------ FR-B1-68
   {
     moduleId: "FR-B1-68",
+    videos: [
+      { id: "9drC7kPyJ_Q", title: "PARTICIPE PRÉSENT and GÉRONDIF in French // French Conjugation Course // Lesson 45", channel: "The perfect French with Dylane" },
+      { id: "jnZ6XK05M-s", title: "Le gérondif en français. Niveau B1 de FLE", channel: "La prof Elisabeth" },
+      { id: "iGbdNzaqv2I", title: "How to form the PRESENT PARTICIPLE in French", channel: "Learn French With Alexa" },
+    ],
     goal: "Использовать gérondif для одновременности и participe présent в письменной речи.",
     body: `## Gérondif: en + participe présent
 
@@ -1289,6 +1354,10 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
   // ------------------------------------------------------------------ FR-B1-75
   {
     moduleId: "FR-B1-75",
+    videos: [
+      { id: "Cgf69doEZ6g", title: "ALLER (To go) - Conjugated in the 5 main tenses - Focus on French pronunciation", channel: "The perfect French with Dylane" },
+      { id: "hIAaOyGK8Kk", title: "Être (to be) - Conjugated in the 5 main tenses - Focus on pronunciation", channel: "The perfect French with Dylane" },
+    ],
     goal: "Выделить важную часть фразы, используя c'est... qui/que и ce qui/ce que.",
     body: `## C'est... qui/que: выделение
 
@@ -1383,6 +1452,11 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
   // ------------------------------------------------------------------ FR-B1-76
   {
     moduleId: "FR-B1-76",
+    videos: [
+      { id: "3fKevtvr9E8", title: "TOUT TOUS TOUTE ou TOUTES ?  | Ne te trompe plus !!", channel: "Français avec Pierre" },
+      { id: "KpIjnPMBck8", title: "French Indefinite Pronouns - Tous Personne Chacun ... // French Grammar Course // Lesson 39 🇫🇷", channel: "The perfect French with Dylane" },
+      { id: "05f5LB0MzHU", title: "Tout Toute Tous Toutes in French - Difference, Rules & Examples | French Grammar 🇫🇷", channel: "The perfect French with Dylane" },
+    ],
     goal: "Говорить о количестве точно, используя неопределённые местоимения.",
     body: `## Неопределённые местоимения
 
@@ -1487,6 +1561,11 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
   // ------------------------------------------------------------------ FR-B1-74
   {
     moduleId: "FR-B1-74",
+    videos: [
+      { id: "oWH-XpE3EgU", title: "Les dictées au collège, 6e - L'accord du participe passé employé avec être (140 mots) vidéo 01", channel: "Français Facile - Easy French" },
+      { id: "2OoV6IfQ3sE", title: "French Conjugation: 6 Verbs Using Avoir AND Être", channel: "Comme une Française" },
+      { id: "9Fg5Rd-vp3Q", title: "Grammaire française : Passé composé avec auxiliaire être", channel: "Français Facile - Easy French" },
+    ],
     goal: "Понимать и использовать пассивный залог в новостях и формальных текстах.",
     body: `## Пассив: être + причастие
 
@@ -1584,6 +1663,11 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
   // ------------------------------------------------------------------ FR-B1-22
   {
     moduleId: "FR-B1-22",
+    videos: [
+      { id: "oeohOl4ox-w", title: "The Secret to Mastering Reading in French | French Consonants Explained for Beginners", channel: "Learn French with Lexie" },
+      { id: "HIlqmonYICw", title: "Learn To Pronounce French Consonants Like A Native | FRENCH PRONUNCIATION Basics", channel: "Learn French with Lexie" },
+      { id: "-zNiTIOth9o", title: "How to pronounce the “euil” sound in French", channel: "Comme une Française" },
+    ],
     goal: "Расшифровывать незнакомые французские слова через латинские звуковые законы.",
     body: `## ca → cha (палатализация)
 
@@ -1681,6 +1765,11 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
   // ------------------------------------------------------------------ FR-B1-77
   {
     moduleId: "FR-B1-77",
+    videos: [
+      { id: "o1J-brvr0kE", title: "Dictée en français. La lettre de motivation.", channel: "Français avec Pierre" },
+      { id: "I7vHWO0_PVQ", title: "Dialogues  en français - L'interview / l'émission à la radio Niveau B1-B2 (02)", channel: "Français Facile - Easy French" },
+      { id: "jL2FPihD6b4", title: "Dictée en français. Lettre de réclamation (Niv. B1, B2...)", channel: "Français avec Pierre" },
+    ],
     goal: "Пройти собеседование и написать сопроводительное письмо (lettre de motivation).",
     body: `## Структура lettre de motivation
 
@@ -1782,6 +1871,11 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
   // ------------------------------------------------------------------ FR-B1-78
   {
     moduleId: "FR-B1-78",
+    videos: [
+      { id: "9LWAjeG_dKs", title: "Le système éducatif français 👩‍🎓👨‍🎓", channel: "Français avec Pierre" },
+      { id: "F5O6D8gOIQM", title: "TEF - Test d’évaluation de Français - Compréhension écrite (CE) Exercice 1 -5 13 questions (Exemple)", channel: "Français Facile - Easy French" },
+      { id: "_AB5DzB7qbg", title: "DELF Pro B1 - Exemples de sujets - compréhension de l'oral", channel: "Français Facile - Easy French" },
+    ],
     goal: "Говорить об образовании и понимать описание курса.",
     body: `## Французская система образования
 
@@ -1886,6 +1980,11 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
   // ------------------------------------------------------------------ FR-B1-79
   {
     moduleId: "FR-B1-79",
+    videos: [
+      { id: "CQ80LqQnErQ", title: "How to Agree or Disagree in French & Voice Your Opinion", channel: "Comme une Française" },
+      { id: "d0oLiwmqJI0", title: "Practice Your French With My Favorite French News Outlets", channel: "Comme une Française" },
+      { id: "-jsAn27LcI8", title: "Everyday French vs Traditional French w/ Chase In French!", channel: "Learn French With Alexa" },
+    ],
     goal: "Обсудить экологическую проблему, высказать мнение и предложить решения.",
     body: `## Лексика экологии
 
@@ -1987,6 +2086,11 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
   // ------------------------------------------------------------------ FR-B1-80
   {
     moduleId: "FR-B1-80",
+    videos: [
+      { id: "ZP7DSdlq2fk", title: "Le sport est-il vraiment bon pour la santé ? - 5 minutes de français", channel: "Français avec Pierre" },
+      { id: "7PLtp97T7Mk", title: "Podcast en Français : Le Sport !", channel: "Français avec Pierre" },
+      { id: "5eNgEQ2ptIw", title: "Vocabulaire - Les sports + Dialogues  Français Facile - Easy French @frenchonline", channel: "Français Facile - Easy French" },
+    ],
     goal: "Обсудить здоровый образ жизни и дать совет, используя conditionnel и subjonctif.",
     body: `## Лексика здоровья и образа жизни
 
@@ -2088,6 +2192,11 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
   // ------------------------------------------------------------------ FR-B1-81
   {
     moduleId: "FR-B1-81",
+    videos: [
+      { id: "LsN57baOrg0", title: "I Review the BEST French Online Language Schools", channel: "The perfect French with Dylane" },
+      { id: "1e6gwhlD0po", title: "Dialogues en français (style karaoké) écoutez et répétez, no 37", channel: "Français Facile - Easy French" },
+      { id: "h5BIBDYmcdw", title: "Dialogues en français (style karaoké) écoutez et répétez, no 1", channel: "Français Facile - Easy French" },
+    ],
     goal: "Следить за основными темами новости по радио или в интернете, узнавая язык заголовков.",
     body: `## Язык заголовков
 
@@ -2184,6 +2293,11 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
   // ------------------------------------------------------------------ FR-B1-88
   {
     moduleId: "FR-B1-88",
+    videos: [
+      { id: "thNGONuv72w", title: "Comprendre une émission/une interview de radio | DELF B1-B2 | Compréhension orale", channel: "Français Facile - Easy French" },
+      { id: "-4Oiou_AeaE", title: "Entraînement au DELF B1- Compréhension oral - Exemple: les clés de l'interview + questions +corrigés", channel: "Français Facile - Easy French" },
+      { id: "nvlmO9kasBc", title: "DELF B1 Compréhension Orale 🎧✍️", channel: "Français avec Pierre" },
+    ],
     goal: "Понимать радиоинтервью и дебаты, отвечая на детальные вопросы (DELF B1 аудирование).",
     body: `## Стратегия для интервью и дебатов
 
@@ -2281,6 +2395,11 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
   // ------------------------------------------------------------------ FR-B1-87
   {
     moduleId: "FR-B1-87",
+    videos: [
+      { id: "cWlsNUQ7lWc", title: "DELF B1 PRODUCTION écrite - s'entraîner - La lettre (Les Conseils + Exemple )", channel: "Français Facile - Easy French" },
+      { id: "7Aqtie30Kvg", title: "DELF B1 - Compréhension de l'oral (no 6) Listening Comprehension Practice", channel: "Français Facile - Easy French" },
+      { id: "YzfY69Q4BVQ", title: "DELF B1 Nouveau Format (2020) - Compréhension Orale 🎧✍️", channel: "Français avec Pierre" },
+    ],
     goal: "Определить основную идею и позицию автора в статье мнения (DELF B1 чтение).",
     body: `## Поиск тезиса автора
 
@@ -2377,6 +2496,11 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
   // ------------------------------------------------------------------ FR-B1-82
   {
     moduleId: "FR-B1-82",
+    videos: [
+      { id: "8oq47pNSqnk", title: "French Vocabulary - La Technologie - Technology | Lesson 17", channel: "The perfect French with Dylane" },
+      { id: "hNJKh12BrT8", title: "French Culture: The French Love of Debate", channel: "Comme une Française" },
+      { id: "OG2wj0iTmyo", title: "Les réseaux sociaux sont-ils dangereux ? - 5 minutes de français", channel: "Français avec Pierre" },
+    ],
     goal: "Аргументировать за и против технологии в короткой дискуссии.",
     body: `## Лексика технологий и соцсетей
 
@@ -2478,6 +2602,11 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
   // ------------------------------------------------------------------ FR-B1-83
   {
     moduleId: "FR-B1-83",
+    videos: [
+      { id: "AyS512Jhd1o", title: "Books in French Culture: An oral comprehension lesson", channel: "Comme une Française" },
+      { id: "LDc_OS1OXpI", title: "5 Books to Read in French From A2 to B1 | There is a book for everyone 🇫🇷📘", channel: "The perfect French with Dylane" },
+      { id: "zxnWAhO8Dc0", title: "French GCSE level with HARRY - Writing A2/B1 Level - part 2", channel: "Learn French With Alexa" },
+    ],
     goal: "Написать рецензию (critique) на фильм, книгу или выставку с обоснованием.",
     body: `## Структура рецензии
 
@@ -2581,6 +2710,11 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
   // ------------------------------------------------------------------ FR-B1-84
   {
     moduleId: "FR-B1-84",
+    videos: [
+      { id: "j_7O77fwkVI", title: "Shopping in France: Words, Phrases and Scripts You Can Use", channel: "Comme une Française" },
+      { id: "pQGrg3Ndc0A", title: "Vocabulaire essentiel pour les serveurs et serveuses | French restaurant phrases |Restaurant service", channel: "Français Facile - Easy French" },
+      { id: "xj3SkrkKtDg", title: "The One Letter That Will Trick You Every Time: G in French | French Consonants", channel: "Learn French with Lexie" },
+    ],
     goal: "Написать письмо-жалобу и провести звонок в службу поддержки, требуя возврат средств.",
     body: `## Структура lettre de réclamation
 
@@ -2678,6 +2812,11 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
   // ------------------------------------------------------------------ FR-B1-85
   {
     moduleId: "FR-B1-85",
+    videos: [
+      { id: "AZgzt51Fy9Q", title: "French Vocabulary - En ville - In the city | Lesson 14", channel: "The perfect French with Dylane" },
+      { id: "-m-GCjXI84M", title: "GCSE French Speaking: Town or Countryside?", channel: "Learn French With Alexa" },
+      { id: "DvLPNBiIeic", title: "GCSE French Speaking: What Would You Change In Your Town?", channel: "Learn French With Alexa" },
+    ],
     goal: "Написать формальное письмо в мэрию, описывая проблему в районе и предлагая решения.",
     body: `## Структура письма в мэрию
 
@@ -2784,6 +2923,11 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
   // ------------------------------------------------------------------ FR-B1-86
   {
     moduleId: "FR-B1-86",
+    videos: [
+      { id: "EFACwuNIm1U", title: "⁠⁠Living The French Dream? Foreigners Discuss Language and Culture | Super Easy French 166", channel: "Easy French" },
+      { id: "0K1s6mq2Ln4", title: "French in REAL LIFE VS The French you're taught in schools", channel: "Learn French With Alexa" },
+      { id: "b1ZoSWlYSEs", title: "MY STORY: How Culture Shock Inspired Me To Create Comme une Française", channel: "Comme une Française" },
+    ],
     goal: "Сравнить культуры и рассказать о жизни в другой стране.",
     body: `## Лексика культурного шока и стереотипов
 
@@ -2885,6 +3029,11 @@ avoir/être в imparfait + причастие: *Quand je suis arrivé(e), il ét
   // ------------------------------------------------------------------ FR-B1-89
   {
     moduleId: "FR-B1-89",
+    videos: [
+      { id: "zpQLlNNWr20", title: "How to write a thank you email to a Francophone (like me!)", channel: "Comme une Française" },
+      { id: "lbfHJrlB3QA", title: "Écrire un Mail en Français: s'excuser, demander... Avec PDF!", channel: "Français avec Pierre" },
+      { id: "uppmYPvJe0E", title: "Lecture en français - Apprendre à envoyer une candidature par mail", channel: "Français Facile - Easy French" },
+    ],
     goal: "Написать письмо или email в правильном регистре, с подходящими формулами открытия и закрытия.",
     body: `## Формулы открытия
 
@@ -2989,6 +3138,11 @@ B1 email часто полуформален: достаточно вежлив,
   // ------------------------------------------------------------------ FR-B1-23
   {
     moduleId: "FR-B1-23",
+    videos: [
+      { id: "ilIzSaO3I0g", title: "Raconter une Histoire en Français à la 1re Personne", channel: "Français avec Pierre" },
+      { id: "-muc6OhocHg", title: "Donner son opinion en français", channel: "Français avec Pierre" },
+      { id: "60x-HZ29xRE", title: "Essayer (to try) in 5 Main French Tenses", channel: "Learn French With Alexa" },
+    ],
     goal: "Написать структурированный текст на 160-180 слов, рассказав личный опыт и аргументировав мнение.",
     body: `## Структура эссе/письма/форумного поста B1
 
@@ -3086,6 +3240,11 @@ B1 email часто полуформален: достаточно вежлив,
   // ------------------------------------------------------------------ FR-B1-24
   {
     moduleId: "FR-B1-24",
+    videos: [
+      { id: "MeOgBwAOkHE", title: "DELF B1 : Production orale - L’exercice en interaction (Les Conseils + Exemple )", channel: "Français Facile - Easy French" },
+      { id: "NYO18vwMNx0", title: "🇲🇫  La production orale du DELF B1 - L’exercice en interaction - Simulation - Dialogue proposé (3)", channel: "Français Facile - Easy French" },
+      { id: "srhx3KJE_N4", title: "French Phrases: 5 French Slang Words Anyone Can Use Without Sounding Awkward", channel: "Comme une Française" },
+    ],
     goal: "Справиться с неожиданной ситуацией в диалоге и представить точку зрения из короткого текста (3-4 минуты).",
     body: `## Взаимодействие без подготовки: неловкая ситуация
 
@@ -3187,6 +3346,11 @@ B1 email часто полуформален: достаточно вежлив,
   // ------------------------------------------------------------------ FR-B1-90
   {
     moduleId: "FR-B1-90",
+    videos: [
+      { id: "hhhxX_XC870", title: "Production Orale DELF B1-2 - Vocabulaire pour exprimer - Point de vue - video 4", channel: "Français Facile - Easy French" },
+      { id: "jE5qYb9vVDM", title: "Production Orale DELF B1-2 -   monologue suivi  - EXPOSÉ: EXPRESSION D’UN POINT DE VUE - vidéo 6", channel: "Français Facile - Easy French" },
+      { id: "Lt7mdyztf6s", title: "Un problème à l'hotel en français FLE - Dialogues DELF B1 - Production orale", channel: "La prof Elisabeth" },
+    ],
     goal: "Понять формат и систему оценки каждой части экзамена DELF B1.",
     body: `## Структура DELF B1
 

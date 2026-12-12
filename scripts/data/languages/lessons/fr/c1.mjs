@@ -6,6 +6,11 @@ export const c1 = [
   // ------------------------------------------------------------------ FR-C1-33
   {
     moduleId: "FR-C1-33",
+    videos: [
+      { id: "juT_f3lggF0", title: "L'ACADEMIE Francais avec Pierre", channel: "Français avec Pierre" },
+      { id: "2bLUu3YY0sw", title: "L'Académie se Mobilise contre le Coronavirus ! 😘✊", channel: "Français avec Pierre" },
+      { id: "VX7P-HKMfus", title: "French IMPERSONAL VERBS // French conjugation Course // Lesson 18", channel: "The perfect French with Dylane" },
+    ],
     goal: "Écrire dans un registre académique impersonnel: nominalisation, constructions impersonnelles, mise en relief.",
     body: `## La syntaxe académique
 
@@ -102,6 +107,11 @@ Le français académique privilégie un style **impersonnel et nominal** par rap
   // ------------------------------------------------------------------ FR-C1-121
   {
     moduleId: "FR-C1-121",
+    videos: [
+      { id: "qE6ruGR8jjY", title: "LIEU, ENDROIT, PLACE ou COIN ? | Les différences - Vocabulaire français", channel: "Français avec Pierre" },
+      { id: "AfJYxwFzxNY", title: "7 ways to use the verb PASSER in French | Expand your French vocabulary", channel: "The perfect French with Dylane" },
+      { id: "AqF1NyyYytU", title: "Where To Place French Adverbs // French Grammar Course // Lesson 43 🇫🇷", channel: "The perfect French with Dylane" },
+    ],
     goal: "Lire et écrire le style nominal de la presse et des rapports.",
     body: `## Du verbe au nom et retour
 
@@ -198,6 +208,11 @@ La presse et les rapports officiels compactent l'information en transformant sys
   // ------------------------------------------------------------------ FR-C1-120
   {
     moduleId: "FR-C1-120",
+    videos: [
+      { id: "BaggJAGt8lw", title: "30 Expressions Indispensables avec le verbe METTRE 🤩", channel: "Français avec Pierre" },
+      { id: "5wwnPdAO6V0", title: "METTRE (TO PUT) Past, Present & Future (French verbs conjugated by Learn French With Alexa)", channel: "Learn French With Alexa" },
+      { id: "IZugiOgPP4o", title: "BATTRE - METTRE // Conjugation of verbs ending in TTRE // French conjugation course // Lesson 13", channel: "The perfect French with Dylane" },
+    ],
     goal: "Décrire ce que fait un texte ou une étude avec des verbes académiques précis.",
     body: `## Verbes académiques pour décrire un texte
 
@@ -298,6 +313,11 @@ La presse et les rapports officiels compactent l'information en transformant sys
   // ------------------------------------------------------------------ FR-C1-115
   {
     moduleId: "FR-C1-115",
+    videos: [
+      { id: "CpRgC8zjGlY", title: "PASSÉ COMPOSÉ vs IMPARFAIT in the same sentence // French conjugation course // Lesson 29", channel: "The perfect French with Dylane" },
+      { id: "ijX_dsuwdCc", title: "Grammaire française : L'imparfait vs le passé composé", channel: "Français Facile - Easy French" },
+      { id: "dUNDg2ImeeI", title: "Mastering the 15 Most Used French Irregular Verbs in Imperfect Tense (Imparfait)", channel: "Learn French with Lexie" },
+    ],
     goal: "Lire des textes littéraires et historiques au passé simple et reconnaître l'imparfait du subjonctif.",
     body: `## Le passé simple: le temps du récit littéraire
 
@@ -394,6 +414,11 @@ Temps littéraire rare, reconnaissable par son radical proche du passé simple +
   // ------------------------------------------------------------------ FR-C1-116
   {
     moduleId: "FR-C1-116",
+    videos: [
+      { id: "LwfZhJXqvLw", title: "Peut-on vraiment vivre sans plastique ? - 5 minutes de français", channel: "Français avec Pierre" },
+      { id: "NEzgQuSa_qI", title: "Differences between PEUT-ÊTRE and PEUT ÊTRE in French  | Become fluent in French", channel: "The perfect French with Dylane" },
+      { id: "5CzHoeytgUI", title: "How to Use ÊTRE EN TRAIN DE in French? | French Rule Explained in 4 Minutes", channel: "The perfect French with Dylane" },
+    ],
     goal: "Utiliser l'inversion et la mise en relief comme le font les écrivains formels.",
     body: `## Inversion après aussi, peut-être, sans doute en début de phrase
 
@@ -490,6 +515,11 @@ Les écrivains utilisent l'inversion pour varier le rythme de la phrase ou mettr
   // ------------------------------------------------------------------ FR-C1-117
   {
     moduleId: "FR-C1-117",
+    videos: [
+      { id: "xROOAwT6JEA", title: "Read French With Me: A1, B1 and C1 level | Beginner to Advanced", channel: "Learn French With Alexa" },
+      { id: "0D0YP9E-gLA", title: "CERTAINS, QUELQUES ou DES ? 🤔 Comment les utiliser correctement.", channel: "Français avec Pierre" },
+      { id: "6gwhRZ21KRs", title: "Grammaire Française: Bien que, Malgré et Malgré que 📚", channel: "Français avec Pierre" },
+    ],
     goal: "Concéder un point de plusieurs façons tout en maintenant sa position.",
     body: `## Si... que, quelque... que, tout... que + subjonctif
 
@@ -586,6 +616,11 @@ Ces constructions marquent une concession forte, souvent avec inversion de l'adj
   // ------------------------------------------------------------------ FR-C1-118
   {
     moduleId: "FR-C1-118",
+    videos: [
+      { id: "Nn6q9AK47NI", title: "QUE L'ON ou QU'ON ? | NE Explétif et L, S, T Euphoniques", channel: "Français avec Pierre" },
+      { id: "-o3x1uqn24s", title: "BEAUCOUP, TRÈS, TROP en Français", channel: "Français avec Pierre" },
+      { id: "siP_SMsn4Qc", title: "The NE EXPLÉTIF Finally Explained | French Grammar Lesson", channel: "The perfect French with Dylane" },
+    ],
     goal: "Reconnaître et utiliser les marqueurs fins du français formel: le ne explétif et les degrés de certitude.",
     body: `## Le ne explétif
 
@@ -682,6 +717,11 @@ Le français formel distingue des nuances précises: **il est certain que** (cer
   // ------------------------------------------------------------------ FR-C1-34
   {
     moduleId: "FR-C1-34",
+    videos: [
+      { id: "1H5Iv1HdBug", title: "15 French Expressions & Idioms About MONEY | French Expressions Course | Lesson 10", channel: "The perfect French with Dylane" },
+      { id: "5haUOt49Cxs", title: "20 French Expressions & Idioms Including Body Parts | French Expressions Course | Lesson 16", channel: "The perfect French with Dylane" },
+      { id: "5gxd07fg0L0", title: "5 French expression easy to learn (Lesson in French)", channel: "Comme une Française" },
+    ],
     goal: "Reconnaître et utiliser la variation idiomatique et stylistique, et les doublets savants/populaires.",
     body: `## Doublets savants vs populaires: deux mots, une même racine latine
 
@@ -778,6 +818,11 @@ Le français riche en expressions imagées (idiomes) nécessite de connaître le
   // ------------------------------------------------------------------ FR-C1-138
   {
     moduleId: "FR-C1-138",
+    videos: [
+      { id: "6sXrBG4DerY", title: "Le Verbe TENIR en Français", channel: "Français avec Pierre" },
+      { id: "MvQwAqXEQ3g", title: "“Tu me manques” ou “Je te manque” ? Le verbe “manquer” en français", channel: "Français avec Pierre" },
+      { id: "R0HkCr69YP0", title: "French Verbs With Different Prepositions (and meanings) // French Grammar Course // Lesson 22 🇫🇷", channel: "The perfect French with Dylane" },
+    ],
     goal: "Utiliser les verbes avec leur préposition correcte et des collocations naturelles au niveau C1.",
     body: `## Verbes dont le sens change selon la préposition
 
@@ -874,6 +919,11 @@ Au niveau C1, la précision des prépositions et des collocations distingue un l
   // ------------------------------------------------------------------ FR-C1-139
   {
     moduleId: "FR-C1-139",
+    videos: [
+      { id: "2aH7xiDPBRo", title: "MORE Faux Amis: ‘False Friends’ in French Vocabulary", channel: "Comme une Française" },
+      { id: "2IY4C-5psgw", title: "25 False Friends Between French and English", channel: "The perfect French with Dylane" },
+      { id: "cLpzVtIl-qU", title: "Les articles partitifs et les prépositions DE et D' . Apprendre le français. FLE", channel: "La prof Elisabeth" },
+    ],
     goal: "Repérer et corriger les erreurs typiques des russophones qui persistent au niveau C1.",
     body: `## Les articles: le piège persistant pour les russophones
 
@@ -974,6 +1024,11 @@ Certains faux amis ne sont remarqués qu'à un niveau avancé: *actuellement* (=
   // ------------------------------------------------------------------ FR-C1-119
   {
     moduleId: "FR-C1-119",
+    videos: [
+      { id: "_FxXYvzRAeg", title: "Bien Meaning in French: What Most English-Speakers Get Wrong", channel: "Comme une Française" },
+      { id: "-wT5tI0CiPg", title: "20 French Regular verbs vs Reflexive verbs with different meanings | Never mix them up again", channel: "The perfect French with Dylane" },
+      { id: "A7luB53o3wY", title: "Clichés in French Journalism: Reading Between the Lines", channel: "Comme une Française" },
+    ],
     goal: "Saisir ce qu'un texte journalistique implique, son ironie et sa position.",
     body: `## Connotation vs dénotation
 
@@ -1070,6 +1125,11 @@ Le choix des adjectifs, l'ordre de présentation des arguments (le dernier argum
   // ------------------------------------------------------------------ FR-C1-125
   {
     moduleId: "FR-C1-125",
+    videos: [
+      { id: "2T8OvIA5yK0", title: "S'entraîner au TCF | Compréhension orale | Structures de la langue | Compréhension écrite | Vidéo 14", channel: "Français Facile - Easy French" },
+      { id: "Km6LlIHNXQ4", title: "Understand Sentence Structure in French! (C1 Level)", channel: "Learn French With Alexa" },
+      { id: "nZv5Dpamw2k", title: "DELF, DALF : Toutes les Explications", channel: "Français avec Pierre" },
+    ],
     goal: "Analyser la structure et l'intention de l'auteur dans un texte long et complexe (lecture DALF C1).",
     body: `## Lire un texte de 1500 mots: la stratégie globale
 
@@ -1166,6 +1226,11 @@ Les connecteurs structurent le texte à grande échelle: *d'abord... ensuite... 
   // ------------------------------------------------------------------ FR-C1-35
   {
     moduleId: "FR-C1-35",
+    videos: [
+      { id: "kEhmYKo6o0w", title: "Alexa interviews French Radio London - The France Show 2018", channel: "Learn French With Alexa" },
+      { id: "m7gnI92PQjE", title: "Améliore ta Compréhension Orale en Français 🎧", channel: "Français avec Pierre" },
+      { id: "_v8rhTwCp4w", title: "Une histoire vraie en français + transcription | Compréhension Orale 🎓", channel: "Français avec Pierre" },
+    ],
     goal: "Suivre une conférence ou une émission longue (France Culture) et prendre des notes utilisables.",
     body: `## Les émissions de France Culture: un registre exigeant
 
@@ -1264,6 +1329,11 @@ France Culture propose des émissions longues (conférences, débats, documentai
   // ------------------------------------------------------------------ FR-C1-123
   {
     moduleId: "FR-C1-123",
+    videos: [
+      { id: "DRmqLuTem1c", title: "DIALOGUE EN FRANÇAIS : Au Restaurant | Exercice de Compréhension Orale en Français", channel: "Français avec Pierre" },
+      { id: "HEr_QvRprhc", title: "FRENCH LISTENING COMPREHENSION PRACTICE 6 (with FREE PDF) - French for beginners / intermediate", channel: "The perfect French with Dylane" },
+      { id: "I2kEcSn0yZw", title: "FRENCH LISTENING COMPREHENSION PRACTICE 1 - French basics for beginners | The perfect french", channel: "The perfect French with Dylane" },
+    ],
     goal: "Prendre des notes efficaces sur un exposé long avec abréviations et reconstruire son argument.",
     body: `## Abréviations et symboles pour la prise de notes rapide
 
@@ -1366,6 +1436,11 @@ Notes: «Chômage ↓ 2% → croissance éco. mais qq régions ≠ bénéf.» �
   // ------------------------------------------------------------------ FR-C1-124
   {
     moduleId: "FR-C1-124",
+    videos: [
+      { id: "D7I4Rb13DSw", title: "5 French Cultural Tips to Know Before Visiting France", channel: "Comme une Française" },
+      { id: "DZdj6-zJ89Y", title: "Le vin en France : culture ou cliché ? - 5 minutes de français", channel: "Français avec Pierre" },
+      { id: "FVQ6x7_xyZ4", title: "French TV & Culture - Au Service de la France", channel: "Comme une Française" },
+    ],
     goal: "Suivre un débat radio rapide avec plusieurs locuteurs et identifier qui pense quoi.",
     body: `## Le défi des débats avec locuteurs multiples
 
@@ -1462,6 +1537,11 @@ Dans un débat animé, les positions ne sont pas toujours résumées clairement:
   // ------------------------------------------------------------------ FR-C1-137
   {
     moduleId: "FR-C1-137",
+    videos: [
+      { id: "5L1yoOj3KJ8", title: "Le français familier VS le français soutenu - 5 minutes de français", channel: "Français avec Pierre" },
+      { id: "ro4WmrkJ8xA", title: "Expressions Françaises dans le Langage Familier, Courant et Soutenu", channel: "Français avec Pierre" },
+      { id: "fl8J_cAwdg4", title: "Le verlan - The Learn French With Alexa Podcast - Season 1: Episode 1", channel: "Learn French With Alexa" },
+    ],
     goal: "Comprendre le français parlé informel à rapide dans les films et podcasts, du familier au soutenu.",
     body: `## Les registres: du familier au soutenu
 
@@ -1563,6 +1643,10 @@ Le verlan (à l'envers → verlan) inverse les syllabes d'un mot pour créer un 
   // ------------------------------------------------------------------ FR-C1-36
   {
     moduleId: "FR-C1-36",
+    videos: [
+      { id: "jDu9_R9SDVg", title: "Finally Understand Fast French Without Subs or Slowing Down | 7-Day Fast French Challenge", channel: "Learn French with Lexie" },
+      { id: "qdCzNl9G4B0", title: "Finally Understand Spoken French Without Subtitles | 25-Day French Challenge", channel: "Learn French with Lexie" },
+    ],
     goal: "Reformuler les idées de plusieurs textes sans les copier, en restant objectif.",
     body: `## La synthèse de documents: la compétence clé du DALF C1
 
@@ -1659,6 +1743,9 @@ Pour chaque idée d'un document source: identifier l'idée centrale, la reformul
   // ------------------------------------------------------------------ FR-C1-37
   {
     moduleId: "FR-C1-37",
+    videos: [
+      { id: "aI57xrj8IKM", title: "10 Expressions sur le thème de Noël 🎅", channel: "Français avec Pierre" },
+    ],
     goal: "Écrire une synthèse thématique de 220-240 mots à partir de 2-3 textes, organisée par thème.",
     body: `## Organiser par thème, pas par document
 
@@ -1757,6 +1844,11 @@ Avec un nombre de mots limité, chaque thème doit être traité de façon conci
   // ------------------------------------------------------------------ FR-C1-126
   {
     moduleId: "FR-C1-126",
+    videos: [
+      { id: "Lru_Y5NM-5c", title: "French Reading Practice 3 - Le Canada | French pronunciation course | Lesson 55", channel: "The perfect French with Dylane" },
+      { id: "Q4MNUo_WPeE", title: "How to count from 10 to 100 in French - Learn French With Alexa", channel: "Learn French With Alexa" },
+      { id: "_7h9MQuTv_M", title: "French reading practice 4 | How to read in French | Mon anniversaire 🎂", channel: "The perfect French with Dylane" },
+    ],
     goal: "Écrire une synthèse dans le temps imparti, avec discipline du compte de mots et un titre neutre.",
     body: `## S'entraîner dans les conditions de l'examen
 
@@ -1853,6 +1945,11 @@ Techniques: rédiger un brouillon mental du plan avant d'écrire, compter approx
   // ------------------------------------------------------------------ FR-C1-122
   {
     moduleId: "FR-C1-122",
+    videos: [
+      { id: "51B-FleyMBQ", title: "10 Examples of Sexist French", channel: "Comme une Française" },
+      { id: "d-9P2YolWlc", title: "50 Most Common French Slang Words (Pronunciation & Example Sentence)", channel: "Learn French with Lexie" },
+      { id: "ez5Ri0dvPBM", title: "6 Meanings of Passer in French with Examples", channel: "Comme une Française" },
+    ],
     goal: "Construire et reconnaître les procédés classiques de l'argumentation.",
     body: `## Concession et réfutation: la structure classique
 
@@ -1954,6 +2051,11 @@ Un **exemple** prouve un point par un cas réel et vérifiable; une **illustrati
   // ------------------------------------------------------------------ FR-C1-38
   {
     moduleId: "FR-C1-38",
+    videos: [
+      { id: "3_NISN64KQc", title: "Asking HOW MUCH/MANY questions in French with COMBIEN (French Essentials Lesson 26)", channel: "Learn French With Alexa" },
+      { id: "58kpyGQpamQ", title: "Asking questions in French with INVERSIONS (French Essentials Lesson 31)", channel: "Learn French With Alexa" },
+      { id: "BP-d4NmI9zY", title: "How to ask a question in French using QUI - QUE - QUOI - QUEL - QUELLE - N'EST-CE PAS | Learn French", channel: "The perfect French with Dylane" },
+    ],
     goal: "Écrire un essai argumenté bien construit (250+ mots) sur une question sociale ou scientifique.",
     body: `## Choisir un sujet abstrait au niveau C1
 
@@ -2050,6 +2152,10 @@ Rester trop général sans développer suffisamment un argument; multiplier les 
   // ------------------------------------------------------------------ FR-C1-127
   {
     moduleId: "FR-C1-127",
+    videos: [
+      { id: "7CohkZgNxHI", title: "GCSE French Speaking: Do you prefer going out with your friends or stay at home?", channel: "Learn French With Alexa" },
+      { id: "cGFXvgwNhwY", title: "Alexa Goes Out (basic French vocabulary from Learn French With Alexa)", channel: "Learn French With Alexa" },
+    ],
     goal: "Transformer une question en problématique et choisir entre plan dialectique et plan thématique.",
     body: `## De la question à la problématique
 
@@ -2146,6 +2252,11 @@ Au niveau C1, la conclusion ne se contente pas de résumer: elle peut **ouvrir**
   // ------------------------------------------------------------------ FR-C1-129
   {
     moduleId: "FR-C1-129",
+    videos: [
+      { id: "G4T0WnRWJpE", title: "Lettres Muettes en Français | Prononciation française", channel: "Français avec Pierre" },
+      { id: "InNKSY5lXBU", title: "BASTILLE DAY! Learn about France's GRUESOME history and why we CELEBRATE the 14th of July in France!", channel: "Learn French With Alexa" },
+      { id: "Y3nFWHP-Hn4", title: "DELF Pro – Exemples de lettres – Vous allez être en retard au travail, vous prévenez votre collègue.", channel: "Français Facile - Easy French" },
+    ],
     goal: "Discuter des textes du domaine lettres et sciences humaines du DALF C1: société, philosophie, histoire.",
     body: `## Le domaine lettres et sciences humaines au DALF C1
 
@@ -2242,6 +2353,11 @@ Ces textes utilisent souvent des concepts abstraits nécessitant une définition
   // ------------------------------------------------------------------ FR-C1-130
   {
     moduleId: "FR-C1-130",
+    videos: [
+      { id: "P05BcTVmdEE", title: "The True Story Behind This Popular French Song: Dominique by The Singing Nun", channel: "Comme une Française" },
+      { id: "TX0aHIjNQyg", title: "Expression de la Cause (Car, Parce que, Puisque)", channel: "Français avec Pierre" },
+      { id: "Z5CV1lNbYxY", title: "How do you Express a Hypothesis in French with SI? | 5-Minute French Lesson", channel: "The perfect French with Dylane" },
+    ],
     goal: "Lire et résumer des textes de vulgarisation scientifique: données, causes, effets, hypothèses.",
     body: `## Le domaine sciences au DALF C1
 
@@ -2338,6 +2454,11 @@ L'autre domaine possible couvre les textes de vulgarisation scientifique: biolog
   // ------------------------------------------------------------------ FR-C1-131
   {
     moduleId: "FR-C1-131",
+    videos: [
+      { id: "0j0SNIp9BTQ", title: "Chanter (to sing) — Future Tense (French verbs conjugated by Learn French With Alexa)", channel: "Learn French With Alexa" },
+      { id: "2cYZfyeySVA", title: "French Made Easy: Le Futur Simple", channel: "Learn French With Alexa" },
+      { id: "9Yxi4Imf2wM", title: "Le FUTUR SIMPLE in French - How to use WILL in French | French grammar", channel: "The perfect French with Dylane" },
+    ],
     goal: "Discuter des questions économiques avec un vocabulaire précis au niveau C1.",
     body: `## Vocabulaire économique avancé
 
@@ -2636,6 +2757,11 @@ Désigne un modèle économique où la collecte massive de données personnelles
   // ------------------------------------------------------------------ FR-C1-134
   {
     moduleId: "FR-C1-134",
+    videos: [
+      { id: "qAXZQ2OiXcw", title: "Regional Differences in the French Language", channel: "Comme une Française" },
+      { id: "BkTcbQC-qAk", title: "An amazing app to learn French and other languages!", channel: "Learn French With Alexa" },
+      { id: "dVpN8VQbjvk", title: "How European Are the French? (Easy Languages Collaboration) | Easy French 206", channel: "Easy French" },
+    ],
     goal: "Discuter de la langue, de la culture et de l'identité dans le monde francophone.",
     body: `## La francophonie: bien plus que la France
 
@@ -2732,6 +2858,11 @@ La France compte aussi des langues régionales historiques (breton, occitan, bas
   // ------------------------------------------------------------------ FR-C1-135
   {
     moduleId: "FR-C1-135",
+    videos: [
+      { id: "7Qc9b3uQn60", title: "20 French Advanced Adjectives to Boost your French Vocabulary", channel: "The perfect French with Dylane" },
+      { id: "dPRBkFpl6IA", title: "Basic French Vocabulary: 'BODY' Words (Le Corps)", channel: "Learn French With Alexa" },
+      { id: "mwIxRNrbnSs", title: "Test Your French Vocabulary - 30 Questions", channel: "The perfect French with Dylane" },
+    ],
     goal: "Lire des textes sur le droit et les institutions, et comprendre le fonctionnement des décisions européennes en grandes lignes.",
     body: `## Vocabulaire juridique de base
 
@@ -2934,6 +3065,11 @@ Une **loi** est votée par le Parlement national; un **décret** est pris par le
   // ------------------------------------------------------------------ FR-C1-39
   {
     moduleId: "FR-C1-39",
+    videos: [
+      { id: "obqfmQpSbao", title: "Les pronoms EN et Y en moins de 5 minutes !", channel: "Français avec Pierre" },
+      { id: "Qe5RoTfsAF4", title: "Victor Hugo en moins de 7 minutes ! (Par Charlotte, la sœur de Pierre ! )", channel: "Français avec Pierre" },
+      { id: "1B0SsWCuiqU", title: "Poser une question OR Demander une question? | 3-Minute French Lesson", channel: "The perfect French with Dylane" },
+    ],
     goal: "Présenter un exposé académique de 10 minutes à partir d'un dossier: plan, transitions, minutage.",
     body: `## La structure de l'exposé académique
 
@@ -3032,6 +3168,11 @@ Répartir le temps: introduction (1-2 min), chaque partie du développement (3-4
   // ------------------------------------------------------------------ FR-C1-128
   {
     moduleId: "FR-C1-128",
+    videos: [
+      { id: "YeaR6oF6IIc", title: "Telling Time in French: Days, Hours, Minutes", channel: "Comme une Française" },
+      { id: "k4aKWpm8_zk", title: "Learn French: how to say the time in 5 minutes.", channel: "Learn French With Alexa" },
+      { id: "4nWax2nSwsw", title: "Telling time in French - What time is it?", channel: "The perfect French with Dylane" },
+    ],
     goal: "Préparer et présenter une problématique à partir d'un dossier en 60 minutes, en annonçant le plan et en respectant le temps.",
     body: `## Les 60 minutes de préparation: une méthode
 
@@ -3131,6 +3272,11 @@ La pression du temps limité peut pousser à improviser sans plan solide — mie
   // ------------------------------------------------------------------ FR-C1-141
   {
     moduleId: "FR-C1-141",
+    videos: [
+      { id: "5UnMDn6w13E", title: "Speak French NOW - Interactive Conversation Practice for Beginners", channel: "Learn French with Lexie" },
+      { id: "JsvSwqFqrrw", title: "Positive French: Everyday vocabulary to show appreciation in French", channel: "Comme une Française" },
+      { id: "tHmL_rY4Lsg", title: "When to Use QUI vs QUE in French | Including an Interactive French Test 🇫🇷📑", channel: "The perfect French with Dylane" },
+    ],
     goal: "Interrompre, concéder, orienter une discussion, et maintenir sa position sous objections.",
     body: `## Interrompre poliment mais fermement
 
@@ -3323,6 +3469,11 @@ Nuancer signifie ajouter de la précision ou des exceptions à son propos, pas s
   // ------------------------------------------------------------------ FR-C1-140
   {
     moduleId: "FR-C1-140",
+    videos: [
+      { id: "hxAWLiAQGhA", title: "Professions, Métiers, Monde du Travail en Français", channel: "Français avec Pierre" },
+      { id: "IthccNbBLC4", title: "French Culture: Meeting New People (French vs. American)", channel: "Comme une Française" },
+      { id: "WQwOu3H0WIw", title: "Why French People Never Say \"Cependant\" (And other formal words)", channel: "Comme une Française" },
+    ],
     goal: "Travailler en français: animer une réunion, négocier, écrire des emails et rapports formels.",
     body: `## Animer une réunion professionnelle
 
@@ -3419,6 +3570,10 @@ Structure d'un rapport: objet, contexte, analyse, recommandations. *Suite à not
   // ------------------------------------------------------------------ FR-C1-142
   {
     moduleId: "FR-C1-142",
+    videos: [
+      { id: "DH0B_MaqxkU", title: "DALF C1 - Mon cours pour réussir l'examen à tous les coups !", channel: "Français avec Pierre" },
+      { id: "m2lOe_kU9-k", title: "DELF B2 Réussir l’examen à tous les coups !", channel: "Français avec Pierre" },
+    ],
     goal: "Comprendre le format et le barème de chaque partie du DALF C1, et comment choisir son domaine.",
     body: `## Structure du DALF C1
 

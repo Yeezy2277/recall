@@ -6,6 +6,11 @@ export const b2 = [
   // ------------------------------------------------------------------ FR-B2-25
   {
     moduleId: "FR-B2-25",
+    videos: [
+      { id: "K2sJsvuqLas", title: "QUOIQUE, QUOI QUE, BIEN QUE, MALGRÉ", channel: "Français avec Pierre" },
+      { id: "50wuiuvRBcQ", title: "Subjonctif en Français : Conjugaison 🤔", channel: "Français avec Pierre" },
+      { id: "DPPwvL_-u0Y", title: "‘Although’ in French: ‘Quoi que’ vs ‘Bien que’", channel: "Comme une Française" },
+    ],
     goal: "Exprimer des relations logiques nuancées: concession, conséquence, opposition.",
     body: `## Concession: bien que, quoique + subjonctif
 
@@ -110,6 +115,11 @@ export const b2 = [
   // ------------------------------------------------------------------ FR-B2-92
   {
     moduleId: "FR-B2-92",
+    videos: [
+      { id: "1ZA-l3cihzY", title: "The French Verb SE PASSER (DE) | Essential B2 French Verb Worth Knowing 🇫🇷", channel: "The perfect French with Dylane" },
+      { id: "9aCor6k-QvY", title: "Le discours indirect au passé. Partie 2 - Niveau B1/B2 de FLE", channel: "La prof Elisabeth" },
+      { id: "0X9h1Ql_nMY", title: "When to use the PASSÉ COMPOSÉ? // French conjugation course // Lesson 24", channel: "The perfect French with Dylane" },
+    ],
     goal: "Utiliser le subjonctif passé et choisir entre indicatif et subjonctif dans toute subordonnée.",
     body: `## Formation du subjonctif passé
 
@@ -213,6 +223,11 @@ Contrairement à avant que, **après que** prend l'**indicatif**, car l'action e
   // ------------------------------------------------------------------ FR-B2-91
   {
     moduleId: "FR-B2-91",
+    videos: [
+      { id: "J1qiW6yK7C4", title: "How and When to use the FUTUR ANTÉRIEUR in French // French Conjugation Course // Lesson 43", channel: "The perfect French with Dylane" },
+      { id: "YlARhnIFmqE", title: "FUTUR OU CONDITIONNEL (-RAI ou -RAIS) ? | Evite cette faute d’orthographe !🤔😨", channel: "Français avec Pierre" },
+      { id: "XhF9TCjAJ78", title: "Le Conditionnel - Conjugaison française", channel: "Français avec Pierre" },
+    ],
     goal: "Anticiper (futur antérieur) et reprocher (conditionnel passé).",
     body: `## Futur antérieur: ce qui aura été accompli
 
@@ -312,6 +327,11 @@ avoir/être au futur simple + participe passé: *Quand j'aurai fini, je t'appell
   // ------------------------------------------------------------------ FR-B2-95
   {
     moduleId: "FR-B2-95",
+    videos: [
+      { id: "3VtyH_nr_ZU", title: "La Condition et l’Hypothèse en Français : 14 Exercices Pratiques avec Explications", channel: "Français avec Pierre" },
+      { id: "7O_C2MO2Szc", title: "AIMER (TO LIKE/LOVE) — Conditional Tense (French verbs conjugated by Learn French With Alexa)", channel: "Learn French With Alexa" },
+      { id: "95Ziluwivac", title: "The Real Meaning of Quand Même for English Speakers", channel: "Comme une Française" },
+    ],
     goal: "Énoncer des conditions et des restrictions avec précision.",
     body: `## Conditions formelles
 
@@ -412,6 +432,11 @@ avoir/être au futur simple + participe passé: *Quand j'aurai fini, je t'appell
   // ------------------------------------------------------------------ FR-B2-26
   {
     moduleId: "FR-B2-26",
+    videos: [
+      { id: "w0Rtq0ekNVw", title: "When to add an INFINITIVE VERB in French (Part 2) // French Conjugation Course // Lesson 38", channel: "The perfect French with Dylane" },
+      { id: "218PkXa6Cz4", title: "6 Conseils pour faire un Résumé en Français 📋🙂", channel: "Français avec Pierre" },
+      { id: "37Od2MVELPs", title: "10 Choses à NE PAS Faire en France", channel: "Français avec Pierre" },
+    ],
     goal: "Choisir qui reste au centre de la phrase: passif, se faire + infinitif, faire faire causatif.",
     body: `## Rappel du passif et extension: se faire + infinitif
 
@@ -512,6 +537,11 @@ Le sujet subit l'action faite par quelqu'un d'autre, souvent avec une connotatio
   // ------------------------------------------------------------------ FR-B2-93
   {
     moduleId: "FR-B2-93",
+    videos: [
+      { id: "lPDiYnYqQ2I", title: "Ce qui Ce que Ce dont - French Relative Pronouns With CE // French Grammar Course // Lesson 41 🇫🇷", channel: "The perfect French with Dylane" },
+      { id: "9UUtf0_ZR14", title: "Asking WHICH ONE? questions in French with LEQUEL (French Essentials Lesson 29)", channel: "Learn French With Alexa" },
+      { id: "DZlrUNxG_ZA", title: "How To Use QUEL (what-which) And LEQUEL (which one) // French Grammar Course // Lesson 26 🇫🇷", channel: "The perfect French with Dylane" },
+    ],
     goal: "Écrire des phrases complexes avec des pronoms relatifs prépositionnels.",
     body: `## Lequel, auquel, duquel: pour les choses après préposition
 
@@ -613,6 +643,11 @@ Quand une préposition autre que de précède une chose, on utilise **lequel/laq
   // ------------------------------------------------------------------ FR-B2-94
   {
     moduleId: "FR-B2-94",
+    videos: [
+      { id: "mwGcgOIAr2g", title: "Le Participe Passé en Français | Grammaire française", channel: "Français avec Pierre" },
+      { id: "lHivCFkdmZ0", title: "L’Accord du Participe Passé en 5 Minutes !", channel: "Français avec Pierre" },
+      { id: "Mopf54qaoGE", title: "How to form the PAST PARTICIPLE in French | Le Participe Passé", channel: "Learn French With Alexa" },
+    ],
     goal: "Lire et écrire des phrases formelles compactes avec des propositions participiales.",
     body: `## Participiales: ayant fait, étant parti
 
@@ -713,6 +748,11 @@ Certains participes présents ont une forme d'adjectif verbal différente, surto
   // ------------------------------------------------------------------ FR-B2-28
   {
     moduleId: "FR-B2-28",
+    videos: [
+      { id: "0y_uNMo5sa4", title: "La Concordance des Temps en Français", channel: "Français avec Pierre" },
+      { id: "-E_G2vpHm-Q", title: "Combien de temps les Français dorment-ils ? - 5 minutes de français", channel: "Français avec Pierre" },
+      { id: "myNz8RSaTzw", title: "How to Talk About the Weather in French - Le temps 🇫🇷☀️", channel: "The perfect French with Dylane" },
+    ],
     goal: "Rapporter les propos d'autrui et suivre la concordance des temps dans les nouvelles et interviews.",
     body: `## Révision et extension: la concordance des temps
 
@@ -809,6 +849,11 @@ Les articles combinent souvent le discours direct (citations) et indirect: *«La
   // ------------------------------------------------------------------ FR-B2-96
   {
     moduleId: "FR-B2-96",
+    videos: [
+      { id: "8rWztpOdC3w", title: "Apprendre le français, l'anglais... aux enfants, sans effort, sans argent et 100% efficace!", channel: "Français avec Pierre" },
+      { id: "8P95zg29exw", title: "DELF, DALF, TCF ou TEF : Quel Examen de français choisir selon votre Situation ?", channel: "Français avec Pierre" },
+      { id: "lfvXXk6nU_0", title: "The CONDITIONNEL = would to in English // French conjugation course // Lesson 33", channel: "The perfect French with Dylane" },
+    ],
     goal: "Exprimer le degré de certitude et nuancer ses propres affirmations.",
     body: `## Il semblerait que + subjonctif: l'incertitude prudente
 
@@ -905,6 +950,10 @@ Les articles combinent souvent le discours direct (citations) et indirect: *«La
   // ------------------------------------------------------------------ FR-B2-97
   {
     moduleId: "FR-B2-97",
+    videos: [
+      { id: "WgsdeaAs_jk", title: "AILLEURS, D'AILLEURS, PAR AILLEURS, À PROPOS | Vocabulaire français grammatical", channel: "Français avec Pierre" },
+      { id: "63AjdMB7ORI", title: "Pourquoi VOUS ME COMPRENEZ mais PAS LES AUTRES ? 🤔", channel: "Français avec Pierre" },
+    ],
     goal: "Articuler un argument clairement avec les connecteurs de structuration avancés.",
     body: `## Connecteurs de structuration d'un argument
 
@@ -1005,6 +1054,10 @@ Les articles combinent souvent le discours direct (citations) et indirect: *«La
   // ------------------------------------------------------------------ FR-B2-27
   {
     moduleId: "FR-B2-27",
+    videos: [
+      { id: "08w_zcv-QWI", title: "Improve Your French Listening Skills with This Unique Method  | Learn French Through Story", channel: "Learn French with Lexie" },
+      { id: "GOVnM5Ps1CE", title: "How to turn a French noun into a verb & vice versa | Nominalisation in French", channel: "Learn French With Alexa" },
+    ],
     goal: "Lire et écrire un français formel en le reliant à la couche latine de l'anglais.",
     body: `## Le registre formel français et l'anglais latinisé
 
@@ -1105,6 +1158,11 @@ Le français formel préfère souvent un nom à un verbe pour un style plus abst
   // ------------------------------------------------------------------ FR-B2-98
   {
     moduleId: "FR-B2-98",
+    videos: [
+      { id: "00axBy6TVaM", title: "Qu’est-ce qu’on dit en français dans ces situations? Naissance, mort, mariage…", channel: "Français avec Pierre" },
+      { id: "8NXh1lcwXYo", title: "Arrête de Dire Tu me Manques en Français. Utilise plutôt...", channel: "Français avec Pierre" },
+      { id: "0ENdGBooSBQ", title: "Dire (to say/tell) in 5 Main French Tenses", channel: "Learn French With Alexa" },
+    ],
     goal: "Reformuler et résumer une idée avec ses propres mots, sans copier.",
     body: `## Reformuler: autrement dit, c'est-à-dire
 
@@ -1201,6 +1259,11 @@ Pour résumer un texte sans en copier les mots: changer la structure de la phras
   // ------------------------------------------------------------------ FR-B2-99
   {
     moduleId: "FR-B2-99",
+    videos: [
+      { id: "4kAfhr-ZWfY", title: "Au-dessus, au-dessous, par-dessus, sur, sous… (différences et utilisations)", channel: "Français avec Pierre" },
+      { id: "RYMrofsNQKk", title: "French Conversations About Brothers and Sisters (B1–B2 | for Intermediate Learners)", channel: "Easy French" },
+      { id: "T17zerugsDI", title: "Practise your French Prepositions Part 2 - \"Dans, sous, sur, devant...\"", channel: "Learn French With Alexa" },
+    ],
     goal: "Déduire et construire des mots nouveaux à partir de préfixes, suffixes et racines latines savantes.",
     body: `## Préfixes fréquents au B2
 
@@ -1307,6 +1370,11 @@ Beaucoup de mots français techniques/scientifiques viennent directement du lati
   // ------------------------------------------------------------------ FR-B2-100
   {
     moduleId: "FR-B2-100",
+    videos: [
+      { id: "op9g1SZi81E", title: "Compréhension de l'oral - DELF B2 (Video 3) À chacun son opinion", channel: "Français Facile - Easy French" },
+      { id: "xqGwqaRP4E0", title: "Compréhension de l'oral - DELF B2 (Video 6)", channel: "Français Facile - Easy French" },
+      { id: "fMtKMC1csy8", title: "Finally Master French Comprehension with This Listening Challenge | 25-Day French Challenge", channel: "Learn French with Lexie" },
+    ],
     goal: "Discuter du travail et de l'économie à partir d'un article de presse.",
     body: `## Vocabulaire du travail et de l'économie
 
@@ -1408,6 +1476,10 @@ Ces articles développent une thèse sur plusieurs paragraphes, avec des donnée
   // ------------------------------------------------------------------ FR-B2-101
   {
     moduleId: "FR-B2-101",
+    videos: [
+      { id: "awfBFo37Ps0", title: "Everyday French conversations to improve your French listening skills! (At the police station 🚨)", channel: "Learn French With Alexa" },
+      { id: "Rh7VaeWx_bM", title: "French Speaking Practice | Une coupure de courant – A Power Outage 🇫🇷 Beginners/Intermediates", channel: "The perfect French with Dylane" },
+    ],
     goal: "Suivre et participer à un débat sur la politique environnementale.",
     body: `## Vocabulaire de l'environnement et de l'énergie
 
@@ -1610,6 +1682,11 @@ La décroissance propose de réduire volontairement la production/consommation p
   // ------------------------------------------------------------------ FR-B2-103
   {
     moduleId: "FR-B2-103",
+    videos: [
+      { id: "BjqM8WrY5uE", title: "10 French Expressions & Idioms About HEALTH - La Santé | French Expressions Course | Lesson 14", channel: "The perfect French with Dylane" },
+      { id: "E1Cuy4a5Ee4", title: "GCSE French Speaking: What did you do last week to keep healthy/fit?", channel: "Learn French With Alexa" },
+      { id: "RRmWoBPAC_k", title: "Expressions en français sur la santé, la maladie... | Vidéo spéciale coronavirus", channel: "Français avec Pierre" },
+    ],
     goal: "Comprendre et discuter des enjeux de santé publique.",
     body: `## Vocabulaire de la santé et de la société
 
@@ -1812,6 +1889,11 @@ Le **bac** marque la fin du lycée et conditionne l'accès à l'enseignement sup
   // ------------------------------------------------------------------ FR-B2-105
   {
     moduleId: "FR-B2-105",
+    videos: [
+      { id: "C_d1yUgdMhA", title: "Les Podcasts de l'Été : Mensonges, Fake news et Fausses croyances", channel: "Français avec Pierre" },
+      { id: "zdZXil0iES8", title: "Expressions dans les médias", channel: "Français avec Pierre" },
+      { id: "BsUTTchvpEA", title: "6 médias pour apprendre le français", channel: "innerFrench" },
+    ],
     goal: "Discuter de la production et de l'évaluation critique de l'information.",
     body: `## Vocabulaire des médias et de l'information
 
@@ -1913,6 +1995,10 @@ Questions clés: Qui a publié cette information? Quelles sont ses sources? L'in
   // ------------------------------------------------------------------ FR-B2-106
   {
     moduleId: "FR-B2-106",
+    videos: [
+      { id: "neE_PWM75FQ", title: "Les élections présidentielles en France 2012 (beginner French lesson - Learn French With Alexa)", channel: "Learn French With Alexa" },
+      { id: "QHBV9hFxA7c", title: "Les élections présidentielles en France 2012 (advanced French lesson - Learn French With Alexa)", channel: "Learn French With Alexa" },
+    ],
     goal: "Suivre l'actualité politique et discuter de questions civiques avec les institutions françaises en repère.",
     body: `## Les institutions françaises en bref
 
@@ -2013,6 +2099,11 @@ La **laïcité** sépare l'État et les religions dans la sphère publique, un p
   // ------------------------------------------------------------------ FR-B2-107
   {
     moduleId: "FR-B2-107",
+    videos: [
+      { id: "2XdwBeOKGLM", title: "How French Netflix’s The Parisian Agency Captures French Culture Perfectly", channel: "Comme une Française" },
+      { id: "2yRkWCqcoms", title: "5 Mistakes to Avoid with French Bread | French Food Culture", channel: "Comme une Française" },
+      { id: "5UApwET3g5w", title: "Clichés sur les Français: VRAI ou FAUX ? | Culture française", channel: "Français avec Pierre" },
+    ],
     goal: "Écrire une critique argumentée et discuter de la place de la culture dans la société.",
     body: `## Révision: la critique au niveau B2
 
@@ -2112,6 +2203,10 @@ Par rapport à la critique B1 (plus descriptive), la critique B2 approfondit l'a
   // ------------------------------------------------------------------ FR-B2-108
   {
     moduleId: "FR-B2-108",
+    videos: [
+      { id: "Rm7ccubWdUQ", title: "Renting & Driving a Car in France: Guide for Tourists", channel: "Comme une Française" },
+      { id: "VLeSRNugAag", title: "Learn French with dialogues | Dialogues en Français - À Paris | Discover the city of Paris", channel: "Français Facile - Easy French" },
+    ],
     goal: "Discuter des effets de la mondialisation sur la vie quotidienne.",
     body: `## Vocabulaire de la mobilité et de la mondialisation
 
@@ -2213,6 +2308,11 @@ Concepts débattus: mobilité durable, numérisation des services urbains, gesti
   // ------------------------------------------------------------------ FR-B2-109
   {
     moduleId: "FR-B2-109",
+    videos: [
+      { id: "_uhFV3lD_wg", title: "French Gender of Nouns - Masculine and Feminine / French Grammar Course Lesson 3", channel: "The perfect French with Dylane" },
+      { id: "-JPyB_vlH20", title: "Gender of French Nouns: Same Word Different Meaning I", channel: "Comme une Française" },
+      { id: "9iUiei9YMCk", title: "Learn how to write French with me! French writing practice video", channel: "Learn French With Alexa" },
+    ],
     goal: "Participer à une discussion nuancée sur les questions d'égalité et de diversité.",
     body: `## Vocabulaire de l'égalité et de la diversité
 
@@ -2314,6 +2414,11 @@ L'écriture inclusive (points médians, formes doubles) vise à rendre visibles 
   // ------------------------------------------------------------------ FR-B2-110
   {
     moduleId: "FR-B2-110",
+    videos: [
+      { id: "G-6LMxXTeZs", title: "DELF B2 Compréhension Orale — Nouveau format 🎧✍️", channel: "Français avec Pierre" },
+      { id: "P8pfZuK6ino", title: "DELF B2 Compréhension Orale", channel: "Français avec Pierre" },
+      { id: "zrzmGYQxOhE", title: "DELF B2 Compréhension de l'oral (Video 11) French Listening DELF B2 Exercises", channel: "Français Facile - Easy French" },
+    ],
     goal: "Suivre une interview ou un exposé de 5 à 8 minutes et répondre à des questions détaillées à partir de notes (DELF B2 écoute, exercice 1).",
     body: `## Stratégie pour l'écoute longue au B2
 
@@ -2412,6 +2517,11 @@ Les questions demandent souvent une reformulation de ce qui a été dit (pas une
   // ------------------------------------------------------------------ FR-B2-111
   {
     moduleId: "FR-B2-111",
+    videos: [
+      { id: "UVhVfp8tZXc", title: "DELF A2 - Compréhension de l'oral (no 27) French Listening DELF A2 Exercises", channel: "Français Facile - Easy French" },
+      { id: "_KWLRqM59Wk", title: "Production Orale DELF A2 Exemples - Video 3", channel: "Français Facile - Easy French" },
+      { id: "DQPQrUIbpfk", title: "Master French Listening with This ONE Daily Exercise | French for Beginners", channel: "Learn French with Lexie" },
+    ],
     goal: "Déterminer l'attitude et l'opinion implicite d'un locuteur dans un document radio court (DELF B2 écoute, exercices 2-3).",
     body: `## Repérer l'attitude implicite
 
@@ -2510,6 +2620,11 @@ Un journaliste qui dit «Le gouvernement a, semble-t-il, décidé d'agir» avec 
   // ------------------------------------------------------------------ FR-B2-112
   {
     moduleId: "FR-B2-112",
+    videos: [
+      { id: "nWHlMhOIwqY", title: "Compréhension de l'oral - DELF B2 (Video 7)", channel: "Français Facile - Easy French" },
+      { id: "zbdNK5ssBzo", title: "DELF A2 - Compréhension des écrits - Writing  Comprehension Level A2 - Video 03", channel: "Français Facile - Easy French" },
+      { id: "1JL33oe6Jd8", title: "DELF B1 : Annonce du prochain cours Obtenir le DELF B1", channel: "Français avec Pierre" },
+    ],
     goal: "Identifier la thèse de l'auteur, les arguments et le ton dans un texte argumentatif (DELF B2 lecture).",
     body: `## Identifier la thèse
 
@@ -2606,6 +2721,11 @@ Comme à l'oral, le choix des mots (connotés positivement/négativement), les f
   // ------------------------------------------------------------------ FR-B2-31
   {
     moduleId: "FR-B2-31",
+    videos: [
+      { id: "3LngpVDcZ5M", title: "TCF | Compréhension orale | Structures de la langue |  Compréhension écrite | A2 - B2 Vidéo 11", channel: "Français Facile - Easy French" },
+      { id: "oC99xt2S28k", title: "A1 to B2 | Build a Complicated French Sentence in 10 Different Tenses 🇫🇷", channel: "The perfect French with Dylane" },
+      { id: "uVxcwc7MMPg", title: "A1 to B2 - Let's Build a Complicated French Sentence Together 🇫🇷", channel: "The perfect French with Dylane" },
+    ],
     goal: "Extraire le problème d'un article stimulus et construire une position argumentée (DELF B2 écrit).",
     body: `## Lire l'article stimulus
 
@@ -2704,6 +2824,11 @@ Article sur le télétravail → problème: «Le télétravail doit-il devenir l
   // ------------------------------------------------------------------ FR-B2-29
   {
     moduleId: "FR-B2-29",
+    videos: [
+      { id: "NLxFQCErZoI", title: "30 French Connectors for Intermediates (B2) 🇫🇷 Examples, PDF, and Quiz", channel: "The perfect French with Dylane" },
+      { id: "zrggHJ_PMTI", title: "If you know ALL these words you're at least B2 level in French!", channel: "Learn French With Alexa" },
+      { id: "8qI3rP4uHrU", title: "How to Make Introductions in French & Mistakes to Avoid!", channel: "Comme une Française" },
+    ],
     goal: "Organiser l'essai argumenté selon le plan attendu par les examinateurs du DELF B2.",
     body: `## Le plan attendu de l'essai argumenté
 
@@ -2803,6 +2928,11 @@ Chaque paragraphe d'argument suit idéalement: idée principale → exemple/just
   // ------------------------------------------------------------------ FR-B2-113
   {
     moduleId: "FR-B2-113",
+    videos: [
+      { id: "CNU8STvc7ws", title: "French People Always Complain", channel: "Comme une Française" },
+      { id: "l_uCUZzFbBs", title: "Mastering Silent Letters in French (Ultimate Guide for Beginners)", channel: "Learn French with Lexie" },
+      { id: "oKLmuIebVzw", title: "Understand Fast Spoken French: Missing Letters", channel: "Comme une Française" },
+    ],
     goal: "Écrire une lettre formelle: réclamation, lettre ouverte, ou lettre au courrier des lecteurs.",
     body: `## Trois types de correspondance formelle avancée
 
@@ -2903,6 +3033,11 @@ La lettre de réclamation reste ferme mais poli (le but est d'obtenir satisfacti
   // ------------------------------------------------------------------ FR-B2-30
   {
     moduleId: "FR-B2-30",
+    videos: [
+      { id: "054MD3i3RDE", title: "French Definite Article / How to say THE in French (French Essentials Lesson 7)", channel: "Learn French With Alexa" },
+      { id: "3XVsYOInmfA", title: "All the French Articles You Need to Know", channel: "The perfect French with Dylane" },
+      { id: "6edld_vN7VA", title: "French Partitive Articles: du, de la, des, de l', de, d'", channel: "Learn French With Alexa" },
+    ],
     goal: "Prendre et défendre une position dans un texte formel de 250 mots ou plus.",
     body: `## La prise de position (250+ mots)
 
@@ -2999,6 +3134,11 @@ Pour atteindre et dépasser 250 mots sans répétition: développer chaque argum
   // ------------------------------------------------------------------ FR-B2-32
   {
     moduleId: "FR-B2-32",
+    videos: [
+      { id: "NuHxcYWmNzE", title: "Production Orale DELF B1-2 -   monologue suivi  - EXPOSÉ: EXPRESSION D’UN POINT DE VUE - video 5", channel: "Français Facile - Easy French" },
+      { id: "0bl6hjh0W7E", title: "Production Orale DELF A2 Exemples - Video 4", channel: "Français Facile - Easy French" },
+      { id: "6sxKibZHcvM", title: "DELF B2 2026 : Exemple complet de Production orale", channel: "Français avec Pierre" },
+    ],
     goal: "Défendre un point de vue dans un monologue de 5-7 minutes et un débat de 10-13 minutes avec l'examinateur.",
     body: `## Structure du monologue (5-7 minutes)
 
@@ -3097,6 +3237,11 @@ Techniques: reformuler la question avant de répondre (donne du temps pour réfl
   // ------------------------------------------------------------------ FR-B2-114
   {
     moduleId: "FR-B2-114",
+    videos: [
+      { id: "OPLdyvHhpvM", title: "Production Orale DELF B2 - Exemple - Point de vue", channel: "Français Facile - Easy French" },
+      { id: "UbdK9zEoQ5w", title: "Production Orale DELF B2 - Exemple - Point de vue - Vidéo 3", channel: "Français Facile - Easy French" },
+      { id: "i189dGIbjjQ", title: "DELF, DALF, TCF, TEF... Les Différents Examens de Français (FLE)", channel: "Français avec Pierre" },
+    ],
     goal: "Comprendre le format et le barème de chaque partie du DELF B2, et comment préparer l'oral en 30 minutes.",
     body: `## Structure du DELF B2
 
