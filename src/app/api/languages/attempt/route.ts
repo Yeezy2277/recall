@@ -27,8 +27,8 @@ import { createAttempt, readAttempt, readOpenAttempt, updateAttempt } from "@/db
 import { readLanguages, syncLanguages } from "@/db/languages";
 
 export const dynamic = "force-dynamic";
-// Setting a mock takes Claude a few minutes; a full-length one, longer.
-export const maxDuration = 600;
+// Setting a mock takes Claude a few minutes; 300 is the Hobby plan's ceiling.
+export const maxDuration = 300;
 
 const NO_STORE = { "Cache-Control": "no-store" };
 const reply = (a: Attempt, progress?: ModuleState) => NextResponse.json({ attempt: publicAttempt(a), progress: progress ?? null }, { headers: NO_STORE });
