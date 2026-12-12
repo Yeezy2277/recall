@@ -3,7 +3,7 @@ import { parseEnv } from "./env";
 
 describe("parseEnv", () => {
   it("runs on repo data with no config", () => {
-    expect(parseEnv({})).toEqual({ contentful: null, gate: null, databaseUrl: null, anthropicKey: null, groqKey: null, docket: null });
+    expect(parseEnv({})).toEqual({ contentful: null, gate: null, databaseUrl: null, anthropicKey: null, groqKey: null, ttsKey: null, pronunciation: null, docket: null });
   });
 
   it("treats blank and padded values like missing ones", () => {
@@ -38,6 +38,11 @@ describe("parseEnv", () => {
     expect(() => parseEnv({ DOCKET_URL: "https://docket.example.dev" })).toThrow(/DOCKET_DRILLS_TOKEN/);
     expect(() => parseEnv({ DOCKET_URL: "http://docket.example.dev", DOCKET_DRILLS_TOKEN: token })).toThrow(/https origin/);
     expect(() => parseEnv({ DOCKET_URL: "https://docket.example.dev/api", DOCKET_DRILLS_TOKEN: token })).toThrow(/https origin/);
+  });
+
+  it("reads the Azure pronunciation pair and requires both halves", () => {
+    expect(parseEnv({ AZURE_SPEECH_KEY: "key", AZURE_SPEECH_REGION: "eastus" }).pronunciation).toEqual({ key: "key", region: "eastus" });
+    expect(() => parseEnv({ AZURE_SPEECH_KEY: "key" })).toThrow(/AZURE_SPEECH_REGION/);
   });
 
   it("accepts only a postgres connection string as DATABASE_URL", () => {

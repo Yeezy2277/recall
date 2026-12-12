@@ -9,6 +9,7 @@ import { ensureStep, useLanguageProgress } from "@/lib/languageProgress";
 import { useLocale, useT } from "@/i18n/client";
 import { Dictate } from "./Dictate";
 import { LessonVideo } from "./LessonVideo";
+import { Pronunciation } from "./Pronunciation";
 
 /** The lesson with its markdown already rendered on the server (react-markdown stays there). */
 export type LessonView = {
@@ -18,7 +19,8 @@ export type LessonView = {
   goal: ReactNode;
   body: ReactNode;
   traps: ReactNode;
-  tasks: { kind: TaskKind; prompt: ReactNode; reference: ReactNode }[];
+  /** `canScorePronunciation`: this speak task has one fixed sentence to read aloud (extracted server-side; most speak tasks are open-ended production and can't be scored). */
+  tasks: { kind: TaskKind; prompt: ReactNode; reference: ReactNode; canScorePronunciation: boolean }[];
   cards: { prompt: string; shortAnswer: ReactNode }[];
 };
 
@@ -26,6 +28,8 @@ type Props = {
   moduleId: string;
   track: LangTrack;
   claude: boolean;
+  /** Azure Pronunciation Assessment is connected. */
+  pronunciation?: boolean;
   database: boolean;
   /** The stored lesson couldn't be read. */
   failed: boolean;
@@ -50,7 +54,7 @@ async function json<T>(res: Response, fallback: string): Promise<T> {
  * the key when Claude isn't connected). Ticks the lesson and practice steps.
  * The page reads the stored lesson; after writing one this asks it to re-render.
  */
-export function LessonPanel({ moduleId, track: trackData, claude, database, failed, lesson, practice, videos = [], skipped = [], videoTopic = "" }: Props) {
+export function LessonPanel({ moduleId, track: trackData, claude, pronunciation = false, database, failed, lesson, practice, videos = [], skipped = [], videoTopic = "" }: Props) {
   const router = useRouter();
   const [refreshing, startRefresh] = useTransition();
   const [writing, setWriting] = useState<number | null>(null);
@@ -163,7 +167,7 @@ export function LessonPanel({ moduleId, track: trackData, claude, database, fail
         )}
       </div>
 
-      <Practice key={`${lesson.source}-${lesson.createdAt}`} moduleId={moduleId} track={track} lesson={lesson} claude={claude} previous={practice} locked={locked} />
+      <Practice key={`${lesson.source}-${lesson.createdAt}`} moduleId={moduleId} track={track} lesson={lesson} claude={claude} pronunciation={pronunciation} previous={practice} locked={locked} />
 
       {fromClaude && (
         <div className="lesson__cards">
@@ -217,10 +221,11 @@ type PState =
   | { kind: "self" }
   | { kind: "result"; result: PracticeResult };
 
-function Practice({ moduleId, track, lesson, claude, previous, locked }: { moduleId: string; track: LangDomain; lesson: LessonView; claude: boolean; previous: PracticeResult | null; locked: boolean }) {
+function Practice({ moduleId, track, lesson, claude, pronunciation, previous, locked }: { moduleId: string; track: LangDomain; lesson: LessonView; claude: boolean; pronunciation: boolean; previous: PracticeResult | null; locked: boolean }) {
   const [state, setState] = useState<PState>(previous ? { kind: "result", result: previous } : { kind: "answering" });
   const [answers, setAnswers] = useState<string[]>(() => lesson.tasks.map(() => ""));
   const [marks, setMarks] = useState<boolean[]>(() => lesson.tasks.map(() => false));
+  const [lastAudio, setLastAudio] = useState<Blob | null>(null);
   const result = useRef<HTMLDivElement>(null);
   const id = useId();
   const L = useT().lang.lesson;
@@ -259,6 +264,7 @@ function Practice({ moduleId, track, lesson, claude, previous, locked }: { modul
           <p className="lesson__score">
             <strong>{L.result(r.score, lesson.tasks.length)}</strong> · {r.graded === "claude" ? L.byClaude : L.bySelf}
           </p>
+          {lesson.tasks.some((t) => t.kind === "speak") && <p className="lesson__meta">{L.pronunciationNote}</p>}
           <ol className="quiz">
             {lesson.tasks.map((t, i) => {
               const v: Verdict = r.results[i] ?? { correct: false, feedback: "" };
@@ -360,7 +366,8 @@ function Practice({ moduleId, track, lesson, claude, previous, locked }: { modul
                   placeholder={t.kind === "speak" ? L.speakPlaceholder : L.placeholder}
                   onChange={(e) => setAnswers(answers.map((a, j) => (j === i ? e.target.value : a)))}
                 />
-                {t.kind === "speak" && <Dictate lang={track} onText={(text) => setAnswers((cur) => cur.map((a, j) => (j === i ? (a ? `${a} ${text}` : text) : a)))} />}
+                {t.kind === "speak" && <Dictate lang={track} onText={(text) => setAnswers((cur) => cur.map((a, j) => (j === i ? (a ? `${a} ${text}` : text) : a)))} onAudio={setLastAudio} />}
+                {t.kind === "speak" && pronunciation && t.canScorePronunciation && <Pronunciation moduleId={moduleId} task={i} lang={track} audio={lastAudio} />}
               </li>
             ))}
           </ol>

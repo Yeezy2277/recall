@@ -19,7 +19,7 @@ import {
 } from "@/core/assess";
 import { skillLabel, trackStatuses, type LangModule, type LangTrack, type ModuleState } from "@/core/languages";
 import { applyModuleState, useLanguageProgress } from "@/lib/languageProgress";
-import { canSpeak, speak, stopSpeaking } from "@/lib/speech";
+import { canPlayAudio, speak, stopSpeaking } from "@/lib/speech";
 import { useT } from "@/i18n/client";
 import { Dictate } from "./Dictate";
 
@@ -627,7 +627,7 @@ const PITCH = [1, 0.8, 1.25];
 
 /** One recording, read aloud by the browser at most `rec.plays` times; the count is saved with the draft. */
 function Player({ rec, lang, rate, used, free, disabled, onPlay }: { rec: Recording; lang: LangModule["track"]; rate: number; used: number; free: boolean; disabled: boolean; onPlay: () => void }) {
-  const ok = useSyncExternalStore(noop, canSpeak, () => false);
+  const ok = useSyncExternalStore(noop, canPlayAudio, () => false);
   const [playing, setPlaying] = useState(false);
   const [wrongVoice, setWrongVoice] = useState(false);
   const A = useT().lang.assess;
@@ -640,13 +640,15 @@ function Player({ rec, lang, rate, used, free, disabled, onPlay }: { rec: Record
     const speakers = [...new Set(rec.lines.map((l) => l.speaker))];
     if (!free) onPlay();
     setPlaying(true);
-    const hasVoice = speak(
-      rec.lines.map((l) => ({ text: l.text, pitch: PITCH[speakers.indexOf(l.speaker) % PITCH.length] })),
+    void speak(
+      rec.lines.map((l) => {
+        const i = speakers.indexOf(l.speaker);
+        return { text: l.text, pitch: PITCH[i % PITCH.length], voice: i };
+      }),
       lang,
       rate,
       () => setPlaying(false),
-    );
-    setWrongVoice(!hasVoice);
+    ).then((hasVoice) => setWrongVoice(!hasVoice));
   }
 
   return (

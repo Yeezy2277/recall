@@ -3,11 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { domainOf } from "@/core/content";
 import { commandFor, fromSlug, mediaFor, moduleCode, siblings, skillLabel, toSlug } from "@/core/languages";
+import { extractReadAloudText } from "@/core/pronunciation";
 import { getLibrary } from "@/lib/library";
 import { cheatsheet, media, mediaProtocol, trackById } from "@/lib/languages";
 import { ModulePanel } from "@/components/lang/ModulePanel";
 import { CopyCommand } from "@/components/lang/CopyCommand";
 import { LessonPanel, type LessonView } from "@/components/lang/LessonPanel";
+import { RolePlay } from "@/components/lang/RolePlay";
 import { AssessPanel, type AttemptView } from "@/components/lang/AssessPanel";
 import { publicAttempt, type Attempt } from "@/core/assess";
 import { assessState } from "@/lib/assess";
@@ -42,7 +44,7 @@ function lessonView(s: ShownLesson): LessonView {
     goal: <Markdown>{l.goal}</Markdown>,
     body: <Markdown>{l.body}</Markdown>,
     traps: <Markdown>{l.traps}</Markdown>,
-    tasks: l.tasks.map((t) => ({ kind: t.kind, prompt: <Markdown>{t.prompt}</Markdown>, reference: <Markdown>{t.reference}</Markdown> })),
+    tasks: l.tasks.map((t) => ({ kind: t.kind, prompt: <Markdown>{t.prompt}</Markdown>, reference: <Markdown>{t.reference}</Markdown>, canScorePronunciation: t.kind === "speak" && extractReadAloudText(t.prompt) !== null })),
     cards: l.cards.map((c) => ({ prompt: c.prompt, shortAnswer: <Markdown>{c.shortAnswer}</Markdown> })),
   };
 }
@@ -143,6 +145,7 @@ export default async function ModulePage({ params }: Params) {
           moduleId={m.id}
           track={track}
           claude={Boolean(serverEnv().anthropicKey)}
+          pronunciation={Boolean(serverEnv().pronunciation)}
           database={ls?.database ?? false}
           failed={Boolean(ls?.error)}
           lesson={ls?.lesson ? lessonView(ls.lesson) : null}
@@ -151,7 +154,11 @@ export default async function ModulePage({ params }: Params) {
           skipped={ls?.skipped ?? []}
           videoTopic={`${m.title} ${m.level}`}
         />
-      ) : (
+      ) : null}
+
+      {m.kind === "module" && <RolePlay moduleId={m.id} lang={track.id} claude={Boolean(serverEnv().anthropicKey)} />}
+
+      {m.kind !== "module" && (
         <>
           <AssessPanel
             module={m}

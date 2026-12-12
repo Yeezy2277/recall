@@ -32,7 +32,7 @@ const lesson: LessonView = {
   goal: <p>Read French aloud.</p>,
   body: <h2>Why</h2>,
   traps: <p>librairie</p>,
-  tasks: kinds.map((kind, i) => ({ kind, prompt: <p>Task {i + 1}</p>, reference: <p>Key {i + 1}</p> })),
+  tasks: kinds.map((kind, i) => ({ kind, prompt: <p>Task {i + 1}</p>, reference: <p>Key {i + 1}</p>, canScorePronunciation: false })),
   cards: [{ prompt: "être?", shortAnswer: <p>to be</p> }],
 };
 const base = { moduleId: "FR-A1-01", track: syllabus.tracks.find((t) => t.id === "fr")!, claude: true, database: true, failed: false, lesson: null, practice: null };

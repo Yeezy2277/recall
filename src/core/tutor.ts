@@ -94,7 +94,7 @@ export type PracticeResult = { answers: string[]; results: Verdict[]; score: num
 
 // ---------------------------------------------------------------- language rules
 
-const LANGUAGE: Record<LangTrack["id"], string> = { en: "English", fr: "French", de: "German", es: "Spanish", pt: "Portuguese" };
+export const LANGUAGE: Record<LangTrack["id"], string> = { en: "English", fr: "French", de: "German", es: "Spanish", pt: "Portuguese" };
 const EARLY: readonly CefrLevel[] = ["A1", "A2", "B1"];
 
 /** Recall's rule: EN in English; FR/DE in Russian through B1, then in the target language. */

@@ -825,3 +825,23 @@ p.node__status { font-size: 0.74rem; margin: 6px 0 0; }
   .assess__criteria tr { display: grid; grid-template-columns: 1fr auto; }
   .assess__criteria td:last-child { grid-column: 1 / -1; border-top: 0; padding-top: 0; }
 }
+
+.roleplay__log { display: grid; gap: 10px; margin-top: 14px; max-height: 50vh; overflow-y: auto; }
+.roleplay__line { margin: 0; padding: 8px 12px; border-radius: var(--radius); max-width: 42ch; }
+.roleplay__line--partner { background: var(--surface); justify-self: start; }
+.roleplay__line--learner { background: var(--accent-soft); justify-self: end; text-align: right; }
+.roleplay__line .eyebrow { display: block; margin-bottom: 2px; }
+.roleplay__debrief { margin-top: 14px; padding: 12px 16px; border-left: 3px solid var(--line-strong); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; }
+.roleplay__form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.roleplay__form textarea { flex: 1 1 280px; min-width: 0; }
+.roleplay__form .lesson__meta { flex-basis: 100%; }
+
+.pron { margin-top: 10px; }
+.pron__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.pron__result { margin-top: 10px; }
+.pron__scores { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.92rem; }
+.pron__words { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 8px; }
+.pron__word { padding: 2px 6px; border-radius: 4px; cursor: default; }
+.pron__word--good { background: color-mix(in srgb, var(--good) 20%, transparent); }
+.pron__word--ok { background: color-mix(in srgb, var(--hard) 20%, transparent); }
+.pron__word--poor { background: color-mix(in srgb, var(--again) 28%, transparent); }
