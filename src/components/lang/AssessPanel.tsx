@@ -366,7 +366,7 @@ function Summary({ module: m, track, attempt, focus }: { module: LangModule; tra
   );
 }
 
-type SectionProps = {
+export type SectionProps = {
   module: LangModule;
   section: SectionView;
   answers: string[];
@@ -384,7 +384,7 @@ type SectionProps = {
   onReveal: () => void;
 };
 
-function Section({ module: m, section, answers, plays, result, revealed, frozen, single, claude, marking, error, onAnswer, onPlay, onSubmit, onReveal }: SectionProps) {
+export function Section({ module: m, section, answers, plays, result, revealed, frozen, single, claude, marking, error, onAnswer, onPlay, onSubmit, onReveal }: SectionProps) {
   const A = useT().lang.assess;
   const id = useId();
   const openItems = section.items.map((it, i) => ({ it, i })).filter(({ it }) => isOpen(it));

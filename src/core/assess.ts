@@ -272,6 +272,11 @@ export function publicAttempt(a: Attempt): PublicAttempt {
   };
 }
 
+/** A section with keys and choice answers stripped, before it's marked — the same redaction publicAttempt applies per section. */
+export function publicSection(s: PaperSection): PublicSection {
+  return { ...s, open: true, items: s.items.map((it) => ({ ...it, key: null, answer: null })) };
+}
+
 /** The module's score once every section is marked, or null. */
 export function attemptScore(m: Pick<LangModule, "kind" | "exam">, results: readonly (SectionResult | null)[]): { score: number; verdict: ExamVerdict | null } | null {
   if (!results.length || results.some((r) => r === null)) return null;

@@ -10,9 +10,11 @@ import { ModulePanel } from "@/components/lang/ModulePanel";
 import { CopyCommand } from "@/components/lang/CopyCommand";
 import { LessonPanel, type LessonView } from "@/components/lang/LessonPanel";
 import { RolePlay } from "@/components/lang/RolePlay";
+import { Listening } from "@/components/lang/Listening";
 import { AssessPanel, type AttemptView } from "@/components/lang/AssessPanel";
 import { publicAttempt, type Attempt } from "@/core/assess";
 import { assessState } from "@/lib/assess";
+import { listeningState } from "@/lib/listening";
 import { Markdown } from "@/components/Markdown";
 import { serverEnv } from "@/lib/env";
 import { lessonState, type ShownLesson } from "@/lib/tutor";
@@ -91,7 +93,11 @@ export default async function ModulePage({ params }: Params) {
   const sections = cheatsheet.filter((s) => s.tracks.includes(track.id));
   const { prev, next } = siblings(track, m.id);
   const cmd = commandFor(m);
-  const [ls, as] = await Promise.all([m.kind === "module" ? lessonState(m.id) : null, m.kind !== "module" ? assessState(m.id) : null]);
+  const [ls, as, lsn] = await Promise.all([
+    m.kind === "module" ? lessonState(m.id) : null,
+    m.kind !== "module" ? assessState(m.id) : null,
+    m.kind === "module" ? listeningState(m.id) : null,
+  ]);
 
   return (
     <div className={`page page--narrow band--${track.id}`}>
@@ -157,6 +163,17 @@ export default async function ModulePage({ params }: Params) {
       ) : null}
 
       {m.kind === "module" && <RolePlay moduleId={m.id} lang={track.id} claude={Boolean(serverEnv().anthropicKey)} />}
+
+      {m.kind === "module" && (
+        <Listening
+          moduleId={m.id}
+          module={m}
+          claude={Boolean(serverEnv().anthropicKey)}
+          database={lsn?.database ?? false}
+          failed={Boolean(lsn?.error)}
+          section={lsn?.section ?? null}
+        />
+      )}
 
       {m.kind !== "module" && (
         <>

@@ -66,6 +66,14 @@ export const languageLessons = pgTable("language_lessons", {
   createdAt: ms("created_at").notNull(),
 });
 
+/** A module's listening check as Claude wrote it (core/assess PaperSection), generated once and reused; the grade isn't kept — retaking it is the practice. */
+export const languageListening = pgTable("language_listening", {
+  moduleId: text("module_id").primaryKey(),
+  section: jsonb("section").notNull(),
+  model: text("model").notNull(),
+  createdAt: ms("created_at").notNull(),
+});
+
 /** Lesson videos the learner marked as unfit, per module (YouTube ids); the next candidate plays instead. */
 export const languageVideos = pgTable("language_videos", {
   moduleId: text("module_id").primaryKey(),
