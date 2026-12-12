@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { RolePlay } from "./RolePlay";
 
@@ -46,5 +46,32 @@ describe("RolePlay", () => {
     await userEvent.click(screen.getByRole("button", { name: "Start the conversation" }));
     expect(await screen.findByRole("alert")).toBeTruthy();
     expect(screen.getByText(/Couldn't reach Claude/)).toBeTruthy();
+  });
+
+  it("reads the partner's line aloud, but never the learner's own", async () => {
+    const speak = vi.fn((u: { onend?: () => void }) => u.onend?.());
+    vi.stubGlobal("speechSynthesis", { speak, cancel: vi.fn(), getVoices: () => [] });
+    vi.stubGlobal(
+      "SpeechSynthesisUtterance",
+      class {
+        onend?: () => void;
+        constructor(public text: string) {}
+      },
+    );
+    const fetch = vi.fn().mockImplementation((url: string) =>
+      String(url).includes("/tts")
+        ? Promise.resolve(new Response("", { status: 404 }))
+        : reply({ reply: "Bonjour ! Comment tu t'appelles ?", done: false, debrief: null, turnsLeft: 5 }),
+    );
+    vi.stubGlobal("fetch", fetch);
+    render(<RolePlay moduleId="FR-A1-01" lang="fr" claude={true} />);
+
+    await userEvent.click(screen.getByRole("button", { name: "Start the conversation" }));
+    expect(await screen.findByText("Bonjour ! Comment tu t'appelles ?")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Listen" })).toBeTruthy();
+
+    await userEvent.click(screen.getByRole("button", { name: "Listen" }));
+    await waitFor(() => expect(speak).toHaveBeenCalledTimes(1));
+    expect((speak.mock.calls[0]![0] as { text: string }).text).toBe("Bonjour ! Comment tu t'appelles ?");
   });
 });

@@ -1,10 +1,13 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import type { LangDomain } from "@/core/content";
 import type { RoleplayTurn } from "@/core/roleplay";
 import { useT } from "@/i18n/client";
+import { canPlayAudio, speak, stopSpeaking } from "@/lib/speech";
 import { Dictate } from "./Dictate";
+
+const noop = () => () => {};
 
 type State =
   | { kind: "idle" }
@@ -26,8 +29,25 @@ export function RolePlay({ moduleId, lang, claude }: { moduleId: string; lang: L
   const [text, setText] = useState("");
   const log = useRef<HTMLDivElement>(null);
   const R = useT().lang.roleplay;
+  const S = useT().lang.speak;
+  const canAudio = useSyncExternalStore(noop, canPlayAudio, () => false);
+  const [playingAt, setPlayingAt] = useState<number | null>(null);
+  const [noVoice, setNoVoice] = useState(false);
+  useEffect(() => () => stopSpeaking(), []);
+
+  function playLine(i: number, lineText: string) {
+    if (playingAt === i) {
+      stopSpeaking();
+      setPlayingAt(null);
+      return;
+    }
+    setPlayingAt(i);
+    void speak([{ text: lineText }], lang, 0.95, () => setPlayingAt((cur) => (cur === i ? null : cur))).then((hasVoice) => setNoVoice(!hasVoice));
+  }
 
   async function start() {
+    stopSpeaking();
+    setPlayingAt(null);
     setState({ kind: "starting" });
     try {
       const r = await post(moduleId, { action: "start" });
@@ -58,9 +78,21 @@ export function RolePlay({ moduleId, lang, claude }: { moduleId: string; lang: L
       {turns.map((t, i) => (
         <p key={i} className={t.speaker === "partner" ? "roleplay__line roleplay__line--partner" : "roleplay__line roleplay__line--learner"}>
           <span className="eyebrow">{t.speaker === "partner" ? R.partner : R.youSaid}</span>
+          {t.speaker === "partner" && canAudio && (
+            <button type="button" className="btn btn--small roleplay__listen" aria-label={S.listen} onClick={() => playLine(i, t.text)}>
+              <svg viewBox="0 0 20 20" aria-hidden="true" width="14" height="14">
+                {playingAt === i ? <rect x="5" y="5" width="10" height="10" fill="currentColor" /> : <path d="M6 4v12l10-6Z" fill="currentColor" />}
+              </svg>
+            </button>
+          )}
           {t.text}
         </p>
       ))}
+      {noVoice && (
+        <p className="lesson__meta" role="alert">
+          {S.noVoice}
+        </p>
+      )}
     </div>
   );
 
