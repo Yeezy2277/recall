@@ -44,6 +44,7 @@ export async function GET() {
       claude: Boolean(env.anthropicKey),
       dictation: Boolean(env.groqKey),
       tts: Boolean(env.ttsKey),
+      pronunciation: Boolean(env.pronunciation),
       content,
       cards,
     },

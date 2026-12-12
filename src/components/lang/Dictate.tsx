@@ -39,7 +39,7 @@ const noop = () => () => {};
  * that recognizer's own result when the server call is unavailable or fails,
  * and is hidden only where the browser has neither.
  */
-export function Dictate({ lang, onText }: { lang: LangDomain; onText: (text: string) => void }) {
+export function Dictate({ lang, onText, onAudio }: { lang: LangDomain; onText: (text: string) => void; onAudio?: (blob: Blob) => void }) {
   const supported = useSyncExternalStore(noop, () => canRecord() || recognitionCtor() !== null, () => false);
   const [on, setOn] = useState(false);
   const [interim, setInterim] = useState("");
@@ -119,6 +119,7 @@ export function Dictate({ lang, onText }: { lang: LangDomain; onText: (text: str
       setOn(false);
       setInterim("");
       if (blob.size === 0) return;
+      onAudio?.(blob);
       setTranscribing(true);
       try {
         const form = new FormData();

@@ -438,6 +438,18 @@ export const en = {
       failed: "Couldn't reach Claude for this reply.",
       retry: "Try again",
     },
+    pronunciation: {
+      title: "Pronunciation score",
+      score: "Score pronunciation",
+      scoring: "Scoring…",
+      recordFirst: "Record it with Dictate first",
+      failed: "Couldn't reach the pronunciation service.",
+      overall: (n: number) => `${n}/100 overall`,
+      accuracy: (n: number) => `${n} accuracy`,
+      fluency: (n: number) => `${n} fluency`,
+      completeness: (n: number) => `${n} completeness`,
+      heard: (text: string) => `What it heard: "${text}"`,
+    },
     panel: {
       mock: "Mock exam",
       checkpoint: "Checkpoint",

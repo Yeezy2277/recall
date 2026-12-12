@@ -19,6 +19,8 @@ const Env = z
     ANTHROPIC_API_KEY: opt,
     GROQ_API_KEY: opt,
     OPENAI_API_KEY: opt,
+    AZURE_SPEECH_KEY: opt,
+    AZURE_SPEECH_REGION: opt,
     DOCKET_URL: opt,
     DOCKET_DRILLS_TOKEN: opt,
   })
@@ -28,6 +30,9 @@ const Env = z
     }
     if (Boolean(e.APP_PASSWORD) !== Boolean(e.APP_SECRET)) {
       ctx.addIssue({ code: "custom", message: "APP_PASSWORD and APP_SECRET must be set together" });
+    }
+    if (Boolean(e.AZURE_SPEECH_KEY) !== Boolean(e.AZURE_SPEECH_REGION)) {
+      ctx.addIssue({ code: "custom", message: "AZURE_SPEECH_KEY and AZURE_SPEECH_REGION must be set together" });
     }
     if (e.DATABASE_URL && !/^postgres(ql)?:\/\//.test(e.DATABASE_URL)) {
       ctx.addIssue({ code: "custom", message: "DATABASE_URL must be a postgres:// connection string" });
@@ -60,6 +65,8 @@ export type ServerEnv = {
   groqKey: string | null;
   /** Reads listening material aloud; null means playback falls back to the browser's own (more robotic) speech synthesis. */
   ttsKey: string | null;
+  /** Phoneme-level pronunciation scoring for read-aloud speak tasks; null means no in-app scoring. */
+  pronunciation: { key: string; region: string } | null;
   /** Docket's drill feed; null means no Drills topic. */
   docket: { url: string; token: string } | null;
 };
@@ -94,6 +101,7 @@ export function parseEnv(source: Record<string, string | undefined>): ServerEnv 
     anthropicKey: e.ANTHROPIC_API_KEY ?? null,
     groqKey: e.GROQ_API_KEY ?? null,
     ttsKey: e.OPENAI_API_KEY ?? null,
+    pronunciation: e.AZURE_SPEECH_KEY && e.AZURE_SPEECH_REGION ? { key: e.AZURE_SPEECH_KEY, region: e.AZURE_SPEECH_REGION } : null,
     docket: e.DOCKET_URL && e.DOCKET_DRILLS_TOKEN ? { url: e.DOCKET_URL.replace(/\/$/, ""), token: e.DOCKET_DRILLS_TOKEN } : null,
   };
 }

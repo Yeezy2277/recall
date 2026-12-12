@@ -434,6 +434,18 @@ export const ru: Dict = {
       failed: "Не удалось получить ответ от Claude.",
       retry: "Попробовать снова",
     },
+    pronunciation: {
+      title: "Оценка произношения",
+      score: "Оценить произношение",
+      scoring: "Оцениваем…",
+      recordFirst: "Сначала запишите через «Диктовать»",
+      failed: "Не удалось связаться с сервисом оценки произношения.",
+      overall: (n: number) => `${n}/100 итого`,
+      accuracy: (n: number) => `${n} точность`,
+      fluency: (n: number) => `${n} беглость`,
+      completeness: (n: number) => `${n} полнота`,
+      heard: (text: string) => `Распознано: «${text}»`,
+    },
     panel: {
       mock: "Пробный экзамен",
       checkpoint: "Контрольная",
