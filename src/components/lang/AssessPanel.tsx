@@ -91,6 +91,8 @@ export function AssessPanel({ module: m, track, claude, database, failed, attemp
   const [refreshing, startRefresh] = useTransition();
   const [writing, setWriting] = useSeconds();
   const [error, setError] = useState<string | null>(null);
+  const [full, setFull] = useState(false);
+  const fullId = useId();
   const lp = useLanguageProgress();
   const locked = trackStatuses(track, lp).get(m.id) === "locked";
   const A = useT().lang.assess;
@@ -100,7 +102,7 @@ export function AssessPanel({ module: m, track, claude, database, failed, attemp
     setWriting(true);
     setError(null);
     try {
-      await post({ action: "start", module: m.id }, A.failed);
+      await post({ action: "start", module: m.id, ...(m.kind === "exam" && full ? { full: true } : {}) }, A.failed);
       refresh();
     } catch (e) {
       setError(e instanceof TypeError ? A.unreachable : e instanceof Error ? e.message : A.failed);
@@ -122,11 +124,22 @@ export function AssessPanel({ module: m, track, claude, database, failed, attemp
           {why ? (
             <p role={failed ? "alert" : undefined}>{why}</p>
           ) : (
-            <div className="today__actions">
-              <button type="button" className="btn btn--primary" onClick={() => void start()} disabled={locked || writing !== null || refreshing} aria-describedby="assess-writing">
-                {writing !== null ? A.writing(writing) : refreshing ? A.loading : attempt ? A.again : A.start}
-              </button>
-            </div>
+            <>
+              {m.kind === "exam" && (
+                <p className="assess__full">
+                  <label htmlFor={fullId}>
+                    <input id={fullId} type="checkbox" checked={full} onChange={(e) => setFull(e.target.checked)} disabled={writing !== null || refreshing} />
+                    {A.full}
+                  </label>
+                  <span className="lesson__meta">{A.fullNote}</span>
+                </p>
+              )}
+              <div className="today__actions">
+                <button type="button" className="btn btn--primary" onClick={() => void start()} disabled={locked || writing !== null || refreshing} aria-describedby="assess-writing">
+                  {writing !== null ? A.writing(writing) : refreshing ? A.loading : attempt ? A.again : A.start}
+                </button>
+              </div>
+            </>
           )}
           {failed && (
             <div className="today__actions">

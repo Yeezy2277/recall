@@ -462,6 +462,8 @@ export const en = {
       introExam: "Claude sets the papers in the exam's official format from the level's modules: listening read aloud by the browser, reading, writing with a word count, speaking by dictation. Each part is marked against the exam's criteria and the result is recorded.",
       start: "Set the paper",
       again: "Take a new paper",
+      full: "Full-length (official section count)",
+      fullNote: "Every part at its real official size, not shortened for one sitting — takes longer to set and to take.",
       writing: (s: number) => `Claude is setting the paper… ${s} s`,
       writingNote: "A checkpoint takes about a minute, a full mock two to four. Stay on this page.",
       marking: (s: number) => `Claude is marking… ${s} s`,

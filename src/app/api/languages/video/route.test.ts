@@ -39,7 +39,7 @@ describe("/api/languages/video", () => {
     const { POST } = await route();
     expect((await POST(post({ module: "FR-A1-01", skip: "aaaaaaaaaaa" }, "https://evil.example"))).status).toBe(403);
     expect((await POST(post({ module: "FR-A1-01", skip: "aaaaaaaaaaa" }))).status).toBe(404);
-    expect((await POST(post({ module: "FR-A2-09", reset: true }))).status).toBe(404);
+    expect((await POST(post({ module: "FR-B2-102", reset: true }))).status).toBe(404);
     expect((await POST(post({ module: "FR-A1-01" }))).status).toBe(400);
   });
 });

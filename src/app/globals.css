@@ -815,6 +815,9 @@ p.node__status { font-size: 0.74rem; margin: 6px 0 0; }
 .assess__big strong { font-family: var(--font-mono); font-size: 1.6rem; }
 .assess__parts { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.94rem; }
 .assess__parts span { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-2); }
+.assess__full { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 10px 0; }
+.assess__full label { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; }
+.assess__full input { width: 18px; height: 18px; }
 .assess__foot { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; font-size: 0.9rem; color: var(--text-2); }
 .assess__drop { display: inline-flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 @media (max-width: 480px) {

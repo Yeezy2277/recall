@@ -216,6 +216,36 @@ describe("what Claude gets", () => {
     expect(partBrief({ id: "EN-EXAM-2", track: "en", level: "C1", exam: { ...FR_EXAM, certifies: null } }, "Writing")).toContain("Part 1");
   });
 
+  it("asks for every part at its real official size in full mode, EN only", () => {
+    const en = { id: "EN-EXAM-1", track: "en" as const, level: "C1" as const, exam: { ...FR_EXAM, certifies: null } };
+    expect(partBrief(en, "Use of English", true)).toContain("30 items in total");
+    expect(partBrief(en, "Reading", true)).toContain("26 items in total");
+    // A part with no full-length override falls back to the short brief.
+    expect(partBrief(en, "Writing", true)).toBe(partBrief(en, "Writing", false));
+    // IELTS, by exam id rather than track/level.
+    const ielts = { id: "EN-EXAM-5", track: "en" as const, level: "C1" as const, exam: { ...FR_EXAM, certifies: null } };
+    expect(partBrief(ielts, "Listening", true)).toContain("40 in total");
+    expect(partBrief(ielts, "Listening", true)).not.toContain("shorter in a mock");
+    // FR already matches the real DELF paper size, so full mode changes nothing.
+    expect(partBrief({ id: "FR-EXAM-A1", track: "fr" as const, level: "A1" as const, exam: FR_EXAM }, "CO", true)).toBe(
+      partBrief({ id: "FR-EXAM-A1", track: "fr" as const, level: "A1" as const, exam: FR_EXAM }, "CO", false),
+    );
+  });
+
+  it("marks a full-length mock's title and raises the token budget, only for exams", () => {
+    const full = paperBody({ module: exam, family: "DELF / DALF", covered: "" }, true);
+    expect(full.messages[0]!.content).toContain("Full-length mock");
+    expect(full.messages[0]!.content).toContain("(full length)");
+    expect(full.max_tokens).toBe(64000);
+    const short = paperBody({ module: exam, family: "DELF / DALF", covered: "" }, false);
+    expect(short.messages[0]!.content).not.toContain("Full-length mock");
+    expect(short.max_tokens).toBe(32000);
+    // A checkpoint has no exam parts to scale up: full is a no-op.
+    expect(paperBody({ module: audit, family: "DELF / DALF", covered: "" }, true).messages[0]!.content).toBe(
+      paperBody({ module: audit, family: "DELF / DALF", covered: "" }, false).messages[0]!.content,
+    );
+  });
+
   it("sends only the open items to mark, with the word count and the transcript", () => {
     const body = gradeBody(exam, EXAM_PAPER.sections[0]!, ["0", "1", "neuf"]);
     const text = body.messages[0]!.content;
