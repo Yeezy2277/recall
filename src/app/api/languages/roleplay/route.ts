@@ -20,7 +20,7 @@ export async function POST(req: Request) {
   const m = findModule(syllabus, parsed.data.module);
   if (!m || m.kind !== "module" || !m.align) return apiError(404, "unknown_module", "No such module, or this module has no speaking partner.");
   const track = trackById(m.track)!;
-  const ctx: RoleplayContext = { track, module: m, scenario: m.align.canDo };
+  const ctx: RoleplayContext = { track, module: m, scenario: m.align.canDo, skills: m.align.skills };
 
   const turnsLeft = parsed.data.action === "start" ? MAX_TURNS : MAX_TURNS - parsed.data.turns.filter((t) => t.speaker === "learner").length;
   const reqBody = parsed.data.action === "start" ? roleplayBody(ctx, [], null, turnsLeft) : roleplayBody(ctx, parsed.data.turns, parsed.data.text, turnsLeft);

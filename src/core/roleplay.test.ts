@@ -3,10 +3,11 @@ import { MAX_TURNS, parseRoleplay, roleplayBody, ROLEPLAY_MODEL, RoleplayError, 
 
 const ok = (json: unknown) => ({ stop_reason: "end_turn", content: [{ type: "thinking" }, { type: "text", text: JSON.stringify(json) }] });
 
-const ctx = (track: "en" | "fr", level: "A1" | "B2"): RoleplayContext => ({
+const ctx = (track: "en" | "fr", level: "A1" | "B2", skills: readonly string[] = []): RoleplayContext => ({
   track: { id: track },
-  module: { track, level },
+  module: { id: `${track.toUpperCase()}-${level}-01`, track, level, exam: null },
   scenario: "Can introduce themselves and answer simple questions about daily life.",
+  skills,
 });
 
 describe("roleplayBody", () => {
@@ -33,6 +34,25 @@ describe("roleplayBody", () => {
   it("explains EN in English and FR in Russian at A1", () => {
     expect(roleplayBody(ctx("en", "B2"), [], null, MAX_TURNS).messages[0]!.content).toContain("English");
     expect(roleplayBody(ctx("fr", "A1"), [], null, MAX_TURNS).messages[0]!.content).toContain("Russian");
+  });
+
+  it("switches to the DELF B2 production-orale debate shape when the module trains PO", () => {
+    const body = roleplayBody(ctx("fr", "B2", ["PO"]), [], null, MAX_TURNS);
+    expect(body.system).toContain("défense d'un point de vue argumenté");
+    expect(body.messages[0]!.content).toContain("Open with the stimulus");
+    expect(body.messages[0]!.content).toContain("DELF B2 PO");
+  });
+
+  it("raises one objection per remaining turn and asks for the wrap-up on the last", () => {
+    const mid = roleplayBody(ctx("fr", "B2", ["PO"]), [{ speaker: "partner", text: "..." }], "Je pense que...", 3);
+    expect(mid.messages[0]!.content).toContain("2 learner turn(s) left");
+    const last = roleplayBody(ctx("fr", "B2", ["PO"]), [], "Je pense que...", 1);
+    expect(last.messages[0]!.content).toContain("raise your last objection");
+  });
+
+  it("stays a free dialogue at A1, or at B2 without the PO skill", () => {
+    expect(roleplayBody(ctx("fr", "A1", ["PO"]), [], null, MAX_TURNS).system).not.toContain("défense d'un point de vue argumenté");
+    expect(roleplayBody(ctx("fr", "B2", ["CO"]), [], null, MAX_TURNS).system).not.toContain("défense d'un point de vue argumenté");
   });
 });
 
