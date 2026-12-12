@@ -3,22 +3,22 @@
 import { useState, useSyncExternalStore } from "react";
 import type { LangDomain } from "@/core/content";
 import { useT } from "@/i18n/client";
-import { VOICE_LANG, canSpeak, speak } from "@/lib/speech";
+import { canPlayAudio, speak, VOICE_LANG } from "@/lib/speech";
 
 const noop = () => () => {};
 
 /**
- * Reads the card's phrase with the browser's own speech synthesis: no network,
- * no key, good enough to hear stress and liaison before saying it yourself.
- * Hidden where the browser has no voices API.
+ * Reads the card's phrase aloud: the server's text-to-speech first, falling
+ * back to the browser's own speech synthesis. Hidden only where the browser
+ * can't play audio at all.
  */
 export function Speak({ text, lang }: { text: string; lang: LangDomain }) {
-  const ok = useSyncExternalStore(noop, canSpeak, () => false);
+  const ok = useSyncExternalStore(noop, canPlayAudio, () => false);
   const [noVoice, setNoVoice] = useState(false);
   const S = useT().lang.speak;
   if (!ok) return null;
 
-  const say = (rate: number) => setNoVoice(!speak([{ text }], lang, rate));
+  const say = (rate: number) => void speak([{ text }], lang, rate).then((hasVoice) => setNoVoice(!hasVoice));
 
   return (
     <div className="speak" role="group" aria-label={S.group}>

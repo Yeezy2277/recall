@@ -8,6 +8,7 @@ import { cheatsheet, media, mediaProtocol, trackById } from "@/lib/languages";
 import { ModulePanel } from "@/components/lang/ModulePanel";
 import { CopyCommand } from "@/components/lang/CopyCommand";
 import { LessonPanel, type LessonView } from "@/components/lang/LessonPanel";
+import { RolePlay } from "@/components/lang/RolePlay";
 import { AssessPanel, type AttemptView } from "@/components/lang/AssessPanel";
 import { publicAttempt, type Attempt } from "@/core/assess";
 import { assessState } from "@/lib/assess";
@@ -151,7 +152,11 @@ export default async function ModulePage({ params }: Params) {
           skipped={ls?.skipped ?? []}
           videoTopic={`${m.title} ${m.level}`}
         />
-      ) : (
+      ) : null}
+
+      {m.kind === "module" && <RolePlay moduleId={m.id} lang={track.id} claude={Boolean(serverEnv().anthropicKey)} />}
+
+      {m.kind !== "module" && (
         <>
           <AssessPanel
             module={m}

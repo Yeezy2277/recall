@@ -161,17 +161,18 @@ describe("AssessPanel", () => {
     );
     vi.stubGlobal(
       "fetch",
-      vi.fn().mockImplementation(() => ok()),
+      // The attempt route is stubbed ok(); text-to-speech 404s, so playback falls back to speechSynthesis.
+      vi.fn().mockImplementation((url: string) => (String(url).includes("/tts") ? reply({}, 404) : ok())),
     );
     render(<AssessPanel {...base} module={examModule} attempt={view(EXAM_PAPER)} />);
 
     const play = screen.getByRole("button", { name: "Play" });
     expect(screen.getByText("2 of 2 plays left")).toBeTruthy();
     await userEvent.click(play);
-    expect(speak).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(speak).toHaveBeenCalledTimes(1));
     expect(screen.getByText("1 of 2 plays left")).toBeTruthy();
     await userEvent.click(play);
-    expect(screen.getByText("Played as often as the exam allows")).toBeTruthy();
+    await waitFor(() => expect(screen.getByText("Played as often as the exam allows")).toBeTruthy());
     expect((play as HTMLButtonElement).disabled).toBe(true);
     expect(screen.queryByText(/Le train part/)).toBeNull();
 

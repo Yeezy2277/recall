@@ -259,6 +259,7 @@ function Practice({ moduleId, track, lesson, claude, previous, locked }: { modul
           <p className="lesson__score">
             <strong>{L.result(r.score, lesson.tasks.length)}</strong> · {r.graded === "claude" ? L.byClaude : L.bySelf}
           </p>
+          {lesson.tasks.some((t) => t.kind === "speak") && <p className="lesson__meta">{L.pronunciationNote}</p>}
           <ol className="quiz">
             {lesson.tasks.map((t, i) => {
               const v: Verdict = r.results[i] ?? { correct: false, feedback: "" };

@@ -18,6 +18,7 @@ const Env = z
     DATABASE_URL: opt,
     ANTHROPIC_API_KEY: opt,
     GROQ_API_KEY: opt,
+    OPENAI_API_KEY: opt,
     DOCKET_URL: opt,
     DOCKET_DRILLS_TOKEN: opt,
   })
@@ -57,6 +58,8 @@ export type ServerEnv = {
   anthropicKey: string | null;
   /** Transcribes dictated speech; null means dictation falls back to the browser's own (less accurate) recognizer. */
   groqKey: string | null;
+  /** Reads listening material aloud; null means playback falls back to the browser's own (more robotic) speech synthesis. */
+  ttsKey: string | null;
   /** Docket's drill feed; null means no Drills topic. */
   docket: { url: string; token: string } | null;
 };
@@ -90,6 +93,7 @@ export function parseEnv(source: Record<string, string | undefined>): ServerEnv 
     databaseUrl: e.DATABASE_URL ?? null,
     anthropicKey: e.ANTHROPIC_API_KEY ?? null,
     groqKey: e.GROQ_API_KEY ?? null,
+    ttsKey: e.OPENAI_API_KEY ?? null,
     docket: e.DOCKET_URL && e.DOCKET_DRILLS_TOKEN ? { url: e.DOCKET_URL.replace(/\/$/, ""), token: e.DOCKET_DRILLS_TOKEN } : null,
   };
 }
