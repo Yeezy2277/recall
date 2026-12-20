@@ -107,6 +107,30 @@ export const a2 = [
         say: "Tive um problema ontem. Tinha um carro antigo.",
         tags: ["past-tenses"],
       },
+      {
+        slug: "pt-a2-01-imperfeito-origin",
+        cardType: "etymology",
+        prompt: "Почему имперфект (falava, comia) звучит так похоже в испанском и португальском?",
+        shortAnswer: "Это одна из самых консервативных форм романских языков — окончание -ava/-ia почти без изменений продолжает латинский имперфект -ābam/-ēbam.",
+        answer: `Латинский имперфект (*amābam* «я любил», *audiēbam* «я слышал») дошёл до иберо-романских языков практически неизменным: ES *amaba*, PT *amava*; ES *tenía*, PT *tinha* (с чуть более сильным стяжением).
+
+Это резко контрастирует с perfeito/pretérito, формы которого (ES *tuve*, PT *tive*; оба < лат. *tenuī*) куда сильнее стянулись и во многом неправильные — имперфект же остался на удивление регулярным почти во всех романских языках, включая французский (*-ais*) и итальянский (*-avo*).`,
+        etymologyBridge: { root: "лат. -ābam, -ēbam (имперфект)", es_pt: "ES amaba/tenía ↔ PT amava/tinha" },
+        say: "falava, comia, tinha.",
+        tags: ["past-tenses", "etymology"],
+      },
+      {
+        slug: "pt-a2-01-storytelling-dialogue",
+        cardType: "dialogue",
+        prompt: "Как попросить друга рассказать, что случилось, и начать рассказ самому?",
+        shortAnswer: "*Conta pra mim o que aconteceu! / Então, eu estava em casa quando...*",
+        answer: `- *Conta pra mim o que aconteceu!* — Расскажи мне, что случилось!
+- *Então, eu estava em casa quando o telefone tocou.* — Ну, я был дома, когда зазвонил телефон.
+- *Nossa, e aí?* — Ничего себе, и что дальше?
+- *Foi assim que tudo começou.* — Вот так всё и началось.`,
+        say: "Conta pra mim o que aconteceu! Eu estava em casa quando...",
+        tags: ["survival", "storytelling"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-A2-02
@@ -208,6 +232,30 @@ export const a2 = [
         answer: "Множественное число: *trouxemos* (мы принесли) — основа trouxe- сохраняется во всех лицах.",
         say: "Trouxe um presente para você.",
         tags: ["irregular-preterites"],
+      },
+      {
+        slug: "pt-a2-02-fiz-disse-origin",
+        cardType: "etymology",
+        prompt: "Почему fiz и disse выглядят совсем не как fazer и dizer?",
+        shortAnswer: "Это не искажение — это прямые потомки латинских перфектных форм *fēcī* (fazer) и *dīxī* (dizer), которые сами по себе были неправильными уже в классической латыни.",
+        answer: `Латынь сама имела отдельную, часто неправильную основу перфекта для многих глаголов: *facere* (делать) → перфект *fēcī*; *dicere* (говорить) → перфект *dīxī*; *trahere* (тащить, откуда и trazer) → перфект *trāxī*.
+
+Эта неправильность унаследована напрямую, без изменений по аналогии: PT *fiz* < *fēcī*, *disse* < *dīxī*, *trouxe* < *trāxī*. Испанский прошёл похожий, но не идентичный путь: *hice, dije, traje* — та же латинская основа, разное дальнейшее звуковое развитие.`,
+        etymologyBridge: { root: "лат. fēcī, dīxī, trāxī (перфект)", es_pt: "ES hice/dije/traje ↔ PT fiz/disse/trouxe (общий латинский источник)" },
+        say: "fiz, disse, trouxe.",
+        tags: ["irregular-preterites", "etymology"],
+      },
+      {
+        slug: "pt-a2-02-apology-dialogue",
+        cardType: "dialogue",
+        prompt: "Как извиниться за то, что не смог сделать что-то вчера, не звуча заученно?",
+        shortAnswer: "*Desculpa, não deu tempo ontem — acabei não conseguindo terminar.*",
+        answer: `- *Desculpa, não deu tempo ontem.* — Извини, вчера не хватило времени (естественнее, чем прямое «não pude»).
+- *Acabei não conseguindo terminar.* — В итоге не получилось закончить.
+- *Vou resolver isso ainda hoje, prometo.* — Решу это сегодня же, обещаю.
+- *Fica tranquilo, eu dou um jeito.* — Не переживай, я что-нибудь придумаю.`,
+        say: "Desculpa, não deu tempo ontem. Vou resolver isso ainda hoje.",
+        tags: ["survival", "naturalness"],
       },
     ],
   },
@@ -311,6 +359,30 @@ export const a2 = [
         answer: "Главное отличие — формальная письменная норма с постановкой после глагола (Vejo-o), которой у испанского нет в такой форме.",
         say: "Eu te vejo. (ES: Yo te veo.)",
         tags: ["pronouns", "false-friend"],
+      },
+      {
+        slug: "pt-a2-03-lhe-ille",
+        cardType: "etymology",
+        prompt: "Откуда взялось lhe, и почему артикли o/a связаны с местоимениями-дополнениями o/a?",
+        shortAnswer: "Оба происходят от латинского указательного *ille, illa, illud* «тот»: *lhe* < дательный *illi*, артикли *o/a* < винительный *illum/illam*.",
+        answer: `Это один из самых элегантных примеров того, как грамматическая система латыни распалась на части и разошлась по разным ролям в романских языках: классическое указательное местоимение *ille/illa/illud* «тот, та, то» дало **и** определённый артикль (o, a — через стяжение *illum → lu → o*), **и** местоимения-дополнения третьего лица (o, a — прямое; lhe — косвенное, от дательного *illi*).
+
+Французский прошёл тот же путь (*le, la, lui* — тоже от *ille*); испанский почти так же (*lo, la, le*). Поэтому артикль и местоимение третьего лица в этих языках исторически одно и то же слово в разных падежах.`,
+        etymologyBridge: { root: "лат. ille, illa, illud «тот»", es_pt: "ES el/la/le ↔ PT o/a/lhe (общий источник)" },
+        say: "o livro, a mesa, lhe dei um presente.",
+        tags: ["pronouns", "etymology"],
+      },
+      {
+        slug: "pt-a2-03-favor-dialogue",
+        cardType: "dialogue",
+        prompt: "Как естественно попросить друга об услуге, не звуча слишком формально?",
+        shortAnswer: "*Ei, posso te pedir um favor? Será que dá pra me ajudar com uma coisa?*",
+        answer: `- *Ei, posso te pedir um favor?* — Слушай, можно тебя попросить об услуге?
+- *Será que dá pra me ajudar com uma coisa?* — Не мог бы ты мне кое в чём помочь? (мягче, чем прямое «você pode»)
+- *Não precisa ser agora, quando der.* — Не обязательно сейчас, когда будет время.
+- *Valeu, te devo essa!* — Спасибо, я твой должник!`,
+        say: "Será que dá pra me ajudar com uma coisa? Valeu, te devo essa!",
+        tags: ["survival", "naturalness"],
       },
     ],
   },
@@ -416,6 +488,29 @@ export const a2 = [
         say: "Eu me levanto às 7h.",
         tags: ["reflexive-verbs"],
       },
+      {
+        slug: "pt-a2-04-se-origin",
+        cardType: "etymology",
+        prompt: "Какое родство у частицы se с русским «себя»?",
+        shortAnswer: "Оба восходят к одному индоевропейскому корню *swe- «свой, себя»: лат. *sē* и праслав. *sebe* — не заимствование, а общее наследие.",
+        answer: `Возвратное местоимение латыни *sē* (винительный) и русское «себя/себе» — не случайное созвучие, а родственные слова, унаследованные независимо от общего индоевропейского предка *swe-* (отсюда же, через другие пути, английское *self* и немецкое *sich*).
+
+Романские языки превратили *sē* в приклеивающуюся частицу: PT *levantar-se*, ES *levantarse*, FR *se lever* — во всех трёх она стоит при глаголе так же, как в русском «-ся» в «подниматься».`,
+        etymologyBridge: { root: "и.-е. *swe- → лат. sē", ru: "себя, себе (тот же и.-е. корень)", es_pt: "ES -se ↔ PT -se (идентично)" },
+        say: "levantar-se, lembrar-se, queixar-se.",
+        tags: ["reflexive-verbs", "etymology"],
+      },
+      {
+        slug: "pt-a2-04-morning-dialogue",
+        cardType: "dialogue",
+        prompt: "Как естественно описать своё обычное утро другу, без звучания как учебник?",
+        shortAnswer: "*Eu acordo cedo, mas confesso que demoro pra sair da cama.*",
+        answer: `- *Eu acordo cedo, mas confesso que demoro pra sair da cama.* — Просыпаюсь рано, но признаюсь, долго вылезаю из постели.
+- *Tomo um café correndo e já saio pra trabalhar.* — Пью кофе на бегу и сразу иду на работу.
+- *No fim de semana é outra história — levanto de boa, sem pressa.* — В выходные совсем другая история — встаю спокойно, без спешки.`,
+        say: "Acordo cedo, mas demoro pra sair da cama. No fim de semana levanto de boa.",
+        tags: ["naturalness", "routine"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-A2-05
@@ -519,6 +614,30 @@ export const a2 = [
         answer: "Разница с русским не в том, кто субъект, а в обязательном предлоге de перед объектом.",
         say: "Eu gosto de café.",
         tags: ["gostar-de"],
+      },
+      {
+        slug: "pt-a2-05-gostar-gustare",
+        cardType: "etymology",
+        prompt: "Что общего у gostar с английским disgust и французским goûter?",
+        shortAnswer: "Все от лат. *gustāre* «пробовать на вкус» — значение сместилось от «пробовать» к «нравиться», через идею «распробовать и оценить».",
+        answer: `Лат. *gustāre* «пробовать на вкус» (отсюда и *gustus* «вкус», EN *gust, gusto*) дало ES/PT *gustar/gostar* в значении «нравиться» — переход понятен: сначала «пробую», потом «нахожу вкус приятным», и наконец просто «нравится».
+
+FR *goûter* сохранил более буквальное значение «пробовать, перекусывать», не развив «нравиться» так далеко, как в иберийских языках. EN *disgust* — то же самое gustāre с отрицательной приставкой *dis-*, то есть буквально «противоположность приятного вкуса».`,
+        etymologyBridge: { root: "лат. gustāre «пробовать на вкус»", en: "gust, gusto, disgust", es_pt: "ES gustar ↔ PT gostar (идентичная конструкция)" },
+        say: "gostar, gosto, degustar.",
+        tags: ["gostar-de", "etymology"],
+      },
+      {
+        slug: "pt-a2-05-tastes-dialogue",
+        cardType: "dialogue",
+        prompt: "Как обсудить музыкальные вкусы с кем-то, не ограничиваясь «я люблю/не люблю»?",
+        shortAnswer: "*Curto bastante MPB, mas não curto muito funk — não é bem a minha praia.*",
+        answer: `- *Curto bastante MPB* — Мне очень нравится бразильская популярная музыка (*curtir* — разговорный аналог gostar, более живой).
+- *Não é bem a minha praia.* — Это не совсем моё (буквально «не мой пляж» — частое разговорное выражение).
+- *Sou mais de rock, pra ser sincero.* — Я больше по рок-музыке, если честно.
+- *Depende do clima/humor.* — Зависит от настроения.`,
+        say: "Curto bastante MPB, mas rock não é bem a minha praia.",
+        tags: ["naturalness", "idioms"],
       },
     ],
   },
@@ -631,6 +750,30 @@ export const a2 = [
         say: "Ela é mais alta que eu.",
         tags: ["comparatives"],
       },
+      {
+        slug: "pt-a2-06-suppletive-origin",
+        cardType: "etymology",
+        prompt: "Почему у bom/mau нет регулярной сравнительной степени, как у других прилагательных?",
+        shortAnswer: "Потому что уже в латыни bonus/malus были «супплетивными» — их сравнительная степень (melior, peior) образовывалась от другого корня, а не добавлением суффикса.",
+        answer: `Это называется супплетивизм: когда формы одного слова на самом деле происходят от разных корней (как русское «хороший — лучше», а не «хорошее»). Латынь уже имела это нерегулярное чередование: *bonus → melior → optimus*; *malus → peior → pessimus* — и романские языки просто унаследовали неправильность вместе со словом.
+
+Интересно, что английские *major* и *minor* — это те же самые латинские сравнительные формы (*maior, minor*), но заимствованные напрямую как отдельные слова, а не унаследованные как часть парадигмы сравнения.`,
+        etymologyBridge: { root: "лат. melior (← bonus), peior (← malus), maior, minor", en: "major, minor (прямые заимствования тех же латинских форм)", es_pt: "ES mejor/peor/mayor/menor ↔ PT melhor/pior/maior/menor" },
+        say: "melhor, pior, maior, menor.",
+        tags: ["comparatives", "etymology"],
+      },
+      {
+        slug: "pt-a2-06-choosing-dialogue",
+        cardType: "dialogue",
+        prompt: "Как естественно сравнить два варианта квартиры, выбирая между ними с другом?",
+        shortAnswer: "*Essa aqui é bem melhor localizada, mas a outra sai bem mais em conta.*",
+        answer: `- *Essa aqui é bem melhor localizada.* — Эта гораздо лучше расположена.
+- *A outra sai bem mais em conta.* — Та выходит значительно дешевле (разговорное «sair em conta» = обходиться дёшево).
+- *No fim das contas, acho que vale mais a pena essa.* — В итоге, думаю, эта того стоит больше.
+- *É osso decidir, viu?* — Трудно решить, знаешь ли (разговорное «é osso» = сложно).`,
+        say: "A outra sai bem mais em conta, mas é osso decidir.",
+        tags: ["naturalness", "idioms"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-A2-07
@@ -734,6 +877,30 @@ Futuro simples часто используется не для будущего 
         say: "Vou viajar no mês que vem.",
         tags: ["future"],
       },
+      {
+        slug: "pt-a2-07-future-haver",
+        cardType: "etymology",
+        prompt: "Откуда взялось окончание -ei/-á/-emos/-ão у futuro simples?",
+        shortAnswer: "Это стянувшийся глагол haver (иметь): *falar + hei → falarei* — романское будущее родилось из «инфинитив + вспомогательный глагол 'иметь'», а не из латинского будущего времени.",
+        answer: `Классическая латынь имела отдельное будущее время (*amābō* «я буду любить»), но народная латынь его потеряла и заменила новой конструкцией: инфинитив + настоящее время *habēre* «иметь»: *amare habeo* «имею любить» → постепенно стянулось в единое слово.
+
+Это объясняет странную на первый взгляд форму: *falar + ei* (от *hei*, старой формы *hei* «имею»), *falar + á* (от *há*), *falar + emos* (от *havemos*). Тот же механизм дал ES *hablaré*, FR *parlerai* — во всех трёх языках будущее время буквально значит «имею говорить».`,
+        etymologyBridge: { root: "инфинитив + лат. habeō «имею» (стянувшееся)", es_pt: "ES hablaré ↔ PT falarei (идентичный механизм)" },
+        say: "falarei, falará, falaremos, falarão.",
+        tags: ["future", "etymology"],
+      },
+      {
+        slug: "pt-a2-07-plans-dialogue",
+        cardType: "dialogue",
+        prompt: "Как естественно обсудить планы на отпуск, избегая слишком книжного «vou viajar»?",
+        shortAnswer: "*Tô de olho numas passagens pra Nordeste — se der certo, viajo mês que vem.*",
+        answer: `- *Tô de olho numas passagens pra Nordeste.* — Я присматриваюсь к билетам на северо-восток (разговорное *tô* вместо *estou*, *tá de olho* = «присматриваться»).
+- *Se der certo, viajo mês que vem.* — Если получится, поеду в следующем месяце.
+- *Ainda tá tudo em aberto.* — Пока всё открыто/не решено.
+- *Vamos ver no que vai dar.* — Посмотрим, что из этого выйдет.`,
+        say: "Tô de olho numas passagens. Vamos ver no que vai dar.",
+        tags: ["naturalness", "idioms"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-A2-08
@@ -834,6 +1001,30 @@ Futuro simples часто используется не для будущего 
         answer: "Окончание -am/-em для мн.ч. совпадает с третьим лицом мн.ч. subjuntivo.",
         say: "Abram a porta, por favor.",
         tags: ["imperative"],
+      },
+      {
+        slug: "pt-a2-08-falar-fabulari",
+        cardType: "etymology",
+        prompt: "Откуда взялось falar, если классическая латынь говорила loqui или dicere?",
+        shortAnswer: "*falar* < нар.-лат. *fabulārī* «рассказывать, болтать» (от *fabula* «рассказ, басня») — вытеснило классическое *loquī*, которое вообще не оставило потомков в иберо-романских языках.",
+        answer: `В классической латыни «говорить» — *loquī*, но в разговорной латыни победило куда более образное *fabulārī*, буквально «рассказывать басни/истории», от *fabula* (EN *fable*, *fabulous*). Испанский сделал тот же выбор: *hablar* < *fabulāre*.
+
+*loquī* не исчезло бесследно — оно оставило след в учёных словах вроде *elocuência* (красноречие), *interlocutor*, но как основной бытовой глагол «говорить» проиграло более живому и образному *fabulārī*.`,
+        etymologyBridge: { root: "лат. fabulārī «рассказывать» (← fabula)", en: "fable, fabulous", es_pt: "ES hablar ↔ PT falar (общий источник)" },
+        say: "falar, fala, fábula.",
+        tags: ["imperative", "etymology"],
+      },
+      {
+        slug: "pt-a2-08-directions-dialogue",
+        cardType: "dialogue",
+        prompt: "Как вежливо, но не книжно, дать инструкцию коллеге?",
+        shortAnswer: "*Dá uma olhada nisso aí e me fala o que achou, pode ser?*",
+        answer: `- *Dá uma olhada nisso aí* — Глянь на это (мягкая форма команды через *dar uma olhada*, не прямой императив).
+- *E me fala o que achou, pode ser?* — И скажи мне, что думаешь, хорошо?
+- *Fica à vontade pra mudar o que quiser.* — Не стесняйся менять, что захочешь.
+- *Qualquer coisa, me chama.* — Если что, позови меня.`,
+        say: "Dá uma olhada nisso aí e me fala o que achou.",
+        tags: ["naturalness", "idioms"],
       },
     ],
   },
@@ -940,6 +1131,30 @@ Futuro simples часто используется не для будущего 
         say: "Esse livro é seu?",
         tags: ["demonstratives"],
       },
+      {
+        slug: "pt-a2-09-three-demonstratives-origin",
+        cardType: "etymology",
+        prompt: "Почему у португальского три указательных местоимения, а у испанского по сути тоже три, но распределены иначе?",
+        shortAnswer: "Оба продолжают тройную систему классической латыни (*hic/iste/ille* «этот/тот у тебя/тот вдали»), но через разные промежуточные формы: PT *este/esse/aquele* vs. ES *este/ese/aquel*.",
+        answer: `Латынь различала три степени удалённости указательных местоимений: *hic* (у говорящего), *iste* (у слушающего, часто с пренебрежительным оттенком в судебной речи — «этот, о котором ты знаешь»), *ille* (вдали от обоих). Почти все западно-романские языки сохранили именно эту трёхстепенную систему, в отличие от французского, который со временем упростил её до двух степеней (*ce...-ci / ce...-là*).
+
+PT *esse* и ES *ese* оба происходят от *iste*, PT *aquele* и ES *aquel* — от сращения *eccu(m) + ille* «вот тот» (усилительная частица *eccu* + ille), что и объясняет лишний слог по сравнению с простым *ille*.`,
+        etymologyBridge: { root: "лат. hic/iste/ille; aquele ← eccu(m)+ille", es_pt: "ES este/ese/aquel ↔ PT este/esse/aquele (общая трёхстепенная система)" },
+        say: "este, esse, aquele.",
+        tags: ["demonstratives", "etymology"],
+      },
+      {
+        slug: "pt-a2-09-showing-around-dialogue",
+        cardType: "dialogue",
+        prompt: "Как показать другу вещи в комнате естественно, без перегрузки грамматикой?",
+        shortAnswer: "*Óia, esse quadro aqui eu ganhei de presente, e aquele lá no canto é bem antigo.*",
+        answer: `- *Óia, esse quadro aqui eu ganhei de presente.* — Смотри, эту картину мне подарили (*óia* — очень разговорное «олйа», от *olha*).
+- *Aquele lá no canto é bem antigo.* — Та, в углу, довольно старая.
+- *Essa mesa aqui foi do meu avô.* — Этот стол был у моего дедушки.
+- *Deixa eu te mostrar uma coisa.* — Дай покажу тебе кое-что.`,
+        say: "Esse quadro aqui eu ganhei de presente. Deixa eu te mostrar uma coisa.",
+        tags: ["naturalness", "idioms"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-A2-10
@@ -1044,6 +1259,30 @@ Futuro simples часто используется не для будущего 
         say: "Preciso disso para sexta.",
         tags: ["por-para"],
       },
+      {
+        slug: "pt-a2-10-para-innovation",
+        cardType: "etymology",
+        prompt: "Почему во французском нет отдельного слова для «para», только pour?",
+        shortAnswer: "Классическая латынь тоже не имела отдельного предлога «para» — это иберо-романская инновация из слияния *per + ad* «через, к», которой французский не сделал.",
+        answer: `*por* продолжает лат. *prō* «ради, за» почти без изменений. Но *para* — не прямое латинское слово: это сращение *per* «через» + *ad* «к», возникшее в народной латыни на Пиренейском полуострове уже после распада империи.
+
+Французский независимо развил только *pour* (тоже из *prō*, но слившись с *per* по пути) и так и не разделил его на два слова по функции. Это значит, что различие por/para, которое кажется таким базовым, на самом деле — специфически испано-португальское нововведение, а не общероманское наследие.`,
+        etymologyBridge: { root: "лат. prō (→ por); per+ad (→ para, иберийское нововведение)", es_pt: "ES por/para ↔ PT por/para (общая инновация)" },
+        say: "por amor, para você.",
+        tags: ["por-para", "etymology"],
+      },
+      {
+        slug: "pt-a2-10-gift-dialogue",
+        cardType: "dialogue",
+        prompt: "Как объяснить назначение подарка естественно?",
+        shortAnswer: "*Comprei isso pensando em você — é bem a sua cara.*",
+        answer: `- *Comprei isso pensando em você.* — Купил это, думая о тебе.
+- *É bem a sua cara.* — Это прямо твоё (буквально «твоё лицо» — частая идиома о вкусе/стиле).
+- *Espero que goste!* — Надеюсь, понравится!
+- *Foi só um mimo, nada demais.* — Это просто приятная мелочь, ничего особенного.`,
+        say: "Comprei isso pensando em você. É bem a sua cara.",
+        tags: ["naturalness", "idioms"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-A2-11
@@ -1145,6 +1384,30 @@ Futuro simples часто используется не для будущего 
         answer: "Если вы услышите эту конструкцию, это не ошибка — это региональная норма Португалии, а не Бразилии.",
         say: "Estou a falar com ele. (PT europeu)",
         tags: ["gerund", "false-friend"],
+      },
+      {
+        slug: "pt-a2-11-gerundio-agenda",
+        cardType: "etymology",
+        prompt: "Что общего у «falando» с английским словом agenda?",
+        shortAnswer: "Оба продолжают латинскую систему причастия/герундия на -ndo/-ndum: *agenda* буквально «вещи, которые нужно сделать» (ср.-р. мн.ч. герундива от *agere* «делать»).",
+        answer: `Португальский герундий (*falando, comendo*) продолжает латинский аблатив герундия (*-andō, -endō*) — форму отглагольного существительного, обозначавшую «посредством делания».
+
+*Agenda* — не романское слово в обычном смысле, а прямое заимствование из латинского герундива (родственная форма) *agenda* «[то, что] должно быть сделано», от *agere* «действовать, делать» — того же семейства форм, что и сам герундий. Любопытно, что слово, которым мы называем «план дел», этимологически и есть грамматическая форма «дела, подлежащие деланию».`,
+        etymologyBridge: { root: "лат. -andō/-endō (герундий), agenda (герундив от agere)", en: "agenda (прямое заимствование)", es_pt: "ES -ando/-iendo ↔ PT -ando/-endo/-indo" },
+        say: "falando, fazendo, agenda.",
+        tags: ["gerund", "etymology"],
+      },
+      {
+        slug: "pt-a2-11-call-dialogue",
+        cardType: "dialogue",
+        prompt: "Как сказать по телефону, что ты сейчас занят(а), не звуча слишком формально?",
+        shortAnswer: "*Oi, tô numa reunião agora — posso te ligar daqui a pouco?*",
+        answer: `- *Oi, tô numa reunião agora.* — Привет, я сейчас на встрече.
+- *Posso te ligar daqui a pouco?* — Можно я перезвоню тебе чуть позже?
+- *Tô resolvendo uma coisa aqui, só um minuto.* — Я тут кое-что решаю, минутку.
+- *Me chama depois, tá?* — Напиши мне потом, ладно?`,
+        say: "Tô numa reunião agora. Posso te ligar daqui a pouco?",
+        tags: ["naturalness", "phone"],
       },
     ],
   },
@@ -1248,6 +1511,30 @@ Futuro simples часто используется не для будущего 
         answer: "Название отражает логику: условное — это как будущее, но увиденное из прошлого или из гипотетической ситуации.",
         say: "Eu disse que falaria com ele. (будущее относительно прошлого disse)",
         tags: ["conditional"],
+      },
+      {
+        slug: "pt-a2-12-conditional-haver-imperfeito",
+        cardType: "etymology",
+        prompt: "Почему у condicional (falaria) и futuro (falarei) одна и та же логика образования?",
+        shortAnswer: "Это зеркальные формы: futuro = инфинитив + настоящее время haver (*hei*); condicional = инфинитив + имперфект haver (*havia* → *-ia*).",
+        answer: `Если futuro simples родился как «инфинитив + *hei/há/havemos*» (настоящее время *haver*), то condicional — тот же механизм, но с имперфектом того же вспомогательного глагола: *falar + havia → falaria*, буквально «имел говорить» = «говорил бы».
+
+Эта параллель — не совпадение, а систематический романский процесс: оба времени грамматикализовались одновременно из одной и той же конструкции «инфинитив + формы haver», только с разным временем вспомогательного глагола. Французский проделал абсолютно то же самое: *parlerais* (от *parler + avais*).`,
+        etymologyBridge: { root: "инфинитив + лат. habēbam «имел» (имперфект, стянувшееся)", es_pt: "ES hablaría ↔ PT falaria (идентичный механизм)" },
+        say: "falaria, comeria, partiria.",
+        tags: ["conditional", "etymology"],
+      },
+      {
+        slug: "pt-a2-12-restaurant-dialogue",
+        cardType: "dialogue",
+        prompt: "Как вежливо, но непринуждённо попросить что-то в ресторане?",
+        shortAnswer: "*Será que dava pra trazer mais um pouco de pão?*",
+        answer: `- *Será que dava pra trazer mais um pouco de pão?* — Не могли бы вы принести ещё немного хлеба? (разговорное *dava pra* вместо *poderia*)
+- *Eu adoraria experimentar o prato do dia.* — Я бы с удовольствием попробовал(а) блюдо дня.
+- *Vocês teriam alguma opção sem glúten?* — У вас есть варианты без глютена?
+- *Fica pra próxima, então!* — Тогда в следующий раз!`,
+        say: "Será que dava pra trazer mais pão? Eu adoraria experimentar o prato do dia.",
+        tags: ["naturalness", "idioms"],
       },
     ],
   },
@@ -1356,6 +1643,30 @@ Futuro simples часто используется не для будущего 
         say: "A mesa está entre a porta e a janela.",
         tags: ["connectors"],
       },
+      {
+        slug: "pt-a2-13-embora-em-boa-hora",
+        cardType: "etymology",
+        prompt: "Как из пожелания «в добрый час» получился союз «хотя»?",
+        shortAnswer: "*embora* буквально значит *em + boa + hora* «в добрый час» — застывшее пожелание удачи превратилось в уступительный союз через смысл «ну и ладно, пусть будет, но...».",
+        answer: `*embora* — сращение трёх слов: *em* «в» + *bora* (от *boa* «хорошая», с выпадением -a-) + *hora* «час». Изначально это было самостоятельное восклицание, означавшее примерно «в добрый час!», как напутствие или смирение с ситуацией.
+
+Путь к современному значению «хотя» шёл через нечто вроде «ну, в добрый час (пусть так), но...» — то есть уступка через формальное согласие. Это объясняет, почему embora — единственный союз в этом уроке, который «застыл» как цельное слово из целой фразы, а не продолжает одно латинское слово напрямую.`,
+        etymologyBridge: { root: "em + bora (← boa) + hora — застывшее пожелание", es_pt: "нет прямого аналога (ES aunque — другого происхождения)" },
+        say: "embora, em boa hora.",
+        tags: ["connectors", "etymology"],
+      },
+      {
+        slug: "pt-a2-13-weather-dialogue",
+        cardType: "dialogue",
+        prompt: "Как объяснить, что остаёшься дома из-за погоды, не звуча слишком формально?",
+        shortAnswer: "*Tá caindo um temporal lá fora, acho melhor ficar em casa mesmo.*",
+        answer: `- *Tá caindo um temporal lá fora.* — На улице льёт как из ведра (разговорное *temporal* = сильная гроза/ливень).
+- *Acho melhor ficar em casa mesmo.* — Думаю, лучше вообще остаться дома.
+- *Embora eu tivesse planos, vou cancelar.* — Хотя у меня были планы, отменю их.
+- *Fica pra outro dia.* — Отложим на другой день.`,
+        say: "Tá caindo um temporal lá fora. Acho melhor ficar em casa.",
+        tags: ["naturalness", "idioms"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-A2-14
@@ -1457,6 +1768,30 @@ Futuro simples часто используется не для будущего 
         answer: "Это особенно обманчивая пара, так как оттенок смысла почти противоположный.",
         say: "Esse filme é meio esquisito.",
         tags: ["false-friends"],
+      },
+      {
+        slug: "pt-a2-14-exquisitus-drift",
+        cardType: "etymology",
+        prompt: "Почему esquisito и exquisito значат почти противоположное, если это одно и то же слово?",
+        shortAnswer: "Оба от лат. *exquīsītus* «тщательно отобранный, изысканный» (← *exquaerere* «выискивать») — испанский сохранил положительный смысл, португальский сдвинул его к «необычный, странный».",
+        answer: `Это не два разных слова, а одно и то же латинское причастие *exquīsītus* (от *ex-* «из» + *quaerere* «искать», тот же корень, что в EN *query, quest, require*), означавшее «тщательно выисканный, отборный».
+
+ES сохранил исходный положительный оттенок: *exquisito* = «изысканный, превосходный». PT пошёл другим путём: «слишком тщательно отобранный, необычный» со временем приобрело оттенок «странный, нетипичный» — классический пример семантического дрейфа, когда одно слово расходится по смыслу в близкородственных языках. Именно такой дрейф, а не случайное совпадение звучания, стоит почти за каждым false friend в этом уроке.`,
+        etymologyBridge: { root: "лат. exquīsītus (← ex- + quaerere «искать»)", en: "query, quest, require, exquisite (сохранило латинский смысл)", es_pt: "ES exquisito «изысканный» ↔ PT esquisito «странный» (семантический дрейф)" },
+        say: "esquisito, exquisito.",
+        tags: ["false-friends", "etymology"],
+      },
+      {
+        slug: "pt-a2-14-misunderstanding-dialogue",
+        cardType: "dialogue",
+        prompt: "Как переспросить, если собеседник использовал слово, которое звучит как испанское, но значит другое?",
+        shortAnswer: "*Peraí, você disse 'embaraçada' — não é isso que eu tava pensando, né? Explica melhor.*",
+        answer: `- *Peraí, não entendi direito.* — Погоди, не совсем понял(а).
+- *Isso significa o que, exatamente?* — Это значит именно что?
+- *Ah, é diferente do espanhol então!* — А, значит, отличается от испанского!
+- *Valeu por explicar, achei que fosse outra coisa.* — Спасибо, что объяснил(а), я думал(а), это другое.`,
+        say: "Peraí, isso significa o que, exatamente? Achei que fosse outra coisa.",
+        tags: ["naturalness", "survival"],
       },
     ],
   },

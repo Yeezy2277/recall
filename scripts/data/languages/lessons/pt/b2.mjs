@@ -104,6 +104,30 @@ Outros conectores temporais com a mesma regra: **até que, enquanto, assim que, 
         say: "Assim que ele terminar, nós saímos.",
         tags: ["subjunctive"],
       },
+      {
+        slug: "pt-b2-01-enquanto-in-quantum",
+        cardType: "etymology",
+        prompt: "De onde vem 'enquanto', e por que tem essa cara tão latina?",
+        shortAnswer: "Do lat. *in quantum* 'na medida em que' — uma fusão transparente que o português nunca chegou a esconder completamente.",
+        answer: `*in* 'em' + *quantum* 'quanto, em que medida' deram *enquanto*, mantendo quase intacta a lógica original: 'na mesma medida/tempo em que'. É uma das fusões latinas mais fáceis de decompor a olho nu entre os conectores portugueses.
+
+O inglês tem uma estrutura paralela, só que sobrevivendo apenas em registro formal: *inasmuch as* 'na medida em que' — a mesma ideia, construída com peças germânicas em vez de latinas.`,
+        etymologyBridge: { root: "lat. in quantum 'na medida em que'", en: "inasmuch as (paralelo estrutural)", es_pt: "ES en cuanto ↔ PT enquanto" },
+        say: "enquanto, em quanto.",
+        tags: ["subjunctive", "etymology"],
+      },
+      {
+        slug: "pt-b2-01-natural-whenever-dialogue",
+        cardType: "dialogue",
+        prompt: "Como soa mais natural do que 'assim que ele terminar' numa conversa informal?",
+        shortAnswer: "*Assim que der, eu te aviso. / Na hora que puder, me chama.*",
+        answer: `- *Assim que der, eu te aviso.* — Assim que for possível, aviso.
+- *Na hora que puder, me chama.* — Quando puder, me chame.
+- *Qualquer coisa, a gente se ajeita.* — Se precisar, a gente se adapta.
+- O futuro do subjuntivo continua ali embaixo (*der, puder*), mas a frase soa espontânea, não como regra de livro.`,
+        say: "Assim que der, eu te aviso. Na hora que puder, me chama.",
+        tags: ["naturalness", "spoken-register"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-B2-02
@@ -205,6 +229,30 @@ Sempre depois de **se, quando, enquanto, até que** referindo-se a um evento fut
         say: "Quando ele vier, me avise.",
         tags: ["future-subjunctive"],
       },
+      {
+        slug: "pt-b2-02-spanish-lost-it",
+        cardType: "etymology",
+        prompt: "O espanhol tinha o futuro do subjuntivo — por que sumiu de lá e sobreviveu aqui?",
+        shortAnswer: "Os dois herdaram do mesmo futuro perfeito latino, mas o espanhol abandonou a forma na língua falada (restando só em textos jurídicos arcaicos, tipo 'fuere'), enquanto o português a manteve produtiva.",
+        answer: `O futuro do subjuntivo ibérico vem do futuro perfeito do indicativo latino (*cantāverō* 'eu terei cantado'), que colapsou com o futuro perfeito do subjuntivo numa única forma. O espanhol antigo usava isso normalmente (ainda aparece em *El Quijote*), mas na língua moderna só sobrevive em fórmulas jurídicas fossilizadas.
+
+O português, por razões que os linguistas ainda discutem — talvez o contato menor com o castelhano normativo —, manteve a forma plenamente viva na fala cotidiana. É um raro caso de duas línguas tão próximas divergindo tanto numa estrutura gramatical inteira, não só em vocabulário.`,
+        etymologyBridge: { root: "lat. cantāverō (futuro perfeito, fundido com o subjuntivo)", es_pt: "ES 'fuere' (arcaico/jurídico) ↔ PT 'for' (vivo na fala)" },
+        say: "quando eu puder, se ele vier.",
+        tags: ["future-subjunctive", "etymology"],
+      },
+      {
+        slug: "pt-b2-02-der-certo-dialogue",
+        cardType: "dialogue",
+        prompt: "Como soa esse tempo verbal numa fala relaxada sobre planos incertos?",
+        shortAnswer: "*Se der certo, a gente se vê lá. Se não der, sem crise.*",
+        answer: `- *Se der certo, a gente se vê lá.* — Se funcionar, nos vemos lá.
+- *Se não der, sem crise.* — Se não der certo, sem problema (*sem crise* = expressão informal de despreocupação).
+- *Vamos ver no que vai dar.* — Vamos ver como vai ficar.
+- O futuro do subjuntivo aparece o tempo todo em fala casual (*der*), sem soar formal nem gramaticalmente pesado.`,
+        say: "Se der certo, a gente se vê lá. Vamos ver no que vai dar.",
+        tags: ["naturalness", "idioms"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-B2-03
@@ -305,6 +353,30 @@ Ambos significam «apesar de/embora», mas **embora** é ligeiramente mais forma
         answer: "Ambos são corretos e frequentes, mas a escolha pode sinalizar um registro um pouco diferente.",
         say: "Embora o projeto seja difícil, vamos terminar.",
         tags: ["concessive"],
+      },
+      {
+        slug: "pt-b2-03-apesar-pesar",
+        cardType: "etymology",
+        prompt: "O que 'apesar de' tem a ver com peso?",
+        shortAnswer: "Tudo: vem de *a* + *pesar* (← lat. *pēnsāre* 'pesar, avaliar'), literalmente 'ao peso de' — uma imagem de contrapeso que o português manteve, diferente do inglês *despite*.",
+        answer: `*pēnsāre* 'pesar' (frequentativo de *pendere* 'pesar, pender') deu toda uma família: *peso, pesar, compensar, pensar* (sim, 'pensar' também vem daí — a ideia de 'pesar os pensamentos'). *apesar de* carrega literalmente a imagem de um peso que, mesmo assim, não impede a ação.
+
+O inglês *despite* tem uma origem totalmente diferente: lat. *despectus* 'olhado de cima para baixo, desprezado' (de *de-* + *specere* 'olhar', raiz de *spectacle, inspect*). Duas línguas, duas metáforas completamente diferentes para o mesmo conceito gramatical de concessão: peso vs. desprezo.`,
+        etymologyBridge: { root: "lat. pēnsāre 'pesar' (→ apesar); despectus 'desprezado' (→ despite, raiz diferente)", en: "despite (raiz não relacionada: de+specere 'olhar')", es_pt: "ES a pesar de ↔ PT apesar de (idêntico)" },
+        say: "apesar de, pesar, compensar.",
+        tags: ["concessive", "etymology"],
+      },
+      {
+        slug: "pt-b2-03-casual-concession-dialogue",
+        cardType: "dialogue",
+        prompt: "Como fazer uma concessão de um jeito mais leve do que 'embora' numa conversa?",
+        shortAnswer: "*Mesmo com a chuva, vamos sim — já tá tudo combinado.*",
+        answer: `- *Mesmo com a chuva, vamos sim.* — Mesmo chovendo, vamos sim (*mesmo com* substitui facilmente 'embora' na fala).
+- *Já tá tudo combinado.* — Já está tudo combinado.
+- *Dane-se, vamos de qualquer jeito.* — Não importa, vamos de qualquer jeito (bem informal).
+- Em registro falado, *mesmo com/mesmo que* soam muito mais naturais do que o 'embora' mais literário.`,
+        say: "Mesmo com a chuva, vamos sim. Já tá tudo combinado.",
+        tags: ["naturalness", "spoken-register"],
       },
     ],
   },
@@ -410,6 +482,30 @@ Tipo 2 fala do presente: *Se eu tivesse tempo, viajaria* (agora). Esta estrutura
         say: "Tivesse falado, teria falado.",
         tags: ["conditionals"],
       },
+      {
+        slug: "pt-b2-04-hipotese-grego",
+        cardType: "etymology",
+        prompt: "'Hipotético' tem uma origem diferente da maioria das palavras gramaticais latinas que já vimos — qual?",
+        shortAnswer: "É grego, não latino: *hypóthesis* 'posto por baixo' (*hypo-* 'sob' + *títhēmi* 'colocar') — a mesma lógica estrutural do 'subjuntivo' latino, só que vinda de outra língua clássica.",
+        answer: `Enquanto quase todo o vocabulário gramatical que vimos até agora (subjuntivo, conjunção, importante) vem direto do latim, *hipótese* é um empréstimo grego, adotado pelo latim tardio e depois pelas línguas românicas: *hypo-* 'sob, embaixo' + *títhēmi* 'colocar, pôr' = 'o que se coloca como base, antes de ser provado'.
+
+É curioso notar que *subjuntivo* (latim: 'colocado por baixo') e *hipótese* (grego: 'colocado por baixo') têm estruturas quase idênticas — 'sub' e 'hypo' significam a mesma coisa nas duas línguas-mãe do vocabulário europeu, e ambas descrevem a mesma ideia: algo subordinado, não afirmado como fato.`,
+        etymologyBridge: { root: "grego hypo- 'sob' + tithenai 'colocar'", en: "hypothesis, hypothetical" },
+        say: "hipótese, hipotético.",
+        tags: ["conditionals", "etymology"],
+      },
+      {
+        slug: "pt-b2-04-regret-dialogue",
+        cardType: "dialogue",
+        prompt: "Como expressar um arrependimento de um jeito mais natural do que a estrutura de livro?",
+        shortAnswer: "*Se eu tivesse sabido, teria agido diferente, mas enfim, já foi.*",
+        answer: `- *Se eu tivesse sabido, teria agido diferente.* — Estrutura completa, mas dita com naturalidade.
+- *Mas enfim, já foi.* — Mas enfim, já passou (fecha o assunto sem dramatizar).
+- *Não dá pra voltar atrás, né?* — Não dá para voltar atrás, né?
+- *Da próxima, eu penso duas vezes.* — Da próxima vez, penso duas vezes.`,
+        say: "Se eu tivesse sabido, teria agido diferente. Mas enfim, já foi.",
+        tags: ["naturalness", "idioms"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-B2-05
@@ -513,6 +609,30 @@ Concessivo (mesmo que, ainda que) apresenta um obstáculo que não impede a aç�
         answer: "Esse conector é frequente em textos formais e relatórios, introduzindo uma justificativa.",
         say: "Uma vez que já decidimos, vamos em frente.",
         tags: ["connectors"],
+      },
+      {
+        slug: "pt-b2-05-visto-que-seeing-that",
+        cardType: "etymology",
+        prompt: "'Visto que' tem um paralelo quase idêntico em inglês — qual?",
+        shortAnswer: "*Seeing that* — ambos usam literalmente 'visto/vendo que' para introduzir uma causa já conhecida, uma construção que surgiu de forma independente em latim e em inglês.",
+        answer: `*visto* é o particípio de *ver* (← lat. *vidēre*), e *visto que* significa literalmente 'tendo visto que', ou seja, 'já que é evidente que'. O inglês *seeing that* constrói exatamente a mesma imagem com material germânico: 'vendo que [isso é verdade]'.
+
+Não há empréstimo entre as duas línguas aqui — é um caso de desenvolvimento semântico paralelo: tanto o latim quanto o inglês chegaram à mesma metáfora (percepção visual = conhecimento evidente) de forma independente, algo bem comum entre línguas não aparentadas nesse ponto.`,
+        etymologyBridge: { root: "lat. vidēre 'ver' (→ visto)", en: "seeing that (paralelo semântico independente)" },
+        say: "visto que, visto, ver.",
+        tags: ["connectors", "etymology"],
+      },
+      {
+        slug: "pt-b2-05-ja-que-dialogue",
+        cardType: "dialogue",
+        prompt: "Como usar uma conexão causal de forma leve, pedindo um favor de passagem?",
+        shortAnswer: "*Já que você tá aqui, aproveita e me ajuda com isso?*",
+        answer: `- *Já que você tá aqui, aproveita e me ajuda com isso?* — Aproveitando que você está aqui, pode me ajudar?
+- *Aproveitando que a gente já parou, bora comer algo.* — Já que paramos, vamos comer algo.
+- *Já que é assim, vamos resolver logo.* — Sendo assim, vamos resolver logo.
+- *já que* é muito mais natural na fala do que *visto que/uma vez que*, que soam de texto escrito.`,
+        say: "Já que você tá aqui, aproveita e me ajuda com isso?",
+        tags: ["naturalness", "spoken-register"],
       },
     ],
   },
@@ -618,6 +738,29 @@ A nominalização permite compactar informação e criar frases mais formais e i
         say: "Decidimos mudar o processo. (direto) / A decisão de mudar o processo... (formal)",
         tags: ["formal-register"],
       },
+      {
+        slug: "pt-b2-06-decisao-caedere",
+        cardType: "etymology",
+        prompt: "O que 'decisão' tem a ver, literalmente, com tesoura?",
+        shortAnswer: "Vem do lat. *dēcīsiō* (← *dē-* 'para fora' + *caedere* 'cortar') — tomar uma decisão é, etimologicamente, 'cortar fora' as outras opções.",
+        answer: `*caedere* 'cortar, abater' é raiz de uma família enorme: *incisão, precisão, concisão, tesoura* (via *cīsōria*)... e *decisão* — 'o corte que se faz' entre alternativas. A imagem é muito vívida: decidir é cortar fora tudo o que não foi escolhido.
+
+Em inglês, *decide, precise, concise, incision* vêm exatamente da mesma raiz — a metáfora do corte para 'resolver' algo é compartilhada por praticamente todas as línguas românicas e o inglês, via o mesmo latim.`,
+        etymologyBridge: { root: "lat. dēcīsiō (← dē- + caedere 'cortar')", en: "decide, precise, concise, incision" },
+        say: "decisão, decidir, preciso.",
+        tags: ["formal-register", "etymology"],
+      },
+      {
+        slug: "pt-b2-06-office-register-dialogue",
+        cardType: "dialogue",
+        prompt: "Como a mesma ideia muda de roupa entre uma reunião informal e um relatório?",
+        shortAnswer: "Na reunião: *Ah, vamos mudar isso aí.* No relatório: *Foi tomada a decisão de alterar o processo.*",
+        answer: `- *Ah, vamos mudar isso aí, bora.* — Falado, direto, sem nominalização.
+- *Foi tomada a decisão de alterar o processo mencionado.* — Escrito, formal, nominalizado.
+- Um brasileiro raramente fala a segunda frase em voz alta fora de um contexto muito formal — reconhecer esse registro ao ler/ouvir é mais importante do que usá-lo o tempo todo na fala.`,
+        say: "Vamos mudar isso aí, bora. (fala) / Foi tomada a decisão de alterar o processo. (texto)",
+        tags: ["naturalness", "spoken-register"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-B2-07
@@ -719,6 +862,29 @@ Se você pode adicionar «neste momento» sem mudar o sentido, provavelmente é 
         say: "A loja foi fechada pelo gerente.",
         tags: ["passive-voice"],
       },
+      {
+        slug: "pt-b2-07-participio-participium",
+        cardType: "etymology",
+        prompt: "Por que o particípio se chama assim — o que ele 'participa'?",
+        shortAnswer: "Do lat. *participium* (← *pars* 'parte' + *capere* 'tomar') — 'o que toma parte' tanto na natureza do verbo quanto na do adjetivo, daí o nome.",
+        answer: `*capere* 'tomar, pegar' é uma das raízes mais produtivas do latim: *capturar, receber, conceber, participar* — todas envolvem 'tomar' algo de alguma forma. *particípio* é 'aquilo que toma parte' (*pars* + *capere*) de duas categorias gramaticais ao mesmo tempo: comporta-se como verbo (tem voz, tempo) e como adjetivo (concorda em gênero/número).
+
+É um nome tecnicamente muito preciso: *fechada* em *A loja foi fechada* participa da ação de fechar (sentido verbal) e também descreve o estado da loja (sentido adjetival) — exatamente a dupla natureza que o nome descreve.`,
+        etymologyBridge: { root: "lat. participium (← pars + capere 'tomar')", en: "participate, participle, capture, receive" },
+        say: "particípio, participar, capturar.",
+        tags: ["passive-voice", "etymology"],
+      },
+      {
+        slug: "pt-b2-07-casual-state-dialogue",
+        cardType: "dialogue",
+        prompt: "Como soa mais natural falar que a loja está fechada há um tempo, sem usar passiva formal?",
+        shortAnswer: "*A loja tá fechada já faz tempo — acho que nem vai abrir de novo.*",
+        answer: `- *A loja tá fechada já faz tempo.* — Estado atual, dito de forma simples (estar + particípio, sem mencionar quem fechou).
+- *Acho que nem vai abrir de novo.* — Acho que não vai reabrir.
+- Só numa notícia ou relatório alguém diria *A loja foi fechada após reclamações dos clientes* — na fala cotidiana, o estado basta.`,
+        say: "A loja tá fechada já faz tempo. Acho que nem vai abrir de novo.",
+        tags: ["naturalness", "spoken-register"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-B2-08
@@ -816,6 +982,30 @@ Se você pode adicionar «neste momento» sem mudar o sentido, provavelmente é 
         say: "Fiquei feliz. Me tornei mais confiante. Virei fã do time.",
         tags: ["change-verbs"],
       },
+      {
+        slug: "pt-b2-08-virar-veer",
+        cardType: "etymology",
+        prompt: "'Virar' tem um parente surpreendente em inglês — qual, e por que a origem é incerta?",
+        shortAnswer: "Provavelmente o mesmo radical do inglês *veer* 'mudar de direção', que o inglês pegou emprestado do francês *virer* — ambos de origem disputada, talvez ligada ao lat. *gȳrāre* 'girar em círculo'.",
+        answer: `A etimologia de *virar* não é totalmente certa — os dicionários etimológicos marcam como *provável* uma origem no lat. vulgar *\\*vīrāre*, possivelmente relacionado a *gȳrāre* 'girar' (um empréstimo do grego *gûros* 'círculo' no próprio latim).
+
+O curioso é que o francês *virer* 'virar, dar a volta' entrou no inglês náutico como *veer* — então 'virar' e *veer* quase certamente compartilham ancestral, só que chegaram ao inglês por um caminho diferente do latim direto. É um dos poucos casos deste curso em que a origem exata fica marcada como incerta, não inventada.`,
+        etymologyBridge: { root: "lat. vulg. *vīrāre (possivelmente ← gȳrāre 'girar', origem disputada)", en: "veer (via francês virer)" },
+        say: "virar, veer (en).",
+        tags: ["change-verbs", "etymology"],
+      },
+      {
+        slug: "pt-b2-08-becoming-dialogue",
+        cardType: "dialogue",
+        prompt: "Como contar casualmente que uma pessoa mudou com o tempo?",
+        shortAnswer: "*Ele virou outra pessoa depois que mudou de cidade, viu?*",
+        answer: `- *Ele virou outra pessoa depois que mudou de cidade.* — Mudança informal e notável.
+- *Com o tempo, ela ficou mais tranquila.* — Mudança gradual e suave.
+- *Acabou se tornando referência na área.* — Mudança formal, processo reconhecido.
+- Escolher entre ficar/tornar-se/virar aqui é mais sobre o tom da história do que sobre regra gramatical fixa.`,
+        say: "Ele virou outra pessoa. Com o tempo, ela ficou mais tranquila.",
+        tags: ["naturalness", "idioms"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-B2-09
@@ -912,6 +1102,29 @@ Usar o gerúndio em excesso, especialmente de forma repetitiva ou ambígua, pode
         answer: "Em registros formais e técnicos, essa preferência por claridade é particularmente importante.",
         say: "Porque trabalhou duro, ela conseguiu o cargo.",
         tags: ["gerund"],
+      },
+      {
+        slug: "pt-b2-09-compacto-pangere",
+        cardType: "etymology",
+        prompt: "O que 'compactação' tem a ver com a palavra 'pacto'?",
+        shortAnswer: "A mesma raiz: lat. *pangere* 'fixar, cravar' deu *pactum* 'acordo fixado' (→ pacto) e *compactus* 'bem fixado junto' (→ compacto, compactação).",
+        answer: `*pangere* 'fixar, cravar firmemente' é a raiz por trás de duas famílias que não parecem relacionadas à primeira vista: *pactum* 'o que foi fixado/acordado' (→ pacto, pactuar) e *compactus* 'fixado junto, apertado' (→ compacto, compactar).
+
+Um pacto é, etimologicamente, algo 'cravado firmemente' entre as partes — a mesma imagem física de fixação que está por trás de 'comprimir informação' num texto compacto.`,
+        etymologyBridge: { root: "lat. pangere 'fixar, cravar' (→ pactum, compactus)", en: "pact, compact, impact (via pangere)" },
+        say: "compacto, pacto, impacto.",
+        tags: ["gerund", "etymology"],
+      },
+      {
+        slug: "pt-b2-09-short-sentences-dialogue",
+        cardType: "dialogue",
+        prompt: "Por que encadear vários gerúndios soa artificial na fala, mesmo sendo gramatical?",
+        shortAnswer: "Porque a fala espontânea prefere frases curtas e encadeadas com 'e', 'aí', 'então' — não cadeias de gerúndio, que soam mais a texto escrito/traduzido.",
+        answer: `- *Ela trabalhou duro. Por isso, conseguiu o cargo.* — Duas frases curtas, soam naturais faladas.
+- *Trabalhando duro, conseguindo apoio da equipe, superando os obstáculos, ela conseguiu o cargo.* — Tecnicamente correto, mas ninguém fala assim — soa a tradução malfeita de inglês.
+- Preferir frases curtas e conectivos simples (*aí, então, por isso*) é a marca de uma fala natural, não de pobreza gramatical.`,
+        say: "Ela trabalhou duro. Por isso, conseguiu o cargo.",
+        tags: ["naturalness", "spoken-register"],
       },
     ],
   },
@@ -1021,6 +1234,30 @@ Usar o gerúndio em excesso, especialmente de forma repetitiva ou ambígua, pode
         say: "Pode usar, desde que devolva até às 18h. / Desde que chegou, está feliz.",
         tags: ["discourse-markers", "false-friend"],
       },
+      {
+        slug: "pt-b2-10-desde-de-ex-de",
+        cardType: "etymology",
+        prompt: "Por que 'desde' parece ter o prefixo 'de' duas vezes?",
+        shortAnswer: "Porque tem mesmo: vem do lat. vulgar *de ex de*, uma reduplicação enfática de 'de' que reforçava a ideia de ponto de partida — daí os dois sentidos (temporal e condicional) partirem da mesma imagem de 'origem'.",
+        answer: `*de* 'de, desde' sozinho já marcava origem em latim clássico, mas o latim vulgar tardio reforçou a expressão duplicando-a com *ex* no meio: *de ex de* → *desde*. É um padrão comum em preposições que precisam ficar mais 'pesadas' para continuar sendo sentidas como enfáticas (o mesmo aconteceu com *aquele*, do ensaio anterior sobre *eccu+ille*).
+
+O duplo sentido do português moderno (temporal: 'desde que cheguei' / condicional: 'desde que você devolva') nasce da mesma ideia única de 'ponto de partida' — um marca o início no tempo, o outro marca a condição como 'ponto de partida' lógico para o resto da frase.`,
+        etymologyBridge: { root: "lat. vulg. de ex de (reduplicação enfática de 'de')", es_pt: "ES desde ↔ PT desde (mesma origem)" },
+        say: "desde, desde que.",
+        tags: ["discourse-markers", "etymology"],
+      },
+      {
+        slug: "pt-b2-10-clarify-which-sense-dialogue",
+        cardType: "dialogue",
+        prompt: "Como pedir esclarecimento se não ficou claro qual dos dois sentidos de 'desde que' foi usado?",
+        shortAnswer: "*Desde que, tipo, a partir de quando, ou desde que, tipo, contanto que?*",
+        answer: `- *Desde que, tipo, a partir de quando?* — Perguntando sobre o sentido temporal.
+- *Ou desde que, tipo, contanto que?* — Perguntando sobre o sentido condicional.
+- *Ah, entendi, é condição então.* — Confirmando o entendimento.
+- Essa ambiguidade existe até para nativos em frases fora de contexto — pedir para repetir com outras palavras é normal, não falta de domínio do idioma.`,
+        say: "Desde que, tipo, a partir de quando ou contanto que?",
+        tags: ["naturalness", "survival"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-B2-11
@@ -1121,6 +1358,30 @@ Essas expressões são informais e frequentes na fala cotidiana — não use em 
         answer: "A imagem evoca algo apertando, limitando as opções da pessoa.",
         say: "Com esse prazo, estou com a corda no pescoço.",
         tags: ["idioms"],
+      },
+      {
+        slug: "pt-b2-11-olhos-da-cara-vs-arm-leg",
+        cardType: "etymology",
+        prompt: "'Custar os olhos da cara' e o inglês 'cost an arm and a leg' usam partes do corpo diferentes — são a mesma origem?",
+        shortAnswer: "Não, são invenções independentes: cada língua escolheu sua própria parte do corpo 'insubstituível' para expressar o mesmo exagero sobre preço alto.",
+        answer: `A lógica das duas expressões é idêntica — algo tão caro que custaria uma parte do corpo impossível de recuperar — mas não há empréstimo entre elas. O português escolheu os olhos (algo precioso e único), o inglês escolheu braço e perna.
+
+Isso é typical de idiomas hiperbólicos: a metáfora-base ('preço absurdo = parte do corpo') é comum, quase universal entre línguas, mas os detalhes específicos (qual parte, quantas) nascem de forma independente em cada cultura. Vale lembrar isso antes de tentar traduzir qualquer idiom ao pé da letra entre português e inglês.`,
+        etymologyBridge: { root: "metáfora hiperbólica independente (sem empréstimo direto)", en: "cost an arm and a leg (mesma lógica, partes diferentes)" },
+        say: "custar os olhos da cara.",
+        tags: ["idioms", "etymology"],
+      },
+      {
+        slug: "pt-b2-11-chaining-idioms-dialogue",
+        cardType: "dialogue",
+        prompt: "Como soa uma reclamação cheia de expressões idiomáticas encadeadas, do jeito que um brasileiro realmente fala?",
+        shortAnswer: "*Esse aluguel tá custando os olhos da cara, e ainda por cima eu tô com a corda no pescoço esse mês.*",
+        answer: `- *Esse aluguel tá custando os olhos da cara.* — Esse aluguel está caríssimo.
+- *E ainda por cima eu tô com a corda no pescoço esse mês.* — E além disso estou sob grande pressão financeira este mês.
+- *Vou ter que pagar o pato de novo.* — Vou ter que arcar com as consequências de novo.
+- Encadear duas ou três dessas expressões numa fala só é exatamente o que soa natural — não precisa escolher só uma por frase.`,
+        say: "Esse aluguel tá custando os olhos da cara, e eu tô com a corda no pescoço.",
+        tags: ["naturalness", "idioms"],
       },
     ],
   },
@@ -1226,6 +1487,30 @@ No ambiente de trabalho brasileiro, **você** é geralmente apropriado entre col
         say: "Fico à disposição para esclarecimentos.",
         tags: ["formal-register"],
       },
+      {
+        slug: "pt-b2-12-disposicao-ponere",
+        cardType: "etymology",
+        prompt: "Qual é a raiz por trás de 'à disposição', e que outras palavras ela gerou?",
+        shortAnswer: "Lat. *dispositio* (← *dis-* 'separadamente' + *ponere* 'colocar') — 'colocar as coisas em ordem/separadamente', daí também *dispor, disponível, dispositivo*.",
+        answer: `*ponere* 'colocar, pôr' é uma das raízes mais produtivas do vocabulário europeu: *posição, compor, propor, exposição, oponente* — todas envolvem 'colocar' de algum jeito. *disposição* é 'o colocar separadamente/em ordem', que evoluiu para 'estado de estar pronto/disponível para algo'.
+
+*fico à disposição* é, literalmente, 'fico no estado de estar colocado [pronto] para uso' — uma fórmula de cortesia que soa automática hoje, mas carrega uma imagem bem concreta por trás.`,
+        etymologyBridge: { root: "lat. dispositio (← dis- + ponere 'colocar')", en: "disposition, dispose, disposable, position" },
+        say: "disposição, dispor, propor.",
+        tags: ["formal-register", "etymology"],
+      },
+      {
+        slug: "pt-b2-12-spoken-availability-dialogue",
+        cardType: "dialogue",
+        prompt: "Como dizer 'estou disponível para ajudar' de forma casual, sem a fórmula de e-mail?",
+        shortAnswer: "*Qualquer coisa, é só chamar que eu tô por aqui.*",
+        answer: `- *Qualquer coisa, é só chamar que eu tô por aqui.* — Se precisar, é só chamar.
+- *Pode contar comigo, viu?* — Pode contar comigo.
+- *Tô de boa pra ajudar no que precisar.* — Estou tranquilo/disponível para ajudar no que for preciso.
+- A fórmula escrita *fico à disposição* nunca soa assim em voz alta — cada registro tem sua própria forma de dizer a mesma coisa.`,
+        say: "Qualquer coisa, é só chamar que eu tô por aqui.",
+        tags: ["naturalness", "spoken-register"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-B2-13
@@ -1328,6 +1613,30 @@ Alguns termos técnicos emprestados do inglês podem ser usados de forma diferen
         answer: "A semelhança sonora com «attend» em inglês pode causar confusão de sentido.",
         say: "O suporte técnico atende os clientes 24 horas.",
         tags: ["false-friends"],
+      },
+      {
+        slug: "pt-b2-13-atender-attend-split",
+        cardType: "etymology",
+        prompt: "Se 'atender' e 'attend' vêm da mesma palavra latina, por que significam coisas tão diferentes hoje?",
+        shortAnswer: "Ambos de lat. *attendere* (← *ad-* 'em direção a' + *tendere* 'esticar, estender') 'dirigir a atenção para' — o português manteve o sentido de 'atender a um pedido/pessoa', o inglês foi para 'estar presente'.",
+        answer: `*tendere* 'esticar' (EN *tend, tension, extend*) com o prefixo *ad-* deu *attendere* 'esticar [a mente] em direção a algo' = 'prestar atenção'. Dessa ideia-base, 'atender' seguiu o caminho de 'responder/servir a quem pede atenção' (atender o telefone, o cliente), enquanto *attend* seguiu para 'estar fisicamente presente, prestando atenção a um evento'.
+
+Nenhum dos dois é mais 'correto' — são dois desenvolvimentos legítimos da mesma raiz de atenção, só que cada língua fixou um ângulo diferente do mesmo conceito original.`,
+        etymologyBridge: { root: "lat. attendere (← ad- + tendere 'esticar')", en: "attend, attention, tendency (sentido divergente)" },
+        say: "atender, attend (en), atenção.",
+        tags: ["false-friends", "etymology"],
+      },
+      {
+        slug: "pt-b2-13-deletar-excluir-dialogue",
+        cardType: "dialogue",
+        prompt: "Quando usar 'deletar' e quando usar 'excluir' numa conversa de trabalho sobre tecnologia?",
+        shortAnswer: "*Deletar* é informal e falado; *excluir* é o termo neutro/formal que também aparece na interface dos próprios aplicativos.",
+        answer: `- *Pera, deixa eu deletar esse arquivo aqui.* — Falado, informal, entre colegas.
+- *O usuário solicitou a exclusão da conta.* — Escrito, formal, num relatório ou ticket.
+- *Apertou o botão errado e excluiu tudo.* — Neutro, tanto falado quanto escrito.
+- Os dois são aceitos e entendidos sem problema — a escolha é puramente sobre registro, não sobre estar certo ou errado.`,
+        say: "Deixa eu deletar esse arquivo. / O usuário solicitou a exclusão da conta.",
+        tags: ["naturalness", "spoken-register"],
       },
     ],
   },
@@ -1432,6 +1741,30 @@ Procure frases com verbos de opinião (*acredito que, defendo que, é fundamenta
         say: "Em suma, a leitura diária é um hábito valioso.",
         tags: ["reading"],
       },
+      {
+        slug: "pt-b2-14-suma-summa",
+        cardType: "etymology",
+        prompt: "'Em suma' e a palavra inglesa 'sum' têm a mesma raiz — o que ela originalmente significava?",
+        shortAnswer: "Lat. *summa* 'o ponto mais alto, o total' (← *summus* 'mais alto'), de onde vêm tanto 'soma/resumo' quanto o inglês *sum, summary, consummate*.",
+        answer: `*summus* 'o mais alto' (superlativo irregular de *superus*) deu *summa*, originalmente 'o topo de uma pilha' e depois, por extensão, 'o total de algo somado' (como quando se soma uma coluna de números de baixo para cima, terminando no topo).
+
+*em suma* carrega essa imagem: não é apenas 'resumindo', mas 'chegando ao ponto mais alto/total do que foi dito' — a mesma lógica de *summary* em inglês, que também significa 'levar ao topo, condensar o essencial'.`,
+        etymologyBridge: { root: "lat. summa (← summus 'o mais alto')", en: "sum, summary, consummate" },
+        say: "em suma, soma, resumo.",
+        tags: ["reading", "etymology"],
+      },
+      {
+        slug: "pt-b2-14-spoken-summary-dialogue",
+        cardType: "dialogue",
+        prompt: "Como fechar uma ideia numa conversa sem soar como um texto de opinião escrito?",
+        shortAnswer: "*Resumindo... / No fim das contas, acho que vale a pena.*",
+        answer: `- *Resumindo...* — Equivalente falado de 'em suma'.
+- *No fim das contas, acho que vale a pena.* — No final, acho que vale a pena.
+- *Enfim, é isso.* — Enfim, é isso (fecha o raciocínio de forma leve).
+- *em suma* é típico de texto escrito argumentativo; na fala, qualquer um desses soa muito mais natural.`,
+        say: "Resumindo... no fim das contas, acho que vale a pena.",
+        tags: ["naturalness", "spoken-register"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-B2-15
@@ -1529,6 +1862,31 @@ Diferentes falantes brasileiros têm sotaques regionais distintos (carioca, paul
         answer: "Prestar atenção a esses marcadores ajuda a seguir o fio da conversa mesmo em fala rápida.",
         say: "Então, por exemplo, o que aconteceu foi...",
         tags: ["listening"],
+      },
+      {
+        slug: "pt-b2-15-entrevista-interview-parallel",
+        cardType: "etymology",
+        prompt: "'Entrevista' e 'interview' têm a mesma estrutura em dois idiomas diferentes — por que são quase o mesmo?",
+        shortAnswer: "Ambas de lat. *inter-* 'entre' + *vidēre* 'ver': 'ver-se mutuamente'. O inglês pegou essa mesma construção pronta emprestada do francês *entrevue*.",
+        answer: `*inter* 'entre' + *vidēre* 'ver' formaram, já em francês antigo, *s'entrevoir* 'ver-se um ao outro' → substantivo *entrevue* 'encontro mútuo'. O português formou *entrevista* pela mesma lógica diretamente do latim/romance.
+
+O inglês, em vez de traduzir a ideia com material germânico, simplesmente importou a palavra francesa inteira e a adaptou: *entrevue* → *interview*. Por isso as duas palavras, em línguas de famílias diferentes, têm uma estrutura interna idêntica — não é coincidência, é o mesmo conceito viajando por rotas diferentes até cada idioma.`,
+        etymologyBridge: { root: "lat. inter- + vidēre 'ver' (via fr. entrevue)", en: "interview (empréstimo direto do francês)" },
+        say: "entrevista, interview (en), entrever.",
+        tags: ["listening", "etymology"],
+      },
+      {
+        slug: "pt-b2-15-active-listening-dialogue",
+        cardType: "dialogue",
+        prompt: "Como mostrar que está acompanhando de perto o que alguém está contando?",
+        shortAnswer: "*Nossa, sério? Conta mais! E aí, o que você fez?*",
+        answer: `- *Nossa, sério?* — Marcador de surpresa/interesse, muito frequente.
+- *Conta mais!* — Convite para continuar a história.
+- *E aí, o que você fez?* — Pergunta de acompanhamento direta.
+- *Imagina só.* — Expressão de empatia/imaginação do que foi descrito.
+- Esses marcadores de escuta ativa são o que diferencia uma conversa viva de um monólogo — vale praticar reconhecê-los em podcasts e usá-los ao falar.`,
+        say: "Nossa, sério? Conta mais! Imagina só.",
+        tags: ["naturalness", "idioms"],
       },
     ],
   },
@@ -1630,6 +1988,30 @@ Seja direto, mas cordial: comece com o objetivo do e-mail no primeiro ou segundo
         answer: "Esse equilíbrio é o que diferencia um e-mail profissional eficaz de um texto confuso ou rude.",
         say: "Gostaria de propor uma reunião para discutirmos o projeto.",
         tags: ["business-portuguese"],
+      },
+      {
+        slug: "pt-b2-16-negocio-nec-otium",
+        cardType: "etymology",
+        prompt: "Por que 'negócio' significa literalmente o oposto de descanso?",
+        shortAnswer: "Lat. *negōtium* = *nec* 'não' + *ōtium* 'lazer, descanso' — 'negócio' é, etimologicamente, 'a não-folga', exatamente como o inglês *business* vem de 'busy-ness' (estado de estar ocupado).",
+        answer: `*ōtium* 'lazer, tempo livre contemplativo' era muito valorizado na cultura romana culta — e *negōtium* 'não-lazer' designava tudo que tirava a pessoa desse estado ideal: trabalho, assuntos práticos, negócios.
+
+É uma coincidência estrutural bonita: o latim definiu 'negócio' pela negação do descanso, e o inglês, séculos depois e de forma totalmente independente, fez exatamente a mesma coisa com *business* (← *busy* + *-ness*, 'estado de ocupação'). Duas línguas, duas épocas, a mesma lógica de definir trabalho como 'ausência de descanso'.`,
+        etymologyBridge: { root: "lat. negōtium (← nec + ōtium 'lazer')", en: "business (← busy + -ness, mesma lógica independente)" },
+        say: "negócio, negociar, ócio.",
+        tags: ["business-portuguese", "etymology"],
+      },
+      {
+        slug: "pt-b2-16-pushback-dialogue",
+        cardType: "dialogue",
+        prompt: "Como discordar educadamente numa negociação, sem soar nem passivo nem agressivo?",
+        shortAnswer: "*Entendo seu ponto, mas será que dá pra gente rever esse prazo?*",
+        answer: `- *Entendo seu ponto, mas será que dá pra gente rever esse prazo?* — Reconhece o outro lado antes de pedir ajuste.
+- *Faz sentido, só que na prática fica meio apertado pra nós.* — Valida e explica a limitação de forma concreta.
+- *Será que não dá pra encontrar um meio-termo aqui?* — Propõe negociação sem confronto direto.
+- *Vamos pensar juntos numa saída.* — Convida colaboração em vez de impor uma posição.`,
+        say: "Entendo seu ponto, mas será que dá pra gente rever esse prazo?",
+        tags: ["naturalness", "business-portuguese"],
       },
     ],
   },

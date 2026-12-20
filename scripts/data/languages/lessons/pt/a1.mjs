@@ -124,6 +124,32 @@ export const a1 = [
         say: "chave, chegar, chá.",
         tags: ["sounds", "false-friend"],
       },
+      {
+        slug: "pt-a1-01-ao-nasal-origin",
+        cardType: "etymology",
+        prompt: "Почему испанское «pan» и «mano» не носовые, а их португальские аналоги — да?",
+        shortAnswer: "Лат. *panem*, *manum* теряли интервокальное -n- в галисийско-португальском, и гласная перед ним стала носовой: *pão*, *mão*. Испанский просто сохранил -n-.",
+        answer: `Это системный звуковой закон, а не случайность: там, где классическая латынь ставила -n- между гласными (*pānem* «хлеб» вин. п., *mānum* «рука» вин. п.), западно-иберийский романский (предок португальского) со временем это -n- утратил, но «оставил след» — назализовал предыдущую гласную. Испанский и большинство других романских языков -n- сохранили: *pan, mano*.
+
+Поэтому пары вроде ES *pan* / PT *pão*, ES *mano* / PT *mão*, ES *lana* / PT *lã* (шерсть) — это не разные слова, а одно и то же латинское слово, прошедшее разными путями.`,
+        etymologyBridge: { root: "лат. pānem, mānum (вин. п.)", ru: "нет прямого родства", en: "—", es_pt: "ES pan/mano (сохранили -n-) vs. PT pão/mão (назализация)", phoneticRule: "интервокальное -n- выпало, назализовав предыдущую гласную" },
+        say: "pão, mão, lã.",
+        tags: ["sounds", "etymology"],
+      },
+      {
+        slug: "pt-a1-01-greeting-dialogue",
+        cardType: "dialogue",
+        prompt: "Как поздороваться и представиться новому знакомому в Бразилии?",
+        shortAnswer: "*Oi! Tudo bem? Meu nome é... / Como você se chama?*",
+        answer: `*Oi!* — неформальное «привет» (более частое в быту, чем *Olá*). *Tudo bem?* — «как дела?», буквально «всё хорошо?», обычный способ начать разговор.
+
+- *Oi, tudo bem?* — Привет, как дела?
+- *Tudo bem, e você?* — Хорошо, а у тебя?
+- *Meu nome é Ana. Como você se chama?* — Меня зовут Анна. Как тебя зовут?
+- *Prazer!* — Приятно познакомиться!`,
+        say: "Oi, tudo bem? Meu nome é Ana. Como você se chama? Prazer!",
+        tags: ["greetings", "survival"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-A1-02
@@ -236,6 +262,30 @@ export const a1 = [
         answer: "В Бразилии você — основная форма неформального «ты/вы» в речи, но грамматически спрягается как третье лицо, в отличие от исторического tu.",
         say: "Você é brasileiro? Você está bem?",
         tags: ["ser-estar-ficar"],
+      },
+      {
+        slug: "pt-a1-02-ficar-fixar",
+        cardType: "etymology",
+        prompt: "Откуда взялся глагол «ficar», которого нет в испанском как отдельного слова?",
+        shortAnswer: "Из народнолатинского *figicāre*, производного от лат. *fīgere* «вбивать, закреплять» — того же корня, что EN *fix*, FR *ficher*, ES *fijar*.",
+        answer: `*fīgere* «вонзать, закреплять» дало целую семью слов во многих языках: EN *fix, affix, fixed*; FR *ficher, fiche*; ES *fijar, fijo* «закреплённый, постоянный».
+
+В португальском народнолатинское расширение *figicāre* стянулось в *ficar* и расширило значение от «быть закреплённым» до «оставаться, становиться, находиться» — трёх смыслов, которые в испанском распределены между *quedarse*, *hacerse/ponerse* и *estar*. Это и объясняет, почему у ficar нет одного прямого испанского аналога.`,
+        etymologyBridge: { root: "лат. fīgere «закреплять» → нар.-лат. *figicāre", en: "fix, affix, fixed", es_pt: "ES fijar/fijo ↔ PT ficar (разошлись по значению)" },
+        say: "ficar, fixo, fixar.",
+        tags: ["ser-estar-ficar", "etymology"],
+      },
+      {
+        slug: "pt-a1-02-asking-about-dialogue",
+        cardType: "dialogue",
+        prompt: "Как спросить нового коллегу, откуда он и чем занимается?",
+        shortAnswer: "*De onde você é? O que você faz?*",
+        answer: `- *De onde você é?* — Откуда ты?
+- *Sou de São Paulo. E você?* — Я из Сан-Паулу. А ты?
+- *O que você faz?* — Чем ты занимаешься?
+- *Sou engenheiro. Trabalho numa empresa de tecnologia.* — Я инженер. Работаю в технологической компании.`,
+        say: "De onde você é? O que você faz? Sou engenheiro.",
+        tags: ["survival", "introductions"],
       },
     ],
   },
@@ -365,6 +415,34 @@ export const a1 = [
         say: "o homem, os homens.",
         tags: ["plural"],
       },
+      {
+        slug: "pt-a1-03-three-plurals-origin",
+        cardType: "etymology",
+        prompt: "Почему у слов на -ão три разных множественных числа — это случайность?",
+        shortAnswer: "Нет: каждый тип восходит к своему латинскому окончанию, которое латынь различала, а народная латынь слила все три в одно -ão.",
+        answer: `Три латинских окончания дали в португальском одно и то же -ão, но «разошлись» обратно во множественном числе:
+
+- **-ānus/-ānum** (ед.ч. uже с -ão) → **-ãos**: *mão* < лат. *manum* «рука» (вин.п.), *irmão* < *germanum* «родственник».
+- **-iōnem** → **-ões**: *estação* < лат. *statiōnem* «стояние, остановка» (тот же корень, что EN *station*, ES *estación*).
+- **-āne/-ōne(m)** → **-ães**: *pão* < *pānem* «хлеб» (вин.п.), *cão* < *canem* «собака» (вин.п., EN *canine*, ES *can*).
+
+Падение интервокального -n- в каждом случае назализовало гласную по-разному, в зависимости от того, какая гласная стояла перед -n- — отсюда и разные формы множественного числа у, казалось бы, одинаково выглядящих слов на -ão.`,
+        etymologyBridge: { root: "лат. -ānum / -iōnem / -ānem, -ōnem", en: "station (← statiōnem), canine (← canem)", es_pt: "ES estación/can/mano ↔ PT estação/cão/mão" },
+        say: "mão, irmão. estação. pão, cão.",
+        tags: ["plural", "etymology"],
+      },
+      {
+        slug: "pt-a1-03-bakery-dialogue",
+        cardType: "dialogue",
+        prompt: "Как попросить хлеб и спросить цену в булочной?",
+        shortAnswer: "*Quero dois pães, por favor. Quanto custa?*",
+        answer: `- *Quero dois pães, por favor.* — Хочу два хлеба, пожалуйста.
+- *Mais alguma coisa?* — Что-то ещё?
+- *Só isso, obrigado/a.* — Только это, спасибо.
+- *Quanto custa? / Quanto é?* — Сколько стоит?`,
+        say: "Quero dois pães, por favor. Quanto custa?",
+        tags: ["survival", "shopping"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-A1-04
@@ -485,6 +563,30 @@ export const a1 = [
         say: "Vou ao escritório. Vamos trabalhar.",
         tags: ["verbs"],
       },
+      {
+        slug: "pt-a1-04-ter-vs-haver",
+        cardType: "etymology",
+        prompt: "Почему «иметь» по-португальски — ter, а не что-то похожее на английское have?",
+        shortAnswer: "*ter* < лат. *tenēre* «держать» (EN *tenant, contain*); исторический глагол «иметь», *haver* < лат. *habēre* (EN *have*), в быту почти вытеснен и остался только во вспомогательных конструкциях.",
+        answer: `И в испанском, и в португальском на бытовом уровне победил не прямой потомок *habēre* (ES/PT *haber/haver*, родственный EN *have*, FR *avoir*), а глагол «держать» — *tenēre*, который постепенно взял на себя значение «иметь»: ES *tener*, PT *ter*.
+
+*haver/haber* не исчез: в португальском он остался во вспомогательных формах (*há* «есть, имеется») и в сложных временах старого стиля, а в испанском — как основной вспомогательный глагол (*he hablado*). Это редкий случай, когда два очень близких языка разошлись в том, какое латинское слово выбрать на главную роль.`,
+        etymologyBridge: { root: "лат. tenēre «держать» ↔ habēre «иметь»", en: "tenant, contain (← tenēre); have (← habēre)", es_pt: "ES tener / PT ter (оба от tenēre, вытеснили haber/haver)" },
+        say: "Tenho um carro. Há um problema.",
+        tags: ["verbs", "etymology"],
+      },
+      {
+        slug: "pt-a1-04-smalltalk-dialogue",
+        cardType: "dialogue",
+        prompt: "Как спросить коллегу о планах на выходные и ответить о своих?",
+        shortAnswer: "*O que você vai fazer no fim de semana? Vou trabalhar em casa.*",
+        answer: `- *O que você vai fazer no fim de semana?* — Что ты будешь делать на выходных?
+- *Vou fazer compras e depois vou descansar.* — Пойду за покупками, а потом отдохну.
+- *Tenho que trabalhar um pouco no sábado.* — Мне нужно немного поработать в субботу.
+- *E você, tem planos?* — А у тебя есть планы?`,
+        say: "O que você vai fazer no fim de semana? Tenho que trabalhar um pouco.",
+        tags: ["survival", "smalltalk"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-A1-05
@@ -591,6 +693,30 @@ export const a1 = [
         answer: "Поскольку você грамматически не отличается от ele/ela по форме глагола, опущенное подлежащее здесь особенно легко — контекст обычно сразу подсказывает, что обращаются к собеседнику.",
         say: "Fala português? Mora aqui?",
         tags: ["dialects"],
+      },
+      {
+        slug: "pt-a1-05-voce-vossa-merce",
+        cardType: "etymology",
+        prompt: "Почему «tu» спрягается по-своему, а «você» — как ele/ela?",
+        shortAnswer: "*tu* — прямой потомок лат. *tū* (то же индоевропейское местоимение, что русское «ты»); *você* выросло из обращения *vossa mercê* «ваша милость» и грамматически осталось формой третьего лица.",
+        answer: `*tu* унаследовано напрямую от латинского *tū* без изменения роли — это одно из древнейших слов языка, восходящее к общему индоевропейскому *tū/*tu (отсюда и русское «ты», и EN архаичное *thou*).
+
+*você* — куда более поздняя история: средневековая формула вежливости *vossa mercê* «ваша милость» (как испанское *vuestra merced* → *usted*) со временем стянулась в *vosmecê*, затем в *você*, но сохранила исходную грамматическую структуру — обращение к «милости» третьего лица, а не ко «ты» напрямую. Поэтому *você fala*, а не *você falas*: грамматика помнит, что когда-то это была не «ты», а «она» (milость).`,
+        etymologyBridge: { root: "лат. tū; ср.-век. vossa mercê «ваша милость»", ru: "ты (от того же и.-е. *tu)", es_pt: "ES usted ← vuestra merced (та же модель, что você)" },
+        say: "tu falas. você fala.",
+        tags: ["dialects", "etymology"],
+      },
+      {
+        slug: "pt-a1-05-formal-dialogue",
+        cardType: "dialogue",
+        prompt: "Как вежливо обратиться к незнакомому пожилому человеку на улице?",
+        shortAnswer: "*Com licença, o senhor sabe onde fica a estação?*",
+        answer: `- *Com licença...* — Простите... (чтобы привлечь внимание)
+- *O senhor sabe onde fica a estação?* — Вы не подскажете, где находится станция? (к мужчине)
+- *A senhora poderia me ajudar?* — Не могли бы вы мне помочь? (к женщине)
+- *Muito obrigado/a!* — Большое спасибо!`,
+        say: "Com licença, o senhor sabe onde fica a estação?",
+        tags: ["survival", "politeness"],
       },
     ],
   },
@@ -711,6 +837,30 @@ export const a1 = [
         answer: "*Você fala português?* работает без перестройки структуры, в отличие от английского *Do you speak Portuguese?*",
         say: "Você fala português? Fala português?",
         tags: ["questions"],
+      },
+      {
+        slug: "pt-a1-06-porque-origin",
+        cardType: "etymology",
+        prompt: "Откуда взялись четыре формы «почему/потому что» — por que, porque, por quê, porquê?",
+        shortAnswer: "Все четыре — из лат. *pro quid* «для чего», сросшегося по-разному: предлог *por* (< *pro*) + вопросительное *que/quê* (< *quid*), которое в одном случае осталось отдельным словом, в другом — стало существительным.",
+        answer: `Латинское *quid* «что» (вопросительное местоимение) и предлог *pro* «для, ради» (→ *por*) объединились в романских языках для образования «почему»: ES *por qué* / *porque*, FR *pourquoi* (*pour* + *quoi*), EN структурно похоже «wherefore» (*where* + *for*).
+
+В португальском написание разошлось на четыре формы по синтаксической роли — раздельно в вопросе (*por que*), слитно в ответе (*porque*), с ударением в конце фразы (*por quê*) и как существительное «причина» (*porquê*, с артиклем: *o porquê*) — но корень везде один и тот же.`,
+        etymologyBridge: { root: "лат. pro quid «для чего»", en: "wherefore (структурная параллель: where+for)", es_pt: "ES por qué/porque ↔ PT por que/porque (то же слияние)" },
+        say: "por que, porque, por quê, o porquê.",
+        tags: ["questions", "etymology"],
+      },
+      {
+        slug: "pt-a1-06-clarify-dialogue",
+        cardType: "dialogue",
+        prompt: "Как попросить собеседника повторить или говорить медленнее?",
+        shortAnswer: "*Desculpa, não entendi. Você pode repetir, por favor? Mais devagar, por favor.*",
+        answer: `- *Desculpa, não entendi.* — Извините, я не понял(а).
+- *Você pode repetir, por favor?* — Можете повторить, пожалуйста?
+- *Mais devagar, por favor.* — Помедленнее, пожалуйста.
+- *Como se diz isso em português?* — Как это сказать по-португальски?`,
+        say: "Desculpa, não entendi. Você pode repetir, por favor? Mais devagar.",
+        tags: ["survival", "exam"],
       },
     ],
   },

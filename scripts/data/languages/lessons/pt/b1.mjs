@@ -100,6 +100,30 @@ export const b1 = [
         say: "Visitei Paris no ano passado.",
         tags: ["present-perfect", "false-friend"],
       },
+      {
+        slug: "pt-b1-01-ultimamente-origin",
+        cardType: "etymology",
+        prompt: "Откуда слово «últimamente», и с чем оно связано в английском?",
+        shortAnswer: "От лат. *ultimus* «последний, крайний» — тот же корень, что EN *ultimate, ultimatum*.",
+        answer: `*ultimus* — превосходная степень от утраченного в романских языках корня, означавшая «самый дальний, последний». Отсюда *último* «последний» и наречие *últimamente* «в последнее время» (буквально «самым последним образом»).
+
+EN *ultimate* сохранило смысл «предельный, окончательный»; *ultimatum* — «последнее условие, после которого нет уступок». Любопытно, что слово, означающее «недавно, в последнее время», и слово, означающее «окончательно, навсегда», — близкие родственники: оба про «предел», только один про предел во времени назад, другой — про предел в принципе.`,
+        etymologyBridge: { root: "лат. ultimus «последний, крайний»", en: "ultimate, ultimatum", es_pt: "ES últimamente ↔ PT últimamente (идентично)" },
+        say: "últimamente, o último, o ultimato.",
+        tags: ["present-perfect", "etymology"],
+      },
+      {
+        slug: "pt-b1-01-busy-dialogue",
+        cardType: "dialogue",
+        prompt: "Как естественно сказать, что в последнее время был очень занят, не используя книжное «tenho trabalhado muito»?",
+        shortAnswer: "*Ando meio enrolado ultimamente, mal durmo direito.*",
+        answer: `- *Ando meio enrolado ultimamente.* — Хожу какой-то закрученный в последнее время (разговорное *andar* + прилагательное = «быть/чувствовать себя» в какой-то период, естественнее, чем *tenho estado*).
+- *Mal durmo direito.* — Почти нормально не сплю.
+- *Tá osso esses dias.* — Тяжело в эти дни (*tá osso* = «сложно, тяжко»).
+- *Mas vai passar, né?* — Но ведь пройдёт же.`,
+        say: "Ando meio enrolado ultimamente. Tá osso esses dias.",
+        tags: ["naturalness", "idioms"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-B1-02
@@ -195,6 +219,30 @@ export const b1 = [
         answer: "Это главная функция плюсквамперфекта — упорядочить два прошлых события по времени.",
         say: "Quando o filme começou, eu já tinha comprado a pipoca.",
         tags: ["pluperfect"],
+      },
+      {
+        slug: "pt-b1-02-ja-deja",
+        cardType: "etymology",
+        prompt: "Почему французское déjà звучит как усиленное «já»?",
+        shortAnswer: "Потому что буквально и есть «já» дважды: *dès* «с» + *jà* (старофранцузская форма того же лат. *iam*, что дало PT/ES já.",
+        answer: `Лат. *iam* «уже» почти не изменилось в ES/PT *ya/já*. Старофранцузский тоже имел форму *ja* от того же слова, но со временем усилил её предлогом *dès* «начиная с» — получилось *dès-jà* → *déjà*, буквально «начиная с уже».
+
+Это редкий случай, когда можно увидеть одно и то же латинское наречие в трёх языках на разных стадиях «эрозии и усиления»: голое *iam* → PT *já* → французское удвоенное усиление *déjà*.`,
+        etymologyBridge: { root: "лат. iam «уже»", es_pt: "ES ya ↔ PT já (идентично, без усиления)" },
+        say: "já, já tinha saído.",
+        tags: ["pluperfect", "etymology"],
+      },
+      {
+        slug: "pt-b1-02-boiando-dialogue",
+        cardType: "dialogue",
+        prompt: "Как естественно сказать, что ты растерялся, потому что что-то уже произошло без тебя?",
+        shortAnswer: "*Eu nem sabia que ele já tinha saído — fiquei boiando.*",
+        answer: `- *Eu nem sabia que ele já tinha saído.* — Я даже не знал, что он уже ушёл.
+- *Fiquei boiando.* — Я растерялся/выпал из контекста (буквально «остался плавать» — очень частая разговорная идиома).
+- *Cheguei e já tinha acabado tudo.* — Пришёл, а всё уже закончилось.
+- *Fica tranquilo, te explico depois.* — Не переживай, объясню потом.`,
+        say: "Eu nem sabia que ele já tinha saído. Fiquei boiando.",
+        tags: ["naturalness", "idioms"],
       },
     ],
   },
@@ -304,6 +352,30 @@ export const b1 = [
         say: "Espero que dê tudo certo.",
         tags: ["subjunctive"],
       },
+      {
+        slug: "pt-b1-03-subjuntivo-sub-iungere",
+        cardType: "etymology",
+        prompt: "Что буквально означает слово «subjuntivo»?",
+        shortAnswer: "«Подчинённое, присоединённое снизу» — лат. *sub-* «под» + *iungere* «соединять, запрягать» (тот же корень, что EN *join, conjunction, junction*).",
+        answer: `*iungere* «соединять» (от и.-е. *yeug-* «запрягать», родственно русскому «иго», англ. *yoke*) дало множество слов во многих языках: EN *join, junction, conjunction*; и сам термин *subjunctivus* — «то, что присоединяется снизу/подчинённо» к главной части фразы.
+
+Название точно описывает функцию: subjuntivo почти всегда появляется в придаточной части, подчинённой главному глаголу желания/эмоции/сомнения — грамматически и буквально «пристёгнутой» к нему.`,
+        etymologyBridge: { root: "лат. sub- + iungere «соединять»", en: "join, junction, conjunction", ru: "иго (тот же и.-е. корень *yeug-)" },
+        say: "subjuntivo, conjunção.",
+        tags: ["subjunctive", "etymology"],
+      },
+      {
+        slug: "pt-b1-03-invite-dialogue",
+        cardType: "dialogue",
+        prompt: "Как пригласить кого-то мягче, чем прямое «Quero que você venha»?",
+        shortAnswer: "*Seria ótimo se você pudesse vir — fica à vontade pra decidir.*",
+        answer: `- *Seria ótimo se você pudesse vir.* — Было бы здорово, если бы ты смог прийти (мягче, чем прямое желание).
+- *Fica à vontade pra decidir.* — Решай как тебе удобно.
+- *Sem compromisso, viu?* — Без обязательств, ладно?
+- *Se não rolar, sem problema.* — Если не получится, не страшно (*rolar* = «получаться, случаться», очень частый разговорный глагол).`,
+        say: "Seria ótimo se você pudesse vir. Se não rolar, sem problema.",
+        tags: ["naturalness", "idioms"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-B1-04
@@ -402,6 +474,30 @@ export const b1 = [
         answer: "nego que работает по той же логике, что duvido que и não é verdade que.",
         say: "Nego que tenha feito isso.",
         tags: ["subjunctive"],
+      },
+      {
+        slug: "pt-b1-04-duvidar-dubitare",
+        cardType: "etymology",
+        prompt: "Почему в английском doubt пишется с немой «b», а в португальском duvidar эту «b» слышно как «v»?",
+        shortAnswer: "Оба от лат. *dubitāre* «колебаться, сомневаться». Английское написание искусственно вернуло «b» в XVI веке для красоты, хотя она никогда не произносилась; португальское же честно отразило звуковой переход b→v между гласными.",
+        answer: `*dubitāre* дало старофранцузское *douter* (без b, как и произносится), заимствованное в английский как *doute*. В эпоху Возрождения учёные-пуристы вписали обратно букву «b», чтобы показать латинское происхождение — хотя никто её так и не стал произносить. Результат: EN *doubt* [daʊt], немая буква ради этимологической «красоты».
+
+Португальский пошёл честным фонетическим путём: интервокальное -b- в народной латыни озвончилось в -v- (регулярный звуковой закон), и получилось *duvidar* — «v» здесь реальная, услышанная, а не орфографический памятник.`,
+        etymologyBridge: { root: "лат. dubitāre «сомневаться»", en: "doubt, dubious, doubtful", es_pt: "ES dudar ↔ PT duvidar (PT сохранил -v- из -b-)" },
+        say: "duvidar, duvido.",
+        tags: ["subjunctive", "etymology"],
+      },
+      {
+        slug: "pt-b1-04-hedge-dialogue",
+        cardType: "dialogue",
+        prompt: "Как естественно выразить неуверенность, не звуча слишком формально («duvido que»)?",
+        shortAnswer: "*Sei lá, acho que não vai dar certo dessa vez.*",
+        answer: `- *Sei lá.* — Кто знает/без понятия (буквально «знаю там» — одна из самых частых разговорных фраз неуверенности).
+- *Acho que não vai dar certo dessa vez.* — Думаю, на этот раз не получится.
+- *Pode ser que sim, pode ser que não.* — Может быть да, может быть нет.
+- *Vai saber, né?* — Кто ж знает, да?`,
+        say: "Sei lá, acho que não vai dar certo. Vai saber, né?",
+        tags: ["naturalness", "idioms"],
       },
     ],
   },
@@ -504,6 +600,30 @@ export const b1 = [
         say: "Tenho medo que chova no fim de semana.",
         tags: ["subjunctive"],
       },
+      {
+        slug: "pt-b1-05-medo-meticulous",
+        cardType: "etymology",
+        prompt: "Что общего у «medo» (страх) с английским словом meticulous?",
+        shortAnswer: "Оба от лат. *metus* «страх»: *meticulosus* буквально «полный страха/боязливый» — отсюда EN *meticulous* «дотошный» (изначально «робкий, осторожный из страха ошибиться»).",
+        answer: `*metus* «страх» дало PT/ES *medo/miedo* напрямую. Но от него же латынь образовала прилагательное *meticulosus* «боязливый, робкий» — и именно в этом значении слово попало в английский как *meticulous*.
+
+Смысл сместился: из «робкий из страха ошибиться» в «чрезмерно аккуратный, дотошный» — то есть meticulous человек не боится в прямом смысле, но исторически это слово про страх совершить ошибку, который превратился в добродетель внимательности к деталям.`,
+        etymologyBridge: { root: "лат. metus «страх» → meticulosus", en: "meticulous (через значение «боязливый»)", es_pt: "ES miedo ↔ PT medo" },
+        say: "medo, meticuloso.",
+        tags: ["subjunctive", "etymology"],
+      },
+      {
+        slug: "pt-b1-05-good-news-dialogue",
+        cardType: "dialogue",
+        prompt: "Как естественно и живо отреагировать на хорошую новость друга?",
+        shortAnswer: "*Que bom! Fico super feliz por você, sério!*",
+        answer: `- *Que bom!* — Как здорово!
+- *Fico super feliz por você, sério!* — Я очень рад(а) за тебя, серьёзно! (*super* как разговорный усилитель перед прилагательным, очень частотно в Бразилии).
+- *Nossa, que notícia incrível!* — Ничего себе, какая невероятная новость!
+- *Tenho que comemorar isso com você!* — Надо это с тобой отметить!`,
+        say: "Que bom! Fico super feliz por você, sério!",
+        tags: ["naturalness", "idioms"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-B1-06
@@ -602,6 +722,30 @@ export const b1 = [
         answer: "Condicional и imperfeito do subjuntivo всегда идут парой в гипотетическом условии.",
         say: "Se eu tivesse dinheiro, eu viajaria.",
         tags: ["conditionals"],
+      },
+      {
+        slug: "pt-b1-06-se-si",
+        cardType: "etymology",
+        prompt: "Почему «se» (если) звучит почти одинаково в испанском, французском и португальском?",
+        shortAnswer: "Все три — прямые потомки лат. *sī* «если», одного из самых устойчивых, почти неизменных служебных слов в романских языках.",
+        answer: `Лат. *sī* «если» перешло практически без изменений: ES/PT/IT *si/se*, FR *si*. Это один из примеров того, насколько консервативны короткие, часто используемые служебные слова — они меняются гораздо медленнее полнозначных слов вроде существительных и глаголов, потому что их нужно узнавать мгновенно, без раздумий.
+
+Интересно, что английское *if* — совсем другого, германского происхождения, никак не связанного с латинским *sī* — языковая семья определяет не только грамматику, но и такие базовые слова.`,
+        etymologyBridge: { root: "лат. sī «если»", es_pt: "ES si ↔ PT se (идентичный источник)" },
+        say: "se eu tivesse, se eu pudesse.",
+        tags: ["conditionals", "etymology"],
+      },
+      {
+        slug: "pt-b1-06-regret-dialogue",
+        cardType: "dialogue",
+        prompt: "Как естественно выразить лёгкое сожаление о пропущенной возможности?",
+        shortAnswer: "*Se eu soubesse, não tinha ido. Mas pois é, já foi.*",
+        answer: `- *Se eu soubesse, não tinha ido.* — Если бы я знал, не пошёл бы (смешение condicional/plusquamperfeito — очень частое в разговорной речи вместо строгого *não teria ido*).
+- *Mas pois é, já foi.* — Но что уж, дело сделано (*pois é* — филлер смирения, невероятно частый).
+- *Fazer o quê, né?* — Что ж поделать, да?
+- *Da próxima eu penso melhor.* — В следующий раз подумаю получше.`,
+        say: "Se eu soubesse, não tinha ido. Mas pois é, já foi.",
+        tags: ["naturalness", "idioms"],
       },
     ],
   },
@@ -706,6 +850,30 @@ export const b1 = [
         say: "É melhor nós irmos juntos.",
         tags: ["personal-infinitive", "false-friend"],
       },
+      {
+        slug: "pt-b1-07-importante-importare",
+        cardType: "etymology",
+        prompt: "Что общего у importante с английским import?",
+        shortAnswer: "Оба от лат. *importāre* «вносить, приносить внутрь» (*in-* + *portāre* «нести») — значение сместилось от «ввозить товар» к «иметь вес/значение».",
+        answer: `*portāre* «нести» (EN *port, portable, transport*) с приставкой *in-* дало *importāre* «вносить, привозить извне» — отсюда и коммерческий смысл EN *import* (ввозить товары), и переносный смысл «иметь значение, нести вес»: то, что «ввозит» последствия в ситуацию, важно.
+
+PT *importante*, EN *important* — оба причастия того же глагола, просто разошлись по тому, какое из двух значений (буквальное «ввоз» или переносное «значимость») каждый язык сохранил как основное.`,
+        etymologyBridge: { root: "лат. importāre (in- + portāre «нести»)", en: "import, important, portable, transport", es_pt: "ES importante ↔ PT importante (идентично)" },
+        say: "importante, importar.",
+        tags: ["personal-infinitive", "etymology"],
+      },
+      {
+        slug: "pt-b1-07-advice-dialogue",
+        cardType: "dialogue",
+        prompt: "Как дать совет естественно, без книжного «é importante que vocês»?",
+        shortAnswer: "*Olha, o ideal é a gente conversar com calma antes de decidir.*",
+        answer: `- *Olha, o ideal é a gente conversar com calma antes de decidir.* — Слушай, идеально было бы спокойно поговорить перед решением.
+- *Acho melhor a gente não se precipitar.* — Думаю, лучше нам не торопиться.
+- *Vale a pena pensar com cuidado nisso.* — Стоит хорошенько это обдумать.
+- *No seu lugar, eu esperaria um pouco.* — На твоём месте я бы подождал(а) немного.`,
+        say: "O ideal é a gente conversar com calma. No seu lugar, eu esperaria.",
+        tags: ["naturalness", "idioms"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-B1-08
@@ -806,6 +974,29 @@ export const b1 = [
         say: "O relatório, o qual li ontem, é longo.",
         tags: ["relative-pronouns"],
       },
+      {
+        slug: "pt-b1-08-que-who-kwo",
+        cardType: "etymology",
+        prompt: "Есть ли родство между португальским «que/quem» и английским «who/what»?",
+        shortAnswer: "Да, далёкое: оба восходят к общему индоевропейскому вопросительному корню *kwo-/*kwi-, хотя латинская и германская ветви развили его совсем по-разному.",
+        answer: `И.-е. корень *kwo-/*kwi- (вопросительный/относительный) дал в латыни *quis/quid/qui* (откуда PT *que, quem, quem*), а в прагерманском — *hwaz/hwat* (откуда EN *who, what, which*, с характерным переходом k→h в германских языках, описанным законом Гримма).
+
+Это объясняет, почему вопросительные слова так похожи по роли, но совсем не похожи по звучанию: que/who, quem/what — не заимствования друг у друга, а параллельное развитие одного очень древнего общего предка на разных ветвях индоевропейской семьи.`,
+        etymologyBridge: { root: "и.-е. *kwo-/*kwi- (вопросительный корень)", en: "who, what, which (германская ветвь, закон Гримма: k→h)", es_pt: "ES que/quien ↔ PT que/quem" },
+        say: "que, quem, cujo.",
+        tags: ["relative-pronouns", "etymology"],
+      },
+      {
+        slug: "pt-b1-08-cujo-avoidance-dialogue",
+        cardType: "dialogue",
+        prompt: "Cujo звучит слишком литературно — как носители перестраивают фразу в живой речи, чтобы его избежать?",
+        shortAnswer: "Вместо «a pessoa cujo carro quebrou» скажут: «o carro dela quebrou, da pessoa que eu te falei».",
+        answer: `- *O carro dela quebrou, da pessoa que eu te falei.* — У неё машина сломалась, у той, про кого я тебе рассказывал.
+- *Lembra daquela pessoa? O carro dela quebrou.* — Помнишь того человека? У него машина сломалась.
+- В живой бразильской речи *cujo* почти не звучит — его заменяют притяжательным (*dela, dele*) и отдельной фразой, даже если это длиннее.`,
+        say: "Lembra daquela pessoa? O carro dela quebrou.",
+        tags: ["naturalness", "spoken-register"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-B1-09
@@ -905,6 +1096,29 @@ export const b1 = [
         say: "Os carros foram vendidos rapidamente.",
         tags: ["passive-voice"],
       },
+      {
+        slug: "pt-b1-09-vender-venum-dare",
+        cardType: "etymology",
+        prompt: "Из каких двух слов исторически состоит «vender»?",
+        shortAnswer: "Из лат. *vēnum dare* «давать на продажу» (*vēnum* «товар на продажу» + *dare* «давать»), стянувшихся в один глагол *vēndere*.",
+        answer: `*vēnum* (винительный падеж от несохранившегося существительного, означавшего «то, что продаётся») плюс *dare* «давать» — изначально это было словосочетание «давать [что-то] на продажу», которое со временем срослось в единый глагол ещё в классической латыни: *vēndere*.
+
+EN *vendor, vend, vending machine* — прямые заимствования того же латинского глагола, пришедшие через французский. Так что «продавец» и «торговый автомат» по-английски и «vender» по-португальски исторически одно и то же слово, просто взятое на разных этапах его жизни.`,
+        etymologyBridge: { root: "лат. vēnum dare → vēndere", en: "vendor, vend, vending machine", es_pt: "ES vender ↔ PT vender (идентично)" },
+        say: "vender, vendido, vendedor.",
+        tags: ["passive-voice", "etymology"],
+      },
+      {
+        slug: "pt-b1-09-active-preference-dialogue",
+        cardType: "dialogue",
+        prompt: "Звучит ли «A casa foi vendida» естественно в разговоре, или лучше перестроить фразу?",
+        shortAnswer: "В живой речи чаще скажут активно: «Venderam a casa» или «Já venderam aquela casa, sabia?»",
+        answer: `- *Venderam a casa, sabia?* — Продали дом, знаешь? (безличное «они», без называния кто именно — естественнее пассива в быту).
+- *Já saiu a notícia sobre isso.* — Новость об этом уже вышла.
+- *Aqui se fala português.* — Пассив с se куда частотнее в разговоре, чем пассив с ser, который звучит более письменно/официально.`,
+        say: "Venderam a casa, sabia? Já saiu a notícia.",
+        tags: ["naturalness", "spoken-register"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-B1-10
@@ -1003,6 +1217,30 @@ export const b1 = [
         answer: "Это ставит переданное действие ещё дальше в прошлое относительно момента disse.",
         say: "Disse que tinha ido ao mercado.",
         tags: ["reported-speech"],
+      },
+      {
+        slug: "pt-b1-10-mesmo-metipsimus",
+        cardType: "etymology",
+        prompt: "Откуда взялось «mesmo», и почему оно такое длинное для простого слова «тот же»?",
+        shortAnswer: "От нар.-лат. *metipsimus* — усиленной формы *ipse* «сам» (*met-* усилительная частица + *ipse* + превосходная степень *-issimus*). Три слоя усиления в одном слове.",
+        answer: `Классическая латынь имела *ipse* «сам, тот же самый», которое уже само по себе было довольно выразительным. Народная латынь усилила его ещё двумя способами одновременно: частицей *-met* (как в *egomet* «я сам») и превосходной степенью *-issimus* — получилось *met-ips-issimus*, «самый-самый сам», стянувшееся в PT/ES *mesmo/mismo*.
+
+Это объясняет, почему слово так часто используется как универсальный интенсификатор в разговорной речи (*é mesmo?*, *eu mesmo fiz*, *agora mesmo*) — оно исторически и есть концентрат усиления.`,
+        etymologyBridge: { root: "лат. ipse «сам» + -met + -issimus (тройное усиление)", es_pt: "ES mismo ↔ PT mesmo (идентичный источник)" },
+        say: "mesmo, agora mesmo, eu mesmo.",
+        tags: ["reported-speech", "etymology"],
+      },
+      {
+        slug: "pt-b1-10-gossip-dialogue",
+        cardType: "dialogue",
+        prompt: "Как естественно передать слух, не будучи уверенным, что это правда?",
+        shortAnswer: "*Ele falou que ia chegar tarde, mas sei lá se é verdade mesmo.*",
+        answer: `- *Ele falou que ia chegar tarde.* — Он сказал, что приедет поздно.
+- *Mas sei lá se é verdade mesmo.* — Но кто знает, правда ли это на самом деле.
+- *Foi isso mesmo que ele disse, juro.* — Именно это он и сказал, клянусь.
+- *Não sei, né, pode ter mudado de ideia.* — Не знаю, может, он передумал.`,
+        say: "Ele falou que ia chegar tarde, mas sei lá se é verdade mesmo.",
+        tags: ["naturalness", "idioms"],
       },
     ],
   },
@@ -1106,6 +1344,30 @@ export const b1 = [
         say: "O trabalho consiste em revisar textos.",
         tags: ["verb-prepositions"],
       },
+      {
+        slug: "pt-b1-11-confiar-confidere",
+        cardType: "etymology",
+        prompt: "Что общего у confiar с английским confidence и faith?",
+        shortAnswer: "Все от лат. *fidere/fides* «доверять/вера»: *con-fidere* «полностью доверять» дало и PT *confiar*, и EN *confidence*, а сам корень *fides* дал *faith*.",
+        answer: `*fidere* «доверять» и существительное *fides* «вера, доверие» — очень продуктивный латинский корень. С приставкой *con-* «вместе, полностью» получилось *confidere* «всецело доверять» → PT *confiar*, EN *confide, confidence*.
+
+*fides* само по себе, через старофранцузское посредство, дало EN *faith* — то есть «доверие» и «вера» в английском разошлись на два разных слова (*confidence* и *faith*) из одного и того же латинского семейства, тогда как в португальском *confiar/fé* сохраняют ту же связь более прозрачно.`,
+        etymologyBridge: { root: "лат. fidere/fides «доверять/вера»", en: "confidence, confide, faith", es_pt: "ES confiar ↔ PT confiar (идентично)" },
+        say: "confiar, confiança, fé.",
+        tags: ["verb-prepositions", "etymology"],
+      },
+      {
+        slug: "pt-b1-11-trust-dialogue",
+        cardType: "dialogue",
+        prompt: "Как естественно заверить друга, что он может на тебя рассчитывать?",
+        shortAnswer: "*Pode confiar em mim, eu dou um jeito nisso.*",
+        answer: `- *Pode confiar em mim.* — Можешь на меня положиться.
+- *Eu dou um jeito nisso.* — Я с этим разберусь (*dar um jeito* = «найти способ, решить вопрос», ключевое бразильское выражение).
+- *Pode deixar comigo.* — Можешь оставить это мне.
+- *Fica tranquilo que eu resolvo.* — Не переживай, я решу.`,
+        say: "Pode confiar em mim, eu dou um jeito nisso.",
+        tags: ["naturalness", "idioms"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-B1-12
@@ -1204,6 +1466,30 @@ export const b1 = [
         answer: "Частый маркер для расширения аргументации в письменном и устном тексте.",
         say: "Além disso, o preço é justo.",
         tags: ["discourse-markers"],
+      },
+      {
+        slug: "pt-b1-12-portanto-pourtant",
+        cardType: "etymology",
+        prompt: "Французское pourtant и португальское portanto выглядят почти одинаково — значат ли они одно и то же?",
+        shortAnswer: "Нет! Оба из лат. *pro tanto* «за столь многое/в той мере», но PT *portanto* значит «следовательно», а FR *pourtant* — «тем не менее, однако» — почти противоположные логические связки.",
+        answer: `*prō tantō* «ради такого количества, в такой мере» — абстрактное указание на пропорцию/меру, которое каждый язык переосмыслил по-своему: португальский развил из него следствие («в такой мере [как сказано], поэтому»), французский — уступку («несмотря на такую меру [обстоятельств], однако»).
+
+Это один из самых обманчивых примеров среди романских языков: одинаковое латинское происхождение, одинаковое написание почти, а логическая функция в тексте — причина vs. уступка — противоположная.`,
+        etymologyBridge: { root: "лат. prō tantō «в такой мере»", es_pt: "FR pourtant «однако» ↔ PT portanto «следовательно» (ложные друзья, не ES)" },
+        say: "portanto, por tanto.",
+        tags: ["discourse-markers", "etymology"],
+      },
+      {
+        slug: "pt-b1-12-entao-dialogue",
+        cardType: "dialogue",
+        prompt: "Как сказать «следовательно» в устной речи, не используя формальное «portanto»?",
+        shortAnswer: "*Então* — разговорный эквивалент portanto, используется постоянно в живой речи.",
+        answer: `- *O trânsito tava feio, então cheguei atrasado.* — Пробки были жуткие, поэтому я опоздал.
+- *Então, vamos fazer assim.* — Так, давай сделаем так (então также как связка «итак» в начале фразы).
+- *Aí eu pensei, então resolvi ligar.* — И тут я подумал, вот и решил позвонить.
+- Formal *portanto* практически не звучит в разговоре — его место полностью занимает *então*.`,
+        say: "O trânsito tava feio, então cheguei atrasado.",
+        tags: ["naturalness", "spoken-register"],
       },
     ],
   },
@@ -1306,6 +1592,30 @@ export const b1 = [
         say: "Ônibus e autocarro são ambos corretos.",
         tags: ["dialects"],
       },
+      {
+        slug: "pt-b1-13-onibus-omnibus",
+        cardType: "etymology",
+        prompt: "Что общего у бразильского «ônibus» с английским словом bus?",
+        shortAnswer: "Это одно и то же латинское слово: *omnibus* «для всех» (дательный мн.ч. от *omnis*). Португальский заимствовал его целиком, английский урезал до одного слога.",
+        answer: `В XIX веке во Франции появились первые городские многоместные экипажи, которые рекламировали как транспорт *omnibus* — «для всех [пассажиров]», от лат. *omnis* «весь, каждый» (EN *omnipresent, omniscient*). Слово быстро разошлось по языкам мира для обозначения общественного транспорта.
+
+Английский со временем «откусил» только последний слог — *omnibus* → *bus* — обычное явление для очень частых в быту слов (ср. *taxicab* → *taxi*). Португальский, напротив, заимствовал слово целиком и использует его так до сих пор: *ônibus* — буквально «[транспорт] для всех».`,
+        etymologyBridge: { root: "лат. omnibus (дат. мн.ч. от omnis «весь»)", en: "bus (клипированное omnibus), omnipresent, omniscient", es_pt: "ES autobús (похожая, но не идентичная адаптация) ↔ PT ônibus (целиком)" },
+        say: "ônibus, omnipresente.",
+        tags: ["dialects", "etymology"],
+      },
+      {
+        slug: "pt-b1-13-code-switch-dialogue",
+        cardType: "dialogue",
+        prompt: "Как подстроиться, если собеседник — португалец, а не бразилец?",
+        shortAnswer: "*Ah, com vocês em Portugal é 'autocarro', né? Aqui a gente fala 'ônibus'.*",
+        answer: `- *Ah, com vocês em Portugal é 'autocarro', né?* — А, у вас в Португалии это «autocarro», да?
+- *Aqui a gente fala 'ônibus'.* — Здесь говорят «ônibus».
+- *É tipo britânico e americano, cada um com seu jeito.* — Это как британский и американский, у каждого свой стиль.
+- *Mas a gente se entende numa boa.* — Но мы прекрасно понимаем друг друга.`,
+        say: "Aqui a gente fala ônibus, mas a gente se entende numa boa.",
+        tags: ["naturalness", "dialects"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-B1-14
@@ -1404,6 +1714,30 @@ export const b1 = [
         answer: "Это частая стратегия вежливости в бразильском разговорном регистре.",
         say: "Espera um minutinho, por favor.",
         tags: ["diminutives"],
+      },
+      {
+        slug: "pt-b1-14-inho-vs-ito-origin",
+        cardType: "etymology",
+        prompt: "Почему у португальского уменьшительное -inho, а у испанского -ito, если это родственные языки?",
+        shortAnswer: "Латынь имела несколько конкурирующих уменьшительных суффиксов (*-inus, -ittus, -ellus*...); испанский и португальский просто «выбрали» разные из них как основной.",
+        answer: `Классическая и народная латынь экспериментировала с несколькими уменьшительными суффиксами одновременно: *-īnus/-īna* (ср. *parvulus → ladino*), *-ittus/-itta*, *-ellus/-ella*. Разные романские языки со временем «проголосовали» за разные варианты как за главный, продуктивный суффикс.
+
+Испанский обобщил *-ittus* → *-ito*; португальский — *-īnus* → *-inho* (с характерной палатализацией n→nh). Это не расхождение в правилах, а расхождение в том, какой из нескольких уже существовавших в латыни вариантов «победил» в каждом языке — похожая история на выбор ter/haver или gostar/complacer в других модулях.`,
+        etymologyBridge: { root: "лат. -īnus/-īna (выбран в PT) vs. -ittus/-itta (выбран в ES)", es_pt: "ES -ito/-ita ↔ PT -inho/-inha (разные суффиксы, не родственные формально)" },
+        say: "cafezinho, minutinho.",
+        tags: ["diminutives", "etymology"],
+      },
+      {
+        slug: "pt-b1-14-softening-invite-dialogue",
+        cardType: "dialogue",
+        prompt: "Как мягко предложить короткую прогулку/перерыв, используя уменьшительное для непринуждённости?",
+        shortAnswer: "*Vamos dar uma saidinha pra tomar um arzinho?*",
+        answer: `- *Vamos dar uma saidinha pra tomar um arzinho?* — Сходим ненадолго подышать воздухом? (уменьшительные делают предложение лёгким, необязывающим).
+- *Só um pouquinho, prometo.* — Совсем чуть-чуть, обещаю.
+- *Vamos lá, vai ser rapidinho.* — Пойдём, это будет быстро.
+- Уменьшительные здесь не про размер — они смягчают просьбу и создают ощущение непринуждённости.`,
+        say: "Vamos dar uma saidinha pra tomar um arzinho? Vai ser rapidinho.",
+        tags: ["naturalness", "idioms"],
       },
     ],
   },
@@ -1513,6 +1847,30 @@ export const b1 = [
         say: "Fique à vontade, por favor.",
         tags: ["idioms"],
       },
+      {
+        slug: "pt-b1-15-levar-levare",
+        cardType: "etymology",
+        prompt: "Что общего у «levar» (нести) с английским словом lever?",
+        shortAnswer: "Оба от лат. *levāre* «поднимать, облегчать» — «нести» по-португальски исторически про «поднять и унести», не просто про перемещение.",
+        answer: `*levāre* «поднимать, делать лёгким» (от *levis* «лёгкий», EN *levity, relieve, elevate*) дало PT *levar* в значении «нести, брать с собой» — логика простая: чтобы унести вещь, её сперва нужно поднять.
+
+EN *lever* — приспособление для поднятия тяжестей, от того же корня. *Relevar/relevante* — тоже родственники: буквально «поднимать заново/снова», отсюда переносное «иметь вес, быть значимым». Так что levar, lever и relevante — одна большая семья слов про «поднятие».`,
+        etymologyBridge: { root: "лат. levāre «поднимать» (← levis «лёгкий»)", en: "lever, levity, relieve, elevate, relevant", es_pt: "ES llevar ↔ PT levar (идентично)" },
+        say: "levar, lever, elevar.",
+        tags: ["idioms", "etymology"],
+      },
+      {
+        slug: "pt-b1-15-offer-ride-dialogue",
+        cardType: "dialogue",
+        prompt: "Как естественно предложить подвезти кого-то?",
+        shortAnswer: "*Deixa eu te levar, não custa nada e fica no caminho.*",
+        answer: `- *Deixa eu te levar.* — Давай я тебя подвезу.
+- *Não custa nada e fica no caminho.* — Не составит труда, и мне по пути.
+- *Vou nessa direção mesmo, saca?* — Я как раз еду в ту сторону, понимаешь?
+- *Pode entrar, fica à vontade.* — Садись, чувствуй себя свободно.`,
+        say: "Deixa eu te levar, fica no caminho mesmo.",
+        tags: ["naturalness", "idioms"],
+      },
     ],
   },
   // ------------------------------------------------------------------ PT-B1-16
@@ -1610,6 +1968,30 @@ export const b1 = [
         answer: "С практикой слуховое распознавание связной речи улучшается, даже если письменный текст уже понятен.",
         say: "Vamos? (звучит быстро и слитно в разговорной речи)",
         tags: ["listening"],
+      },
+      {
+        slug: "pt-b1-16-novidade-novitas",
+        cardType: "etymology",
+        prompt: "Что общего у «novidade» с английским словом novelty?",
+        shortAnswer: "Оба от лат. *novitas* «новизна» (← *novus* «новый») — одна из самых прозрачных романских параллелей, почти без изменения формы.",
+        answer: `*novus* «новый» — очень устойчивый корень, давший множество слов во всех романских языках и заимствований в английском: *novel, novelty, innovate, renovate*. *novitas, novitatem* (вин.п.) дало напрямую PT *novidade*, ES *novedad*, FR *nouveauté*.
+
+Любопытно, что «novidade» в бразильской речи часто означает не просто «новость» в смысле новостей СМИ, а именно «новость из личной жизни, что-то, чем хочется поделиться» — сдвиг в сторону более тёплого, личного значения по сравнению с нейтральным EN *novelty*.`,
+        etymologyBridge: { root: "лат. novitas (← novus «новый»)", en: "novelty, novel, innovate, renovate", es_pt: "ES novedad ↔ PT novidade" },
+        say: "novidade, novo, inovar.",
+        tags: ["listening", "etymology"],
+      },
+      {
+        slug: "pt-b1-16-casual-closing-dialogue",
+        cardType: "dialogue",
+        prompt: "Как естественно закончить неформальное сообщение или звонок?",
+        shortAnswer: "*Bom, é isso! Um abraço, qualquer coisa me chama.*",
+        answer: `- *Bom, é isso!* — Ну, вот и всё! (частый способ завершить рассказ/сообщение).
+- *Um abraço.* — Обнимаю (стандартное тёплое прощание, не буквальное объятие).
+- *Qualquer coisa, me chama.* — Если что, напиши/позвони.
+- *Beijo, até mais!* — Целую, до скорого!`,
+        say: "Bom, é isso! Um abraço, qualquer coisa me chama.",
+        tags: ["naturalness", "survival"],
       },
     ],
   },

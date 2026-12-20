@@ -67,4 +67,9 @@ export const media = [
   { track: "pt", levels: ["A2", "B1"], name: "Mamilos", format: "podcast", use: "Natural conversational Brazilian Portuguese on everyday topics" },
   { track: "pt", levels: ["B1", "B2"], name: "Nerdcast", format: "podcast", use: "Fast natural Brazilian Portuguese, pop-culture and tech vocabulary" },
   { track: "pt", levels: ["B2"], name: "BBC Brasil", format: "web / video", use: "Brazil-focused news in a dense but accessible register" },
+  { track: "pt", levels: ["A2", "B1"], name: "Manual do Mundo", format: "YouTube", use: "Clear, enthusiastic narration on everyday curiosities — a bridge from scripted to natural speech" },
+  { track: "pt", levels: ["B1", "B2"], name: "Flow Podcast", format: "podcast", use: "Mainstream long-form conversational Portuguese across culture, business and current affairs" },
+  { track: "pt", levels: ["B2"], name: "Podpah", format: "podcast", use: "Fast, slang-heavy informal register with entertainment and sports guests" },
+  { track: "pt", levels: ["B2"], name: "Jornal Nacional", format: "TV / web", use: "Formal broadcast-news register — the standard for professional spoken Portuguese" },
+  { track: "pt", levels: ["B1", "B2"], name: "a current Globo primetime telenovela", format: "TV", use: "Natural emotional dialogue and register shifts between formal and informal speech" },
 ];
